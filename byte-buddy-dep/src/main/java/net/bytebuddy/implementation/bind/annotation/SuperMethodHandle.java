@@ -25,13 +25,11 @@ import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.NullConstant;
 import net.bytebuddy.utility.JavaType;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -90,40 +88,12 @@ public @interface SuperMethodHandle {
             NULL_IF_IMPOSSIBLE = methods.filter(named("nullIfImpossible")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<SuperMethodHandle> getHandledType() {
-            return SuperMethodHandle.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<SuperMethodHandle> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                throw new IllegalStateException("Cannot assign MethodHandle type to " + target);
-            } else if (source.isMethod()) {
-                Implementation.SpecialMethodInvocation specialMethodInvocation = (annotation.getValue(FALLBACK_TO_DEFAULT).resolve(Boolean.class)
-                        ? implementationTarget.invokeDominant(source.asSignatureToken())
-                        : implementationTarget.invokeSuper(source.asSignatureToken())).withCheckedCompatibilityTo(source.asTypeToken());
-                if (specialMethodInvocation.isValid()) {
-                    return new MethodDelegationBinder.ParameterBinding.Anonymous(specialMethodInvocation.toMethodHandle().toStackManipulation());
-                } else if (annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)) {
-                    return new MethodDelegationBinder.ParameterBinding.Anonymous(NullConstant.INSTANCE);
-                } else {
-                    return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-                }
-            } else if (annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(NullConstant.INSTANCE);
-            } else {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<SuperMethodHandle> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

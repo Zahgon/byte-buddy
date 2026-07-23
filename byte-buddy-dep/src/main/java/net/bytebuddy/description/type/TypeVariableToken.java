@@ -21,7 +21,6 @@ import net.bytebuddy.description.annotation.AnnotationDescription;
 import net.bytebuddy.description.annotation.AnnotationList;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -68,77 +67,39 @@ public class TypeVariableToken implements ByteCodeElement.Token<TypeVariableToke
         this.annotations = annotations;
     }
 
-    /**
-     * Transforms a type variable into a type variable token with its bounds detached.
-     *
-     * @param typeVariable A type variable in its attached state.
-     * @param matcher      A matcher that identifies types to detach from the upper bound types.
-     * @return A token representing the detached type variable.
-     */
     public static TypeVariableToken of(TypeDescription.Generic typeVariable, ElementMatcher<? super TypeDescription> matcher) {
-        return new TypeVariableToken(typeVariable.getSymbol(),
-                typeVariable.getUpperBounds().accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)),
-                typeVariable.getDeclaredAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the type variable's symbol.
-     *
-     * @return The type variable's symbol.
-     */
     public String getSymbol() {
-        return symbol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the type variable's upper bounds.
-     *
-     * @return The type variable's upper bounds.
-     */
     public TypeList.Generic getBounds() {
-        return new TypeList.Generic.Explicit(bounds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the annotations on this type variable.
-     *
-     * @return The annotations on this variable.
-     */
     public AnnotationList getAnnotations() {
-        return new AnnotationList.Explicit(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public TypeVariableToken accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-        return new TypeVariableToken(symbol, getBounds().accept(visitor), annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @CachedReturnPlugin.Enhance("hashCode")
     public int hashCode() {
-        int result = symbol.hashCode();
-        result = 31 * result + bounds.hashCode();
-        result = 31 * result + annotations.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object other) {
-        if (this == other) {
-            return true;
-        } else if (!(other instanceof TypeVariableToken)) {
-            return false;
-        }
-        TypeVariableToken typeVariableToken = (TypeVariableToken) other;
-        return symbol.equals(typeVariableToken.symbol)
-                && bounds.equals(typeVariableToken.bounds)
-                && annotations.equals(typeVariableToken.annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return symbol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

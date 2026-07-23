@@ -29,12 +29,10 @@ import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.description.type.TypeList;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 import static net.bytebuddy.matcher.ElementMatchers.none;
 
@@ -64,22 +62,13 @@ public interface Transformer<T> {
          */
         INSTANCE;
 
-        /**
-         * Creates a transformer in a type-safe manner.
-         *
-         * @param <T> The type of the transformed object.
-         * @return A non-operational transformer.
-         */
         @SuppressWarnings("unchecked")
         public static <T> Transformer<T> make() {
-            return (Transformer<T>) INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Object transform(TypeDescription instrumentedType, Object target) {
-            return target;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -103,35 +92,17 @@ public interface Transformer<T> {
             this.transformer = transformer;
         }
 
-        /**
-         * Creates a field transformer that patches the transformed field by the given modifier contributors.
-         *
-         * @param modifierContributor The modifier contributors to apply.
-         * @return A suitable field transformer.
-         */
         public static Transformer<FieldDescription> withModifiers(ModifierContributor.ForField... modifierContributor) {
-            return withModifiers(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a field transformer that patches the transformed field by the given modifier contributors.
-         *
-         * @param modifierContributors The modifier contributors to apply.
-         * @return A suitable field transformer.
-         */
         public static Transformer<FieldDescription> withModifiers(List<? extends ModifierContributor.ForField> modifierContributors) {
-            return new ForField(new FieldModifierTransformer(ModifierContributor.Resolver.of(modifierContributors)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
         public FieldDescription transform(TypeDescription instrumentedType, FieldDescription fieldDescription) {
-            return new TransformedField(instrumentedType,
-                    fieldDescription.getDeclaringType(),
-                    transformer.transform(instrumentedType, fieldDescription.asToken(none())),
-                    fieldDescription.asDefined());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -154,14 +125,8 @@ public interface Transformer<T> {
                 this.resolver = resolver;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription.Token transform(TypeDescription instrumentedType, FieldDescription.Token target) {
-                return new FieldDescription.Token(target.getName(),
-                        resolver.resolve(target.getModifiers()),
-                        target.getType(),
-                        target.getAnnotations());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -198,57 +163,36 @@ public interface Transformer<T> {
              * @param token            A field token representing the transformed field.
              * @param fieldDescription The field's defined shape.
              */
-            protected TransformedField(TypeDescription instrumentedType,
-                                       TypeDefinition declaringType,
-                                       Token token,
-                                       InDefinedShape fieldDescription) {
+            protected TransformedField(TypeDescription instrumentedType, TypeDefinition declaringType, Token token, InDefinedShape fieldDescription) {
                 this.instrumentedType = instrumentedType;
                 this.declaringType = declaringType;
                 this.token = token;
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getType() {
-                return token.getType().accept(TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(instrumentedType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return token.getAnnotations();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @Nonnull
             public TypeDefinition getDeclaringType() {
-                return declaringType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return token.getModifiers();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InDefinedShape asDefined() {
-                return fieldDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getName() {
-                return token.getName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -273,36 +217,16 @@ public interface Transformer<T> {
             this.transformer = transformer;
         }
 
-        /**
-         * Creates a transformer that enforces the supplied modifier contributors. All ranges of each contributor is first cleared and then overridden
-         * by the specified modifiers in the order they are supplied.
-         *
-         * @param modifierContributor The modifier transformers in their application order.
-         * @return A method transformer where each method's modifiers are adapted to the given modifiers.
-         */
         public static Transformer<MethodDescription> withModifiers(ModifierContributor.ForMethod... modifierContributor) {
-            return withModifiers(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a transformer that enforces the supplied modifier contributors. All ranges of each contributor is first cleared and then overridden
-         * by the specified modifiers in the order they are supplied.
-         *
-         * @param modifierContributors The modifier contributors in their application order.
-         * @return A method transformer where each method's modifiers are adapted to the given modifiers.
-         */
         public static Transformer<MethodDescription> withModifiers(List<? extends ModifierContributor.ForMethod> modifierContributors) {
-            return new ForMethod(new MethodModifierTransformer(ModifierContributor.Resolver.of(modifierContributors)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription transform(TypeDescription instrumentedType, MethodDescription methodDescription) {
-            return new TransformedMethod(instrumentedType,
-                    methodDescription.getDeclaringType(),
-                    transformer.transform(instrumentedType, methodDescription.asToken(none())),
-                    methodDescription.asDefined());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -325,19 +249,8 @@ public interface Transformer<T> {
                 this.resolver = resolver;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.Token transform(TypeDescription instrumentedType, MethodDescription.Token target) {
-                return new MethodDescription.Token(target.getName(),
-                        resolver.resolve(target.getModifiers()),
-                        target.getTypeVariableTokens(),
-                        target.getReturnType(),
-                        target.getParameterTokens(),
-                        target.getExceptionTypes(),
-                        target.getAnnotations(),
-                        target.getDefaultValue(),
-                        target.getReceiverType());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -374,96 +287,57 @@ public interface Transformer<T> {
              * @param token             The method representing the transformed method.
              * @param methodDescription The defined shape of the transformed method.
              */
-            protected TransformedMethod(TypeDescription instrumentedType,
-                                        TypeDefinition declaringType,
-                                        Token token,
-                                        InDefinedShape methodDescription) {
+            protected TransformedMethod(TypeDescription instrumentedType, TypeDefinition declaringType, Token token, InDefinedShape methodDescription) {
                 this.instrumentedType = instrumentedType;
                 this.declaringType = declaringType;
                 this.token = token;
                 this.methodDescription = methodDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeVariables() {
-                return new TypeList.Generic.ForDetachedTypes.OfTypeVariables(this, token.getTypeVariableTokens(), new AttachmentVisitor());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getReturnType() {
-                return token.getReturnType().accept(new AttachmentVisitor());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterList<?> getParameters() {
-                return new TransformedParameterList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getExceptionTypes() {
-                return new TypeList.Generic.ForDetachedTypes(token.getExceptionTypes(), new AttachmentVisitor());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return token.getAnnotations();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getInternalName() {
-                return token.getName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @Nonnull
             public TypeDefinition getDeclaringType() {
-                return declaringType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return token.getModifiers();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationValue<?, ?> getDefaultValue() {
-                return token.getDefaultValue();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InDefinedShape asDefined() {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getReceiverType() {
-                TypeDescription.Generic receiverType = token.getReceiverType();
-                return receiverType == null
-                        ? TypeDescription.Generic.UNDEFINED
-                        : receiverType.accept(new AttachmentVisitor());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -471,18 +345,12 @@ public interface Transformer<T> {
              */
             protected class TransformedParameterList extends ParameterList.AbstractBase<ParameterDescription> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterDescription get(int index) {
-                    return new TransformedParameter(index, token.getParameterTokens().get(index));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return token.getParameterTokens().size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -512,73 +380,40 @@ public interface Transformer<T> {
                     this.parameterToken = parameterToken;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getType() {
-                    return parameterToken.getType().accept(new AttachmentVisitor());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription getDeclaringMethod() {
-                    return TransformedMethod.this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isNamed() {
-                    return parameterToken.getName() != null;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean hasModifiers() {
-                    return parameterToken.getModifiers() != null;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    String name = parameterToken.getName();
-                    return name == null
-                            ? super.getName()
-                            : name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    Integer modifiers = parameterToken.getModifiers();
-                    return modifiers == null
-                            ? super.getModifiers()
-                            : modifiers;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return parameterToken.getAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InDefinedShape asDefined() {
-                    return methodDescription.getParameters().get(index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -590,14 +425,8 @@ public interface Transformer<T> {
             @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
             protected class AttachmentVisitor extends TypeDescription.Generic.Visitor.Substitutor.WithoutTypeSubstitution {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic onTypeVariable(TypeDescription.Generic typeVariable) {
-                    TypeList.Generic candidates = getTypeVariables().filter(named(typeVariable.getSymbol()));
-                    return new TypeDescription.Generic.OfTypeVariable.WithAnnotationOverlay(candidates.isEmpty()
-                            ? instrumentedType.findExpectedVariable(typeVariable.getSymbol())
-                            : candidates.getOnly(), typeVariable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -622,7 +451,8 @@ public interface Transformer<T> {
          * @param transformer The list of transformers to apply in their application order.
          */
         @SafeVarargsPlugin.Enhance
-        @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+        // In absence of @SafeVarargs
+        @SuppressWarnings("unchecked")
         public Compound(Transformer<S>... transformer) {
             this(Arrays.asList(transformer));
         }
@@ -643,14 +473,8 @@ public interface Transformer<T> {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S transform(TypeDescription instrumentedType, S target) {
-            for (Transformer<S> transformer : transformers) {
-                target = transformer.transform(instrumentedType, target);
-            }
-            return target;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,7 +24,6 @@ import net.bytebuddy.implementation.bytecode.StackSize;
 import net.bytebuddy.implementation.bytecode.constant.IntegerConstant;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.List;
 
 /**
@@ -68,14 +67,8 @@ public class ArrayFactory implements CollectionFactory {
         sizeDecrease = StackSize.DOUBLE.toDecreasingSize().aggregate(componentType.getStackSize().toDecreasingSize());
     }
 
-    /**
-     * Creates a new array factory for a given component type.
-     *
-     * @param componentType The component type of the array that is to be build.
-     * @return A new array factory for the given type.
-     */
     public static ArrayFactory forType(TypeDescription.Generic componentType) {
-        return new ArrayFactory(componentType, makeArrayCreatorFor(componentType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,18 +101,12 @@ public class ArrayFactory implements CollectionFactory {
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public StackManipulation withValues(List<? extends StackManipulation> stackManipulations) {
-        return new ArrayStackManipulation(stackManipulations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public TypeDescription.Generic getComponentType() {
-        return componentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,37 +137,30 @@ public class ArrayFactory implements CollectionFactory {
              * An array creator for creating {@code boolean[]} arrays.
              */
             BOOLEAN(Opcodes.T_BOOLEAN, Opcodes.BASTORE),
-
             /**
              * An array creator for creating {@code byte[]} arrays.
              */
             BYTE(Opcodes.T_BYTE, Opcodes.BASTORE),
-
             /**
              * An array creator for creating {@code short[]} arrays.
              */
             SHORT(Opcodes.T_SHORT, Opcodes.SASTORE),
-
             /**
              * An array creator for creating {@code char[]} arrays.
              */
             CHARACTER(Opcodes.T_CHAR, Opcodes.CASTORE),
-
             /**
              * An array creator for creating {@code int[]} arrays.
              */
             INTEGER(Opcodes.T_INT, Opcodes.IASTORE),
-
             /**
              * An array creator for creating {@code long[]} arrays.
              */
             LONG(Opcodes.T_LONG, Opcodes.LASTORE),
-
             /**
              * An array creator for creating {@code float[]} arrays.
              */
             FLOAT(Opcodes.T_FLOAT, Opcodes.FASTORE),
-
             /**
              * An array creator for creating {@code double[]} arrays.
              */
@@ -207,26 +187,16 @@ public class ArrayFactory implements CollectionFactory {
                 this.storageOpcode = storageOpcode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                methodVisitor.visitIntInsn(Opcodes.NEWARRAY, creationOpcode);
-                return ARRAY_CREATION_SIZE_CHANGE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getStorageOpcode() {
-                return storageOpcode;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -250,19 +220,12 @@ public class ArrayFactory implements CollectionFactory {
                 this.internalTypeName = referenceType.getInternalName();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, internalTypeName);
-                return ARRAY_CREATION_SIZE_CHANGE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getStorageOpcode() {
-                return Opcodes.AASTORE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -287,36 +250,12 @@ public class ArrayFactory implements CollectionFactory {
             this.stackManipulations = stackManipulations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            for (StackManipulation stackManipulation : stackManipulations) {
-                if (!stackManipulation.isValid()) {
-                    return false;
-                }
-            }
-            return arrayCreator.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            Size size = IntegerConstant.forValue(stackManipulations.size()).apply(methodVisitor, implementationContext);
-            // The array's construction does not alter the stack's size.
-            size = size.aggregate(arrayCreator.apply(methodVisitor, implementationContext));
-            int index = 0;
-            for (StackManipulation stackManipulation : stackManipulations) {
-                methodVisitor.visitInsn(Opcodes.DUP);
-                size = size.aggregate(StackSize.SINGLE.toIncreasingSize());
-                size = size.aggregate(IntegerConstant.forValue(index++).apply(methodVisitor, implementationContext));
-                size = size.aggregate(stackManipulation.apply(methodVisitor, implementationContext));
-                methodVisitor.visitInsn(arrayCreator.getStorageOpcode());
-                size = size.aggregate(sizeDecrease);
-            }
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

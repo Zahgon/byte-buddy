@@ -28,7 +28,6 @@ import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.signature.SignatureWriter;
-
 import javax.annotation.Nonnull;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.GenericSignatureFormatError;
@@ -37,16 +36,12 @@ import java.lang.reflect.Type;
 import java.security.PrivilegedAction;
 import java.util.Collections;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
  * Represents a component of a Java record.
  */
-public interface RecordComponentDescription extends DeclaredByType.WithMandatoryDeclaration,
-        NamedElement.WithDescriptor,
-        AnnotationSource,
-        ByteCodeElement.TypeDependant<RecordComponentDescription.InDefinedShape, RecordComponentDescription.Token> {
+public interface RecordComponentDescription extends DeclaredByType.WithMandatoryDeclaration, NamedElement.WithDescriptor, AnnotationSource, ByteCodeElement.TypeDependant<RecordComponentDescription.InDefinedShape, RecordComponentDescription.Token> {
 
     /**
      * Returns the type of the record.
@@ -102,18 +97,12 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
          */
         abstract class AbstractBase extends RecordComponentDescription.AbstractBase implements InDefinedShape {
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getAccessor() {
-                return getDeclaringType().getDeclaredMethods().filter(named(getActualName())).getOnly();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InDefinedShape asDefined() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -123,56 +112,32 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
      */
     abstract class AbstractBase implements RecordComponentDescription {
 
-        /**
-         * {@inheritDoc}
-         */
         public Token asToken(ElementMatcher<? super TypeDescription> matcher) {
-            return new Token(getActualName(),
-                    getType().accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)),
-                    getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            return getType().asErasure().getDescriptor();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getGenericSignature() {
-            TypeDescription.Generic recordComponentType = getType();
-            try {
-                return recordComponentType.getSort().isNonGeneric()
-                        ? NON_GENERIC_SIGNATURE
-                        : recordComponentType.accept(new TypeDescription.Generic.Visitor.ForSignatureVisitor(new SignatureWriter())).toString();
-            } catch (GenericSignatureFormatError ignored) {
-                return NON_GENERIC_SIGNATURE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return getActualName().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof RecordComponentDescription)) {
-                return false;
-            }
-            RecordComponentDescription recordComponentDescription = (RecordComponentDescription) other;
-            return getActualName().equals(recordComponentDescription.getActualName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return getType().getTypeName() + " " + getActualName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -212,57 +177,36 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
             return action.run();
         }
 
-        /**
-         * Resolves an instance into a record component description.
-         *
-         * @param recordComponent The record component to represent.
-         * @return A suitable description of the record component.
-         */
         public static RecordComponentDescription of(Object recordComponent) {
-            if (!RECORD_COMPONENT.isInstance(recordComponent)) {
-                throw new IllegalArgumentException("Not a record component: " + recordComponent);
-            }
-            return new ForLoadedRecordComponent((AnnotatedElement) recordComponent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getType() {
-            return new TypeDescription.Generic.LazyProjection.OfRecordComponent(recordComponent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MethodDescription.InDefinedShape getAccessor() {
-            return new MethodDescription.ForLoadedMethod(RECORD_COMPONENT.getAccessor(recordComponent));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription getDeclaringType() {
-            return TypeDescription.ForLoadedType.of(RECORD_COMPONENT.getDeclaringRecord(recordComponent));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return RECORD_COMPONENT.getName(recordComponent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public String getGenericSignature() {
-            return RECORD_COMPONENT.getGenericSignature(recordComponent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(recordComponent.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -371,10 +315,7 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
          * @param token         The token representing the record component's detached properties.
          */
         public Latent(TypeDescription declaringType, Token token) {
-            this(declaringType,
-                    token.getName(),
-                    token.getType(),
-                    token.getAnnotations());
+            this(declaringType, token.getName(), token.getType(), token.getAnnotations());
         }
 
         /**
@@ -392,33 +333,21 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getType() {
-            return type.accept(TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(this));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription getDeclaringType() {
-            return declaringType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -449,55 +378,35 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
          * @param recordComponentDescription The represented record component.
          * @param visitor                    A visitor that is applied to the parameter type.
          */
-        public TypeSubstituting(TypeDescription.Generic declaringType,
-                                RecordComponentDescription recordComponentDescription,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(TypeDescription.Generic declaringType, RecordComponentDescription recordComponentDescription, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringType = declaringType;
             this.recordComponentDescription = recordComponentDescription;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InGenericShape getAccessor() {
-            return declaringType.getDeclaredMethods().filter(named(getActualName())).getOnly();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getType() {
-            return recordComponentDescription.getType().accept(visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InDefinedShape asDefined() {
-            return recordComponentDescription.asDefined();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDefinition getDeclaringType() {
-            return declaringType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return recordComponentDescription.getActualName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return recordComponentDescription.getDeclaredAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -544,60 +453,31 @@ public interface RecordComponentDescription extends DeclaredByType.WithMandatory
             this.annotations = annotations;
         }
 
-        /**
-         * Returns the token's name.
-         *
-         * @return The token's name.
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the token's type.
-         *
-         * @return The token's type.
-         */
         public TypeDescription.Generic getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the token's annotations.
-         *
-         * @return The token's annotations.
-         */
         public AnnotationList getAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Token accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-            return new Token(name, type.accept(visitor), annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = name.hashCode();
-            result = 31 * result + type.hashCode();
-            result = 31 * result + annotations.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            RecordComponentDescription.Token token = (RecordComponentDescription.Token) other;
-            return name.equals(token.name)
-                    && type.equals(token.type)
-                    && annotations.equals(token.annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

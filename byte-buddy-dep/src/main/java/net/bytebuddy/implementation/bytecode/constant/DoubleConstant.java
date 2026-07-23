@@ -31,7 +31,6 @@ public enum DoubleConstant implements StackManipulation {
      * A {@code double} constant of value {@code 0.0}.
      */
     ZERO(Opcodes.DCONST_0),
-
     /**
      * A {@code double} constant of value {@code 1.0}.
      */
@@ -56,37 +55,16 @@ public enum DoubleConstant implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Creates a stack manipulation for loading a {@code double} value onto the operand stack.
-     * <p>&nbsp;</p>
-     * This is achieved either by invoking a specific opcode, if any, or by creating a constant pool entry.
-     *
-     * @param value The {@code double} value to load onto the stack.
-     * @return A stack manipulation for loading the given {@code double} value.
-     */
     public static StackManipulation forValue(double value) {
-        if (value == 0d) {
-            return ZERO;
-        } else if (value == 1d) {
-            return ONE;
-        } else {
-            return new ConstantPool(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public StackManipulation.Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,12 +87,8 @@ public enum DoubleConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitLdcInsn(value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

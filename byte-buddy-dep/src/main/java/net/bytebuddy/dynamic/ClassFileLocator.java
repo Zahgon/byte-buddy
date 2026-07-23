@@ -30,7 +30,6 @@ import net.bytebuddy.utility.StreamDrainer;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
@@ -65,7 +64,6 @@ import java.util.jar.Manifest;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-
 import static net.bytebuddy.matcher.ElementMatchers.isChildOf;
 
 /**
@@ -132,18 +130,12 @@ public interface ClassFileLocator extends Closeable {
                 this.typeName = typeName;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public byte[] resolve() {
-                throw new IllegalStateException("Could not locate class file for " + typeName);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -168,19 +160,13 @@ public interface ClassFileLocator extends Closeable {
                 this.binaryRepresentation = binaryRepresentation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "The array is not modified by class contract.")
             public byte[] resolve() {
-                return binaryRepresentation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -195,18 +181,12 @@ public interface ClassFileLocator extends Closeable {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) {
-            return new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -242,18 +222,8 @@ public interface ClassFileLocator extends Closeable {
             this.version = version;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            String path = name.replace('.', '/') + CLASS_FILE_EXTENSION;
-            for (int index = 0; index < version.length + 1; index++) {
-                byte[] binaryRepresentation = doLocate(index == version.length ? path : META_INF_VERSIONS + version[index] + "/" + path);
-                if (binaryRepresentation != null) {
-                    return new Resolution.Explicit(binaryRepresentation);
-                }
-            }
-            return new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -287,70 +257,28 @@ public interface ClassFileLocator extends Closeable {
             this.classFiles = classFiles;
         }
 
-        /**
-         * Creates a class file locator for a single known type.
-         *
-         * @param typeName             The name of the type.
-         * @param binaryRepresentation The binary representation of the type.
-         * @return An appropriate class file locator.
-         */
         public static ClassFileLocator of(String typeName, byte[] binaryRepresentation) {
-            return new Simple(Collections.singletonMap(typeName, binaryRepresentation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator that represents all types of a dynamic type.
-         *
-         * @param dynamicType The dynamic type to represent.
-         * @return A class file locator representing the dynamic type's types.
-         */
         public static ClassFileLocator of(DynamicType dynamicType) {
-            return of(dynamicType.getAllTypes());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator that represents all types of a dynamic type.
-         *
-         * @param binaryRepresentations The binary representation of all types.
-         * @return A class file locator representing the dynamic type's types.
-         */
         public static ClassFileLocator of(Map<TypeDescription, byte[]> binaryRepresentations) {
-            Map<String, byte[]> classFiles = new HashMap<String, byte[]>();
-            for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                classFiles.put(entry.getKey().getName(), entry.getValue());
-            }
-            return new Simple(classFiles);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator of a map of resources where class files are mapped by their path and file extension.
-         *
-         * @param binaryRepresentations A map of resource names to their binary representation.
-         * @return A class file locator that finds class files within the map.
-         */
         public static ClassFileLocator ofResources(Map<String, byte[]> binaryRepresentations) {
-            Map<String, byte[]> classFiles = new HashMap<String, byte[]>();
-            for (Map.Entry<String, byte[]> entry : binaryRepresentations.entrySet()) {
-                if (entry.getKey().endsWith(CLASS_FILE_EXTENSION)) {
-                    classFiles.put(entry.getKey().substring(0, entry.getKey().length() - CLASS_FILE_EXTENSION.length()).replace('/', '.'), entry.getValue());
-                }
-            }
-            return new Simple(classFiles);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) {
-            byte[] binaryRepresentation = classFiles.get(name);
-            return binaryRepresentation == null ? new Resolution.Illegal(name) : new Resolution.Explicit(binaryRepresentation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -397,145 +325,52 @@ public interface ClassFileLocator extends Closeable {
             return action.run();
         }
 
-        /**
-         * Creates a class file locator that queries the system class loader.
-         *
-         * @return A class file locator that queries the system class loader.
-         */
         public static ClassFileLocator ofSystemLoader() {
-            return new ForClassLoader(ClassLoader.getSystemClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator that queries the plaform class loader or the extension class loader if the
-         * current VM is not at least of version 9.
-         *
-         * @return A class file locator that queries the plaform class loader or the extension class loader.
-         */
         public static ClassFileLocator ofPlatformLoader() {
-            return of(ClassLoader.getSystemClassLoader().getParent());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator that queries the boot loader.
-         *
-         * @return A class file locator that queries the boot loader.
-         */
         public static ClassFileLocator ofBootLoader() {
-            return new ForClassLoader(BOOT_LOADER_PROXY);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class file locator for a given class loader.
-         *
-         * @param classLoader The class loader to be used which might be {@code null} to represent the bootstrap loader.
-         * @return A corresponding source locator.
-         */
         public static ClassFileLocator of(@MaybeNull ClassLoader classLoader) {
-            return new ForClassLoader(classLoader == null ? BOOT_LOADER_PROXY : classLoader);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attempts to create a binary representation of a loaded type by requesting data from its
-         * {@link java.lang.ClassLoader}.
-         *
-         * @param type The type of interest.
-         * @return The binary representation of the supplied type.
-         */
         public static byte[] read(Class<?> type) {
-            try {
-                ClassLoader classLoader = type.getClassLoader();
-                return locate(classLoader == null ? BOOT_LOADER_PROXY : classLoader, TypeDescription.ForLoadedType.getName(type)).resolve();
-            } catch (IOException exception) {
-                throw new IllegalStateException("Cannot read class file for " + type, exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attempts to create a binary representation of several loaded types by requesting
-         * data from their respective {@link java.lang.ClassLoader}s.
-         *
-         * @param type The types of interest.
-         * @return A mapping of the supplied types to their binary representation.
-         */
         public static Map<Class<?>, byte[]> read(Class<?>... type) {
-            return read(Arrays.asList(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attempts to create a binary representation of several loaded types by requesting
-         * data from their respective {@link java.lang.ClassLoader}s.
-         *
-         * @param types The types of interest.
-         * @return A mapping of the supplied types to their binary representation.
-         */
         public static Map<Class<?>, byte[]> read(Collection<? extends Class<?>> types) {
-            Map<Class<?>, byte[]> result = new HashMap<Class<?>, byte[]>();
-            for (Class<?> type : types) {
-                result.put(type, read(type));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attempts to create a binary representation of several loaded types by requesting
-         * data from their respective {@link java.lang.ClassLoader}s.
-         *
-         * @param type The types of interest.
-         * @return A mapping of the supplied types' names to their binary representation.
-         */
         public static Map<String, byte[]> readToNames(Class<?>... type) {
-            return readToNames(Arrays.asList(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attempts to create a binary representation of several loaded types by requesting
-         * data from their respective {@link java.lang.ClassLoader}s.
-         *
-         * @param types The types of interest.
-         * @return A mapping of the supplied types' names to their binary representation.
-         */
         public static Map<String, byte[]> readToNames(Collection<? extends Class<?>> types) {
-            Map<String, byte[]> result = new HashMap<String, byte[]>();
-            for (Class<?> type : types) {
-                result.put(type.getName(), read(type));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            return locate(classLoader, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Locates the class file for the supplied type by requesting a resource from the class loader.
-         *
-         * @param classLoader The class loader to query.
-         * @param name        The name of the type for which to locate a class file.
-         * @return A resolution for the class file.
-         * @throws IOException If reading the class file causes an exception.
-         */
         protected static Resolution locate(ClassLoader classLoader, String name) throws IOException {
-            InputStream inputStream = classLoader.getResourceAsStream(name.replace('.', '/') + CLASS_FILE_EXTENSION);
-            if (inputStream != null) {
-                try {
-                    return new Resolution.Explicit(StreamDrainer.DEFAULT.drain(inputStream));
-                } finally {
-                    inputStream.close();
-                }
-            } else {
-                return new Resolution.Illegal(name);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -548,11 +383,8 @@ public interface ClassFileLocator extends Closeable {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassLoader run() {
-                return new URLClassLoader(new URL[0], ClassLoadingStrategy.BOOTSTRAP_LOADER);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -583,50 +415,26 @@ public interface ClassFileLocator extends Closeable {
                 hashCode = System.identityHashCode(classLoader);
             }
 
-            /**
-             * Creates a class file locator for a given class loader. If the class loader is not the bootstrap
-             * class loader or the system class loader which cannot be collected, the class loader is only weakly
-             * referenced.
-             *
-             * @param classLoader The class loader to be used. If this class loader represents the bootstrap class
-             *                    loader which is represented by the {@code null} value, this system class loader
-             *                    is used instead.
-             * @return A corresponding source locator.
-             */
             public static ClassFileLocator of(@MaybeNull ClassLoader classLoader) {
-                return classLoader == null || classLoader == ClassLoader.getSystemClassLoader() || classLoader == ClassLoader.getSystemClassLoader().getParent() ? ForClassLoader.of(classLoader) : new WeaklyReferenced(classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution locate(String name) throws IOException {
-                ClassLoader classLoader = get();
-                return classLoader == null ? new Resolution.Illegal(name) : ForClassLoader.locate(classLoader, name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void close() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                return hashCode;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (other == null || getClass() != other.getClass()) {
-                    return false;
-                }
-                WeaklyReferenced weaklyReferenced = (WeaklyReferenced) other;
-                ClassLoader classLoader = weaklyReferenced.get();
-                return classLoader != null && get() == classLoader;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -662,74 +470,25 @@ public interface ClassFileLocator extends Closeable {
             this.module = module;
         }
 
-        /**
-         * Returns a class file locator that exposes all class files of the boot module layer. This class file locator is only available
-         * on virtual machines of version 9 or later. On earlier versions, the returned class file locator does not locate any resources.
-         *
-         * @return A class file locator that locates classes of the boot layer.
-         */
         @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should always be wrapped for clarity")
         public static ClassFileLocator ofBootLayer() {
-            try {
-                Map<String, ClassFileLocator> bootModules = new HashMap<String, ClassFileLocator>();
-                Class<?> layerType = Class.forName("java.lang.ModuleLayer");
-                Method getPackages = JavaType.MODULE.load().getMethod("getPackages");
-                for (Object rawModule : (Set<?>) layerType.getMethod("modules").invoke(layerType.getMethod("boot").invoke(null))) {
-                    ClassFileLocator classFileLocator = ForModule.of(JavaModule.of(rawModule));
-                    for (Object packageName : (Set<?>) getPackages.invoke(rawModule, NO_ARGUMENT)) {
-                        bootModules.put((String) packageName, classFileLocator);
-                    }
-                }
-                return new PackageDiscriminating(bootModules);
-            } catch (Exception exception) {
-                throw new IllegalStateException("Cannot process boot layer", exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a class file locator for the provided module. If the provided module is not named, class files are located via this
-         * unnamed module's class loader.
-         *
-         * @param module The module to create a class file locator for.
-         * @return An appropriate class file locator.
-         */
         public static ClassFileLocator of(JavaModule module) {
-            return module.isNamed() ? new ForModule(module) : ForClassLoader.of(module.getClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            return locate(module, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a resolution for a Java module's class files.
-         *
-         * @param module   The Java module to query.
-         * @param typeName The name of the type being queried.
-         * @return A resolution for the query.
-         * @throws IOException If an I/O exception was thrown.
-         */
         protected static Resolution locate(JavaModule module, String typeName) throws IOException {
-            InputStream inputStream = module.getResourceAsStream(typeName.replace('.', '/') + CLASS_FILE_EXTENSION);
-            if (inputStream != null) {
-                try {
-                    return new Resolution.Explicit(StreamDrainer.DEFAULT.drain(inputStream));
-                } finally {
-                    inputStream.close();
-                }
-            } else {
-                return new Resolution.Illegal(typeName);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -759,55 +518,24 @@ public interface ClassFileLocator extends Closeable {
                 hashCode = System.identityHashCode(module);
             }
 
-            /**
-             * Creates a class file locator for a Java module where the module is referenced weakly. If the module is not named, the module's class loader
-             * is represented instead. Module's of the boot layer are not referenced weakly.
-             *
-             * @param module The Java module to represent.
-             * @return A suitable class file locator.
-             */
             public static ClassFileLocator of(JavaModule module) {
-                if (module.isNamed()) {
-                    return module.getClassLoader() == null || module.getClassLoader() == ClassLoader.getSystemClassLoader() || module.getClassLoader() == ClassLoader.getSystemClassLoader().getParent() ? new ForModule(module) : new WeaklyReferenced(module.unwrap());
-                } else {
-                    return ForClassLoader.WeaklyReferenced.of(module.getClassLoader());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution locate(String name) throws IOException {
-                Object module = get();
-                return module == null ? new Resolution.Illegal(name) : ForModule.locate(JavaModule.of(module), name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void close() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int hashCode() {
-                return hashCode;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (other == null || getClass() != other.getClass()) {
-                    return false;
-                }
-                WeaklyReferenced weaklyReferenced = (WeaklyReferenced) other;
-                Object module = weaklyReferenced.get();
-                return module != null && get() == module;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -858,42 +586,16 @@ public interface ClassFileLocator extends Closeable {
             this.close = close;
         }
 
-        /**
-         * Creates a new class file locator for the given jar file. Multi-release jars are not considered.
-         *
-         * @param file The jar file to read from.
-         * @return A class file locator for the jar file.
-         * @throws IOException If an I/O exception is thrown.
-         */
         public static ClassFileLocator of(File file) throws IOException {
-            return new ForJarFile(MultiReleaseAware.NO_MULTI_RELEASE, new JarFile(file, false, ZipFile.OPEN_READ), true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new class file locator for the given jar file. Multi-release jar files
-         * are resolved as if executed on a JVM of the supplied version.
-         *
-         * @param file             The jar file to read from.
-         * @param classFileVersion The class file version to consider when resolving class files in multi-release jars.
-         * @return A class file locator for the jar file.
-         * @throws IOException If an I/O exception is thrown.
-         */
         public static ClassFileLocator of(File file, ClassFileVersion classFileVersion) throws IOException {
-            return of(new JarFile(file, false, ZipFile.OPEN_READ), classFileVersion, true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new class file locator for the given jar file. Multi-release jar files
-         * are resolved as if executed on a JVM of the supplied version. The jar file will not be closed
-         * upon closing this class file locator.
-         *
-         * @param jarFile          The jar file to read from.
-         * @param classFileVersion The class file version to consider when resolving class files in multi-release jars.
-         * @return A class file locator for the jar file.
-         * @throws IOException If an I/O exception is thrown.
-         */
         public static ClassFileLocator of(JarFile jarFile, ClassFileVersion classFileVersion) throws IOException {
-            return of(jarFile, classFileVersion, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -940,91 +642,26 @@ public interface ClassFileLocator extends Closeable {
             }
         }
 
-        /**
-         * Resolves a class file locator for the class path that reads class files directly from the file system. The resulting
-         * class file locator does not imply classes on the boot path.
-         *
-         * @return A class file locator for the class path.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofClassPath() throws IOException {
-            return ofClassPath(System.getProperty("java.class.path"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Resolves a class file locator for the class path that reads class files directly from the file system.
-         * </p>
-         * <p>
-         * <b>Note</b>: The resulting class file locator does not include classes of the bootstrap class loader.
-         * </p>
-         *
-         * @param classPath The class path to scan with the elements separated by {@code path.separator}.
-         * @return A class file locator for the class path.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofClassPath(String classPath) throws IOException {
-            ClassFileVersion classFileVersion = ClassFileVersion.ofThisVm();
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>();
-            for (String element : Pattern.compile(File.pathSeparator, Pattern.LITERAL).split(classPath)) {
-                File file = new File(element);
-                if (file.isDirectory()) {
-                    classFileLocators.add(ForFolder.of(file, classFileVersion));
-                } else if (file.isFile()) {
-                    classFileLocators.add(of(file, classFileVersion));
-                }
-            }
-            return new Compound(classFileLocators);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a class file locator for the runtime jar. If such a file does not exist or cannot be located, a runtime exception is thrown.
-         *
-         * @return A class file locator for the runtime jar, if available.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofRuntimeJar() throws IOException {
-            String javaHome = System.getProperty("java.home").replace('\\', '/');
-            File runtimeJar = null;
-            for (String location : RUNTIME_LOCATIONS) {
-                File candidate = new File(javaHome, location);
-                if (candidate.isFile()) {
-                    runtimeJar = candidate;
-                    break;
-                }
-            }
-            if (runtimeJar == null) {
-                throw new IllegalStateException("Runtime jar does not exist in " + javaHome + " for any of " + RUNTIME_LOCATIONS);
-            }
-            return of(runtimeJar);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         @SuppressFBWarnings(value = "PZLA_PREFER_ZERO_LENGTH_ARRAYS", justification = "Null value indicates failed lookup.")
         protected byte[] doLocate(String path) throws IOException {
-            ZipEntry zipEntry = jarFile.getEntry(path);
-            if (zipEntry == null) {
-                return null;
-            } else {
-                InputStream inputStream = jarFile.getInputStream(zipEntry);
-                try {
-                    return StreamDrainer.DEFAULT.drain(inputStream);
-                } finally {
-                    inputStream.close();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            if (close) {
-                jarFile.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1059,154 +696,36 @@ public interface ClassFileLocator extends Closeable {
             this.zipFile = zipFile;
         }
 
-        /**
-         * Creates a new class file locator for this VM's boot module path.
-         *
-         * @return A class file locator for this VM's boot module path.
-         * @throws IOException If an I/O error occurs.
-         */
         public static ClassFileLocator ofBootPath() throws IOException {
-            String javaHome = System.getProperty("java.home").replace('\\', '/');
-            File bootPath = null;
-            for (String location : BOOT_LOCATIONS) {
-                File candidate = new File(javaHome, location);
-                if (candidate.isDirectory()) {
-                    bootPath = candidate;
-                    break;
-                }
-            }
-            if (bootPath == null) {
-                throw new IllegalStateException("Boot modules do not exist in " + javaHome + " for any of " + BOOT_LOCATIONS);
-            }
-            return ofBootPath(bootPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new class file locator for a Java boot module path.
-         *
-         * @param bootPath The boot path folder.
-         * @return A class file locator for this VMs boot module path.
-         * @throws IOException If an I/O error occurs.
-         */
         public static ClassFileLocator ofBootPath(File bootPath) throws IOException {
-            File[] module = bootPath.listFiles();
-            if (module == null) {
-                return NoOp.INSTANCE;
-            }
-            ClassFileVersion classFileVersion = ClassFileVersion.ofThisVm();
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>(module.length);
-            for (File aModule : module) {
-                if (aModule.isFile()) {
-                    classFileLocators.add(of(aModule));
-                } else if (aModule.isDirectory()) { // Relevant for locally built OpenJDK.
-                    classFileLocators.add(ForFolder.of(aModule, classFileVersion));
-                }
-            }
-            return new Compound(classFileLocators);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Resolves a class file locator for this VM's Java module path that reads class files directly from the file system.
-         * </p>
-         * <p>
-         * <b>Note</b>: The resulting class file locator does not include classes of the bootstrap class loader.
-         * </p>
-         *
-         * @return A class file locator for the class path.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofModulePath() throws IOException {
-            String modulePath = System.getProperty("jdk.module.path");
-            return modulePath == null ? NoOp.INSTANCE : ofModulePath(modulePath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Resolves a class file locator for a Java module path that reads class files directly from the file system. All
-         * elements of the module path are resolved relative to this VM's {@code user.dir}.
-         * </p>
-         * <p>
-         * <b>Note</b>: The resulting class file locator does not include classes of the bootstrap class loader.
-         * </p>
-         *
-         * @param modulePath The module path to scan with the elements separated by {@code path.separator}.
-         * @return A class file locator for the class path.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofModulePath(String modulePath) throws IOException {
-            return ofModulePath(modulePath, System.getProperty("user.dir"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Resolves a class file locator for a Java module path that reads class files directly from the file system.
-         * </p>
-         * <p>
-         * <b>Note</b>: The resulting class file locator does not include classes of the bootstrap class loader.
-         * </p>
-         *
-         * @param modulePath The module path to scan with the elements separated by {@code path.separator}.
-         * @param baseFolder The relative location of the elements on the module path.
-         * @return A class file locator for the class path.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator ofModulePath(String modulePath, String baseFolder) throws IOException {
-            ClassFileVersion classFileVersion = ClassFileVersion.ofThisVm();
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>();
-            for (String element : Pattern.compile(System.getProperty("path.separator"), Pattern.LITERAL).split(modulePath)) {
-                File file = new File(baseFolder, element);
-                if (file.isDirectory()) {
-                    File[] module = file.listFiles();
-                    if (module != null) {
-                        for (File aModule : module) {
-                            if (aModule.isDirectory()) {
-                                classFileLocators.add(ForFolder.of(aModule, classFileVersion));
-                            } else if (aModule.isFile()) {
-                                classFileLocators.add(aModule.getName().endsWith(JMOD_FILE_EXTENSION) ? of(aModule) : ForJarFile.of(aModule, classFileVersion));
-                            }
-                        }
-                    }
-                } else if (file.isFile()) {
-                    classFileLocators.add(file.getName().endsWith(JMOD_FILE_EXTENSION) ? of(file) : ForJarFile.of(file));
-                }
-            }
-            return new Compound(classFileLocators);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a class file locator for the given module file.
-         *
-         * @param file The module file.
-         * @return A class file locator for the given module
-         * @throws IOException If an I/O error occurs.
-         */
         public static ClassFileLocator of(File file) throws IOException {
-            return new ForModuleFile(new ZipFile(file));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            ZipEntry zipEntry = zipFile.getEntry("classes/" + name.replace('.', '/') + CLASS_FILE_EXTENSION);
-            if (zipEntry == null) {
-                return new Resolution.Illegal(name);
-            } else {
-                InputStream inputStream = zipFile.getInputStream(zipEntry);
-                try {
-                    return new Resolution.Explicit(StreamDrainer.DEFAULT.drain(inputStream));
-                } finally {
-                    inputStream.close();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            zipFile.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1244,85 +763,18 @@ public interface ClassFileLocator extends Closeable {
             this.folder = folder;
         }
 
-        /**
-         * Creates a new class file locator for a folder structure of class files. The created locator considers
-         * the provided class file version when resolving class files and if multiple versions are available
-         *
-         * @param folder           The base folder of the package structure.
-         * @param classFileVersion The class file version to consider for multi-release JAR files.
-         * @return An appropriate class file locator.
-         * @throws IOException If an I/O exception occurs.
-         */
         public static ClassFileLocator of(File folder, ClassFileVersion classFileVersion) throws IOException {
-            if (classFileVersion.getJavaVersion() < 9) {
-                return new ForFolder(NO_MULTI_RELEASE, folder);
-            } else {
-                File manifest = new File(folder, JarFile.MANIFEST_NAME);
-                boolean multiRelease;
-                if (manifest.exists()) {
-                    InputStream inputStream = new FileInputStream(manifest);
-                    try {
-                        multiRelease = Boolean.parseBoolean(new Manifest(inputStream).getMainAttributes().getValue("Multi-Release"));
-                    } finally {
-                        inputStream.close();
-                    }
-                } else {
-                    multiRelease = false;
-                }
-                int[] version;
-                if (multiRelease) {
-                    File[] file = new File(folder, META_INF_VERSIONS).listFiles();
-                    if (file != null) {
-                        SortedSet<Integer> versions = new TreeSet<Integer>();
-                        for (int index = 0; index < file.length; index++) {
-                            try {
-                                int candidate = Integer.parseInt(file[index].getName());
-                                if (candidate > 7 && candidate <= classFileVersion.getJavaVersion()) {
-                                    versions.add(candidate);
-                                }
-                            } catch (NumberFormatException ignored) {
-                                /* do nothing */
-                            }
-                        }
-                        version = new int[versions.size()];
-                        Iterator<Integer> iterator = versions.iterator();
-                        for (int index = 0; index < versions.size(); index++) {
-                            version[versions.size() - index - 1] = iterator.next();
-                        }
-                    } else {
-                        version = NO_MULTI_RELEASE;
-                    }
-                } else {
-                    version = NO_MULTI_RELEASE;
-                }
-                return new ForFolder(version, folder);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         @SuppressFBWarnings(value = "PZLA_PREFER_ZERO_LENGTH_ARRAYS", justification = "Null value indicates failed lookup.")
         protected byte[] doLocate(String path) throws IOException {
-            File file = new File(folder, path);
-            if (file.exists()) {
-                InputStream inputStream = new FileInputStream(file);
-                try {
-                    return StreamDrainer.DEFAULT.drain(inputStream);
-                } finally {
-                    inputStream.close();
-                }
-            } else {
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1368,20 +820,12 @@ public interface ClassFileLocator extends Closeable {
             return action.run();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            return ForClassLoader.locate(classLoader, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            if (classLoader instanceof Closeable) {
-                ((Closeable) classLoader).close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1404,11 +848,8 @@ public interface ClassFileLocator extends Closeable {
                 this.url = url;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassLoader run() {
-                return new URLClassLoader(url, ClassLoadingStrategy.BOOTSTRAP_LOADER);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1493,54 +934,20 @@ public interface ClassFileLocator extends Closeable {
             }
         }
 
-        /**
-         * Returns an agent-based class file locator for the given class loader and an already installed
-         * Byte Buddy-agent.
-         *
-         * @param classLoader The class loader that is expected to load the looked-up a class.
-         * @return A class file locator for the given class loader based on a Byte Buddy agent.
-         */
         public static ClassFileLocator fromInstalledAgent(@MaybeNull ClassLoader classLoader) {
-            return new ForInstrumentation(resolveByteBuddyAgentInstrumentation(), classLoader);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a class file locator that is capable of locating a class file for the given type using the given instrumentation instance.
-         *
-         * @param instrumentation The instrumentation instance to query for a retransformation.
-         * @param type            The locatable type which class loader is used as a fallback.
-         * @return A class file locator for locating the class file of the given type.
-         */
         public static ClassFileLocator of(Instrumentation instrumentation, Class<?> type) {
-            return new ForInstrumentation(instrumentation, ClassLoadingDelegate.Explicit.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) {
-            try {
-                ExtractionClassFileTransformer classFileTransformer = new ExtractionClassFileTransformer(classLoadingDelegate.getClassLoader(), name);
-                DISPATCHER.addTransformer(instrumentation, classFileTransformer, true);
-                try {
-                    DISPATCHER.retransformClasses(instrumentation, new Class<?>[]{classLoadingDelegate.locate(name)});
-                    byte[] binaryRepresentation = classFileTransformer.getBinaryRepresentation();
-                    return binaryRepresentation == null ? new Resolution.Illegal(name) : new Resolution.Explicit(binaryRepresentation);
-                } finally {
-                    instrumentation.removeTransformer(classFileTransformer);
-                }
-            } catch (RuntimeException exception) {
-                throw exception;
-            } catch (Exception ignored) {
-                return new Resolution.Illegal(name);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1623,29 +1030,17 @@ public interface ClassFileLocator extends Closeable {
                     this.classLoader = classLoader;
                 }
 
-                /**
-                 * Creates a class loading delegate for the given class loader.
-                 *
-                 * @param classLoader The class loader for which to create a delegate or {@code null} to use the boot loader.
-                 * @return The class loading delegate for the provided class loader.
-                 */
                 public static ClassLoadingDelegate of(@MaybeNull ClassLoader classLoader) {
-                    return ForDelegatingClassLoader.isDelegating(classLoader) ? new ForDelegatingClassLoader(classLoader) : new Default(classLoader == null ? BOOT_LOADER_PROXY : classLoader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> locate(String name) throws ClassNotFoundException {
-                    return classLoader.loadClass(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public ClassLoader getClassLoader() {
-                    return classLoader == BOOT_LOADER_PROXY ? ClassLoadingStrategy.BOOTSTRAP_LOADER : classLoader;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1658,11 +1053,8 @@ public interface ClassFileLocator extends Closeable {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ClassLoader run() {
-                        return new URLClassLoader(new URL[0], ClassLoadingStrategy.BOOTSTRAP_LOADER);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1709,31 +1101,12 @@ public interface ClassFileLocator extends Closeable {
                     return action.run();
                 }
 
-                /**
-                 * Checks if a class loader is a delegating class loader.
-                 *
-                 * @param classLoader The class loader to inspect or {@code null} to check the boot loader.
-                 * @return {@code true} if the class loader is a delegating class loader.
-                 */
                 protected static boolean isDelegating(@MaybeNull ClassLoader classLoader) {
-                    return classLoader != null && classLoader.getClass().getName().equals(DELEGATING_CLASS_LOADER_NAME);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> locate(String name) throws ClassNotFoundException {
-                    Vector<Class<?>> classes;
-                    try {
-                        classes = DISPATCHER.initialize().extract(classLoader);
-                    } catch (RuntimeException ignored) {
-                        return super.locate(name);
-                    }
-                    if (classes.size() != 1) {
-                        return super.locate(name);
-                    }
-                    Class<?> type = classes.get(ONLY);
-                    return TypeDescription.ForLoadedType.getName(type).equals(name) ? type : super.locate(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1772,15 +1145,8 @@ public interface ClassFileLocator extends Closeable {
                          */
                         INSTANCE;
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Initializable run() {
-                            try {
-                                return new Dispatcher.Resolved(ClassLoader.class.getDeclaredField("classes"));
-                            } catch (Exception exception) {
-                                return new Dispatcher.Unresolved(exception.getMessage());
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -1816,31 +1182,17 @@ public interface ClassFileLocator extends Closeable {
                             return action.run();
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Dispatcher initialize() {
-                            return doPrivileged(this);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @SuppressWarnings("unchecked")
                         public Vector<Class<?>> extract(ClassLoader classLoader) {
-                            try {
-                                return (Vector<Class<?>>) field.get(classLoader);
-                            } catch (IllegalAccessException exception) {
-                                throw new IllegalStateException("Cannot access field", exception);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Dispatcher run() {
-                            field.setAccessible(true);
-                            return this;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -1864,11 +1216,8 @@ public interface ClassFileLocator extends Closeable {
                             this.message = message;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Dispatcher initialize() {
-                            throw new UnsupportedOperationException("Could not locate classes vector: " + message);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -1919,30 +1268,17 @@ public interface ClassFileLocator extends Closeable {
                     }
                 }
 
-                /**
-                 * Creates an explicit class loading delegate for the given type.
-                 *
-                 * @param type The type that is explicitly locatable.
-                 * @return A suitable class loading delegate.
-                 */
                 public static ClassLoadingDelegate of(Class<?> type) {
-                    return new Explicit(type.getClassLoader(), Collections.singleton(type));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> locate(String name) throws ClassNotFoundException {
-                    Class<?> type = types.get(name);
-                    return type == null ? fallbackDelegate.locate(name) : type;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public ClassLoader getClassLoader() {
-                    return fallbackDelegate.getClassLoader();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1987,32 +1323,16 @@ public interface ClassFileLocator extends Closeable {
                 this.typeName = typeName;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
-            @SuppressFBWarnings(value = {"EI_EXPOSE_REP", "EI_EXPOSE_REP2"}, justification = "The array is not modified by class contract.")
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalName,
-                                    @MaybeNull Class<?> redefinedType,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] binaryRepresentation) {
-                if (internalName != null && isChildOf(this.classLoader).matches(classLoader) && typeName.equals(internalName.replace('/', '.'))) {
-                    this.binaryRepresentation = binaryRepresentation.clone();
-                }
-                return DO_NOT_TRANSFORM;
+            @SuppressFBWarnings(value = { "EI_EXPOSE_REP", "EI_EXPOSE_REP2" }, justification = "The array is not modified by class contract.")
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> redefinedType, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the binary representation of the class file that was looked up. The returned array must never be modified.
-             *
-             * @return The binary representation of the class file or {@code null} if no such class file could
-             * be located.
-             */
             @MaybeNull
             @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "The array is not to be modified by contract")
             protected byte[] getBinaryRepresentation() {
-                return binaryRepresentation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2037,22 +1357,12 @@ public interface ClassFileLocator extends Closeable {
             this.classFileLocators = classFileLocators;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            int packageIndex = name.lastIndexOf('.');
-            ClassFileLocator classFileLocator = classFileLocators.get(packageIndex == -1 ? NamedElement.EMPTY_NAME : name.substring(0, packageIndex));
-            return classFileLocator == null ? new Resolution.Illegal(name) : classFileLocator.locate(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            for (ClassFileLocator classFileLocator : classFileLocators.values()) {
-                classFileLocator.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -2083,18 +1393,12 @@ public interface ClassFileLocator extends Closeable {
             this.delegate = delegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            return matcher.matches(name) ? delegate.locate(name) : new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            delegate.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -2139,26 +1443,12 @@ public interface ClassFileLocator extends Closeable {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            for (ClassFileLocator classFileLocator : classFileLocators) {
-                Resolution resolution = classFileLocator.locate(name);
-                if (resolution.isResolved()) {
-                    return resolution;
-                }
-            }
-            return new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() throws IOException {
-            for (ClassFileLocator classFileLocator : classFileLocators) {
-                classFileLocator.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

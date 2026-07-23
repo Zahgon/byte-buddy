@@ -19,7 +19,6 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.build.AccessControllerPlugin;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.privilege.GetSystemPropertyAction;
-
 import java.lang.reflect.Method;
 import java.security.PrivilegedAction;
 import java.util.Arrays;
@@ -36,22 +35,18 @@ public enum GraalImageCode {
      * Indicates that a Graal VM assisted configuration agent is running.
      */
     AGENT(true, false),
-
     /**
      * Indicates that a Graal VM native image build is executed.
      */
     BUILD(true, false),
-
     /**
      * Indicates that a Graal VM native image is being executed.
      */
     RUNTIME(true, true),
-
     /**
      * Indicates that a Graal VM property is set to an unknown value.
      */
     UNKNOWN(false, false),
-
     /**
      * Indicates that no Graal VM property is set.
      */
@@ -74,48 +69,13 @@ public enum GraalImageCode {
     @MaybeNull
     private static GraalImageCode current;
 
-    /**
-     * Resolves the status of the Graal image code.
-     *
-     * @return The status of the Graal image code.
-     */
-    @SuppressFBWarnings(value = {"LI_LAZY_INIT_STATIC", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"}, justification = "This behaviour is intended to avoid early binding in native images.")
+    @SuppressFBWarnings(value = { "LI_LAZY_INIT_STATIC", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" }, justification = "This behaviour is intended to avoid early binding in native images.")
     public static GraalImageCode getCurrent() {
-        GraalImageCode current = GraalImageCode.current;
-        if (current == null) {
-            String value = doPrivileged(new GetSystemPropertyAction("org.graalvm.nativeimage.imagecode"));
-            if (value == null) {
-                String vendor = doPrivileged(new GetSystemPropertyAction("java.vm.vendor"));
-                current = vendor != null && vendor.toLowerCase(Locale.US).contains("graalvm")
-                        ? doPrivileged(ImageCodeContextAction.INSTANCE)
-                        : GraalImageCode.NONE;
-            } else if (value.equalsIgnoreCase("agent")) {
-                current = GraalImageCode.AGENT;
-            } else if (value.equalsIgnoreCase("runtime")) {
-                current = GraalImageCode.RUNTIME;
-            } else if (value.equalsIgnoreCase("buildtime")) {
-                current = GraalImageCode.BUILD;
-            } else {
-                current = GraalImageCode.UNKNOWN;
-            }
-            GraalImageCode.current = current;
-        }
-        return current;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sorts the provided values only if an active Graal image code is set.
-     *
-     * @param value      The values to sort.
-     * @param comparator the comparator to use.
-     * @param <T>        The array component type.
-     * @return The supplied array, potentially sorted.
-     */
     public <T> T[] sorted(T[] value, Comparator<? super T> comparator) {
-        if (SORTED || defined) {
-            Arrays.sort(value, comparator);
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,22 +112,12 @@ public enum GraalImageCode {
         this.nativeImageExecution = nativeImageExecution;
     }
 
-    /**
-     * Returns {@code true} if this image code indicates that a valid Graal related property is set.
-     *
-     * @return {@code true} if this image code indicates that a valid Graal related property is set.
-     */
     public boolean isDefined() {
-        return defined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this image code indicates that a Graal native image build is executed.
-     *
-     * @return {@code true} if this image code indicates that a Graal native image build is executed.
-     */
     public boolean isNativeImageExecution() {
-        return nativeImageExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,19 +132,7 @@ public enum GraalImageCode {
 
         @Override
         public GraalImageCode run() {
-            try {
-                Method method = Class.forName("java.lang.management.ManagementFactory").getMethod("getRuntimeMXBean");
-                @SuppressWarnings("unchecked")
-                List<String> arguments = (List<String>) method.getReturnType().getMethod("getInputArguments").invoke(method.invoke(null));
-                for (String argument : arguments) {
-                    if (argument.startsWith("-agentlib:native-image-agent")) {
-                        return GraalImageCode.AGENT;
-                    }
-                }
-            } catch (Throwable ignored) {
-                /* do nothing */
-            }
-            return GraalImageCode.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

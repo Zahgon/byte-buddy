@@ -96,35 +96,15 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
             Object project = Enum.valueOf((Class) scope, "ALL");
             @SuppressWarnings("unchecked")
             Artifact<FileSystemLocation> location = (Artifact<FileSystemLocation>) Class.forName("com.android.build.api.artifact.ScopedArtifact$CLASSES").getField("INSTANCE").get(null);
-            dispatcher = new TransformationDispatcher.ForApk74CompatibleAndroid(
-                Artifacts.class.getMethod("forScope", scope),
-                scopedArtifacts.getMethod("use", TaskProvider.class),
-                Class.forName("com.android.build.api.variant.ScopedArtifactsOperation").getMethod("toTransform",
-                    scopedArtifact,
-                    Function1.class,
-                    Function1.class,
-                    Function1.class),
-                project,
-                location);
+            dispatcher = new TransformationDispatcher.ForApk74CompatibleAndroid(Artifacts.class.getMethod("forScope", scope), scopedArtifacts.getMethod("use", TaskProvider.class), Class.forName("com.android.build.api.variant.ScopedArtifactsOperation").getMethod("toTransform", scopedArtifact, Function1.class, Function1.class, Function1.class), project, location);
         } catch (Throwable ignored) {
             dispatcher = TransformationDispatcher.ForLegacyAndroid.INSTANCE;
         }
         TRANSFORMATION_DISPATCHER = dispatcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void apply(Project project) {
-        @SuppressWarnings("unchecked")
-        AndroidComponentsExtension<?, ?, Variant> extension = project.getExtensions().getByType(AndroidComponentsExtension.class);
-        AndroidPluginVersion currentAgpVersion = extension.getPluginVersion();
-        if (currentAgpVersion.compareTo(new AndroidPluginVersion(7, 2)) < 0) {
-            throw new IllegalStateException("Byte Buddy requires at least Gradle Plugin version 7.2+, but found " + currentAgpVersion);
-        }
-        project.getDependencies().getAttributesSchema().attribute(ARTIFACT_TYPE_ATTRIBUTE, new AttributeMatchingStrategyConfigurationAction());
-        project.getExtensions().add("byteBuddy", new ByteBuddyAndroidTaskExtension(project));
-        extension.onVariants(extension.selector().all(), new VariantAction(project, project.getConfigurations().create("byteBuddy", new ConfigurationConfigurationAction())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,52 +139,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
             configurations = new ConcurrentHashMap<String, Configuration>();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(Variant variant) {
-            String buildType = variant.getBuildType();
-            if (buildType == null) {
-                throw new GradleException("Build type for " + variant + " was null");
-            }
-            String variantName = variant.getName();
-            ConfigurationConfigurationAction declarableConfigurationAction = new ConfigurationConfigurationAction();
-            Configuration buildTypeDeclarableConfiguration = configurations.get(buildType);
-            if (buildTypeDeclarableConfiguration == null) {
-                buildTypeDeclarableConfiguration = project.getConfigurations().maybeCreate(buildType + "ByteBuddy");
-                declarableConfigurationAction.execute(buildTypeDeclarableConfiguration);
-                buildTypeDeclarableConfiguration.extendsFrom(configuration);
-                Configuration previous = configurations.putIfAbsent(buildType, buildTypeDeclarableConfiguration);
-                if (previous != null) {
-                    buildTypeDeclarableConfiguration = previous;
-                }
-            }
-            String variantDeclarableConfigurationName = variantName + "ByteBuddy";
-            Configuration variantDeclarableConfiguration;
-            if (variantDeclarableConfigurationName.equals(buildTypeDeclarableConfiguration.getName())) {
-                variantDeclarableConfiguration = buildTypeDeclarableConfiguration;
-            } else {
-                variantDeclarableConfiguration = project.getConfigurations().maybeCreate(variantDeclarableConfigurationName);
-                declarableConfigurationAction.execute(variantDeclarableConfiguration);
-                variantDeclarableConfiguration.extendsFrom(buildTypeDeclarableConfiguration);
-            }
-            Configuration variantResolvableConfiguration = project.getConfigurations().create(
-                    variantDeclarableConfigurationName + "Classpath",
-                    new VariantConfigurationConfigurationAction(project, variantDeclarableConfiguration, buildType));
-            if (TRANSFORMATION_DISPATCHER instanceof TransformationDispatcher.ForApk74CompatibleAndroid) {
-                TRANSFORMATION_DISPATCHER.accept(project, variant, variantResolvableConfiguration, null);
-            } else {
-                Provider<ByteBuddyAndroidService> byteBuddyAndroidServiceProvider = project.getGradle().getSharedServices().registerIfAbsent(
-                        variantName + "ByteBuddyAndroidService",
-                        ByteBuddyAndroidService.class,
-                        new ByteBuddyAndroidService.ConfigurationAction(project.getExtensions().getByType(CommonExtension.class)));
-                FileCollection classPath = RuntimeClassPathResolver.INSTANCE.apply(variant);
-                variant.getInstrumentation().transformClassesWith(ByteBuddyAsmClassVisitorFactory.class, InstrumentationScope.ALL, new ByteBuddyTransformationConfiguration(project,
-                        variantResolvableConfiguration,
-                        byteBuddyAndroidServiceProvider,
-                        classPath));
-                TRANSFORMATION_DISPATCHER.accept(project, variant, variantResolvableConfiguration, classPath);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -247,12 +183,7 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
 
             @Override
             protected FileCollection apply(Variant variant) {
-                if (!(variant instanceof ComponentCreationConfig)) {
-                    throw new GradleException("Cannot resolve runtime class path for " + variant);
-                }
-                return ((ComponentCreationConfig) variant).getVariantDependencies().getArtifactFileCollection(AndroidArtifacts.ConsumedConfigType.RUNTIME_CLASSPATH,
-                    AndroidArtifacts.ArtifactScope.ALL,
-                    AndroidArtifacts.ArtifactType.CLASSES_JAR);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -277,24 +208,11 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
 
             @Override
             protected FileCollection apply(Variant variant) {
-                try {
-                    return ((Configuration) getRuntimeConfiguration.invoke(variant)).getIncoming()
-                        .artifactView(this)
-                        .getArtifacts()
-                        .getArtifactFiles();
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException("Failed to access runtime configuration", exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException("Failed to resolve runtime configuration", exception.getCause());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void execute(ArtifactView.ViewConfiguration configuration) {
-                configuration.setLenient(false);
-                configuration.getAttributes().attribute(ARTIFACT_TYPE_ATTRIBUTE, "android-classes-jar");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -332,25 +250,15 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
          * @param byteBuddyAndroidServiceProvider A provider for a {@link ByteBuddyAndroidService}.
          * @param classPath                       The current variant's runtime classpath.
          */
-        protected ByteBuddyTransformationConfiguration(Project project,
-                                                       Configuration configuration,
-                                                       Provider<ByteBuddyAndroidService> byteBuddyAndroidServiceProvider,
-                                                       FileCollection classPath) {
+        protected ByteBuddyTransformationConfiguration(Project project, Configuration configuration, Provider<ByteBuddyAndroidService> byteBuddyAndroidServiceProvider, FileCollection classPath) {
             this.project = project;
             this.configuration = configuration;
             this.byteBuddyAndroidServiceProvider = byteBuddyAndroidServiceProvider;
             this.classPath = classPath;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Unit invoke(ByteBuddyInstrumentationParameters parameters) {
-            parameters.getByteBuddyClasspath().from(ByteBuddyViewConfiguration.toClassPath(project, configuration));
-            parameters.getAndroidBootClasspath().from(project.getExtensions().getByType(AndroidComponentsExtension.class).getSdkComponents().getBootClasspath());
-            parameters.getRuntimeClasspath().from(classPath);
-            parameters.getByteBuddyService().set(byteBuddyAndroidServiceProvider);
-            return Unit.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -387,14 +295,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
             this.buildType = buildType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(Configuration configuration) {
-            configuration.setCanBeResolved(true);
-            configuration.setCanBeConsumed(false);
-            configuration.extendsFrom(this.configuration);
-            configuration.attributes(new AttributeContainerConfigurationAction(project, buildType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -424,14 +326,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
             this.buildType = buildType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(AttributeContainer attributes) {
-            attributes.attribute(Category.CATEGORY_ATTRIBUTE, project.getObjects().named(Category.class, Category.LIBRARY));
-            attributes.attribute(BuildTypeAttr.ATTRIBUTE, project.getObjects().named(BuildTypeAttr.class, buildType));
-            attributes.attribute(Usage.USAGE_ATTRIBUTE, project.getObjects().named(Usage.class, Usage.JAVA_RUNTIME));
-            attributes.attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, project.getObjects().named(TargetJvmEnvironment.class, TargetJvmEnvironment.ANDROID));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -440,11 +336,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
      */
     protected static class AttributeMatchingStrategyConfigurationAction implements Action<AttributeMatchingStrategy<String>> {
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(AttributeMatchingStrategy<String> stringAttributeMatchingStrategy) {
-            stringAttributeMatchingStrategy.getCompatibilityRules().add(ByteBuddyDependencyRule.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -453,12 +346,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
      */
     protected static class ConfigurationConfigurationAction implements Action<Configuration> {
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(Configuration configuration) {
-            configuration.setCanBeConsumed(false);
-            configuration.setCanBeResolved(false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -467,21 +356,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
      */
     public abstract static class ByteBuddyDependencyRule implements AttributeCompatibilityRule<String> {
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(CompatibilityCheckDetails<String> details) {
-            if (BYTE_BUDDY_CLASSES_TYPE.equals(details.getConsumerValue())) {
-                String producerValue = details.getProducerValue();
-                if ("java-classes-directory".equals(producerValue) || "android-classes-directory".equals(producerValue)) {
-                    details.compatible();
-                }
-            } else if (BYTE_BUDDY_RESOURCES_TYPE.equals(details.getConsumerValue())) {
-                String producerValue = details.getProducerValue();
-                if ("java-resources-directory".equals(producerValue) || "android-java-res".equals(producerValue)) {
-                    details.compatible();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -500,19 +376,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public void accept(Project project, Variant variant, Configuration configuration, FileCollection classPath) {
-                TaskProvider<LegacyByteBuddyLocalClassesEnhancerTask> provider = project.getTasks().register(variant.getName() + "BytebuddyLocalTransform",
-                    LegacyByteBuddyLocalClassesEnhancerTask.class,
-                    new LegacyByteBuddyLocalClassesEnhancerTask.ConfigurationAction(ByteBuddyViewConfiguration.toClassPath(project, configuration),
-                        project.getExtensions().getByType(BaseExtension.class),
-                        classPath));
-                variant.getArtifacts()
-                    .use(provider)
-                    .wiredWith(GetLocalClassesFunction.INSTANCE, GetOutputDirFunction.INSTANCE)
-                    .toTransform(MultipleArtifact.ALL_CLASSES_DIRS.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -525,11 +390,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ListProperty<Directory> invoke(LegacyByteBuddyLocalClassesEnhancerTask task) {
-                    return task.getLocalClassesDirs();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -543,11 +405,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DirectoryProperty invoke(LegacyByteBuddyLocalClassesEnhancerTask task) {
-                    return task.getOutputDir();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -599,31 +458,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                 this.artifact = artifact;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void accept(Project project, Variant variant, Configuration configuration, FileCollection classPath) {
-                if (configuration.getAllDependencies().isEmpty()) {
-                    return;
-                }
-                TaskProvider<ByteBuddyLocalClassesEnhancerTask> provider = project.getTasks().register(variant.getName() + "BytebuddyTransform",
-                    ByteBuddyLocalClassesEnhancerTask.class,
-                    new ByteBuddyLocalClassesEnhancerTask.ConfigurationAction(
-                            ByteBuddyViewConfiguration.toClassPath(project, configuration),
-                            project.getExtensions().getByType(CommonExtension.class),
-                            project.getExtensions().getByType(AndroidComponentsExtension.class),
-                            project.getExtensions().getByType(ByteBuddyAndroidTaskExtension.class)));
-                try {
-                    toTransform.invoke(use.invoke(forScope.invoke(variant.getArtifacts(), scope), provider),
-                        artifact,
-                        GetProjectJarsFunction.INSTANCE,
-                        GetLocalClassesDirsFunction.INSTANCE,
-                        GetOutputFileFunction.INSTANCE);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException("Failed to variant scope", exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException("Failed to resolve runtime scope", exception.getCause());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -636,11 +472,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ListProperty<RegularFile> invoke(ByteBuddyLocalClassesEnhancerTask task) {
-                    return task.getInputJars();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -654,11 +487,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ListProperty<Directory> invoke(ByteBuddyLocalClassesEnhancerTask task) {
-                    return task.getLocalClassesDirs();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -672,11 +502,8 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RegularFileProperty invoke(ByteBuddyLocalClassesEnhancerTask task) {
-                    return task.getOutputFile();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -701,7 +528,6 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
          * A view configuration for classes.
          */
         FOR_CLASSES(BYTE_BUDDY_CLASSES_TYPE),
-
         /**
          * A view configuration for resources.
          */
@@ -721,23 +547,12 @@ public class ByteBuddyAndroidPlugin implements Plugin<Project> {
             this.type = type;
         }
 
-        /**
-         * For external dependencies, it provides their JAR files. For local project's dependencies, it provides their local
-         * build dirs for both classes and resources. The latter allows for faster and more reliable (up-to-date) compilation processes
-         * when using local plugins.
-         */
         protected static FileCollection toClassPath(Project project, Configuration configuration) {
-            return project.files(
-                configuration.getIncoming().artifactView(FOR_CLASSES).getFiles(),
-                configuration.getIncoming().artifactView(FOR_RESOURCES).getFiles());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(ArtifactView.ViewConfiguration configuration) {
-            configuration.lenient(false);
-            configuration.getAttributes().attribute(ARTIFACT_TYPE_ATTRIBUTE, type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

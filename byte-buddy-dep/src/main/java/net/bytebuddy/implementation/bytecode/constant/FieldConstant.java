@@ -24,7 +24,6 @@ import net.bytebuddy.implementation.bytecode.member.FieldAccess;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.reflect.Field;
 
 /**
@@ -46,44 +45,22 @@ public class FieldConstant extends StackManipulation.AbstractBase {
         this.fieldDescription = fieldDescription;
     }
 
-    /**
-     * Returns a cached version of this field constant.
-     *
-     * @return A cached version of this field constant.
-     */
     public StackManipulation cached() {
-        return new Cached(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        try {
-            return new Compound(
-                    ClassConstant.of(fieldDescription.getDeclaringType()),
-                    new TextConstant(fieldDescription.getInternalName()),
-                    MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(Class.class.getMethod("getDeclaredField", String.class)))
-            ).apply(methodVisitor, implementationContext);
-        } catch (NoSuchMethodException exception) {
-            throw new IllegalStateException("Cannot locate Class::getDeclaredField", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return fieldDescription.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object other) {
-        if (this == other) {
-            return true;
-        } else if (other == null || getClass() != other.getClass()) {
-            return false;
-        }
-        FieldConstant fieldConstant = (FieldConstant) other;
-        return fieldDescription.equals(fieldConstant.fieldDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,36 +82,22 @@ public class FieldConstant extends StackManipulation.AbstractBase {
             this.fieldConstant = fieldConstant;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return fieldConstant.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return FieldAccess.forField(implementationContext.cache(fieldConstant, TypeDescription.ForLoadedType.of(Field.class)))
-                    .read()
-                    .apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return fieldConstant.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            Cached cached = (Cached) other;
-            return fieldConstant.equals(cached.fieldConstant);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

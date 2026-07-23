@@ -41,15 +41,12 @@ public class VisibilityMatcher<T extends ByteCodeElement> extends ElementMatcher
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isVisibleTo(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isVisibleTo(" + typeDescription + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

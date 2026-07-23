@@ -16,7 +16,6 @@
 package net.bytebuddy.utility;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -69,33 +68,7 @@ public class StreamDrainer {
         this.bufferSize = bufferSize;
     }
 
-    /**
-     * Drains an input stream into a byte array. The given input stream is not closed.
-     *
-     * @param inputStream The input stream to drain.
-     * @return A byte array containing the content of the input stream.
-     * @throws IOException If the stream reading causes an error.
-     */
     public byte[] drain(InputStream inputStream) throws IOException {
-        List<byte[]> previousBytes = new ArrayList<byte[]>();
-        byte[] currentArray = new byte[bufferSize];
-        int currentIndex = 0;
-        int currentRead;
-        do {
-            currentRead = inputStream.read(currentArray, currentIndex, bufferSize - currentIndex);
-            currentIndex += Math.max(currentRead, 0);
-            if (currentIndex == bufferSize) {
-                previousBytes.add(currentArray);
-                currentArray = new byte[bufferSize];
-                currentIndex = 0;
-            }
-        } while (currentRead != END_OF_STREAM);
-        byte[] result = new byte[previousBytes.size() * bufferSize + currentIndex];
-        int arrayIndex = 0;
-        for (byte[] previousByte : previousBytes) {
-            System.arraycopy(previousByte, FROM_BEGINNING, result, arrayIndex++ * bufferSize, bufferSize);
-        }
-        System.arraycopy(currentArray, FROM_BEGINNING, result, arrayIndex * bufferSize, currentIndex);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -42,22 +42,12 @@ public class ClassLoaderParentMatcher<T extends ClassLoader> extends ElementMatc
         this.classLoader = classLoader;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        ClassLoader current = classLoader;
-        while (current != null) {
-            if (current == target) {
-                return true;
-            }
-            current = current.getParent();
-        }
-        return target == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isParentOf(" + classLoader + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

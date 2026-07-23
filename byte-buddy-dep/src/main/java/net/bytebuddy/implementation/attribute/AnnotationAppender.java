@@ -32,7 +32,6 @@ import org.objectweb.asm.RecordComponentVisitor;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.TypePath;
 import org.objectweb.asm.TypeReference;
-
 import java.lang.reflect.Array;
 import java.util.List;
 
@@ -114,20 +113,14 @@ public interface AnnotationAppender {
                 this.classVisitor = classVisitor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible) {
-                return classVisitor.visitAnnotation(annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible, int typeReference, String typePath) {
-                return classVisitor.visitTypeAnnotation(typeReference, TypePath.fromString(typePath), annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -151,20 +144,14 @@ public interface AnnotationAppender {
                 this.fieldVisitor = fieldVisitor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible) {
-                return fieldVisitor.visitAnnotation(annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible, int typeReference, String typePath) {
-                return fieldVisitor.visitTypeAnnotation(typeReference, TypePath.fromString(typePath), annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -188,20 +175,14 @@ public interface AnnotationAppender {
                 this.methodVisitor = methodVisitor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible) {
-                return methodVisitor.visitAnnotation(annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible, int typeReference, String typePath) {
-                return methodVisitor.visitTypeAnnotation(typeReference, TypePath.fromString(typePath), annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -232,20 +213,14 @@ public interface AnnotationAppender {
                 this.parameterIndex = parameterIndex;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible) {
-                return methodVisitor.visitParameterAnnotation(parameterIndex, annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible, int typeReference, String typePath) {
-                return methodVisitor.visitTypeAnnotation(typeReference, TypePath.fromString(typePath), annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -269,20 +244,14 @@ public interface AnnotationAppender {
                 this.recordComponentVisitor = recordComponentVisitor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible) {
-                return recordComponentVisitor.visitAnnotation(annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public AnnotationVisitor visit(String annotationTypeDescriptor, boolean visible, int typeReference, String typePath) {
-                return recordComponentVisitor.visitTypeAnnotation(typeReference, TypePath.fromString(typePath), annotationTypeDescriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -324,51 +293,12 @@ public interface AnnotationAppender {
             annotationVisitor.visitEnd();
         }
 
-        /**
-         * Performs the writing of a given annotation value to an annotation visitor.
-         *
-         * @param annotationVisitor The annotation visitor the write process is to be applied on.
-         * @param valueType         The type of the annotation.
-         * @param name              The name of the annotation type or {@code null} if no name is available.
-         * @param value             The annotation's value.
-         */
         public static void apply(AnnotationVisitor annotationVisitor, TypeDescription valueType, @MaybeNull String name, Object value) {
-            if (valueType.isArray()) { // The Android emulator reads annotation arrays as annotation types. Therefore, this check needs to come first.
-                AnnotationVisitor arrayVisitor = annotationVisitor.visitArray(name);
-                int length = Array.getLength(value);
-                TypeDescription componentType = valueType.getComponentType();
-                for (int index = 0; index < length; index++) {
-                    apply(arrayVisitor, componentType, NO_NAME, Array.get(value, index));
-                }
-                arrayVisitor.visitEnd();
-            } else if (valueType.isAnnotation()) {
-                handle(annotationVisitor.visitAnnotation(name, valueType.getDescriptor()), (AnnotationDescription) value, AnnotationValueFilter.Default.APPEND_DEFAULTS);
-            } else if (valueType.isEnum()) {
-                annotationVisitor.visitEnum(name, valueType.getDescriptor(), ((EnumerationDescription) value).getValue());
-            } else if (valueType.represents(Class.class)) {
-                annotationVisitor.visit(name, Type.getType(((TypeDescription) value).getDescriptor()));
-            } else {
-                annotationVisitor.visit(name, value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender append(AnnotationDescription annotationDescription, AnnotationValueFilter annotationValueFilter) {
-            switch (annotationDescription.getRetention()) {
-                case RUNTIME:
-                    doAppend(annotationDescription, true, annotationValueFilter);
-                    break;
-                case CLASS:
-                    doAppend(annotationDescription, false, annotationValueFilter);
-                    break;
-                case SOURCE:
-                    break;
-                default:
-                    throw new IllegalStateException("Unexpected retention policy: " + annotationDescription.getRetention());
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -385,23 +315,8 @@ public interface AnnotationAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender append(AnnotationDescription annotationDescription, AnnotationValueFilter annotationValueFilter, int typeReference, String typePath) {
-            switch (annotationDescription.getRetention()) {
-                case RUNTIME:
-                    doAppend(annotationDescription, true, annotationValueFilter, typeReference, typePath);
-                    break;
-                case CLASS:
-                    doAppend(annotationDescription, false, annotationValueFilter, typeReference, typePath);
-                    break;
-                case SOURCE:
-                    break;
-                default:
-                    throw new IllegalStateException("Unexpected retention policy: " + annotationDescription.getRetention());
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -413,11 +328,7 @@ public interface AnnotationAppender {
          * @param typeReference         The type annotation's type reference.
          * @param typePath              The type annotation's type path.
          */
-        private void doAppend(AnnotationDescription annotation,
-                              boolean visible,
-                              AnnotationValueFilter annotationValueFilter,
-                              int typeReference,
-                              String typePath) {
+        private void doAppend(AnnotationDescription annotation, boolean visible, AnnotationValueFilter annotationValueFilter, int typeReference, String typePath) {
             AnnotationVisitor annotationVisitor = target.visit(annotation.getAnnotationType().getDescriptor(), visible, typeReference, typePath);
             if (annotationVisitor != null) {
                 handle(annotationVisitor, annotation, annotationValueFilter);
@@ -518,224 +429,61 @@ public interface AnnotationAppender {
             this.typePath = typePath;
         }
 
-        /**
-         * Creates a type annotation appender for a type annotations of a super class type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @return A visitor for appending type annotations of a super class.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofSuperClass(AnnotationAppender annotationAppender,
-                                                                                       AnnotationValueFilter annotationValueFilter) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newSuperTypeReference(SUPER_CLASS_INDEX));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofSuperClass(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of an interface type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @param index                 The index of the interface type.
-         * @return A visitor for appending type annotations of an interface type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofInterfaceType(AnnotationAppender annotationAppender,
-                                                                                          AnnotationValueFilter annotationValueFilter,
-                                                                                          int index) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newSuperTypeReference(index));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofInterfaceType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of a field's type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @return A visitor for appending type annotations of a field's type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofFieldType(AnnotationAppender annotationAppender,
-                                                                                      AnnotationValueFilter annotationValueFilter) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newTypeReference(TypeReference.FIELD));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofFieldType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of a method's return type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @return A visitor for appending type annotations of a method's return type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofMethodReturnType(AnnotationAppender annotationAppender,
-                                                                                             AnnotationValueFilter annotationValueFilter) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newTypeReference(TypeReference.METHOD_RETURN));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofMethodReturnType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of a method's parameter type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @param index                 The parameter index.
-         * @return A visitor for appending type annotations of a method's parameter type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofMethodParameterType(AnnotationAppender annotationAppender,
-                                                                                                AnnotationValueFilter annotationValueFilter,
-                                                                                                int index) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newFormalParameterReference(index));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofMethodParameterType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of a method's exception type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @param index                 The exception type's index.
-         * @return A visitor for appending type annotations of a method's exception type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofExceptionType(AnnotationAppender annotationAppender,
-                                                                                          AnnotationValueFilter annotationValueFilter,
-                                                                                          int index) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newExceptionReference(index));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofExceptionType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type annotation appender for type annotations of a method's receiver type.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @return A visitor for appending type annotations of a method's receiver type.
-         */
-        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofReceiverType(AnnotationAppender annotationAppender,
-                                                                                         AnnotationValueFilter annotationValueFilter) {
-            return new ForTypeAnnotations(annotationAppender, annotationValueFilter, TypeReference.newTypeReference(TypeReference.METHOD_RECEIVER));
+        public static TypeDescription.Generic.Visitor<AnnotationAppender> ofReceiverType(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends all supplied type variables to the supplied method appender.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @param variableOnType        {@code true} if the type variables are declared by a type, {@code false} if they are declared by a method.
-         * @param typeVariables         The type variables to append.
-         * @return The resulting annotation appender.
-         */
-        public static AnnotationAppender ofTypeVariable(AnnotationAppender annotationAppender,
-                                                        AnnotationValueFilter annotationValueFilter,
-                                                        boolean variableOnType,
-                                                        List<? extends TypeDescription.Generic> typeVariables) {
-            return ofTypeVariable(annotationAppender, annotationValueFilter, variableOnType, 0, typeVariables);
+        public static AnnotationAppender ofTypeVariable(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, boolean variableOnType, List<? extends TypeDescription.Generic> typeVariables) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends all supplied type variables to the supplied method appender.
-         *
-         * @param annotationAppender    The annotation appender to write any type annotation to.
-         * @param annotationValueFilter The annotation value filter to apply.
-         * @param variableOnType        {@code true} if the type variables are declared by a type, {@code false} if they are declared by a method.
-         * @param subListIndex          The index of the first type variable to append. All previous type variables are ignored.
-         * @param typeVariables         The type variables to append.
-         * @return The resulting annotation appender.
-         */
-        public static AnnotationAppender ofTypeVariable(AnnotationAppender annotationAppender,
-                                                        AnnotationValueFilter annotationValueFilter,
-                                                        boolean variableOnType,
-                                                        int subListIndex,
-                                                        List<? extends TypeDescription.Generic> typeVariables) {
-            int typeVariableIndex = subListIndex, variableBaseReference, variableBoundBaseBase;
-            if (variableOnType) {
-                variableBaseReference = TypeReference.CLASS_TYPE_PARAMETER;
-                variableBoundBaseBase = TypeReference.CLASS_TYPE_PARAMETER_BOUND;
-            } else {
-                variableBaseReference = TypeReference.METHOD_TYPE_PARAMETER;
-                variableBoundBaseBase = TypeReference.METHOD_TYPE_PARAMETER_BOUND;
-            }
-            for (TypeDescription.Generic typeVariable : typeVariables.subList(subListIndex, typeVariables.size())) {
-                int typeReference = TypeReference.newTypeParameterReference(variableBaseReference, typeVariableIndex).getValue();
-                for (AnnotationDescription annotationDescription : typeVariable.getDeclaredAnnotations()) {
-                    annotationAppender = annotationAppender.append(annotationDescription, annotationValueFilter, typeReference, EMPTY_TYPE_PATH);
-                }
-                int boundIndex = !typeVariable.getUpperBounds().get(0).getSort().isTypeVariable() && typeVariable.getUpperBounds().get(0).isInterface()
-                        ? 1
-                        : 0;
-                for (TypeDescription.Generic typeBound : typeVariable.getUpperBounds()) {
-                    annotationAppender = typeBound.accept(new ForTypeAnnotations(annotationAppender,
-                            annotationValueFilter,
-                            TypeReference.newTypeParameterBoundReference(variableBoundBaseBase, typeVariableIndex, boundIndex++)));
-                }
-                typeVariableIndex++;
-            }
-            return annotationAppender;
+        public static AnnotationAppender ofTypeVariable(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, boolean variableOnType, int subListIndex, List<? extends TypeDescription.Generic> typeVariables) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public AnnotationAppender onGenericArray(TypeDescription.Generic genericArray) {
-            return genericArray.getComponentType().accept(new ForTypeAnnotations(apply(genericArray, typePath),
-                    annotationValueFilter,
-                    typeReference,
-                    typePath + COMPONENT_TYPE_PATH));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender onWildcard(TypeDescription.Generic wildcard) {
-            TypeList.Generic lowerBounds = wildcard.getLowerBounds();
-            return (lowerBounds.isEmpty()
-                    ? wildcard.getUpperBounds().getOnly()
-                    : lowerBounds.getOnly()).accept(new ForTypeAnnotations(apply(wildcard, typePath), annotationValueFilter, typeReference, typePath + WILDCARD_TYPE_PATH));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender onParameterizedType(TypeDescription.Generic parameterizedType) {
-            StringBuilder typePath = new StringBuilder(this.typePath);
-            for (int index = 0; index < parameterizedType.asErasure().getInnerClassCount(); index++) {
-                typePath = typePath.append(INNER_CLASS_PATH);
-            }
-            AnnotationAppender annotationAppender = apply(parameterizedType, typePath.toString());
-            TypeDescription.Generic ownerType = parameterizedType.getOwnerType();
-            if (ownerType != null) {
-                annotationAppender = ownerType.accept(new ForTypeAnnotations(annotationAppender,
-                        annotationValueFilter,
-                        typeReference,
-                        this.typePath));
-            }
-            int index = 0;
-            for (TypeDescription.Generic typeArgument : parameterizedType.getTypeArguments()) {
-                annotationAppender = typeArgument.accept(new ForTypeAnnotations(annotationAppender,
-                        annotationValueFilter,
-                        typeReference,
-                        typePath.toString() + index++ + INDEXED_TYPE_DELIMITER));
-            }
-            return annotationAppender;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender onTypeVariable(TypeDescription.Generic typeVariable) {
-            return apply(typeVariable, typePath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationAppender onNonGenericType(TypeDescription.Generic typeDescription) {
-            StringBuilder typePath = new StringBuilder(this.typePath);
-            for (int index = 0; index < typeDescription.asErasure().getInnerClassCount(); index++) {
-                typePath = typePath.append(INNER_CLASS_PATH);
-            }
-            AnnotationAppender annotationAppender = apply(typeDescription, typePath.toString());
-            TypeDescription.Generic componentType = typeDescription.getComponentType();
-            if (componentType != null) {
-                annotationAppender = componentType.accept(new ForTypeAnnotations(annotationAppender,
-                        annotationValueFilter,
-                        typeReference,
-                        this.typePath + COMPONENT_TYPE_PATH)); // Impossible to be inner class
-            }
-            return annotationAppender;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

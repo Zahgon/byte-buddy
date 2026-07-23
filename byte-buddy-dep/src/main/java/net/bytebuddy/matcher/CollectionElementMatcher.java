@@ -16,7 +16,6 @@
 package net.bytebuddy.matcher;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.util.Iterator;
 
 /**
@@ -49,23 +48,12 @@ public class CollectionElementMatcher<T> extends ElementMatcher.Junction.ForNonN
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(Iterable<? extends T> target) {
-        Iterator<? extends T> iterator = target.iterator();
-        for (int index = 0; index < this.index; index++) {
-            if (iterator.hasNext()) {
-                iterator.next();
-            } else {
-                return false;
-            }
-        }
-        return iterator.hasNext() && matcher.matches(iterator.next());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "with(" + index + " matches " + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

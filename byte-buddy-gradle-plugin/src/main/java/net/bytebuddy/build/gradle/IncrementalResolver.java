@@ -18,7 +18,6 @@ package net.bytebuddy.build.gradle;
 import org.gradle.api.logging.Logger;
 import org.gradle.work.ChangeType;
 import org.gradle.work.FileChange;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,22 +49,8 @@ public interface IncrementalResolver {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public List<File> apply(Logger logger, Iterable<FileChange> changes, File sourceRoot, File targetRoot, Iterable<File> classPath) {
-            List<File> files = new ArrayList<File>();
-            for (FileChange change : changes) {
-                if (change.getChangeType() == ChangeType.REMOVED) {
-                    File target = new File(targetRoot, sourceRoot.toURI().relativize(change.getFile().toURI()).getPath());
-                    if (AbstractByteBuddyTask.deleteRecursively(target)) {
-                        logger.debug("Deleted removed file {} to prepare incremental build", target);
-                    }
-                } else {
-                    files.add(change.getFile());
-                }
-            }
-            return files;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

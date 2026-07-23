@@ -22,7 +22,6 @@ import net.bytebuddy.implementation.Implementation;
 import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.DefaultValue;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -58,23 +57,12 @@ public @interface Empty {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Empty> getHandledType() {
-            return Empty.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Empty> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(DefaultValue.of(target.getType().asErasure()));
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Empty> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

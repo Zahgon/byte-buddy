@@ -26,7 +26,6 @@ public enum Openness implements ModifierContributor.ForModule {
      * Modifier for a regular module. (This is the default modifier.)
      */
     CLOSED(EMPTY_MASK),
-
     /**
      * Modifier for an open module.
      */
@@ -46,33 +45,19 @@ public enum Openness implements ModifierContributor.ForModule {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_OPEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == CLOSED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes an {@code open} module.
-     *
-     * @return {@code true} if this openness representation represents an {@code open} module.
-     */
     public boolean isOpen() {
-        return this == OPEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

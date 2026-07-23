@@ -26,15 +26,12 @@ import net.bytebuddy.description.type.TypeDefinition;
 @HashCodeAndEqualsPlugin.Enhance
 public class PrimitiveTypeMatcher<T extends TypeDefinition> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isPrimitive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isPrimitive()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,7 +19,6 @@ import net.bytebuddy.ByteBuddy;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.dynamic.ClassFileLocator;
 import net.bytebuddy.pool.TypePool;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -49,29 +48,12 @@ public final class SeedCorpusGenerator {
      * The class files that are written as seeds. The selection deliberately mixes JDK types of varying complexity with
      * Byte Buddy's own classes so that generic signatures, annotations and a range of constant pool entries are covered.
      */
-    private static final Class<?>[] SEED_CLASSES = {
-            Object.class,
-            String.class,
-            Number.class,
-            Integer.class,
-            Enum.class,
-            Runnable.class,
-            List.class,
-            ArrayList.class,
-            HashMap.class,
-            Exception.class,
-            Thread.class,
-            ByteBuddy.class,
-            TypeDescription.class,
-            ClassFileLocator.class,
-            TypePool.class
-    };
+    private static final Class<?>[] SEED_CLASSES = { Object.class, String.class, Number.class, Integer.class, Enum.class, Runnable.class, List.class, ArrayList.class, HashMap.class, Exception.class, Thread.class, ByteBuddy.class, TypeDescription.class, ClassFileLocator.class, TypePool.class };
 
     /**
      * The default directory, relative to the repository root, into which seeds are written.
      */
-    private static final String DEFAULT_DIRECTORY =
-            "byte-buddy-fuzz/src/test/resources/net/bytebuddy/fuzz/FuzzRegressionTestInputs/classFileParsing";
+    private static final String DEFAULT_DIRECTORY = "byte-buddy-fuzz/src/test/resources/net/bytebuddy/fuzz/FuzzRegressionTestInputs/classFileParsing";
 
     /**
      * A constructor that should not be invoked as this class only defines a static entry point.
@@ -80,37 +62,7 @@ public final class SeedCorpusGenerator {
         throw new UnsupportedOperationException("This class is not supposed to be instantiated");
     }
 
-    /**
-     * Writes the seed class files into the target directory.
-     *
-     * @param arguments An optional single argument that specifies the target directory; the default is used otherwise.
-     * @throws IOException If a seed file cannot be written.
-     */
     public static void main(String[] arguments) throws IOException {
-        File directory = new File(arguments.length == 0 ? DEFAULT_DIRECTORY : arguments[0]);
-        if (!directory.isDirectory() && !directory.mkdirs()) {
-            throw new IOException("Could not create directory: " + directory);
-        }
-        int count = 0;
-        for (Class<?> type : SEED_CLASSES) {
-            byte[] binaryRepresentation;
-            try {
-                binaryRepresentation = ClassFileLocator.ForClassLoader.read(type);
-            } catch (RuntimeException exception) {
-                // A class that cannot be located on the current JVM is skipped rather than failing seed generation.
-                System.out.println("Skipping " + type.getName() + ": " + exception.getMessage());
-                continue;
-            }
-            File file = new File(directory, type.getName() + ".class");
-            OutputStream outputStream = new FileOutputStream(file);
-            try {
-                outputStream.write(binaryRepresentation);
-            } finally {
-                outputStream.close();
-            }
-            count++;
-            System.out.println("Wrote " + binaryRepresentation.length + " bytes: " + file);
-        }
-        System.out.println("Wrote " + count + " seed inputs to " + directory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

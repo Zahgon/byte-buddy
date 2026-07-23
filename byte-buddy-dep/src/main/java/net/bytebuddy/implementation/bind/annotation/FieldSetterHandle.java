@@ -32,13 +32,11 @@ import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.JavaType;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -124,23 +122,12 @@ public @interface FieldSetterHandle {
             this.delegate = delegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<FieldSetterHandle> getHandledType() {
-            return delegate.getHandledType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<FieldSetterHandle> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            return delegate.bind(annotation, source, target, implementationTarget, assigner, typing);
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<FieldSetterHandle> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -148,43 +135,23 @@ public @interface FieldSetterHandle {
          */
         protected static class Delegate extends ForFieldBinding<FieldSetterHandle> {
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<FieldSetterHandle> getHandledType() {
-                return FieldSetterHandle.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected String fieldName(AnnotationDescription.Loadable<FieldSetterHandle> annotation) {
-                return annotation.getValue(FIELD_NAME).resolve(String.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected TypeDescription declaringType(AnnotationDescription.Loadable<FieldSetterHandle> annotation) {
-                return annotation.getValue(DECLARING_TYPE).resolve(TypeDescription.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription,
-                                                                      AnnotationDescription.Loadable<FieldSetterHandle> annotation,
-                                                                      MethodDescription source,
-                                                                      ParameterDescription target,
-                                                                      Implementation.Target implementationTarget,
-                                                                      Assigner assigner) {
-                if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                    throw new IllegalStateException("Cannot assign method handle to " + target);
-                } else if (fieldDescription.isStatic()) {
-                    return new MethodDelegationBinder.ParameterBinding.Anonymous(JavaConstant.MethodHandle.ofSetter(fieldDescription.asDefined()).toStackManipulation());
-                } else {
-                    return new MethodDelegationBinder.ParameterBinding.Anonymous(new StackManipulation.Compound(
-                            JavaConstant.MethodHandle.ofSetter(fieldDescription.asDefined()).toStackManipulation(),
-                            MethodVariableAccess.loadThis(),
-                            MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLE.getTypeStub(), new MethodDescription.Token("bindTo",
-                                    Opcodes.ACC_PUBLIC,
-                                    JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                    new TypeList.Generic.Explicit(TypeDefinition.Sort.describe(Object.class)))))));
-                }
+            protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription, AnnotationDescription.Loadable<FieldSetterHandle> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -24,7 +24,6 @@ import net.bytebuddy.utility.JavaModule;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.File;
 import java.io.IOException;
 import java.lang.instrument.ClassDefinition;
@@ -92,10 +91,7 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
      * @param strategy        A strategy which performs the actual redefinition of a {@link java.lang.Class}.
      */
     public ClassReloadingStrategy(Instrumentation instrumentation, Strategy strategy) {
-        this(instrumentation,
-                strategy,
-                BootstrapInjection.Disabled.INSTANCE,
-                Collections.<String, Class<?>>emptyMap());
+        this(instrumentation, strategy, BootstrapInjection.Disabled.INSTANCE, Collections.<String, Class<?>>emptyMap());
     }
 
     /**
@@ -106,10 +102,7 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
      * @param bootstrapInjection The bootstrap class loader injection strategy to use.
      * @param preregisteredTypes The preregistered types of this instance.
      */
-    protected ClassReloadingStrategy(Instrumentation instrumentation,
-                                     Strategy strategy,
-                                     BootstrapInjection bootstrapInjection,
-                                     Map<String, Class<?>> preregisteredTypes) {
+    protected ClassReloadingStrategy(Instrumentation instrumentation, Strategy strategy, BootstrapInjection bootstrapInjection, Map<String, Class<?>> preregisteredTypes) {
         this.instrumentation = instrumentation;
         this.strategy = strategy.validate(instrumentation);
         this.bootstrapInjection = bootstrapInjection;
@@ -128,23 +121,8 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
         return action.run();
     }
 
-    /**
-     * Creates a class reloading strategy for the given instrumentation. The given instrumentation must either
-     * support {@link java.lang.instrument.Instrumentation#isRedefineClassesSupported()} or
-     * {@link java.lang.instrument.Instrumentation#isRetransformClassesSupported()}. If both modes are supported,
-     * classes will be transformed using a class retransformation.
-     *
-     * @param instrumentation The instrumentation to be used by this reloading strategy.
-     * @return A suitable class reloading strategy.
-     */
     public static ClassReloadingStrategy of(Instrumentation instrumentation) {
-        if (DISPATCHER.isRetransformClassesSupported(instrumentation)) {
-            return new ClassReloadingStrategy(instrumentation, Strategy.RETRANSFORMATION);
-        } else if (instrumentation.isRedefineClassesSupported()) {
-            return new ClassReloadingStrategy(instrumentation, Strategy.REDEFINITION);
-        } else {
-            throw new IllegalArgumentException("Instrumentation does not support reloading of classes: " + instrumentation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,137 +146,32 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
         }
     }
 
-    /**
-     * <p>
-     * Obtains a {@link net.bytebuddy.dynamic.loading.ClassReloadingStrategy} from an installed Byte Buddy agent. This
-     * agent must be installed either by adding the {@code byte-buddy-agent.jar} when starting up the JVM by
-     * </p>
-     * <p>
-     * <code>
-     * java -javaagent:byte-buddy-agent.jar -jar app.jar
-     * </code>
-     * </p>
-     * or after the start up using the Attach API. A convenience installer for the OpenJDK is provided by the
-     * {@code ByteBuddyAgent} within the {@code byte-buddy-agent} module. The strategy is determined by the agent's support
-     * for redefinition where are retransformation is preferred over a redefinition.
-     *
-     * @return A class reloading strategy which uses the Byte Buddy agent's {@link java.lang.instrument.Instrumentation}.
-     */
     public static ClassReloadingStrategy fromInstalledAgent() {
-        return ClassReloadingStrategy.of(resolveByteBuddyAgentInstrumentation());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Obtains a {@link net.bytebuddy.dynamic.loading.ClassReloadingStrategy} from an installed Byte Buddy agent. This
-     * agent must be installed either by adding the {@code byte-buddy-agent.jar} when starting up the JVM by
-     * </p>
-     * <p>
-     * <code>
-     * java -javaagent:byte-buddy-agent.jar -jar app.jar
-     * </code>
-     * </p>
-     * or after the start up using the Attach API. A convenience installer for the OpenJDK is provided by the
-     * {@code ByteBuddyAgent} within the {@code byte-buddy-agent} module.
-     *
-     * @param strategy The strategy to use.
-     * @return A class reloading strategy which uses the Byte Buddy agent's {@link java.lang.instrument.Instrumentation}.
-     */
     public static ClassReloadingStrategy fromInstalledAgent(Strategy strategy) {
-        return new ClassReloadingStrategy(resolveByteBuddyAgentInstrumentation(), strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-        Map<String, Class<?>> availableTypes = new HashMap<String, Class<?>>(preregisteredTypes);
-        for (Class<?> type : instrumentation.getInitiatedClasses(classLoader)) {
-            availableTypes.put(TypeDescription.ForLoadedType.getName(type), type);
-        }
-        Map<Class<?>, ClassDefinition> classDefinitions = new ConcurrentHashMap<Class<?>, ClassDefinition>();
-        Map<TypeDescription, Class<?>> loadedClasses = new HashMap<TypeDescription, Class<?>>();
-        Map<TypeDescription, byte[]> unloadedClasses = new LinkedHashMap<TypeDescription, byte[]>();
-        for (Map.Entry<TypeDescription, byte[]> entry : types.entrySet()) {
-            Class<?> type = availableTypes.get(entry.getKey().getName());
-            if (type != null) {
-                classDefinitions.put(type, new ClassDefinition(type, entry.getValue()));
-                loadedClasses.put(entry.getKey(), type);
-            } else {
-                unloadedClasses.put(entry.getKey(), entry.getValue());
-            }
-        }
-        try {
-            strategy.apply(instrumentation, classDefinitions);
-            if (!unloadedClasses.isEmpty()) {
-                loadedClasses.putAll((classLoader == null
-                        ? bootstrapInjection.make(instrumentation)
-                        : new ClassInjector.UsingReflection(classLoader)).inject(unloadedClasses));
-            }
-        } catch (ClassNotFoundException exception) {
-            throw new IllegalArgumentException("Could not locate classes for redefinition", exception);
-        } catch (UnmodifiableClassException exception) {
-            throw new IllegalStateException("Cannot redefine specified class", exception);
-        }
-        return loadedClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resets all classes to their original definition while using the first type's class loader as a class file locator.
-     *
-     * @param type The types to reset.
-     * @return This class reloading strategy.
-     * @throws IOException If a class file locator causes an IO exception.
-     */
     public ClassReloadingStrategy reset(Class<?>... type) throws IOException {
-        return type.length == 0
-                ? this
-                : reset(ClassFileLocator.ForClassLoader.of(type[0].getClassLoader()), type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resets all classes to their original definition.
-     *
-     * @param classFileLocator The class file locator to use.
-     * @param type             The types to reset.
-     * @return This class reloading strategy.
-     * @throws IOException If a class file locator causes an IO exception.
-     */
     public ClassReloadingStrategy reset(ClassFileLocator classFileLocator, Class<?>... type) throws IOException {
-        if (type.length > 0) {
-            try {
-                strategy.reset(instrumentation, classFileLocator, Arrays.asList(type));
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalArgumentException("Cannot locate types " + Arrays.toString(type), exception);
-            } catch (UnmodifiableClassException exception) {
-                throw new IllegalStateException("Cannot reset types " + Arrays.toString(type), exception);
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Enables bootstrap injection for this class reloading strategy.
-     *
-     * @param folder The folder to save jar files in that are appended to the bootstrap class path.
-     * @return A class reloading strategy with bootstrap injection enabled.
-     */
     public ClassReloadingStrategy enableBootstrapInjection(File folder) {
-        return new ClassReloadingStrategy(instrumentation, strategy, new BootstrapInjection.Enabled(folder), preregisteredTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Registers a type to be explicitly available without explicit lookup.
-     *
-     * @param type The loaded types that are explicitly available.
-     * @return This class reloading strategy with the given types being explicitly available.
-     */
     public ClassReloadingStrategy preregistered(Class<?>... type) {
-        Map<String, Class<?>> preregisteredTypes = new HashMap<String, Class<?>>(this.preregisteredTypes);
-        for (Class<?> aType : type) {
-            preregisteredTypes.put(TypeDescription.ForLoadedType.getName(aType), aType);
-        }
-        return new ClassReloadingStrategy(instrumentation, strategy, bootstrapInjection, preregisteredTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,31 +231,23 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
          * </p>
          */
         REDEFINITION(true) {
+
             @Override
-            protected void apply(Instrumentation instrumentation, Map<Class<?>, ClassDefinition> classDefinitions)
-                    throws UnmodifiableClassException, ClassNotFoundException {
-                instrumentation.redefineClasses(classDefinitions.values().toArray(new ClassDefinition[0]));
+            protected void apply(Instrumentation instrumentation, Map<Class<?>, ClassDefinition> classDefinitions) throws UnmodifiableClassException, ClassNotFoundException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Strategy validate(Instrumentation instrumentation) {
-                if (!instrumentation.isRedefineClassesSupported()) {
-                    throw new IllegalArgumentException("Does not support redefinition: " + instrumentation);
-                }
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            public void reset(Instrumentation instrumentation, ClassFileLocator classFileLocator, List<Class<?>> types)
-                    throws IOException, UnmodifiableClassException, ClassNotFoundException {
-                Map<Class<?>, ClassDefinition> classDefinitions = new HashMap<Class<?>, ClassDefinition>(types.size());
-                for (Class<?> type : types) {
-                    classDefinitions.put(type, new ClassDefinition(type, classFileLocator.locate(TypeDescription.ForLoadedType.getName(type)).resolve()));
-                }
-                apply(instrumentation, classDefinitions);
+            public void reset(Instrumentation instrumentation, ClassFileLocator classFileLocator, List<Class<?>> types) throws IOException, UnmodifiableClassException, ClassNotFoundException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * <p>
          * Redefines a class using
@@ -395,43 +260,23 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
          * </p>
          */
         RETRANSFORMATION(false) {
+
             @Override
             protected void apply(Instrumentation instrumentation, Map<Class<?>, ClassDefinition> classDefinitions) throws UnmodifiableClassException {
-                ClassRedefinitionTransformer classRedefinitionTransformer = new ClassRedefinitionTransformer(classDefinitions);
-                synchronized (this) {
-                    DISPATCHER.addTransformer(instrumentation, classRedefinitionTransformer, REDEFINE_CLASSES);
-                    try {
-                        DISPATCHER.retransformClasses(instrumentation, classDefinitions.keySet().toArray(new Class<?>[0]));
-                    } finally {
-                        instrumentation.removeTransformer(classRedefinitionTransformer);
-                    }
-                }
-                classRedefinitionTransformer.assertTransformation();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Strategy validate(Instrumentation instrumentation) {
-                if (!DISPATCHER.isRetransformClassesSupported(instrumentation)) {
-                    throw new IllegalArgumentException("Does not support retransformation: " + instrumentation);
-                }
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void reset(Instrumentation instrumentation, ClassFileLocator classFileLocator, List<Class<?>> types) throws UnmodifiableClassException, ClassNotFoundException {
-                for (Class<?> type : types) {
-                    if (!DISPATCHER.isModifiableClass(instrumentation, type)) {
-                        throw new IllegalArgumentException("Cannot modify type: " + type);
-                    }
-                }
-                DISPATCHER.addTransformer(instrumentation, ClassResettingTransformer.INSTANCE, REDEFINE_CLASSES);
-                try {
-                    DISPATCHER.retransformClasses(instrumentation, types.toArray(new Class<?>[0]));
-                } finally {
-                    instrumentation.removeTransformer(ClassResettingTransformer.INSTANCE);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Indicates that a class is not redefined.
@@ -467,8 +312,7 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
          * @throws UnmodifiableClassException If a class is not modifiable.
          * @throws ClassNotFoundException     If a class was not found.
          */
-        protected abstract void apply(Instrumentation instrumentation, Map<Class<?>, ClassDefinition> classDefinitions)
-                throws UnmodifiableClassException, ClassNotFoundException;
+        protected abstract void apply(Instrumentation instrumentation, Map<Class<?>, ClassDefinition> classDefinitions) throws UnmodifiableClassException, ClassNotFoundException;
 
         /**
          * Validates that this strategy supports a given transformation type.
@@ -478,13 +322,8 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
          */
         protected abstract Strategy validate(Instrumentation instrumentation);
 
-        /**
-         * Returns {@code true} if this strategy represents {@link Strategy#REDEFINITION}.
-         *
-         * @return {@code true} if this strategy represents {@link Strategy#REDEFINITION}.
-         */
         public boolean isRedefinition() {
-            return redefinition;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -518,31 +357,13 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
                 this.redefinedClasses = redefinedClasses;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalTypeName,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] classfileBuffer) {
-                if (internalTypeName == null) {
-                    return NO_REDEFINITION;
-                }
-                ClassDefinition redefinedClass = redefinedClasses.remove(classBeingRedefined);
-                return redefinedClass == null
-                        ? NO_REDEFINITION
-                        : redefinedClass.getDefinitionClassFile();
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalTypeName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] classfileBuffer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Validates that all given classes were redefined.
-             */
             public void assertTransformation() {
-                if (!redefinedClasses.isEmpty()) {
-                    throw new IllegalStateException("Could not transform: " + redefinedClasses.keySet());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -556,16 +377,9 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalTypeName,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] classfileBuffer) {
-                return NO_REDEFINITION;
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalTypeName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] classfileBuffer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -593,11 +407,8 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector make(Instrumentation instrumentation) {
-                throw new IllegalStateException("Bootstrap injection is not enabled");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -621,11 +432,8 @@ public class ClassReloadingStrategy implements ClassLoadingStrategy<ClassLoader>
                 this.folder = folder;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector make(Instrumentation instrumentation) {
-                return ClassInjector.UsingInstrumentation.of(folder, ClassInjector.UsingInstrumentation.Target.BOOTSTRAP, instrumentation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

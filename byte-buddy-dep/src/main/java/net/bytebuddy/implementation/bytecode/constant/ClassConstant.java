@@ -34,42 +34,34 @@ public enum ClassConstant implements StackManipulation {
      * The {@code void} type.
      */
     VOID(Void.class),
-
     /**
      * The {@code boolean} type.
      */
     BOOLEAN(Boolean.class),
-
     /**
      * The {@code byte} type.
      */
     BYTE(Byte.class),
-
     /**
      * The {@code short} type.
      */
     SHORT(Short.class),
-
     /**
      * The {@code char} type.
      */
     CHARACTER(Character.class),
-
     /**
      * The {@code int} type.
      */
     INTEGER(Integer.class),
-
     /**
      * The {@code long} type.
      */
     LONG(Long.class),
-
     /**
      * The {@code float} type.
      */
     FLOAT(Float.class),
-
     /**
      * The {@code double} type.
      */
@@ -104,50 +96,16 @@ public enum ClassConstant implements StackManipulation {
         fieldOwnerInternalName = Type.getInternalName(type);
     }
 
-    /**
-     * Returns a stack manipulation that loads a {@link java.lang.Class} type onto the operand stack which
-     * represents the given type.
-     *
-     * @param typeDescription The type to load onto the operand stack.
-     * @return The corresponding stack manipulation.
-     */
     public static StackManipulation of(TypeDescription typeDescription) {
-        if (!typeDescription.isPrimitive()) {
-            return new ForReferenceType(typeDescription);
-        } else if (typeDescription.represents(boolean.class)) {
-            return BOOLEAN;
-        } else if (typeDescription.represents(byte.class)) {
-            return BYTE;
-        } else if (typeDescription.represents(short.class)) {
-            return SHORT;
-        } else if (typeDescription.represents(char.class)) {
-            return CHARACTER;
-        } else if (typeDescription.represents(int.class)) {
-            return INTEGER;
-        } else if (typeDescription.represents(long.class)) {
-            return LONG;
-        } else if (typeDescription.represents(float.class)) {
-            return FLOAT;
-        } else if (typeDescription.represents(double.class)) {
-            return DOUBLE;
-        } else {
-            return VOID;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, fieldOwnerInternalName, PRIMITIVE_TYPE_FIELD, CLASS_TYPE_INTERNAL_NAME);
-        return SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,24 +128,12 @@ public enum ClassConstant implements StackManipulation {
             this.typeDescription = typeDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            if (implementationContext.getClassFileVersion().isAtLeast(ClassFileVersion.JAVA_V5) && typeDescription.isVisibleTo(implementationContext.getInstrumentedType())) {
-                methodVisitor.visitLdcInsn(Type.getType(typeDescription.getDescriptor()));
-            } else {
-                methodVisitor.visitLdcInsn(typeDescription.getName());
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Class", "forName", "(Ljava/lang/String;)Ljava/lang/Class;", false);
-            }
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

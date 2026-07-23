@@ -47,15 +47,12 @@ public class NameMatcher<T extends NamedElement> extends ElementMatcher.Junction
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getActualName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "name(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

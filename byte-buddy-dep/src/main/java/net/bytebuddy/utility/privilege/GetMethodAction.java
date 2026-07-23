@@ -18,7 +18,6 @@ package net.bytebuddy.utility.privilege;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.reflect.Method;
 import java.security.PrivilegedAction;
 
@@ -57,16 +56,9 @@ public class GetMethodAction implements PrivilegedAction<Method> {
         this.parameter = parameter;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @MaybeNull
     @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
     public Method run() {
-        try {
-            return Class.forName(type).getMethod(name, parameter);
-        } catch (Exception ignored) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

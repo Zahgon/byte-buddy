@@ -40,15 +40,12 @@ public class SignatureTokenMatcher<T extends MethodDescription> extends ElementM
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.asSignatureToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "signature(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

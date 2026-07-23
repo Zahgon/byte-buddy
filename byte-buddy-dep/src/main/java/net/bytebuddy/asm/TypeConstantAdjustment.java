@@ -52,32 +52,16 @@ public enum TypeConstantAdjustment implements AsmVisitorWrapper {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public int mergeWriter(int flags) {
-        return flags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int mergeReader(int flags) {
-        return flags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ClassVisitor wrap(TypeDescription instrumentedType,
-                             ClassVisitor classVisitor,
-                             Implementation.Context implementationContext,
-                             TypePool typePool,
-                             FieldList<FieldDescription.InDefinedShape> fields,
-                             MethodList<?> methods,
-                             int writerFlags,
-                             int readerFlags) {
-        return new TypeConstantDissolvingClassVisitor(classVisitor);
+    public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,17 +86,13 @@ public enum TypeConstantAdjustment implements AsmVisitorWrapper {
 
         @Override
         public void visit(int version, int modifiers, String name, @MaybeNull String signature, @MaybeNull String superClassName, @MaybeNull String[] interfaceName) {
-            supportsTypeConstants = ClassFileVersion.ofMinorMajor(version).isAtLeast(ClassFileVersion.JAVA_V5);
-            super.visit(version, modifiers, name, signature, superClassName, interfaceName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public MethodVisitor visitMethod(int modifiers, String name, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-            MethodVisitor methodVisitor = super.visitMethod(modifiers, name, descriptor, signature, exception);
-            return supportsTypeConstants || methodVisitor == null
-                    ? methodVisitor
-                    : new TypeConstantDissolvingMethodVisitor(methodVisitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,17 +127,7 @@ public enum TypeConstantAdjustment implements AsmVisitorWrapper {
             @Override
             @SuppressFBWarnings(value = "SF_SWITCH_NO_DEFAULT", justification = "Fall through to default case is intentional.")
             public void visitLdcInsn(Object value) {
-                if (value instanceof Type) {
-                    Type type = (Type) value;
-                    switch (type.getSort()) {
-                        case Type.OBJECT:
-                        case Type.ARRAY:
-                            super.visitLdcInsn(type.getInternalName().replace('/', '.'));
-                            super.visitMethodInsn(Opcodes.INVOKESTATIC, JAVA_LANG_CLASS, FOR_NAME, DESCRIPTOR, false);
-                            return;
-                    }
-                }
-                super.visitLdcInsn(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

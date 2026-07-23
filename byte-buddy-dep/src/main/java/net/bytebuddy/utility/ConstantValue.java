@@ -70,69 +70,21 @@ public interface ConstantValue {
             this.typeDescription = typeDescription;
         }
 
-        /**
-         * Returns a constant value for the supplied constant value.
-         *
-         * @param value The value to represent as a constant.
-         * @return An appropriate representation of the constant value.
-         */
         public static ConstantValue wrap(Object value) {
-            ConstantValue constant = wrapOrNull(value);
-            if (constant == null) {
-                throw new IllegalArgumentException("Not a constant value: " + value);
-            } else {
-                return constant;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a constant value for the supplied constant value.
-         *
-         * @param value The value to represent as a constant.
-         * @return An appropriate representation of the constant value or {@code null} if the
-         * supplied value is not representable as a compile-time constant.
-         */
         @MaybeNull
         public static ConstantValue wrapOrNull(Object value) {
-            if (value instanceof ConstantValue) {
-                return (ConstantValue) value;
-            } else if (value instanceof TypeDescription) {
-                return ((TypeDescription) value).isPrimitive()
-                        ? new Simple(ClassConstant.of(((TypeDescription) value)), TypeDescription.ForLoadedType.of(Class.class))
-                        : JavaConstant.Simple.of((TypeDescription) value);
-            } else if (value instanceof EnumerationDescription) {
-                return new Simple(FieldAccess.forEnumeration((EnumerationDescription) value), ((EnumerationDescription) value).getEnumerationType());
-            } else if (value instanceof Boolean) {
-                return new Simple(IntegerConstant.forValue((Boolean) value), TypeDescription.ForLoadedType.of(boolean.class));
-            } else if (value instanceof Byte) {
-                return new Simple(IntegerConstant.forValue((Byte) value), TypeDescription.ForLoadedType.of(byte.class));
-            } else if (value instanceof Short) {
-                return new Simple(IntegerConstant.forValue((Short) value), TypeDescription.ForLoadedType.of(short.class));
-            } else if (value instanceof Character) {
-                return new Simple(IntegerConstant.forValue((Character) value), TypeDescription.ForLoadedType.of(char.class));
-            } else if (value instanceof Class<?>) {
-                return ((Class<?>) value).isPrimitive()
-                        ? new Simple(ClassConstant.of(TypeDescription.ForLoadedType.of((Class<?>) value)), TypeDescription.ForLoadedType.of(Class.class))
-                        : JavaConstant.Simple.of(TypeDescription.ForLoadedType.of((Class<?>) value));
-            } else if (value instanceof Enum<?>) {
-                return new Simple(FieldAccess.forEnumeration(new EnumerationDescription.ForLoadedEnumeration((Enum<?>) value)), TypeDescription.ForLoadedType.of(((Enum<?>) value).getDeclaringClass()));
-            } else {
-                return JavaConstant.Simple.ofLoadedOrNull(value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getTypeDescription() {
-            return typeDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation toStackManipulation() {
-            return stackManipulation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

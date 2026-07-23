@@ -46,16 +46,13 @@ public class StringMatcher extends ElementMatcher.Junction.ForNonNullValues<Stri
         this.mode = mode;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(String target) {
-        return mode.matches(value, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return mode.getDescription() + '(' + value + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,94 +64,104 @@ public class StringMatcher extends ElementMatcher.Junction.ForNonNullValues<Stri
          * Checks if two strings equal and respects casing differences.
          */
         EQUALS_FULLY("equals") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.equals(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if two strings equal without respecting casing differences.
          */
         EQUALS_FULLY_IGNORE_CASE("equalsIgnoreCase") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.equalsIgnoreCase(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string starts with the a second string with respecting casing differences.
          */
         STARTS_WITH("startsWith") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.startsWith(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string starts with a second string without respecting casing differences.
          */
         STARTS_WITH_IGNORE_CASE("startsWithIgnoreCase") {
+
             @Override
             @SuppressFBWarnings(value = "DM_CONVERT_CASE", justification = "Both strings are transformed by the default locale.")
             protected boolean matches(String expected, String actual) {
-                return actual.toLowerCase().startsWith(expected.toLowerCase());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string ends with a second string with respecting casing differences.
          */
         ENDS_WITH("endsWith") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.endsWith(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string ends with a second string without respecting casing differences.
          */
         ENDS_WITH_IGNORE_CASE("endsWithIgnoreCase") {
+
             @Override
             @SuppressFBWarnings(value = "DM_CONVERT_CASE", justification = "Both strings are transformed by the default locale.")
             protected boolean matches(String expected, String actual) {
-                return actual.toLowerCase().endsWith(expected.toLowerCase());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string contains another string with respecting casing differences.
          */
         CONTAINS("contains") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.contains(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string contains another string without respecting casing differences.
          */
         CONTAINS_IGNORE_CASE("containsIgnoreCase") {
+
             @Override
             @SuppressFBWarnings(value = "DM_CONVERT_CASE", justification = "Both strings are transformed by the default locale.")
             protected boolean matches(String expected, String actual) {
-                return actual.toLowerCase().contains(expected.toLowerCase());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Checks if a string can be matched by a regular expression.
          */
         MATCHES("matches") {
+
             @Override
             protected boolean matches(String expected, String actual) {
-                return actual.matches(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * A description of the string for providing meaningful {@link Object#toString()} implementations for
@@ -172,13 +179,8 @@ public class StringMatcher extends ElementMatcher.Junction.ForNonNullValues<Stri
             this.description = description;
         }
 
-        /**
-         * Returns the description of this match mode.
-         *
-         * @return The description of this match mode.
-         */
         protected String getDescription() {
-            return description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

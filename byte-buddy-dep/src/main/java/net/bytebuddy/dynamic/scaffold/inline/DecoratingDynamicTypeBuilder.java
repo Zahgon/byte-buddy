@@ -45,12 +45,10 @@ import net.bytebuddy.pool.TypePool;
 import net.bytebuddy.utility.AsmClassReader;
 import net.bytebuddy.utility.AsmClassWriter;
 import net.bytebuddy.utility.CompoundList;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isVirtual;
 import static net.bytebuddy.matcher.ElementMatchers.not;
 
@@ -153,35 +151,8 @@ public class DecoratingDynamicTypeBuilder<T> extends DynamicType.Builder.Abstrac
      * @param ignoredMethods               A matcher for identifying methods that should be excluded from instrumentation.
      * @param classFileLocator             The class file locator for locating the original type's class file.
      */
-    public DecoratingDynamicTypeBuilder(TypeDescription instrumentedType,
-                                        ClassFileVersion classFileVersion,
-                                        AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                        AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                        AnnotationRetention annotationRetention,
-                                        Implementation.Context.Factory implementationContextFactory,
-                                        MethodGraph.Compiler methodGraphCompiler,
-                                        TypeValidation typeValidation,
-                                        AsmClassReader.Factory classReaderFactory,
-                                        AsmClassWriter.Factory classWriterFactory,
-                                        LatentMatcher<? super MethodDescription> ignoredMethods,
-                                        ClassFileLocator classFileLocator) {
-        this(instrumentedType,
-                annotationRetention.isEnabled()
-                        ? new TypeAttributeAppender.ForInstrumentedType.Differentiating(instrumentedType)
-                        : TypeAttributeAppender.ForInstrumentedType.INSTANCE,
-                AsmVisitorWrapper.NoOp.INSTANCE,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                Collections.<DynamicType>emptyList(),
-                classFileLocator);
+    public DecoratingDynamicTypeBuilder(TypeDescription instrumentedType, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, ClassFileLocator classFileLocator) {
+        this(instrumentedType, annotationRetention.isEnabled() ? new TypeAttributeAppender.ForInstrumentedType.Differentiating(instrumentedType) : TypeAttributeAppender.ForInstrumentedType.INSTANCE, AsmVisitorWrapper.NoOp.INSTANCE, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, classReaderFactory, classWriterFactory, ignoredMethods, Collections.<DynamicType>emptyList(), classFileLocator);
     }
 
     /**
@@ -203,21 +174,7 @@ public class DecoratingDynamicTypeBuilder<T> extends DynamicType.Builder.Abstrac
      * @param auxiliaryTypes               A list of explicitly required auxiliary types.
      * @param classFileLocator             The class file locator for locating the original type's class file.
      */
-    protected DecoratingDynamicTypeBuilder(TypeDescription instrumentedType,
-                                           TypeAttributeAppender typeAttributeAppender,
-                                           AsmVisitorWrapper asmVisitorWrapper,
-                                           ClassFileVersion classFileVersion,
-                                           AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                           AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                           AnnotationRetention annotationRetention,
-                                           Implementation.Context.Factory implementationContextFactory,
-                                           MethodGraph.Compiler methodGraphCompiler,
-                                           TypeValidation typeValidation,
-                                           AsmClassReader.Factory classReaderFactory,
-                                           AsmClassWriter.Factory classWriterFactory,
-                                           LatentMatcher<? super MethodDescription> ignoredMethods,
-                                           List<DynamicType> auxiliaryTypes,
-                                           ClassFileLocator classFileLocator) {
+    protected DecoratingDynamicTypeBuilder(TypeDescription instrumentedType, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<DynamicType> auxiliaryTypes, ClassFileLocator classFileLocator) {
         this.instrumentedType = instrumentedType;
         this.typeAttributeAppender = typeAttributeAppender;
         this.asmVisitorWrapper = asmVisitorWrapper;
@@ -235,315 +192,140 @@ public class DecoratingDynamicTypeBuilder<T> extends DynamicType.Builder.Abstrac
         this.classFileLocator = classFileLocator;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> visit(AsmVisitorWrapper asmVisitorWrapper) {
-        return new DecoratingDynamicTypeBuilder<T>(instrumentedType,
-                typeAttributeAppender,
-                new AsmVisitorWrapper.Compound(this.asmVisitorWrapper, asmVisitorWrapper),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes,
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> suffix(String suffix) {
-        throw new UnsupportedOperationException("Cannot change name of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> name(String name) {
-        throw new UnsupportedOperationException("Cannot change name of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> modifiers(int modifiers) {
-        throw new UnsupportedOperationException("Cannot change modifiers of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> merge(Collection<? extends ModifierContributor.ForType> modifierContributors) {
-        throw new UnsupportedOperationException("Cannot change modifiers of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ModuleDefinition<T> module(String name, int modifiers) {
-        throw new UnsupportedOperationException("Cannot change module information of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ModuleDefinition<T> adjustModule(Collection<? extends ModifierContributor.ForModule> modifierContributors) {
-        throw new UnsupportedOperationException("Cannot change module information of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> topLevelType() {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InnerTypeDefinition.ForType<T> innerTypeOf(TypeDescription type) {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InnerTypeDefinition<T> innerTypeOf(MethodDescription.InDefinedShape methodDescription) {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> declaredTypes(Collection<? extends TypeDescription> types) {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> nestHost(TypeDescription type) {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> nestMembers(Collection<? extends TypeDescription> types) {
-        throw new UnsupportedOperationException("Cannot change type declaration of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> permittedSubclass(Collection<? extends TypeDescription> types) {
-        throw new UnsupportedOperationException("Cannot change permitted subclasses of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> unsealed() {
-        throw new UnsupportedOperationException("Cannot unseal decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> attribute(TypeAttributeAppender typeAttributeAppender) {
-        return new DecoratingDynamicTypeBuilder<T>(instrumentedType,
-                new TypeAttributeAppender.Compound(this.typeAttributeAppender, typeAttributeAppender),
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes,
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> annotateType(Collection<? extends AnnotationDescription> annotations) {
-        return attribute(new TypeAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodDefinition.ImplementationDefinition.Optional<T> implement(Collection<? extends TypeDefinition> interfaceTypes) {
-        throw new UnsupportedOperationException("Cannot implement interface for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> initializer(ByteCodeAppender byteCodeAppender) {
-        throw new UnsupportedOperationException("Cannot add initializer of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> initializer(LoadedTypeInitializer loadedTypeInitializer) {
-        throw new UnsupportedOperationException("Cannot add initializer of decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public TypeVariableDefinition<T> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-        throw new UnsupportedOperationException("Cannot add type variable to decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> transform(ElementMatcher<? super TypeDescription.Generic> matcher, Transformer<TypeVariableToken> transformer) {
-        throw new UnsupportedOperationException("Cannot transform decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public FieldDefinition.Optional.Valuable<T> defineField(String name, TypeDefinition type, int modifiers) {
-        throw new UnsupportedOperationException("Cannot define field for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public FieldDefinition.Valuable<T> field(LatentMatcher<? super FieldDescription> matcher) {
-        throw new UnsupportedOperationException("Cannot change field for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressWarnings("unchecked")
     public DynamicType.Builder<T> ignoreAlso(LatentMatcher<? super MethodDescription> ignoredMethods) {
-        return new DecoratingDynamicTypeBuilder<T>(instrumentedType,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                new LatentMatcher.Disjunction<MethodDescription>(this.ignoredMethods, ignoredMethods),
-                auxiliaryTypes,
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodDefinition.ParameterDefinition.Initial<T> defineMethod(String name, TypeDefinition returnType, int modifiers) {
-        throw new UnsupportedOperationException("Cannot define method for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodDefinition.ParameterDefinition.Initial<T> defineConstructor(int modifiers) {
-        throw new UnsupportedOperationException("Cannot define constructor for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodDefinition.ImplementationDefinition<T> invokable(LatentMatcher<? super MethodDescription> matcher) {
-        throw new UnsupportedOperationException("Cannot intercept method for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public RecordComponentDefinition.Optional<T> defineRecordComponent(String name, TypeDefinition type) {
-        throw new UnsupportedOperationException("Cannot define record component for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public RecordComponentDefinition<T> recordComponent(LatentMatcher<? super RecordComponentDescription> matcher) {
-        throw new UnsupportedOperationException("Cannot change record component for decorated type: " + instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<T> require(Collection<DynamicType> auxiliaryTypes) {
-        return new DecoratingDynamicTypeBuilder<T>(instrumentedType,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                CompoundList.of(this.auxiliaryTypes, new ArrayList<DynamicType>(auxiliaryTypes)),
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter() {
-        return toTypeWriter(TypePool.Empty.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter(TypePool typePool) {
-        return TypeWriter.Default.<T>forDecoration(instrumentedType,
-                classFileVersion,
-                auxiliaryTypes,
-                CompoundList.of(methodGraphCompiler.compile((TypeDefinition) instrumentedType)
-                        .listNodes()
-                        .asMethodList()
-                        .filter(not(ignoredMethods.resolve(instrumentedType))), instrumentedType.getDeclaredMethods().filter(not(isVirtual()))),
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                annotationValueFilterFactory,
-                annotationRetention,
-                auxiliaryTypeNamingStrategy,
-                implementationContextFactory,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                TypePool.Explicit.wrap(instrumentedType, auxiliaryTypes, typePool),
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public TypeDescription toTypeDescription() {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

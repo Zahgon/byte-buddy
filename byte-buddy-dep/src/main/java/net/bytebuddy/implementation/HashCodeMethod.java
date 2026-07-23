@@ -37,11 +37,9 @@ import net.bytebuddy.matcher.ElementMatcher;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isHashCode;
 import static net.bytebuddy.matcher.ElementMatchers.isStatic;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -70,18 +68,12 @@ public class HashCodeMethod implements Implementation {
     /**
      * The {@link Object#hashCode()} method.
      */
-    private static final MethodDescription.InDefinedShape HASH_CODE = TypeDescription.ForLoadedType.of(Object.class)
-            .getDeclaredMethods()
-            .filter(isHashCode())
-            .getOnly();
+    private static final MethodDescription.InDefinedShape HASH_CODE = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isHashCode()).getOnly();
 
     /**
      * The {@link Object#getClass()} method.
      */
-    private static final MethodDescription.InDefinedShape GET_CLASS = TypeDescription.ForLoadedType.of(Object.class)
-            .getDeclaredMethods()
-            .filter(named("getClass").and(takesArguments(0)))
-            .getOnly();
+    private static final MethodDescription.InDefinedShape GET_CLASS = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(named("getClass").and(takesArguments(0))).getOnly();
 
     /**
      * The hash code's offset provider.
@@ -126,11 +118,7 @@ public class HashCodeMethod implements Implementation {
      * @param nonNullable    A matcher to determine fields of a reference type that cannot be {@code null}.
      * @param identity       A matcher to determine that a field should be considered by its identity.
      */
-    private HashCodeMethod(OffsetProvider offsetProvider,
-                           int multiplier,
-                           ElementMatcher.Junction<? super FieldDescription.InDefinedShape> ignored,
-                           ElementMatcher.Junction<? super FieldDescription.InDefinedShape> nonNullable,
-                           ElementMatcher.Junction<? super FieldDescription.InDefinedShape> identity) {
+    private HashCodeMethod(OffsetProvider offsetProvider, int multiplier, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> ignored, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> nonNullable, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> identity) {
         this.offsetProvider = offsetProvider;
         this.multiplier = multiplier;
         this.ignored = ignored;
@@ -138,111 +126,44 @@ public class HashCodeMethod implements Implementation {
         this.identity = identity;
     }
 
-    /**
-     * Creates a hash code method implementation that bases the hash code on the instrumented type's super class's hash code value.
-     *
-     * @return A hash code method implementation that bases the hash code on the instrumented type's super class's hash code value.
-     */
     public static HashCodeMethod usingSuperClassOffset() {
-        return new HashCodeMethod(OffsetProvider.ForSuperMethodCall.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a hash code method implementation that bases the hash code on the instrumented type's class constant's hash code..
-     *
-     * @param dynamic {@code true} if the type should be resolved from the instance and not be set as the declaring class.
-     * @return A hash code method implementation that bases the hash code on the instrumented type's class constant's hash code.
-     */
     public static HashCodeMethod usingTypeHashOffset(boolean dynamic) {
-        return new HashCodeMethod(dynamic ? OffsetProvider.ForDynamicTypeHash.INSTANCE : OffsetProvider.ForStaticTypeHash.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a hash code method implementation that bases the hash code on a fixed value.
-     *
-     * @return A hash code method implementation that bases the hash code on a fixed value.
-     */
     public static HashCodeMethod usingDefaultOffset() {
-        return usingOffset(DEFAULT_OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a hash code method implementation that bases the hash code on a fixed value.
-     *
-     * @param value The fixed value.
-     * @return A hash code method implementation that bases the hash code on a fixed value.
-     */
     public static HashCodeMethod usingOffset(int value) {
-        return new HashCodeMethod(new OffsetProvider.ForFixedValue(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this hash code method implementation that ignores the specified fields additionally to any
-     * previously specified fields.
-     *
-     * @param ignored A matcher to specify any fields that should be ignored.
-     * @return A new version of this hash code method implementation that also ignores any fields matched by the provided matcher.
-     */
     public HashCodeMethod withIgnoredFields(ElementMatcher<? super FieldDescription.InDefinedShape> ignored) {
-        return new HashCodeMethod(offsetProvider, multiplier, this.ignored.<FieldDescription.InDefinedShape>or(ignored), nonNullable, identity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this hash code method implementation that does not apply a {@code null} value check for the specified fields
-     * if they have a reference type additionally to any previously specified fields.
-     *
-     * @param nonNullable A matcher to specify any fields that should not be guarded against {@code null} values.
-     * @return A new version of this hash code method implementation that also does not apply {@code null} value checks to any fields matched by
-     * the provided matcher.
-     */
     public HashCodeMethod withNonNullableFields(ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable) {
-        return new HashCodeMethod(offsetProvider, multiplier, ignored, this.nonNullable.<FieldDescription.InDefinedShape>or(nonNullable), identity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this hash code method implementation that considers the matched fields by their identity.
-     *
-     * @param identity A matcher to specify any fields that should be considered by their identity.
-     * @return A new version of this hash code method implementation that also considers the matched fields by their identity.
-     */
     public HashCodeMethod withIdentityFields(ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
-        return new HashCodeMethod(offsetProvider, multiplier, ignored, nonNullable, this.identity.<FieldDescription.InDefinedShape>or(identity));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this hash code method implementation that uses the given multiplier onto any given hash code before adding a
-     * field's hash code.
-     *
-     * @param multiplier The multiplier to use for any hash code before adding any field's hash code.
-     * @return A new version of this hash code method implementation that uses the given multiplier onto any given hash code before adding a
-     * field's hash code.
-     */
     public HashCodeMethod withMultiplier(int multiplier) {
-        if (multiplier == 0) {
-            throw new IllegalArgumentException("Hash code multiplier must not be zero");
-        }
-        return new HashCodeMethod(offsetProvider, multiplier, ignored, nonNullable, identity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        if (implementationTarget.getInstrumentedType().isInterface()) {
-            throw new IllegalStateException("Cannot implement meaningful hash code method for " + implementationTarget.getInstrumentedType());
-        }
-        return new Appender(offsetProvider.resolve(implementationTarget.getInstrumentedType()),
-                multiplier,
-                implementationTarget.getInstrumentedType().getDeclaredFields().filter(not(isStatic().or(ignored))),
-                nonNullable,
-                identity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,11 +199,8 @@ public class HashCodeMethod implements Implementation {
                 this.value = value;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation resolve(TypeDescription instrumentedType) {
-                return IntegerConstant.forValue(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -296,15 +214,8 @@ public class HashCodeMethod implements Implementation {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation resolve(TypeDescription instrumentedType) {
-                TypeDefinition superClass = instrumentedType.getSuperClass();
-                if (superClass == null) {
-                    throw new IllegalStateException(instrumentedType + " does not declare a super class");
-                }
-                return new StackManipulation.Compound(MethodVariableAccess.loadThis(), MethodInvocation.invoke(HASH_CODE).special(superClass.asErasure()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -318,11 +229,8 @@ public class HashCodeMethod implements Implementation {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation resolve(TypeDescription instrumentedType) {
-                return new StackManipulation.Compound(ClassConstant.of(instrumentedType), MethodInvocation.invoke(HASH_CODE).virtual(TypeDescription.ForLoadedType.of(Class.class)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -336,13 +244,8 @@ public class HashCodeMethod implements Implementation {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation resolve(TypeDescription instrumentedType) {
-                return new StackManipulation.Compound(MethodVariableAccess.loadThis(),
-                        MethodInvocation.invoke(GET_CLASS).virtual(instrumentedType),
-                        MethodInvocation.invoke(HASH_CODE).virtual(TypeDescription.ForLoadedType.of(Class.class)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -383,25 +286,16 @@ public class HashCodeMethod implements Implementation {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation before() {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation after() {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getRequiredVariablePadding() {
-                return StackSize.ZERO.getSize();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -431,25 +325,16 @@ public class HashCodeMethod implements Implementation {
                 label = new Label();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation before() {
-                return new BeforeInstruction();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation after() {
-                return new AfterInstruction();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getRequiredVariablePadding() {
-                return 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -458,15 +343,8 @@ public class HashCodeMethod implements Implementation {
             @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
             protected class BeforeInstruction extends StackManipulation.AbstractBase {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, instrumentedMethod.getStackSize());
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize());
-                    methodVisitor.visitJumpInsn(Opcodes.IFNULL, label);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize());
-                    return Size.ZERO;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -476,15 +354,8 @@ public class HashCodeMethod implements Implementation {
             @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
             protected class AfterInstruction extends StackManipulation.AbstractBase {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                    methodVisitor.visitLabel(label);
-                    implementationContext.getFrameGeneration().same1(methodVisitor,
-                            TypeDescription.ForLoadedType.of(int.class),
-                            Arrays.asList(implementationContext.getInstrumentedType(), TypeDescription.ForLoadedType.of(Object.class)));
-                    return Size.ZERO;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -499,215 +370,150 @@ public class HashCodeMethod implements Implementation {
          * A transformer for a {@code long} value.
          */
         LONG {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitInsn(Opcodes.DUP2);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 32);
-                methodVisitor.visitInsn(Opcodes.LUSHR);
-                methodVisitor.visitInsn(Opcodes.LXOR);
-                methodVisitor.visitInsn(Opcodes.L2I);
-                return new Size(-1, 3);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code float} value.
          */
         FLOAT {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Float", "floatToIntBits", "(F)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code double} value.
          */
         DOUBLE {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Double", "doubleToLongBits", "(D)J", false);
-                methodVisitor.visitInsn(Opcodes.DUP2);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 32);
-                methodVisitor.visitInsn(Opcodes.LUSHR);
-                methodVisitor.visitInsn(Opcodes.LXOR);
-                methodVisitor.visitInsn(Opcodes.L2I);
-                return new Size(-1, 3);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code boolean[]} value.
          */
         BOOLEAN_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([Z)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code byte[]} value.
          */
         BYTE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([B)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code short[]} value.
          */
         SHORT_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([S)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code char[]} value.
          */
         CHARACTER_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([C)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for an {@code int[]} value.
          */
         INTEGER_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([I)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code long[]} value.
          */
         LONG_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([J)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code float[]} value.
          */
         FLOAT_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([F)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code double[]} value.
          */
         DOUBLE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([D)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a reference array value.
          */
         REFERENCE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "hashCode", "([Ljava/lang/Object;)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a nested reference array value.
          */
         NESTED_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "deepHashCode", "([Ljava/lang/Object;)I", false);
-                return Size.ZERO;
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for computing the identity hash code for a reference.
          */
         REFERENCE_IDENTITY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/System", "identityHashCode", "(Ljava/lang/Object;)I", false);
-                return Size.ZERO;
-            }
-        };
 
-        /**
-         * Resolves a type definition to a hash code.
-         *
-         * @param typeDefinition The type definition to resolve.
-         * @return The stack manipulation to apply.
-         */
-        @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
-        public static StackManipulation of(TypeDefinition typeDefinition) {
-            if (typeDefinition.represents(boolean.class)
-                    || typeDefinition.represents(byte.class)
-                    || typeDefinition.represents(short.class)
-                    || typeDefinition.represents(char.class)
-                    || typeDefinition.represents(int.class)) {
-                return Trivial.INSTANCE;
-            } else if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.represents(boolean[].class)) {
-                return BOOLEAN_ARRAY;
-            } else if (typeDefinition.represents(byte[].class)) {
-                return BYTE_ARRAY;
-            } else if (typeDefinition.represents(short[].class)) {
-                return SHORT_ARRAY;
-            } else if (typeDefinition.represents(char[].class)) {
-                return CHARACTER_ARRAY;
-            } else if (typeDefinition.represents(int[].class)) {
-                return INTEGER_ARRAY;
-            } else if (typeDefinition.represents(long[].class)) {
-                return LONG_ARRAY;
-            } else if (typeDefinition.represents(float[].class)) {
-                return FLOAT_ARRAY;
-            } else if (typeDefinition.represents(double[].class)) {
-                return DOUBLE_ARRAY;
-            } else if (typeDefinition.isArray()) {
-                return typeDefinition.getComponentType().isArray()
-                        ? NESTED_ARRAY
-                        : REFERENCE_ARRAY;
-            } else {
-                return MethodInvocation.invoke(HASH_CODE).virtual(typeDefinition.asErasure());
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+        ;
 
-        /**
-         * {@inheritDoc}
-         */
+        @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
+        public static StackManipulation of(TypeDefinition typeDefinition) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -751,11 +557,7 @@ public class HashCodeMethod implements Implementation {
          * @param nonNullable       A matcher to determine fields of a reference type that cannot be {@code null}.
          * @param identity          A matcher to determine that a field should be considered by its identity.
          */
-        protected Appender(StackManipulation initialValue,
-                           int multiplier,
-                           List<FieldDescription.InDefinedShape> fieldDescriptions,
-                           ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable,
-                           ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
+        protected Appender(StackManipulation initialValue, int multiplier, List<FieldDescription.InDefinedShape> fieldDescriptions, ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable, ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
             this.initialValue = initialValue;
             this.multiplier = multiplier;
             this.fieldDescriptions = fieldDescriptions;
@@ -763,39 +565,8 @@ public class HashCodeMethod implements Implementation {
             this.identity = identity;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            if (instrumentedMethod.isStatic()) {
-                throw new IllegalStateException("Hash code method must not be static: " + instrumentedMethod);
-            } else if (!instrumentedMethod.getReturnType().represents(int.class)) {
-                throw new IllegalStateException("Hash code method does not return primitive integer: " + instrumentedMethod);
-            }
-            List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(2 + fieldDescriptions.size() * 8);
-            stackManipulations.add(initialValue);
-            int padding = 0;
-            for (FieldDescription.InDefinedShape fieldDescription : fieldDescriptions) {
-                stackManipulations.add(IntegerConstant.forValue(multiplier));
-                stackManipulations.add(Multiplication.INTEGER);
-                stackManipulations.add(MethodVariableAccess.loadThis());
-                stackManipulations.add(FieldAccess.forField(fieldDescription).read());
-                if (!fieldDescription.getType().isPrimitive() && identity.matches(fieldDescription)) {
-                    stackManipulations.add(ValueTransformer.REFERENCE_IDENTITY);
-                    stackManipulations.add(Addition.INTEGER);
-                } else {
-                    NullValueGuard nullValueGuard = fieldDescription.getType().isPrimitive() || fieldDescription.getType().isArray() || nonNullable.matches(fieldDescription)
-                            ? NullValueGuard.NoOp.INSTANCE
-                            : new NullValueGuard.UsingJump(instrumentedMethod);
-                    stackManipulations.add(nullValueGuard.before());
-                    stackManipulations.add(ValueTransformer.of(fieldDescription.getType()));
-                    stackManipulations.add(Addition.INTEGER);
-                    stackManipulations.add(nullValueGuard.after());
-                    padding = Math.max(padding, nullValueGuard.getRequiredVariablePadding());
-                }
-            }
-            stackManipulations.add(MethodReturn.INTEGER);
-            return new Size(new StackManipulation.Compound(stackManipulations).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize() + padding);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

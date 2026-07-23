@@ -59,46 +59,22 @@ public class MavenCoordinate {
         this.packaging = packaging;
     }
 
-    /**
-     * Returns this coordinate as a jar-file {@link Artifact}.
-     *
-     * @return An artifact representation of this coordinate.
-     */
     public Artifact asArtifact() {
-        return new DefaultArtifact(groupId, artifactId, packaging, version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (!(object instanceof MavenCoordinate)) {
-            return false;
-        }
-        MavenCoordinate that = (MavenCoordinate) object;
-        return groupId.equals(that.groupId)
-                && artifactId.equals(that.artifactId)
-                && version.equals(that.version)
-                && packaging.equals(that.packaging);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = groupId.hashCode();
-        result = 31 * result + artifactId.hashCode();
-        result = 31 * result + version.hashCode();
-        result = 31 * result + packaging.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "MavenCoordinate{" +
-                "groupId='" + groupId + '\'' +
-                ", artifactId='" + artifactId + '\'' +
-                ", version='" + version + '\'' +
-                ", packaging='" + packaging + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

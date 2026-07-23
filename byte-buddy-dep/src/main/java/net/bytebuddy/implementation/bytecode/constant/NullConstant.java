@@ -30,18 +30,11 @@ public enum NullConstant implements StackManipulation {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-        return new Size(1, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

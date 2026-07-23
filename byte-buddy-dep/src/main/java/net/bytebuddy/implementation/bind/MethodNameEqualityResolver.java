@@ -33,18 +33,7 @@ public enum MethodNameEqualityResolver implements MethodDelegationBinder.Ambigui
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
-    public Resolution resolve(MethodDescription source,
-                              MethodDelegationBinder.MethodBinding left,
-                              MethodDelegationBinder.MethodBinding right) {
-        boolean leftEquals = left.getTarget().getName().equals(source.getName());
-        boolean rightEquals = right.getTarget().getName().equals(source.getName());
-        if (leftEquals ^ rightEquals) {
-            return leftEquals ? Resolution.LEFT : Resolution.RIGHT;
-        } else {
-            return Resolution.AMBIGUOUS;
-        }
+    public Resolution resolve(MethodDescription source, MethodDelegationBinder.MethodBinding left, MethodDelegationBinder.MethodBinding right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,13 +31,11 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isMethod;
@@ -76,9 +74,7 @@ public class ModifierAdjustment extends AsmVisitorWrapper.AbstractBase {
      * Creates a new modifier adjustment that does not adjust any modifiers.
      */
     public ModifierAdjustment() {
-        this(Collections.<Adjustment<TypeDescription>>emptyList(),
-                Collections.<Adjustment<FieldDescription.InDefinedShape>>emptyList(),
-                Collections.<Adjustment<MethodDescription>>emptyList());
+        this(Collections.<Adjustment<TypeDescription>>emptyList(), Collections.<Adjustment<FieldDescription.InDefinedShape>>emptyList(), Collections.<Adjustment<MethodDescription>>emptyList());
     }
 
     /**
@@ -88,263 +84,94 @@ public class ModifierAdjustment extends AsmVisitorWrapper.AbstractBase {
      * @param fieldAdjustments  A list of adjustments to apply to the instrumented type's declared fields.
      * @param methodAdjustments A list of adjustments to apply to the instrumented type's methods.
      */
-    protected ModifierAdjustment(List<Adjustment<TypeDescription>> typeAdjustments,
-                                 List<Adjustment<FieldDescription.InDefinedShape>> fieldAdjustments,
-                                 List<Adjustment<MethodDescription>> methodAdjustments) {
+    protected ModifierAdjustment(List<Adjustment<TypeDescription>> typeAdjustments, List<Adjustment<FieldDescription.InDefinedShape>> fieldAdjustments, List<Adjustment<MethodDescription>> methodAdjustments) {
         this.typeAdjustments = typeAdjustments;
         this.fieldAdjustments = fieldAdjustments;
         this.methodAdjustments = methodAdjustments;
     }
 
-    /**
-     * Adjusts any instrumented type's modifiers.
-     *
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withTypeModifiers(ModifierContributor.ForType... modifierContributor) {
-        return withTypeModifiers(Arrays.asList(modifierContributor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any instrumented type's modifiers.
-     *
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withTypeModifiers(List<? extends ModifierContributor.ForType> modifierContributors) {
-        return withTypeModifiers(any(), modifierContributors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts an instrumented type's modifiers if it matches the supplied matcher.
-     *
-     * @param matcher             The matcher that determines a type's eligibility.
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withTypeModifiers(ElementMatcher<? super TypeDescription> matcher,
-                                                ModifierContributor.ForType... modifierContributor) {
-        return withTypeModifiers(matcher, Arrays.asList(modifierContributor));
+    public ModifierAdjustment withTypeModifiers(ElementMatcher<? super TypeDescription> matcher, ModifierContributor.ForType... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts an instrumented type's modifiers if it matches the supplied matcher.
-     *
-     * @param matcher              The matcher that determines a type's eligibility.
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withTypeModifiers(ElementMatcher<? super TypeDescription> matcher,
-                                                List<? extends ModifierContributor.ForType> modifierContributors) {
-        return new ModifierAdjustment(CompoundList.of(new Adjustment<TypeDescription>(matcher,
-                ModifierContributor.Resolver.of(modifierContributors)), typeAdjustments), fieldAdjustments, methodAdjustments);
+    public ModifierAdjustment withTypeModifiers(ElementMatcher<? super TypeDescription> matcher, List<? extends ModifierContributor.ForType> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any field's modifiers.
-     *
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withFieldModifiers(ModifierContributor.ForField... modifierContributor) {
-        return withFieldModifiers(Arrays.asList(modifierContributor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any field's modifiers.
-     *
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withFieldModifiers(List<? extends ModifierContributor.ForField> modifierContributors) {
-        return withFieldModifiers(any(), modifierContributors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a field's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher             The matcher that determines if a field's modifiers should be adjusted.
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withFieldModifiers(ElementMatcher<? super FieldDescription.InDefinedShape> matcher,
-                                                 ModifierContributor.ForField... modifierContributor) {
-        return withFieldModifiers(matcher, Arrays.asList(modifierContributor));
+    public ModifierAdjustment withFieldModifiers(ElementMatcher<? super FieldDescription.InDefinedShape> matcher, ModifierContributor.ForField... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a field's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher              The matcher that determines if a field's modifiers should be adjusted.
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withFieldModifiers(ElementMatcher<? super FieldDescription.InDefinedShape> matcher,
-                                                 List<? extends ModifierContributor.ForField> modifierContributors) {
-        return new ModifierAdjustment(typeAdjustments, CompoundList.of(new Adjustment<FieldDescription.InDefinedShape>(matcher,
-                ModifierContributor.Resolver.of(modifierContributors)), fieldAdjustments), methodAdjustments);
+    public ModifierAdjustment withFieldModifiers(ElementMatcher<? super FieldDescription.InDefinedShape> matcher, List<? extends ModifierContributor.ForField> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any method's modifiers.
-     *
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withMethodModifiers(ModifierContributor.ForMethod... modifierContributor) {
-        return withMethodModifiers(Arrays.asList(modifierContributor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any method's modifiers.
-     *
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withMethodModifiers(List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return withMethodModifiers(any(), modifierContributors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a method's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher             The matcher that determines if a method's modifiers should be adjusted.
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withMethodModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                  ModifierContributor.ForMethod... modifierContributor) {
-        return withMethodModifiers(matcher, Arrays.asList(modifierContributor));
+    public ModifierAdjustment withMethodModifiers(ElementMatcher<? super MethodDescription> matcher, ModifierContributor.ForMethod... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a method's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher              The matcher that determines if a method's modifiers should be adjusted.
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withMethodModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                  List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return withInvokableModifiers(isMethod().and(matcher), modifierContributors);
+    public ModifierAdjustment withMethodModifiers(ElementMatcher<? super MethodDescription> matcher, List<? extends ModifierContributor.ForMethod> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any constructor's modifiers.
-     *
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withConstructorModifiers(ModifierContributor.ForMethod... modifierContributor) {
-        return withConstructorModifiers(Arrays.asList(modifierContributor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any constructor's modifiers.
-     *
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withConstructorModifiers(List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return withConstructorModifiers(any(), modifierContributors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a constructor's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher             The matcher that determines if a constructor's modifiers should be adjusted.
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withConstructorModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                       ModifierContributor.ForMethod... modifierContributor) {
-        return withConstructorModifiers(matcher, Arrays.asList(modifierContributor));
+    public ModifierAdjustment withConstructorModifiers(ElementMatcher<? super MethodDescription> matcher, ModifierContributor.ForMethod... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a constructor's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher              The matcher that determines if a constructor's modifiers should be adjusted.
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withConstructorModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                       List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return withInvokableModifiers(isConstructor().and(matcher), modifierContributors);
+    public ModifierAdjustment withConstructorModifiers(ElementMatcher<? super MethodDescription> matcher, List<? extends ModifierContributor.ForMethod> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any method's or constructor's modifiers.
-     *
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withInvokableModifiers(ModifierContributor.ForMethod... modifierContributor) {
-        return withInvokableModifiers(Arrays.asList(modifierContributor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts any method's or constructor's modifiers.
-     *
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
     public ModifierAdjustment withInvokableModifiers(List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return withInvokableModifiers(any(), modifierContributors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a method's or constructor's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher             The matcher that determines if a method's or constructor's modifiers should be adjusted.
-     * @param modifierContributor The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withInvokableModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                     ModifierContributor.ForMethod... modifierContributor) {
-        return withInvokableModifiers(matcher, Arrays.asList(modifierContributor));
+    public ModifierAdjustment withInvokableModifiers(ElementMatcher<? super MethodDescription> matcher, ModifierContributor.ForMethod... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adjusts a method's or constructor's modifiers if it fulfills the supplied matcher.
-     *
-     * @param matcher              The matcher that determines if a method's or constructor's modifiers should be adjusted.
-     * @param modifierContributors The modifier contributors to enforce.
-     * @return A new modifier adjustment that enforces the given modifier contributors and any previous adjustments.
-     */
-    public ModifierAdjustment withInvokableModifiers(ElementMatcher<? super MethodDescription> matcher,
-                                                     List<? extends ModifierContributor.ForMethod> modifierContributors) {
-        return new ModifierAdjustment(typeAdjustments, fieldAdjustments, CompoundList.of(new Adjustment<MethodDescription>(matcher,
-                ModifierContributor.Resolver.of(modifierContributors)), methodAdjustments));
+    public ModifierAdjustment withInvokableModifiers(ElementMatcher<? super MethodDescription> matcher, List<? extends ModifierContributor.ForMethod> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ModifierAdjustingClassVisitor wrap(TypeDescription instrumentedType,
-                                              ClassVisitor classVisitor,
-                                              Implementation.Context implementationContext,
-                                              TypePool typePool,
-                                              FieldList<FieldDescription.InDefinedShape> fields,
-                                              MethodList<?> methods,
-                                              int writerFlags,
-                                              int readerFlags) {
-        Map<String, FieldDescription.InDefinedShape> mappedFields = new HashMap<String, FieldDescription.InDefinedShape>();
-        for (FieldDescription.InDefinedShape fieldDescription : fields) {
-            mappedFields.put(fieldDescription.getInternalName() + fieldDescription.getDescriptor(), fieldDescription);
-        }
-        Map<String, MethodDescription> mappedMethods = new HashMap<String, MethodDescription>();
-        for (MethodDescription methodDescription : CompoundList.<MethodDescription>of(methods, new MethodDescription.Latent.TypeInitializer(instrumentedType))) {
-            mappedMethods.put(methodDescription.getInternalName() + methodDescription.getDescriptor(), methodDescription);
-        }
-        return new ModifierAdjustingClassVisitor(classVisitor,
-                typeAdjustments,
-                fieldAdjustments,
-                methodAdjustments,
-                instrumentedType,
-                mappedFields,
-                mappedMethods);
+    public ModifierAdjustingClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,21 +203,12 @@ public class ModifierAdjustment extends AsmVisitorWrapper.AbstractBase {
             this.resolver = resolver;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean matches(@MaybeNull T target) {
-            return matcher.matches(target);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a modifier.
-         *
-         * @param modifiers The original modifiers.
-         * @return The resolved modifiers.
-         */
         protected int resolve(int modifiers) {
-            return resolver.resolve(modifiers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -440,13 +258,7 @@ public class ModifierAdjustment extends AsmVisitorWrapper.AbstractBase {
          * @param fields            A mapping of field names and descriptors to their description.
          * @param methods           A mapping of method names and descriptors to their description.
          */
-        protected ModifierAdjustingClassVisitor(ClassVisitor classVisitor,
-                                                List<Adjustment<TypeDescription>> typeAdjustments,
-                                                List<Adjustment<FieldDescription.InDefinedShape>> fieldAdjustments,
-                                                List<Adjustment<MethodDescription>> methodAdjustments,
-                                                TypeDescription instrumentedType,
-                                                Map<String, FieldDescription.InDefinedShape> fields,
-                                                Map<String, MethodDescription> methods) {
+        protected ModifierAdjustingClassVisitor(ClassVisitor classVisitor, List<Adjustment<TypeDescription>> typeAdjustments, List<Adjustment<FieldDescription.InDefinedShape>> fieldAdjustments, List<Adjustment<MethodDescription>> methodAdjustments, TypeDescription instrumentedType, Map<String, FieldDescription.InDefinedShape> fields, Map<String, MethodDescription> methods) {
             super(OpenedClassReader.ASM_API, classVisitor);
             this.typeAdjustments = typeAdjustments;
             this.fieldAdjustments = fieldAdjustments;
@@ -458,56 +270,24 @@ public class ModifierAdjustment extends AsmVisitorWrapper.AbstractBase {
 
         @Override
         public void visit(int version, int modifiers, String internalName, @MaybeNull String signature, @MaybeNull String superClassName, @MaybeNull String[] interfaceName) {
-            for (Adjustment<TypeDescription> adjustment : typeAdjustments) {
-                if (adjustment.matches(instrumentedType)) {
-                    modifiers = adjustment.resolve(modifiers);
-                    break;
-                }
-            }
-            super.visit(version, modifiers, internalName, signature, superClassName, interfaceName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitInnerClass(String internalName, @MaybeNull String outerName, @MaybeNull String innerName, int modifiers) {
-            if (instrumentedType.getInternalName().equals(internalName)) {
-                for (Adjustment<TypeDescription> adjustment : typeAdjustments) {
-                    if (adjustment.matches(instrumentedType)) {
-                        modifiers = adjustment.resolve(modifiers);
-                        break;
-                    }
-                }
-            }
-            super.visitInnerClass(internalName, outerName, innerName, modifiers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public FieldVisitor visitField(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-            FieldDescription.InDefinedShape fieldDescription = fields.get(internalName + descriptor);
-            if (fieldDescription != null) {
-                for (Adjustment<FieldDescription.InDefinedShape> adjustment : fieldAdjustments) {
-                    if (adjustment.matches(fieldDescription)) {
-                        modifiers = adjustment.resolve(modifiers);
-                        break;
-                    }
-                }
-            }
-            return super.visitField(modifiers, internalName, descriptor, signature, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-            MethodDescription methodDescription = methods.get(internalName + descriptor);
-            if (methodDescription != null) {
-                for (Adjustment<MethodDescription> adjustment : methodAdjustments) {
-                    if (adjustment.matches(methodDescription)) {
-                        modifiers = adjustment.resolve(modifiers);
-                        break;
-                    }
-                }
-            }
-            return super.visitMethod(modifiers, internalName, descriptor, signature, exception);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

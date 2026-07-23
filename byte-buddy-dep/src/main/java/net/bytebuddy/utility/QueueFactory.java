@@ -19,7 +19,6 @@ import net.bytebuddy.build.AccessControllerPlugin;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.security.PrivilegedAction;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -49,31 +48,12 @@ public class QueueFactory {
         dispatcher = doPrivileged(JavaDispatcher.of(Dispatcher.class));
     }
 
-    /**
-     * Creates a new queue.
-     *
-     * @param <T> The type of the queue elements.
-     * @return An appropriate queue.
-     */
     public static <T> Queue<T> make() {
-        Queue<T> queue = INSTANCE.dispatcher.arrayDeque();
-        return queue == null
-                ? new LinkedList<T>()
-                : queue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new queue.
-     *
-     * @param <T>      The type of the queue elements.
-     * @param elements The elements to provide to the queue constructor.
-     * @return An appropriate queue.
-     */
     public static <T> Queue<T> make(Collection<? extends T> elements) {
-        Queue<T> queue = INSTANCE.dispatcher.arrayDeque(elements);
-        return queue == null
-                ? new LinkedList<T>(elements)
-                : queue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

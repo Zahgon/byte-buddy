@@ -26,7 +26,6 @@ public enum SynchronizationState implements ModifierContributor.ForMethod {
      * Modifier for non-synchronized method. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a synchronized method.
      */
@@ -46,33 +45,19 @@ public enum SynchronizationState implements ModifierContributor.ForMethod {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_SYNCHRONIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes the synchronized state.
-     *
-     * @return {@code true} if the current state is synchronized.
-     */
     public boolean isSynchronized() {
-        return this == SYNCHRONIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,7 +19,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.nullability.UnknownNull;
 import org.gradle.api.Project;
 import org.gradle.api.file.FileCollection;
-
 import javax.inject.Inject;
 
 /**
@@ -55,83 +54,49 @@ public class ByteBuddyTaskExtension extends AbstractByteBuddyTaskExtension<ByteB
         incrementalResolver = IncrementalResolver.ForChangedFiles.INSTANCE;
     }
 
-    /**
-     * Returns the incremental builder to apply or {@code null} if no incremental build should be applied.
-     *
-     * @return The incremental builder to apply or {@code null} if no incremental build should be applied.
-     */
     @MaybeNull
     public IncrementalResolver getIncrementalResolver() {
-        return incrementalResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the incremental builder to apply or {@code null} if no incremental build should be applied.
-     *
-     * @param incrementalResolver The incremental builder to apply or {@code null} if no incremental build should be applied.
-     */
     public void setIncrementalResolver(@MaybeNull IncrementalResolver incrementalResolver) {
-        this.incrementalResolver = incrementalResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the class path should be considered incremental. By default, the class path
-     * is considered non-incremental where all classes are retransformed if the class path changes.
-     *
-     * @return {@code true} if the class path should be considered incremental.
-     */
     public boolean isIncrementalClassPath() {
-        return incrementalClassPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the class path to be incremental or non-incremental.
-     *
-     * @param incrementalClassPath {@code true} if the class path is to be considered incremental.
-     */
     public void setIncrementalClassPath(boolean incrementalClassPath) {
-        this.incrementalClassPath = incrementalClassPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @return The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     @MaybeNull
     public FileCollection getDiscoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @param discoverySet The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     public void setDiscoverySet(@MaybeNull FileCollection discoverySet) {
-        this.discoverySet = discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isEmptyDiscovery() {
-        return discoverySet == null || discoverySet.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doConfigure(ByteBuddyTask task) {
-        task.setIncrementalResolver(getIncrementalResolver());
-        task.setDiscoverySet(discoverySet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void discoverySet(FileCollection fileCollection) {
-        discoverySet = fileCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class<? extends ByteBuddyTask> toType() {
-        return incrementalClassPath
-                ? ByteBuddyTask.WithIncrementalClassPath.class
-                : ByteBuddyTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

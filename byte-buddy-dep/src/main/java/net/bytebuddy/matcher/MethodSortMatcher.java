@@ -27,16 +27,9 @@ import net.bytebuddy.description.method.MethodDescription;
 @HashCodeAndEqualsPlugin.Enhance
 public class MethodSortMatcher<T extends MethodDescription> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * Returns an element matcher that matches a specific sort of method description.
-     *
-     * @param <T>  The type of the matched entity.
-     * @param sort The sort of method description to be matched by this element matcher.
-     * @return A matcher that matches methods of the provided sort.
-     */
     @SuppressWarnings("unchecked")
     public static <T extends MethodDescription> ElementMatcher.Junction<T> of(Sort sort) {
-        return (ElementMatcher.Junction<T>) sort.getMatcher();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,16 +46,13 @@ public class MethodSortMatcher<T extends MethodDescription> extends ElementMatch
         this.sort = sort;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return sort.isSort(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return sort.getDescription();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,51 +64,57 @@ public class MethodSortMatcher<T extends MethodDescription> extends ElementMatch
          * Matches method descriptions that represent methods, not constructors or the type initializer.
          */
         METHOD("isMethod()") {
+
             @Override
             protected boolean isSort(MethodDescription target) {
-                return target.isMethod();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Matches method descriptions that represent constructors, not methods or the type initializer.
          */
         CONSTRUCTOR("isConstructor()") {
+
             @Override
             protected boolean isSort(MethodDescription target) {
-                return target.isConstructor();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Matches method descriptions that represent the type initializers.
          */
         TYPE_INITIALIZER("isTypeInitializer()") {
+
             @Override
             protected boolean isSort(MethodDescription target) {
-                return target.isTypeInitializer();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Matches method descriptions that are overridable.
          */
         VIRTUAL("isVirtual()") {
+
             @Override
             protected boolean isSort(MethodDescription target) {
-                return target.isVirtual();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Matches method descriptions that represent Java 8 default methods.
          */
         DEFAULT_METHOD("isDefaultMethod()") {
+
             @Override
             protected boolean isSort(MethodDescription target) {
-                return target.isDefaultMethod();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * A textual representation of the method sort that is represented by this instance.
@@ -148,22 +144,12 @@ public class MethodSortMatcher<T extends MethodDescription> extends ElementMatch
          */
         protected abstract boolean isSort(MethodDescription target);
 
-        /**
-         * Returns a textual representation of this instance's method sort.
-         *
-         * @return A textual representation of this instance's method sort.
-         */
         protected String getDescription() {
-            return description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the predefined matcher for this method sort.
-         *
-         * @return The predefined matcher for this method sort.
-         */
         protected MethodSortMatcher<?> getMatcher() {
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

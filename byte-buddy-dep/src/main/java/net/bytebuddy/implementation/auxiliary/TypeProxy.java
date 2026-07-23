@@ -43,9 +43,7 @@ import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-
 import java.io.Serializable;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isFinalizer;
@@ -104,11 +102,7 @@ public class TypeProxy implements AuxiliaryType {
      * @param ignoreFinalizer      {@code true} if any finalizer methods should be ignored for proxying.
      * @param serializableProxy    Determines if the proxy should be serializable.
      */
-    public TypeProxy(TypeDescription proxiedType,
-                     Implementation.Target implementationTarget,
-                     InvocationFactory invocationFactory,
-                     boolean ignoreFinalizer,
-                     boolean serializableProxy) {
+    public TypeProxy(TypeDescription proxiedType, Implementation.Target implementationTarget, InvocationFactory invocationFactory, boolean ignoreFinalizer, boolean serializableProxy) {
         this.proxiedType = proxiedType;
         this.implementationTarget = implementationTarget;
         this.invocationFactory = invocationFactory;
@@ -116,31 +110,12 @@ public class TypeProxy implements AuxiliaryType {
         this.serializableProxy = serializableProxy;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getSuffix() {
-        return RandomString.hashOf(proxiedType.hashCode())
-                + (ignoreFinalizer ? "I" : "0")
-                + (serializableProxy ? "S" : "0");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public DynamicType make(String auxiliaryTypeName,
-                            ClassFileVersion classFileVersion,
-                            MethodAccessorFactory methodAccessorFactory) {
-        return new ByteBuddy(classFileVersion)
-                .with(TypeValidation.DISABLED)
-                .ignore(ignoreFinalizer ? isFinalizer() : ElementMatchers.<MethodDescription>none())
-                .subclass(proxiedType)
-                .name(auxiliaryTypeName)
-                .modifiers(DEFAULT_TYPE_MODIFIER)
-                .implement(serializableProxy ? new Class<?>[]{Serializable.class} : new Class<?>[0])
-                .method(any()).intercept(new MethodCall(methodAccessorFactory))
-                .defineMethod(REFLECTION_METHOD, TargetType.class, Ownership.STATIC).intercept(SilentConstruction.INSTANCE)
-                .make();
+    public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,26 +138,16 @@ public class TypeProxy implements AuxiliaryType {
          */
         AbstractMethodErrorThrow() {
             TypeDescription abstractMethodError = TypeDescription.ForLoadedType.of(AbstractMethodError.class);
-            MethodDescription constructor = abstractMethodError.getDeclaredMethods()
-                    .filter(isConstructor().and(takesArguments(0))).getOnly();
-            implementation = new Compound(TypeCreation.of(abstractMethodError),
-                    Duplication.SINGLE,
-                    MethodInvocation.invoke(constructor),
-                    Throw.INSTANCE);
+            MethodDescription constructor = abstractMethodError.getDeclaredMethods().filter(isConstructor().and(takesArguments(0))).getOnly();
+            implementation = new Compound(TypeCreation.of(abstractMethodError), Duplication.SINGLE, MethodInvocation.invoke(constructor), Throw.INSTANCE);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return implementation.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return implementation.apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -198,18 +163,12 @@ public class TypeProxy implements AuxiliaryType {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -241,8 +200,7 @@ public class TypeProxy implements AuxiliaryType {
             /**
              * The descriptor of the method for creating a new serialization constructor.
              */
-            public static final String NEW_CONSTRUCTOR_FOR_SERIALIZATION_METHOD_DESCRIPTOR =
-                    "(Ljava/lang/Class;Ljava/lang/reflect/Constructor;)Ljava/lang/reflect/Constructor;";
+            public static final String NEW_CONSTRUCTOR_FOR_SERIALIZATION_METHOD_DESCRIPTOR = "(Ljava/lang/Class;Ljava/lang/reflect/Constructor;)Ljava/lang/reflect/Constructor;";
 
             /**
              * The descriptor of the {@link java.lang.Object} class.
@@ -282,8 +240,7 @@ public class TypeProxy implements AuxiliaryType {
             /**
              * The descriptor of the {@link Class#getDeclaredClasses()} method.
              */
-            public static final String GET_DECLARED_CONSTRUCTOR_METHOD_DESCRIPTOR =
-                    "([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;";
+            public static final String GET_DECLARED_CONSTRUCTOR_METHOD_DESCRIPTOR = "([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;";
 
             /**
              * The instrumented type that this factory method is created for.
@@ -299,38 +256,8 @@ public class TypeProxy implements AuxiliaryType {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC,
-                        REFLECTION_FACTORY_INTERNAL_NAME,
-                        GET_REFLECTION_FACTORY_METHOD_NAME,
-                        GET_REFLECTION_FACTORY_METHOD_DESCRIPTOR,
-                        false);
-                methodVisitor.visitLdcInsn(Type.getType(instrumentedType.getDescriptor()));
-                methodVisitor.visitLdcInsn(Type.getType(JAVA_LANG_OBJECT_DESCRIPTOR));
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, JAVA_LANG_CLASS_INTERNAL_NAME);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                        JAVA_LANG_CLASS_INTERNAL_NAME,
-                        GET_DECLARED_CONSTRUCTOR_METHOD_NAME,
-                        GET_DECLARED_CONSTRUCTOR_METHOD_DESCRIPTOR,
-                        false);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                        REFLECTION_FACTORY_INTERNAL_NAME,
-                        NEW_CONSTRUCTOR_FOR_SERIALIZATION_METHOD_NAME,
-                        NEW_CONSTRUCTOR_FOR_SERIALIZATION_METHOD_DESCRIPTOR,
-                        false);
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, JAVA_LANG_OBJECT_INTERNAL_NAME);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, JAVA_LANG_CONSTRUCTOR_INTERNAL_NAME,
-                        NEW_INSTANCE_METHOD_NAME,
-                        NEW_INSTANCE_METHOD_DESCRIPTOR,
-                        false);
-                methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, instrumentedType.getInternalName());
-                methodVisitor.visitInsn(Opcodes.ARETURN);
-                return new Size(4, 0);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -353,9 +280,7 @@ public class TypeProxy implements AuxiliaryType {
          * @return A special method invocation of the given method or an illegal invocation if the proxy should
          * throw an {@link java.lang.AbstractMethodError} when the instrumented method is invoked.
          */
-        Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget,
-                                                      TypeDescription proxiedType,
-                                                      MethodDescription instrumentedMethod);
+        Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget, TypeDescription proxiedType, MethodDescription instrumentedMethod);
 
         /**
          * Default implementations of the
@@ -367,25 +292,22 @@ public class TypeProxy implements AuxiliaryType {
              * Invokes the super method of the instrumented method.
              */
             SUPER_METHOD {
-                /** {@inheritDoc} */
-                public Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget,
-                                                                     TypeDescription proxiedType,
-                                                                     MethodDescription instrumentedMethod) {
-                    return implementationTarget.invokeDominant(instrumentedMethod.asSignatureToken());
-                }
-            },
 
+                public Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget, TypeDescription proxiedType, MethodDescription instrumentedMethod) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * Invokes the default method of the instrumented method if it exists and is not ambiguous.
              */
             DEFAULT_METHOD {
-                /** {@inheritDoc} */
-                public Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget,
-                                                                     TypeDescription proxiedType,
-                                                                     MethodDescription instrumentedMethod) {
-                    return implementationTarget.invokeDefault(instrumentedMethod.asSignatureToken(), proxiedType);
+
+                public Implementation.SpecialMethodInvocation invoke(Implementation.Target implementationTarget, TypeDescription proxiedType, MethodDescription instrumentedMethod) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
+
         }
     }
 
@@ -431,11 +353,7 @@ public class TypeProxy implements AuxiliaryType {
          * @param ignoreFinalizer       {@code true} if any finalizers should be ignored for the delegation.
          * @param serializableProxy     Determines if the proxy should be serializable.
          */
-        public ForSuperMethodByConstructor(TypeDescription proxiedType,
-                                           MethodDescription.InDefinedShape constructor,
-                                           Implementation.Target implementationTarget,
-                                           boolean ignoreFinalizer,
-                                           boolean serializableProxy) {
+        public ForSuperMethodByConstructor(TypeDescription proxiedType, MethodDescription.InDefinedShape constructor, Implementation.Target implementationTarget, boolean ignoreFinalizer, boolean serializableProxy) {
             this.proxiedType = proxiedType;
             this.constructor = constructor;
             this.implementationTarget = implementationTarget;
@@ -443,31 +361,8 @@ public class TypeProxy implements AuxiliaryType {
             this.serializableProxy = serializableProxy;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            TypeDescription proxyType = implementationContext.register(new TypeProxy(proxiedType,
-                        implementationTarget,
-                        InvocationFactory.Default.SUPER_METHOD,
-                        ignoreFinalizer,
-                        serializableProxy));
-            StackManipulation[] constructorValue = new StackManipulation[constructor.getParameters().size()];
-            int index = 0;
-            for (TypeDescription parameterType : constructor.getParameters().asTypeList().asErasures()) {
-                constructorValue[index++] = DefaultValue.of(parameterType);
-            }
-            return new Compound(
-                    TypeCreation.of(proxyType),
-                    Duplication.SINGLE,
-                    new Compound(constructorValue),
-                    MethodInvocation.invoke(proxyType.getDeclaredMethods()
-                            .filter(isConstructor().and(takesArguments(constructor.getParameters().asTypeList().asErasures())))
-                            .getOnly()),
-                    Duplication.SINGLE,
-                    MethodVariableAccess.loadThis(),
-                    FieldAccess.forField(proxyType.getDeclaredFields().filter((named(INSTANCE_FIELD))).getOnly()).write()
-            ).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -508,31 +403,15 @@ public class TypeProxy implements AuxiliaryType {
          * @param ignoreFinalizer      {@code true} if any finalizer methods should be ignored for proxying.
          * @param serializableProxy    Determines if the proxy should be serializable.
          */
-        public ForSuperMethodByReflectionFactory(TypeDescription proxiedType,
-                                                 Implementation.Target implementationTarget,
-                                                 boolean ignoreFinalizer,
-                                                 boolean serializableProxy) {
+        public ForSuperMethodByReflectionFactory(TypeDescription proxiedType, Implementation.Target implementationTarget, boolean ignoreFinalizer, boolean serializableProxy) {
             this.proxiedType = proxiedType;
             this.implementationTarget = implementationTarget;
             this.ignoreFinalizer = ignoreFinalizer;
             this.serializableProxy = serializableProxy;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            TypeDescription proxyType = implementationContext.register(new TypeProxy(proxiedType,
-                    implementationTarget,
-                    InvocationFactory.Default.SUPER_METHOD,
-                    ignoreFinalizer,
-                    serializableProxy));
-            return new Compound(
-                    MethodInvocation.invoke(proxyType.getDeclaredMethods().filter(named(REFLECTION_METHOD).and(takesArguments(0))).getOnly()),
-                    Duplication.SINGLE,
-                    MethodVariableAccess.loadThis(),
-                    FieldAccess.forField(proxyType.getDeclaredFields().filter((named(INSTANCE_FIELD))).getOnly()).write()
-            ).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -565,31 +444,14 @@ public class TypeProxy implements AuxiliaryType {
          * @param implementationTarget The implementation target for the original implementation.
          * @param serializableProxy    {@code true} if the proxy should be {@link java.io.Serializable}.
          */
-        public ForDefaultMethod(TypeDescription proxiedType,
-                                Implementation.Target implementationTarget,
-                                boolean serializableProxy) {
+        public ForDefaultMethod(TypeDescription proxiedType, Implementation.Target implementationTarget, boolean serializableProxy) {
             this.proxiedType = proxiedType;
             this.implementationTarget = implementationTarget;
             this.serializableProxy = serializableProxy;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            TypeDescription proxyType = implementationContext.register(new TypeProxy(proxiedType,
-                    implementationTarget,
-                    InvocationFactory.Default.DEFAULT_METHOD,
-                    true,
-                    serializableProxy));
-            return new Compound(
-                    TypeCreation.of(proxyType),
-                    Duplication.SINGLE,
-                    MethodInvocation.invoke(proxyType.getDeclaredMethods().filter(isConstructor()).getOnly()),
-                    Duplication.SINGLE,
-                    MethodVariableAccess.loadThis(),
-                    FieldAccess.forField(proxyType.getDeclaredFields().filter((named(INSTANCE_FIELD))).getOnly()).write()
-            ).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -613,20 +475,12 @@ public class TypeProxy implements AuxiliaryType {
             this.methodAccessorFactory = methodAccessorFactory;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType.withField(new FieldDescription.Token(INSTANCE_FIELD,
-                    Opcodes.ACC_PUBLIC | Opcodes.ACC_VOLATILE,
-                    implementationTarget.getInstrumentedType().asGenericType()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -649,15 +503,8 @@ public class TypeProxy implements AuxiliaryType {
                 fieldLoadingInstruction = FieldAccess.forField(instrumentedType.getDeclaredFields().filter((named(INSTANCE_FIELD))).getOnly()).read();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                SpecialMethodInvocation specialMethodInvocation = invocationFactory.invoke(implementationTarget, proxiedType, instrumentedMethod);
-                StackManipulation.Size size = (specialMethodInvocation.isValid()
-                        ? new AccessorMethodInvocation(instrumentedMethod, specialMethodInvocation)
-                        : AbstractMethodErrorThrow.INSTANCE).apply(methodVisitor, implementationContext);
-                return new Size(size.getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -683,31 +530,17 @@ public class TypeProxy implements AuxiliaryType {
                  * @param specialMethodInvocation The special method invocation that is invoked by this accessor
                  *                                method invocation.
                  */
-                protected AccessorMethodInvocation(MethodDescription instrumentedMethod,
-                                                   SpecialMethodInvocation specialMethodInvocation) {
+                protected AccessorMethodInvocation(MethodDescription instrumentedMethod, SpecialMethodInvocation specialMethodInvocation) {
                     this.instrumentedMethod = instrumentedMethod;
                     this.specialMethodInvocation = specialMethodInvocation;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isValid() {
-                    return specialMethodInvocation.isValid();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                    MethodDescription.InDefinedShape proxyMethod = methodAccessorFactory.registerAccessorFor(specialMethodInvocation, MethodAccessorFactory.AccessType.DEFAULT);
-                    return new StackManipulation.Compound(
-                            MethodVariableAccess.loadThis(),
-                            fieldLoadingInstruction,
-                            MethodVariableAccess.allArgumentsOf(instrumentedMethod).asBridgeOf(proxyMethod),
-                            MethodInvocation.invoke(proxyMethod),
-                            MethodReturn.of(instrumentedMethod.getReturnType())
-                    ).apply(methodVisitor, implementationContext);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

@@ -41,15 +41,12 @@ public class DeclaringAnnotationMatcher<T extends AnnotationSource> extends Elem
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getDeclaredAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "declaresAnnotations(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -83,49 +83,37 @@ public interface AnnotationValueFilter {
          * An annotation value filter where default values are skipped and not included in the class file.
          */
         SKIP_DEFAULTS {
-            /** {@inheritDoc} */
-            public boolean isRelevant(AnnotationDescription annotationDescription, MethodDescription.InDefinedShape methodDescription) {
-                Object defaultValue = methodDescription.getDefaultValue();
-                return defaultValue == null || !defaultValue.equals(annotationDescription.getValue(methodDescription));
-            }
-        },
 
+            public boolean isRelevant(AnnotationDescription annotationDescription, MethodDescription.InDefinedShape methodDescription) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * An annotation value filter where default values are included in the class file.
          */
         APPEND_DEFAULTS {
-            /** {@inheritDoc} */
+
             public boolean isRelevant(AnnotationDescription annotationDescription, MethodDescription.InDefinedShape methodDescription) {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValueFilter on(TypeDescription instrumentedType) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValueFilter on(FieldDescription fieldDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValueFilter on(MethodDescription methodDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValueFilter on(RecordComponentDescription recordComponentDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

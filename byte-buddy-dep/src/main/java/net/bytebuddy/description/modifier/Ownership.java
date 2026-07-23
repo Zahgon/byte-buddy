@@ -27,7 +27,6 @@ public enum Ownership implements ModifierContributor.ForField, ModifierContribut
      * Modifier for an instance ownership of a type member. (This is the default modifier.)
      */
     MEMBER(EMPTY_MASK),
-
     /**
      * Modifier for type ownership of a type member.
      */
@@ -47,33 +46,19 @@ public enum Ownership implements ModifierContributor.ForField, ModifierContribut
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_STATIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == MEMBER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes a {@code static} member.
-     *
-     * @return {@code true} if this ownership representation represents a {@code static} member.
-     */
     public boolean isStatic() {
-        return this == STATIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

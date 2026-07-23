@@ -40,15 +40,12 @@ public class TypeSortMatcher<T extends TypeDefinition> extends ElementMatcher.Ju
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getSort());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ofSort(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -37,14 +37,12 @@ import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -96,75 +94,32 @@ public abstract class FieldAccessor implements Implementation {
         this.typing = typing;
     }
 
-    /**
-     * Defines a field accessor where any access is targeted to a field named {@code name}.
-     *
-     * @param name The name of the field to be accessed.
-     * @return A field accessor for a field of a given name.
-     */
     public static OwnerTypeLocatable ofField(String name) {
-        return of(new FieldNameExtractor.ForFixedValue(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a field accessor where any access is targeted to a field that matches the methods
-     * name with the Java specification for bean properties, i.e. a method {@code getFoo} or {@code setFoo(value)}
-     * will either read or write a field named {@code foo}.
-     *
-     * @return A field accessor that follows the Java naming conventions for bean properties.
-     */
     public static OwnerTypeLocatable ofBeanProperty() {
-        return of(FieldNameExtractor.ForBeanProperty.INSTANCE, FieldNameExtractor.ForBeanProperty.CAPITALIZED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a custom strategy for determining the field that is accessed by this field accessor.
-     *
-     * @param fieldNameExtractor The field name extractor to use.
-     * @return A field accessor using the given field name extractor.
-     */
     public static OwnerTypeLocatable of(FieldNameExtractor fieldNameExtractor) {
-        return of(Collections.singletonList(fieldNameExtractor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a custom strategy for determining the field that is accessed by this field accessor.
-     *
-     * @param fieldNameExtractor The field name extractors to use in their application order.
-     * @return A field accessor using the given field name extractor.
-     */
     public static OwnerTypeLocatable of(FieldNameExtractor... fieldNameExtractor) {
-        return of(Arrays.asList(fieldNameExtractor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a custom strategy for determining the field that is accessed by this field accessor.
-     *
-     * @param fieldNameExtractors The field name extractors to use in their application order.
-     * @return A field accessor using the given field name extractor.
-     */
     public static OwnerTypeLocatable of(List<? extends FieldNameExtractor> fieldNameExtractors) {
-        return new ForImplicitProperty(new FieldLocation.Relative(fieldNameExtractors));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a field accessor where the specified field is accessed. The field must be within the hierarchy of the instrumented type.
-     *
-     * @param field The field being accessed.
-     * @return A field accessor for the given field.
-     */
     public static AssignerConfigurable of(Field field) {
-        return of(new FieldDescription.ForLoadedField(field));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a field accessor where the specified field is accessed. The field must be within the hierarchy of the instrumented type.
-     *
-     * @param fieldDescription The field being accessed.
-     * @return A field accessor for the given field.
-     */
     public static AssignerConfigurable of(FieldDescription fieldDescription) {
-        return new ForImplicitProperty(new FieldLocation.Absolute(fieldDescription));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,31 +177,17 @@ public abstract class FieldAccessor implements Implementation {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocation with(FieldLocator.Factory fieldLocatorFactory) {
-                throw new IllegalStateException("Cannot specify a field locator factory for an absolute field location");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
             public Prepared prepare(TypeDescription instrumentedType) {
-                if (!fieldDescription.isStatic() && !instrumentedType.isAssignableTo(fieldDescription.getDeclaringType().asErasure())) {
-                    throw new IllegalStateException(fieldDescription + " is not declared by " + instrumentedType);
-                } else if (!fieldDescription.isAccessibleTo(instrumentedType)) {
-                    throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                }
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription resolve(MethodDescription instrumentedMethod) {
-                return fieldDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -286,18 +227,12 @@ public abstract class FieldAccessor implements Implementation {
                 this.fieldLocatorFactory = fieldLocatorFactory;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocation with(FieldLocator.Factory fieldLocatorFactory) {
-                return new Relative(fieldNameExtractors, fieldLocatorFactory);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocation.Prepared prepare(TypeDescription instrumentedType) {
-                return new Prepared(fieldNameExtractors, fieldLocatorFactory.make(instrumentedType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -327,19 +262,8 @@ public abstract class FieldAccessor implements Implementation {
                     this.fieldLocator = fieldLocator;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDescription resolve(MethodDescription instrumentedMethod) {
-                    FieldLocator.Resolution resolution = FieldLocator.Resolution.Illegal.INSTANCE;
-                    Iterator<? extends FieldNameExtractor> iterator = fieldNameExtractors.iterator();
-                    while (iterator.hasNext() && !resolution.isResolved()) {
-                        resolution = fieldLocator.locate(iterator.next().resolve(instrumentedMethod));
-                    }
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Cannot resolve field for " + instrumentedMethod + " using " + fieldLocator);
-                    }
-                    return resolution.getField();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -369,40 +293,27 @@ public abstract class FieldAccessor implements Implementation {
              * A resolver that resolves a standard bean property name.
              */
             INSTANCE {
+
                 @Override
                 protected char resolve(char character) {
-                    return Character.toLowerCase(character);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A resolver that resolves a field name with a capital letter.
              */
             CAPITALIZED {
+
                 @Override
                 protected char resolve(char character) {
-                    return Character.toUpperCase(character);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
-            /**
-             * {@inheritDoc}
-             */
             public String resolve(MethodDescription methodDescription) {
-                String name = methodDescription.getInternalName();
-                int crop;
-                if (name.startsWith("get") || name.startsWith("set")) {
-                    crop = 3;
-                } else if (name.startsWith("is")) {
-                    crop = 2;
-                } else {
-                    throw new IllegalArgumentException(methodDescription + " does not follow Java bean naming conventions");
-                }
-                name = name.substring(crop);
-                if (name.length() == 0) {
-                    throw new IllegalArgumentException(methodDescription + " does not specify a bean name");
-                }
-                return resolve(name.charAt(0)) + name.substring(1);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -434,11 +345,8 @@ public abstract class FieldAccessor implements Implementation {
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String resolve(MethodDescription methodDescription) {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -711,175 +619,84 @@ public abstract class FieldAccessor implements Implementation {
             super(fieldLocation, assigner, typing);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(fieldLocation.prepare(implementationTarget.getInstrumentedType()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsArgumentAt(int index) {
-            if (index < 0) {
-                throw new IllegalArgumentException("A parameter index cannot be negative: " + index);
-            }
-            return new ForSetter.OfParameterValue(fieldLocation,
-                    assigner,
-                    typing,
-                    ForSetter.TerminationHandler.RETURNING,
-                    index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsDefaultValue() {
-            return new ForSetter.OfDefaultValue(fieldLocation, assigner, typing, ForSetter.TerminationHandler.RETURNING);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(@MaybeNull Object value) {
-            if (value == null) {
-                return setsDefaultValue();
-            }
-            ConstantValue constant = ConstantValue.Simple.wrapOrNull(value);
-            return constant == null
-                    ? setsReference(value)
-                    : setsValue(constant.toStackManipulation(), constant.getTypeDescription().asGenericType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(TypeDescription typeDescription) {
-            return setsValue(ClassConstant.of(typeDescription), Class.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(ConstantValue constant) {
-            return setsValue(constant.toStackManipulation(), constant.getTypeDescription().asGenericType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(JavaConstant constant) {
-            return setsValue((ConstantValue) constant);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(StackManipulation stackManipulation, Type type) {
-            return setsValue(stackManipulation, TypeDescription.Generic.Sort.describe(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsValue(StackManipulation stackManipulation, TypeDescription.Generic typeDescription) {
-            return new ForSetter.OfConstantValue(fieldLocation,
-                    assigner,
-                    typing,
-                    ForSetter.TerminationHandler.RETURNING,
-                    typeDescription,
-                    stackManipulation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsReference(Object value) {
-            return setsReference(value, ForSetter.OfReferenceValue.PREFIX + "$" + RandomString.hashOf(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsReference(Object value, String name) {
-            return new ForSetter.OfReferenceValue(fieldLocation,
-                    assigner,
-                    typing,
-                    ForSetter.TerminationHandler.RETURNING,
-                    value,
-                    name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsFieldValueOf(Field field) {
-            return setsFieldValueOf(new FieldDescription.ForLoadedField(field));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsFieldValueOf(FieldDescription fieldDescription) {
-            return new ForSetter.OfFieldValue(fieldLocation,
-                    assigner,
-                    typing,
-                    ForSetter.TerminationHandler.RETURNING,
-                    new FieldLocation.Absolute(fieldDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsFieldValueOf(String fieldName) {
-            return setsFieldValueOf(new FieldNameExtractor.ForFixedValue(fieldName));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable setsFieldValueOf(FieldNameExtractor fieldNameExtractor) {
-            return new ForSetter.OfFieldValue(fieldLocation,
-                    assigner,
-                    typing,
-                    ForSetter.TerminationHandler.RETURNING,
-                    new FieldLocation.Relative(Collections.singletonList(fieldNameExtractor)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public PropertyConfigurable withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForImplicitProperty(fieldLocation, assigner, typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AssignerConfigurable in(Class<?> type) {
-            return in(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AssignerConfigurable in(TypeDescription typeDescription) {
-            return in(new FieldLocator.ForExactType.Factory(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AssignerConfigurable in(FieldLocator.Factory fieldLocatorFactory) {
-            return new ForImplicitProperty(fieldLocation.with(fieldLocatorFactory), assigner, typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -902,45 +719,8 @@ public abstract class FieldAccessor implements Implementation {
                 this.fieldLocation = fieldLocation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-                if (!instrumentedMethod.isMethod()) {
-                    throw new IllegalArgumentException(instrumentedMethod + " does not describe a field getter or setter");
-                }
-                FieldDescription fieldDescription = fieldLocation.resolve(instrumentedMethod);
-                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot set instance field " + fieldDescription + " from " + instrumentedMethod);
-                }
-                StackManipulation implementation, initialization = fieldDescription.isStatic()
-                        ? StackManipulation.Trivial.INSTANCE
-                        : MethodVariableAccess.loadThis();
-                if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                    implementation = new StackManipulation.Compound(
-                            initialization,
-                            FieldAccess.forField(fieldDescription).read(),
-                            assigner.assign(fieldDescription.getType(), instrumentedMethod.getReturnType(), typing),
-                            MethodReturn.of(instrumentedMethod.getReturnType())
-                    );
-                } else if (instrumentedMethod.getReturnType().represents(void.class) && instrumentedMethod.getParameters().size() == 1) {
-                    if (fieldDescription.isFinal() && instrumentedMethod.isMethod()) {
-                        throw new IllegalStateException("Cannot set final field " + fieldDescription + " from " + instrumentedMethod);
-                    }
-                    implementation = new StackManipulation.Compound(
-                            initialization,
-                            MethodVariableAccess.load(instrumentedMethod.getParameters().get(0)),
-                            assigner.assign(instrumentedMethod.getParameters().get(0).getType(), fieldDescription.getType(), typing),
-                            FieldAccess.forField(fieldDescription).write(),
-                            MethodReturn.VOID
-                    );
-                } else {
-                    throw new IllegalArgumentException("Method " + instrumentedMethod + " is no bean accessor");
-                }
-                if (!implementation.isValid()) {
-                    throw new IllegalStateException("Cannot set or get value of " + instrumentedMethod + " using " + fieldDescription);
-                }
-                return new Size(implementation.apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -971,13 +751,8 @@ public abstract class FieldAccessor implements Implementation {
             this.terminationHandler = terminationHandler;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType(),
-                    initialize(implementationTarget.getInstrumentedType()),
-                    fieldLocation.prepare(implementationTarget.getInstrumentedType()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -998,10 +773,7 @@ public abstract class FieldAccessor implements Implementation {
          * @param instrumentedMethod The instrumented method.
          * @return The stack manipulation to apply.
          */
-        protected abstract StackManipulation resolve(@MaybeNull T initialized,
-                                                     FieldDescription fieldDescription,
-                                                     TypeDescription instrumentedType,
-                                                     MethodDescription instrumentedMethod);
+        protected abstract StackManipulation resolve(@MaybeNull T initialized, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod);
 
         /**
          * A termination handler is responsible for handling a field accessor's return.
@@ -1012,24 +784,24 @@ public abstract class FieldAccessor implements Implementation {
              * Returns {@code void} or throws an exception if this is not the return type of the instrumented method.
              */
             RETURNING {
+
                 @Override
                 protected StackManipulation resolve(MethodDescription instrumentedMethod) {
-                    if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                        throw new IllegalStateException("Cannot implement setter with return value for " + instrumentedMethod);
-                    }
-                    return MethodReturn.VOID;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Does not return from the method at all.
              */
             NON_OPERATIONAL {
+
                 @Override
                 protected StackManipulation resolve(MethodDescription instrumentedMethod) {
-                    return StackManipulation.Trivial.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Resolves the return instruction.
@@ -1060,67 +832,30 @@ public abstract class FieldAccessor implements Implementation {
              * @param terminationHandler The termination handler to apply.
              * @param index              The parameter's index.
              */
-            protected OfParameterValue(FieldLocation fieldLocation,
-                                       Assigner assigner,
-                                       Assigner.Typing typing,
-                                       TerminationHandler terminationHandler,
-                                       int index) {
+            protected OfParameterValue(FieldLocation fieldLocation, Assigner assigner, Assigner.Typing typing, TerminationHandler terminationHandler, int index) {
                 super(fieldLocation, assigner, typing, terminationHandler);
                 this.index = index;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @AlwaysNull
             protected Void initialize(TypeDescription instrumentedType) {
-                return null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            protected StackManipulation resolve(@MaybeNull Void unused,
-                                                FieldDescription fieldDescription,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod) {
-                if (instrumentedMethod.getParameters().size() <= index) {
-                    throw new IllegalStateException(instrumentedMethod + " does not define a parameter with index " + index);
-                } else {
-                    return new StackManipulation.Compound(
-                            MethodVariableAccess.load(instrumentedMethod.getParameters().get(index)),
-                            assigner.assign(instrumentedMethod.getParameters().get(index).getType(), fieldDescription.getType(), typing)
-                    );
-                }
+            protected StackManipulation resolve(@MaybeNull Void unused, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(new OfParameterValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        index), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Composable andThen(Composable implementation) {
-                return new Compound.Composable(new OfParameterValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        index), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1141,49 +876,25 @@ public abstract class FieldAccessor implements Implementation {
                 super(fieldLocation, assigner, typing, terminationHandler);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @AlwaysNull
             protected Void initialize(TypeDescription instrumentedType) {
-                return null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            protected StackManipulation resolve(@MaybeNull Void initialized,
-                                                FieldDescription fieldDescription,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod) {
-                return DefaultValue.of(fieldDescription.getType());
+            protected StackManipulation resolve(@MaybeNull Void initialized, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(new OfDefaultValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Composable andThen(Composable implementation) {
-                return new Compound.Composable(new OfDefaultValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1213,64 +924,31 @@ public abstract class FieldAccessor implements Implementation {
              * @param typeDescription    The value's type.
              * @param stackManipulation  A stack manipulation to load the constant value.
              */
-            protected OfConstantValue(FieldLocation fieldLocation,
-                                      Assigner assigner,
-                                      Assigner.Typing typing,
-                                      TerminationHandler terminationHandler,
-                                      TypeDescription.Generic typeDescription,
-                                      StackManipulation stackManipulation) {
+            protected OfConstantValue(FieldLocation fieldLocation, Assigner assigner, Assigner.Typing typing, TerminationHandler terminationHandler, TypeDescription.Generic typeDescription, StackManipulation stackManipulation) {
                 super(fieldLocation, assigner, typing, terminationHandler);
                 this.typeDescription = typeDescription;
                 this.stackManipulation = stackManipulation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @AlwaysNull
             protected Void initialize(TypeDescription instrumentedType) {
-                return null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            protected StackManipulation resolve(@MaybeNull Void unused,
-                                                FieldDescription fieldDescription,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod) {
-                return new StackManipulation.Compound(stackManipulation, assigner.assign(typeDescription, fieldDescription.getType(), typing));
+            protected StackManipulation resolve(@MaybeNull Void unused, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(new OfConstantValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        typeDescription,
-                        stackManipulation), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Composable andThen(Composable implementation) {
-                return new Compound.Composable(new OfConstantValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        typeDescription,
-                        stackManipulation), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1305,72 +983,31 @@ public abstract class FieldAccessor implements Implementation {
              * @param value              The value to store.
              * @param name               The name of the field to store the reference in.
              */
-            protected OfReferenceValue(FieldLocation fieldLocation,
-                                       Assigner assigner,
-                                       Assigner.Typing typing,
-                                       TerminationHandler terminationHandler,
-                                       Object value,
-                                       String name) {
+            protected OfReferenceValue(FieldLocation fieldLocation, Assigner assigner, Assigner.Typing typing, TerminationHandler terminationHandler, Object value, String name) {
                 super(fieldLocation, assigner, typing, terminationHandler);
                 this.value = value;
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType.withAuxiliaryField(new FieldDescription.Token(name,
-                        Opcodes.ACC_SYNTHETIC | Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC,
-                        TypeDescription.ForLoadedType.of(value.getClass()).asGenericType()), value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             protected FieldDescription.InDefinedShape initialize(TypeDescription instrumentedType) {
-                return instrumentedType.getDeclaredFields().filter(named(name)).getOnly();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Expects its own initialized value as argument")
-            protected StackManipulation resolve(@MaybeNull FieldDescription.InDefinedShape target,
-                                                FieldDescription fieldDescription,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod) {
-                if (fieldDescription.isFinal() && instrumentedMethod.isMethod()) {
-                    throw new IllegalArgumentException("Cannot set final field " + fieldDescription + " from " + instrumentedMethod);
-                }
-                return new StackManipulation.Compound(
-                        FieldAccess.forField(target).read(),
-                        assigner.assign(TypeDescription.ForLoadedType.of(value.getClass()).asGenericType(), fieldDescription.getType(), typing)
-                );
+            protected StackManipulation resolve(@MaybeNull FieldDescription.InDefinedShape target, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(new OfReferenceValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        value,
-                        name), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Composable andThen(Composable implementation) {
-                return new Compound.Composable(new OfReferenceValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        value,
-                        name), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1394,70 +1031,30 @@ public abstract class FieldAccessor implements Implementation {
              * @param terminationHandler The termination handler to apply.
              * @param target             The target field locator.
              */
-            protected OfFieldValue(FieldLocation fieldLocation,
-                                   Assigner assigner,
-                                   Assigner.Typing typing,
-                                   TerminationHandler terminationHandler,
-                                   FieldLocation target) {
+            protected OfFieldValue(FieldLocation fieldLocation, Assigner assigner, Assigner.Typing typing, TerminationHandler terminationHandler, FieldLocation target) {
                 super(fieldLocation, assigner, typing, terminationHandler);
                 this.target = target;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             protected FieldLocation.Prepared initialize(TypeDescription instrumentedType) {
-                return target.prepare(instrumentedType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_PARAMETER_MUST_BE_NONNULL_BUT_MARKED_AS_NULLABLE", justification = "Expects its own initialized value as argument")
-            protected StackManipulation resolve(@MaybeNull FieldLocation.Prepared target,
-                                                FieldDescription fieldDescription,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod) {
-                FieldDescription resolved = target.resolve(instrumentedMethod);
-                if (!resolved.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot set instance field " + fieldDescription + " from " + instrumentedMethod);
-                }
-                return new StackManipulation.Compound(
-                        resolved.isStatic()
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        FieldAccess.forField(resolved).read(),
-                        assigner.assign(resolved.getType(), fieldDescription.getType(), typing)
-                );
+            protected StackManipulation resolve(@MaybeNull FieldLocation.Prepared target, FieldDescription fieldDescription, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(new OfFieldValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        target), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Composable andThen(Composable implementation) {
-                return new Compound.Composable(new OfFieldValue(fieldLocation,
-                        assigner,
-                        typing,
-                        TerminationHandler.NON_OPERATIONAL,
-                        target), implementation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1497,28 +1094,8 @@ public abstract class FieldAccessor implements Implementation {
                 this.fieldLocation = fieldLocation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                FieldDescription fieldDescription = fieldLocation.resolve(instrumentedMethod);
-                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot set instance field " + fieldDescription + " from " + instrumentedMethod);
-                } else if (fieldDescription.isFinal() && instrumentedMethod.isMethod()) {
-                    throw new IllegalStateException("Cannot set final field " + fieldDescription + " from " + instrumentedMethod);
-                }
-                StackManipulation stackManipulation = resolve(initialized, fieldDescription, instrumentedType, instrumentedMethod);
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Set value cannot be assigned to " + fieldDescription);
-                }
-                return new Size(new StackManipulation.Compound(
-                        instrumentedMethod.isStatic()
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        stackManipulation,
-                        FieldAccess.forField(fieldDescription).write(),
-                        terminationHandler.resolve(instrumentedMethod)
-                ).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -31,27 +31,22 @@ public enum MethodReturn implements StackManipulation {
      * The method return handler for returning a JVM-integer.
      */
     INTEGER(Opcodes.IRETURN, StackSize.SINGLE),
-
     /**
      * The method return handler for returning a {@code double}.
      */
     DOUBLE(Opcodes.DRETURN, StackSize.DOUBLE),
-
     /**
      * The method return handler for returning a {@code float}.
      */
     FLOAT(Opcodes.FRETURN, StackSize.SINGLE),
-
     /**
      * The method return handler for returning a {@code long}.
      */
     LONG(Opcodes.LRETURN, StackSize.DOUBLE),
-
     /**
      * The method return handler for returning {@code void}.
      */
     VOID(Opcodes.RETURN, StackSize.ZERO),
-
     /**
      * The method return handler for returning a reference type.
      */
@@ -78,42 +73,15 @@ public enum MethodReturn implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * Returns a method return corresponding to a given type.
-     *
-     * @param typeDefinition The type to be returned.
-     * @return The stack manipulation representing the method return.
-     */
     public static StackManipulation of(TypeDefinition typeDefinition) {
-        if (typeDefinition.isPrimitive()) {
-            if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(void.class)) {
-                return VOID;
-            } else {
-                return INTEGER;
-            }
-        } else {
-            return REFERENCE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(returnOpcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

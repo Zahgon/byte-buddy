@@ -25,13 +25,11 @@ import net.bytebuddy.dynamic.DynamicType;
 import net.bytebuddy.implementation.ToStringMethod;
 import net.bytebuddy.matcher.ElementMatchers;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 import static net.bytebuddy.matcher.ElementMatchers.isToString;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -62,43 +60,20 @@ public class ToStringPlugin implements Plugin, Plugin.Factory {
         ENHANCE_INCLUDE_SYNTHETIC_FIELDS = enhanceMethods.filter(named("includeSyntheticFields")).getOnly();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull TypeDescription target) {
-        return target != null && target.getDeclaredAnnotations().isAnnotationPresent(Enhance.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        AnnotationDescription.Loadable<Enhance> enhance = typeDescription.getDeclaredAnnotations().ofType(Enhance.class);
-        if (typeDescription.getDeclaredMethods().filter(isToString()).isEmpty()) {
-            builder = builder.method(isToString()).intercept(ToStringMethod.prefixedBy(enhance.getValue(ENHANCE_PREFIX)
-                            .load(Enhance.class.getClassLoader())
-                            .resolve(Enhance.Prefix.class)
-                            .getPrefixResolver())
-                    .withIgnoredFields(enhance.getValue(ENHANCE_INCLUDE_SYNTHETIC_FIELDS).resolve(Boolean.class)
-                            ? ElementMatchers.<FieldDescription>none()
-                            : ElementMatchers.<FieldDescription>isSynthetic())
-                    .withIgnoredFields(isAnnotatedWith(Exclude.class)));
-        }
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,12 +108,10 @@ public class ToStringPlugin implements Plugin, Plugin.Factory {
              * Determines the use of a fully qualified class name as a prefix.
              */
             FULLY_QUALIFIED(ToStringMethod.PrefixResolver.Default.FULLY_QUALIFIED_CLASS_NAME),
-
             /**
              * Determines the use of the canonical class name as a prefix.
              */
             CANONICAL(ToStringMethod.PrefixResolver.Default.CANONICAL_CLASS_NAME),
-
             /**
              * Determines the use of the simple class name as a prefix.
              */
@@ -158,13 +131,8 @@ public class ToStringPlugin implements Plugin, Plugin.Factory {
                 this.prefixResolver = prefixResolver;
             }
 
-            /**
-             * Returns the prefix resolver to use.
-             *
-             * @return The prefix resolver to use.
-             */
             protected ToStringMethod.PrefixResolver.Default getPrefixResolver() {
-                return prefixResolver;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -176,6 +144,5 @@ public class ToStringPlugin implements Plugin, Plugin.Factory {
     @Target(ElementType.FIELD)
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Exclude {
-        /* does not declare any properties */
     }
 }

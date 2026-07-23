@@ -27,13 +27,11 @@ import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.member.FieldAccess;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -121,23 +119,12 @@ public @interface FieldValue {
             this.delegate = delegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<FieldValue> getHandledType() {
-            return delegate.getHandledType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<FieldValue> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            return delegate.bind(annotation, source, target, implementationTarget, assigner, typing);
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<FieldValue> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -145,40 +132,23 @@ public @interface FieldValue {
          */
         protected static class Delegate extends ForFieldBinding<FieldValue> {
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<FieldValue> getHandledType() {
-                return FieldValue.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected String fieldName(AnnotationDescription.Loadable<FieldValue> annotation) {
-                return annotation.getValue(FIELD_NAME).resolve(String.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected TypeDescription declaringType(AnnotationDescription.Loadable<FieldValue> annotation) {
-                return annotation.getValue(DECLARING_TYPE).resolve(TypeDescription.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription,
-                                                                      AnnotationDescription.Loadable<FieldValue> annotation,
-                                                                      MethodDescription source,
-                                                                      ParameterDescription target,
-                                                                      Implementation.Target implementationTarget,
-                                                                      Assigner assigner) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        fieldDescription.isStatic()
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        FieldAccess.forField(fieldDescription).read(),
-                        assigner.assign(fieldDescription.getType(), target.getType(), RuntimeType.Verifier.check(target))
-                );
-                return stackManipulation.isValid()
-                        ? new MethodDelegationBinder.ParameterBinding.Anonymous(stackManipulation)
-                        : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
+            protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription, AnnotationDescription.Loadable<FieldValue> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

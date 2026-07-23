@@ -40,20 +40,12 @@ public class CollectionItemMatcher<T> extends ElementMatcher.Junction.ForNonNull
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(Iterable<? extends T> target) {
-        for (T value : target) {
-            if (matcher.matches(value)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "whereOne(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

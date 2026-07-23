@@ -37,13 +37,11 @@ import net.bytebuddy.matcher.ElementMatcher;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isEquals;
 import static net.bytebuddy.matcher.ElementMatchers.isStatic;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -62,10 +60,7 @@ public class EqualsMethod implements Implementation {
     /**
      * The {@link Object#equals(Object)} method.
      */
-    private static final MethodDescription.InDefinedShape EQUALS = TypeDescription.ForLoadedType.of(Object.class)
-            .getDeclaredMethods()
-            .filter(isEquals())
-            .getOnly();
+    private static final MethodDescription.InDefinedShape EQUALS = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isEquals()).getOnly();
 
     /**
      * The baseline equality to check.
@@ -116,12 +111,7 @@ public class EqualsMethod implements Implementation {
      * @param identity               A matcher to determine that a field should be considered by its identity.
      * @param comparator             The comparator to apply for ordering fields.
      */
-    private EqualsMethod(SuperClassCheck superClassCheck,
-                         TypeCompatibilityCheck typeCompatibilityCheck,
-                         ElementMatcher.Junction<? super FieldDescription.InDefinedShape> ignored,
-                         ElementMatcher.Junction<? super FieldDescription.InDefinedShape> nonNullable,
-                         ElementMatcher.Junction<? super FieldDescription.InDefinedShape> identity,
-                         Comparator<? super FieldDescription.InDefinedShape> comparator) {
+    private EqualsMethod(SuperClassCheck superClassCheck, TypeCompatibilityCheck typeCompatibilityCheck, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> ignored, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> nonNullable, ElementMatcher.Junction<? super FieldDescription.InDefinedShape> identity, Comparator<? super FieldDescription.InDefinedShape> comparator) {
         this.superClassCheck = superClassCheck;
         this.typeCompatibilityCheck = typeCompatibilityCheck;
         this.ignored = ignored;
@@ -130,141 +120,58 @@ public class EqualsMethod implements Implementation {
         this.comparator = comparator;
     }
 
-    /**
-     * Creates an equals implementation that invokes the super class's {@link Object#equals(Object)} method first.
-     *
-     * @return An equals implementation that invokes the super class's {@link Object#equals(Object)} method first.
-     */
     public static EqualsMethod requiringSuperClassEquality() {
-        return new EqualsMethod(SuperClassCheck.ENABLED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an equals method implementation that does not invoke the super class's {@link Object#equals(Object)} method.
-     *
-     * @return An equals method implementation that does not invoke the super class's {@link Object#equals(Object)} method.
-     */
     public static EqualsMethod isolated() {
-        return new EqualsMethod(SuperClassCheck.DISABLED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method implementation that ignores the specified fields additionally to any
-     * previously specified fields.
-     *
-     * @param ignored A matcher to specify any fields that should be ignored.
-     * @return A new version of this equals method implementation that also ignores any fields matched by the provided matcher.
-     */
     public EqualsMethod withIgnoredFields(ElementMatcher<? super FieldDescription.InDefinedShape> ignored) {
-        return new EqualsMethod(superClassCheck, typeCompatibilityCheck, this.ignored.<FieldDescription.InDefinedShape>or(ignored), nonNullable, identity, comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method implementation that does not apply a {@code null} value check for the specified fields
-     * if they have a reference type additionally to any previously specified fields.
-     *
-     * @param nonNullable A matcher to specify any fields that should not be guarded against {@code null} values.
-     * @return A new version of this equals method implementation that also does not apply {@code null} value checks to any fields matched by
-     * the provided matcher.
-     */
     public EqualsMethod withNonNullableFields(ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable) {
-        return new EqualsMethod(superClassCheck, typeCompatibilityCheck, ignored, this.nonNullable.<FieldDescription.InDefinedShape>or(nonNullable), identity, comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method implementation that considers the matched fields by their identity.
-     *
-     * @param identity A matcher to determine that a field should be considered by its identity.
-     * @return A new version of this equals method implementation that also considers the matched fields by their identity.
-     */
     public EqualsMethod withIdentityFields(ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
-        return new EqualsMethod(superClassCheck, typeCompatibilityCheck, ignored, nonNullable, this.identity.<FieldDescription.InDefinedShape>or(identity), comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method that compares fields with primitive types prior to fields with non-primitive types.
-     *
-     * @return A new version of this equals method that compares primitive-typed fields before fields with non-primitive-typed fields.
-     */
     public EqualsMethod withPrimitiveTypedFieldsFirst() {
-        return withFieldOrder(TypePropertyComparator.FOR_PRIMITIVE_TYPES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method that compares fields with enumeration types prior to fields with non-enumeration types.
-     *
-     * @return A new version of this equals method that compares enumeration-typed fields before fields with non-enumeration-typed fields.
-     */
     public EqualsMethod withEnumerationTypedFieldsFirst() {
-        return withFieldOrder(TypePropertyComparator.FOR_ENUMERATION_TYPES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method that compares fields with primitive wrapper types prior to fields with non-primitive wrapper types.
-     *
-     * @return A new version of this equals method that compares primitive wrapper-typed fields before fields with non-primitive wrapper-typed fields.
-     */
     public EqualsMethod withPrimitiveWrapperTypedFieldsFirst() {
-        return withFieldOrder(TypePropertyComparator.FOR_PRIMITIVE_WRAPPER_TYPES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method that compares fields with {@link String} types prior to fields with non-{@link String} types.
-     *
-     * @return A new version of this equals method that compares {@link String}-typed fields before fields with non-{@link String}-typed fields.
-     */
     public EqualsMethod withStringTypedFieldsFirst() {
-        return withFieldOrder(TypePropertyComparator.FOR_STRING_TYPES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies the supplied comparator to determine an order for fields for being compared. Fields with the lowest sort order are compared
-     * first. Any previously defined comparators are applied prior to the supplied comparator.
-     *
-     * @param comparator The comparator to apply.
-     * @return A new version of this equals method that sorts fields in their application order using the supplied comparator.
-     */
-    @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+    // In absence of @SafeVarargs
+    @SuppressWarnings("unchecked")
     public EqualsMethod withFieldOrder(Comparator<? super FieldDescription.InDefinedShape> comparator) {
-        return new EqualsMethod(superClassCheck, typeCompatibilityCheck, ignored, nonNullable, identity, new CompoundComparator(this.comparator, comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new version of this equals method implementation that permits subclasses of the instrumented type to be equal to instances
-     * of the instrumented type instead of requiring an exact match.
-     *
-     * @return A new version of this equals method implementation that permits subclasses of the instrumented type to be equal to instances
-     * of the instrumented type instead of requiring an exact match.
-     */
     public EqualsMethod withSubclassEquality() {
-        return new EqualsMethod(superClassCheck, TypeCompatibilityCheck.SUBCLASS, ignored, nonNullable, identity, comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        if (implementationTarget.getInstrumentedType().isInterface()) {
-            throw new IllegalStateException("Cannot implement meaningful equals method for " + implementationTarget.getInstrumentedType());
-        }
-        List<FieldDescription.InDefinedShape> fields = new ArrayList<FieldDescription.InDefinedShape>(implementationTarget.getInstrumentedType()
-                .getDeclaredFields()
-                .filter(not(isStatic().or(ignored))));
-        Collections.sort(fields, comparator);
-        return new Appender(implementationTarget.getInstrumentedType(), new StackManipulation.Compound(
-                superClassCheck.resolve(implementationTarget.getInstrumentedType()),
-                MethodVariableAccess.loadThis(),
-                MethodVariableAccess.REFERENCE.loadFrom(1),
-                ConditionalReturn.onIdentity().returningTrue(),
-                typeCompatibilityCheck.resolve(implementationTarget.getInstrumentedType())
-        ), fields, nonNullable, identity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,28 +183,24 @@ public class EqualsMethod implements Implementation {
          * Does not perform any super class check.
          */
         DISABLED {
+
             @Override
             protected StackManipulation resolve(TypeDescription instrumentedType) {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Invokes the super class's {@link Object#equals(Object)} method.
          */
         ENABLED {
+
             @Override
             protected StackManipulation resolve(TypeDescription instrumentedType) {
-                TypeDefinition superClass = instrumentedType.getSuperClass();
-                if (superClass == null) {
-                    throw new IllegalStateException(instrumentedType + " does not declare a super class");
-                }
-                return new StackManipulation.Compound(MethodVariableAccess.loadThis(),
-                        MethodVariableAccess.REFERENCE.loadFrom(1),
-                        MethodInvocation.invoke(EQUALS).special(superClass.asErasure()),
-                        ConditionalReturn.onZeroInteger());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Resolves a stack manipulation for the required super class check.
@@ -317,41 +220,29 @@ public class EqualsMethod implements Implementation {
          * Requires an exact type match.
          */
         EXACT {
+
             @Override
             public StackManipulation resolve(TypeDescription instrumentedType) {
-                return new StackManipulation.Compound(
-                        MethodVariableAccess.REFERENCE.loadFrom(1),
-                        ConditionalReturn.onNullValue(),
-                        MethodVariableAccess.REFERENCE.loadFrom(0),
-                        MethodInvocation.invoke(GET_CLASS),
-                        MethodVariableAccess.REFERENCE.loadFrom(1),
-                        MethodInvocation.invoke(GET_CLASS),
-                        ConditionalReturn.onNonIdentity()
-                );
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Requires a subtype relationship.
          */
         SUBCLASS {
+
             @Override
             protected StackManipulation resolve(TypeDescription instrumentedType) {
-                return new StackManipulation.Compound(
-                        MethodVariableAccess.REFERENCE.loadFrom(1),
-                        InstanceCheck.of(instrumentedType),
-                        ConditionalReturn.onZeroInteger()
-                );
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * The {@link Object#getClass()} method.
          */
-        protected static final MethodDescription.InDefinedShape GET_CLASS = TypeDescription.ForLoadedType.of(Object.class)
-                .getDeclaredMethods()
-                .filter(named("getClass"))
-                .getOnly();
+        protected static final MethodDescription.InDefinedShape GET_CLASS = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(named("getClass")).getOnly();
 
         /**
          * Resolves a stack manipulation for the required type compatibility check.
@@ -398,25 +289,16 @@ public class EqualsMethod implements Implementation {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation before() {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation after() {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getRequiredVariablePadding() {
-                return StackSize.ZERO.getSize();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -459,25 +341,16 @@ public class EqualsMethod implements Implementation {
                 endOfBlock = new Label();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation before() {
-                return new UsingJump.BeforeInstruction();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation after() {
-                return new UsingJump.AfterInstruction();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getRequiredVariablePadding() {
-                return 2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -486,19 +359,8 @@ public class EqualsMethod implements Implementation {
             @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
             protected class BeforeInstruction extends StackManipulation.AbstractBase {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, instrumentedMethod.getStackSize());
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, instrumentedMethod.getStackSize() + 1);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize() + 1);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize());
-                    methodVisitor.visitJumpInsn(Opcodes.IFNULL, secondValueNull);
-                    methodVisitor.visitJumpInsn(Opcodes.IFNULL, firstValueNull);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize() + 1);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, instrumentedMethod.getStackSize());
-                    return Size.ZERO;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -508,25 +370,8 @@ public class EqualsMethod implements Implementation {
             @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
             protected class AfterInstruction extends StackManipulation.AbstractBase {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                    methodVisitor.visitJumpInsn(Opcodes.GOTO, endOfBlock);
-                    methodVisitor.visitLabel(secondValueNull);
-                    implementationContext.getFrameGeneration().same1(methodVisitor,
-                            TypeDescription.ForLoadedType.of(Object.class),
-                            Arrays.asList(implementationContext.getInstrumentedType(), TypeDescription.ForLoadedType.of(Object.class)));
-                    methodVisitor.visitJumpInsn(Opcodes.IFNULL, endOfBlock);
-                    methodVisitor.visitLabel(firstValueNull);
-                    implementationContext.getFrameGeneration().same(methodVisitor,
-                            Arrays.asList(implementationContext.getInstrumentedType(), TypeDescription.ForLoadedType.of(Object.class)));
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitInsn(Opcodes.IRETURN);
-                    methodVisitor.visitLabel(endOfBlock);
-                    implementationContext.getFrameGeneration().same(methodVisitor,
-                            Arrays.asList(implementationContext.getInstrumentedType(), TypeDescription.ForLoadedType.of(Object.class)));
-                    return Size.ZERO;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -541,195 +386,140 @@ public class EqualsMethod implements Implementation {
          * A comparator for a {@code long} value.
          */
         LONG {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitInsn(Opcodes.LCMP);
-                return new Size(-2, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code float} value.
          */
         FLOAT {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Float", "compare", "(FF)I", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code double} value.
          */
         DOUBLE {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Double", "compare", "(DD)I", false);
-                return new Size(-2, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code boolean[]} value.
          */
         BOOLEAN_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([Z[Z)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code byte[]} value.
          */
         BYTE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([B[B)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code short[]} value.
          */
         SHORT_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([S[S)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code char[]} value.
          */
         CHARACTER_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([C[C)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for an {@code int[]} value.
          */
         INTEGER_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([I[I)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code long[]} value.
          */
         LONG_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([J[J)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A comparator for a {@code float[]} value.
          */
         FLOAT_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([F[F)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a {@code double[]} value.
          */
         DOUBLE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([D[D)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a reference array value.
          */
         REFERENCE_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "equals", "([Ljava/lang/Object;[Ljava/lang/Object;)Z", false);
-                return new Size(-1, 0);
-            }
-        },
 
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A transformer for a nested reference array value.
          */
         NESTED_ARRAY {
-            /** {@inheritDoc} */
-            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "deepEquals", "([Ljava/lang/Object;[Ljava/lang/Object;)Z", false);
-                return new Size(-1, 0);
-            }
-        };
 
-        /**
-         * Resolves a type definition to a equality comparison.
-         *
-         * @param typeDefinition The type definition to resolve.
-         * @return The stack manipulation to apply.
-         */
-        @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
-        public static StackManipulation of(TypeDefinition typeDefinition) {
-            if (typeDefinition.represents(boolean.class)
-                    || typeDefinition.represents(byte.class)
-                    || typeDefinition.represents(short.class)
-                    || typeDefinition.represents(char.class)
-                    || typeDefinition.represents(int.class)) {
-                return ConditionalReturn.onNonEqualInteger();
-            } else if (typeDefinition.represents(long.class)) {
-                return new Compound(LONG, ConditionalReturn.onNonZeroInteger());
-            } else if (typeDefinition.represents(float.class)) {
-                return new Compound(FLOAT, ConditionalReturn.onNonZeroInteger());
-            } else if (typeDefinition.represents(double.class)) {
-                return new Compound(DOUBLE, ConditionalReturn.onNonZeroInteger());
-            } else if (typeDefinition.represents(boolean[].class)) {
-                return new Compound(BOOLEAN_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(byte[].class)) {
-                return new Compound(BYTE_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(short[].class)) {
-                return new Compound(SHORT_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(char[].class)) {
-                return new Compound(CHARACTER_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(int[].class)) {
-                return new Compound(INTEGER_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(long[].class)) {
-                return new Compound(LONG_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(float[].class)) {
-                return new Compound(FLOAT_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.represents(double[].class)) {
-                return new Compound(DOUBLE_ARRAY, ConditionalReturn.onZeroInteger());
-            } else if (typeDefinition.isArray()) {
-                return new Compound(typeDefinition.getComponentType().isArray()
-                        ? NESTED_ARRAY
-                        : REFERENCE_ARRAY, ConditionalReturn.onZeroInteger());
-            } else {
-                return new Compound(MethodInvocation.invoke(EQUALS).virtual(typeDefinition.asErasure()), ConditionalReturn.onZeroInteger());
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+        ;
 
-        /**
-         * {@inheritDoc}
-         */
+        @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
+        public static StackManipulation of(TypeDefinition typeDefinition) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -773,11 +563,7 @@ public class EqualsMethod implements Implementation {
          * @param nonNullable       A matcher to determine fields of a reference type that cannot be {@code null}.
          * @param identity          A matcher to determine that a field should be considered by its identity.
          */
-        protected Appender(TypeDescription instrumentedType,
-                           StackManipulation baseline,
-                           List<FieldDescription.InDefinedShape> fieldDescriptions,
-                           ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable,
-                           ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
+        protected Appender(TypeDescription instrumentedType, StackManipulation baseline, List<FieldDescription.InDefinedShape> fieldDescriptions, ElementMatcher<? super FieldDescription.InDefinedShape> nonNullable, ElementMatcher<? super FieldDescription.InDefinedShape> identity) {
             this.instrumentedType = instrumentedType;
             this.baseline = baseline;
             this.fieldDescriptions = fieldDescriptions;
@@ -785,41 +571,8 @@ public class EqualsMethod implements Implementation {
             this.identity = identity;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            if (instrumentedMethod.isStatic()) {
-                throw new IllegalStateException("Hash code method must not be static: " + instrumentedMethod);
-            } else if (instrumentedMethod.getParameters().size() != 1 || instrumentedMethod.getParameters().getOnly().getType().isPrimitive()) {
-                throw new IllegalStateException();
-            } else if (!instrumentedMethod.getReturnType().represents(boolean.class)) {
-                throw new IllegalStateException("Hash code method does not return primitive boolean: " + instrumentedMethod);
-            }
-            List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(3 + fieldDescriptions.size() * 8);
-            stackManipulations.add(baseline);
-            int padding = 0;
-            for (FieldDescription.InDefinedShape fieldDescription : fieldDescriptions) {
-                stackManipulations.add(MethodVariableAccess.loadThis());
-                stackManipulations.add(FieldAccess.forField(fieldDescription).read());
-                stackManipulations.add(MethodVariableAccess.REFERENCE.loadFrom(1));
-                stackManipulations.add(TypeCasting.to(instrumentedType));
-                stackManipulations.add(FieldAccess.forField(fieldDescription).read());
-                if (!fieldDescription.getType().isPrimitive() && identity.matches(fieldDescription)) {
-                    stackManipulations.add(ConditionalReturn.onNonIdentity());
-                } else {
-                    NullValueGuard nullValueGuard = fieldDescription.getType().isPrimitive() || fieldDescription.getType().isArray() || nonNullable.matches(fieldDescription)
-                            ? NullValueGuard.NoOp.INSTANCE
-                            : new NullValueGuard.UsingJump(instrumentedMethod);
-                    stackManipulations.add(nullValueGuard.before());
-                    stackManipulations.add(ValueComparator.of(fieldDescription.getType()));
-                    stackManipulations.add(nullValueGuard.after());
-                    padding = Math.max(padding, nullValueGuard.getRequiredVariablePadding());
-                }
-            }
-            stackManipulations.add(IntegerConstant.forValue(true));
-            stackManipulations.add(MethodReturn.INTEGER);
-            return new Size(new StackManipulation.Compound(stackManipulations).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize() + padding);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -859,81 +612,36 @@ public class EqualsMethod implements Implementation {
             this.value = value;
         }
 
-        /**
-         * Returns a conditional return that returns on an {@code int} value of {@code 0}.
-         *
-         * @return A conditional return that returns on an {@code int} value of {@code 0}.
-         */
         protected static ConditionalReturn onZeroInteger() {
-            return new ConditionalReturn(Opcodes.IFNE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a conditional return that returns on an {@code int} value of not {@code 0}.
-         *
-         * @return A conditional return that returns on an {@code int} value of not {@code 0}.
-         */
         protected static ConditionalReturn onNonZeroInteger() {
-            return new ConditionalReturn(Opcodes.IFEQ);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a conditional return that returns on a reference value of {@code null}.
-         *
-         * @return A conditional return that returns on a reference value of {@code null}.
-         */
         protected static ConditionalReturn onNullValue() {
-            return new ConditionalReturn(Opcodes.IFNONNULL);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a conditional return that returns if two reference values are not identical.
-         *
-         * @return A conditional return that returns if two reference values are not identical.
-         */
         protected static ConditionalReturn onNonIdentity() {
-            return new ConditionalReturn(Opcodes.IF_ACMPEQ);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a conditional return that returns if two reference values are identical.
-         *
-         * @return A conditional return that returns if two reference values are identical.
-         */
         protected static ConditionalReturn onIdentity() {
-            return new ConditionalReturn(Opcodes.IF_ACMPNE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a conditional return that returns if two {@code int} values are not equal.
-         *
-         * @return A conditional return that returns if two {@code int} values are not equal.
-         */
         protected static ConditionalReturn onNonEqualInteger() {
-            return new ConditionalReturn(Opcodes.IF_ICMPEQ);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a new stack manipulation that returns {@code true} for the given condition.
-         *
-         * @return A new stack manipulation that returns {@code true} for the given condition.
-         */
         protected StackManipulation returningTrue() {
-            return new ConditionalReturn(jumpCondition, Opcodes.ICONST_1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-            Label label = new Label();
-            methodVisitor.visitJumpInsn(jumpCondition, label);
-            methodVisitor.visitInsn(value);
-            methodVisitor.visitInsn(Opcodes.IRETURN);
-            methodVisitor.visitLabel(label);
-            implementationContext.getFrameGeneration().same(methodVisitor,
-                    Arrays.asList(implementationContext.getInstrumentedType(), TypeDescription.ForLoadedType.of(Object.class)));
-            return new Size(-1, 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -947,11 +655,8 @@ public class EqualsMethod implements Implementation {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public int compare(FieldDescription.InDefinedShape left, FieldDescription.InDefinedShape right) {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -964,53 +669,49 @@ public class EqualsMethod implements Implementation {
          * Weights primitive types before non-primitive types.
          */
         FOR_PRIMITIVE_TYPES {
+
             @Override
             protected boolean resolve(TypeDefinition typeDefinition) {
-                return typeDefinition.isPrimitive();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Weights enumeration types before non-enumeration types.
          */
         FOR_ENUMERATION_TYPES {
+
             @Override
             protected boolean resolve(TypeDefinition typeDefinition) {
-                return typeDefinition.isEnum();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Weights {@link String} types first.
          */
         FOR_STRING_TYPES {
+
             @Override
             protected boolean resolve(TypeDefinition typeDefinition) {
-                return typeDefinition.represents(String.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Weights primitive wrapper types first.
          */
         FOR_PRIMITIVE_WRAPPER_TYPES {
+
             @Override
             protected boolean resolve(TypeDefinition typeDefinition) {
-                return typeDefinition.asErasure().isPrimitiveWrapper();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
-        /**
-         * {@inheritDoc}
-         */
         public int compare(FieldDescription.InDefinedShape left, FieldDescription.InDefinedShape right) {
-            if (resolve(left.getType()) && !resolve(right.getType())) {
-                return -1;
-            } else if (!resolve(left.getType()) && resolve(right.getType())) {
-                return 1;
-            } else {
-                return 0;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1040,7 +741,8 @@ public class EqualsMethod implements Implementation {
          * @param comparator All comparators to be applied in the application order.
          */
         @SafeVarargsPlugin.Enhance
-        @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+        // In absence of @SafeVarargs
+        @SuppressWarnings("unchecked")
         protected CompoundComparator(Comparator<? super FieldDescription.InDefinedShape>... comparator) {
             this(Arrays.asList(comparator));
         }
@@ -1061,17 +763,8 @@ public class EqualsMethod implements Implementation {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int compare(FieldDescription.InDefinedShape left, FieldDescription.InDefinedShape right) {
-            for (Comparator<? super FieldDescription.InDefinedShape> comparator : comparators) {
-                int comparison = comparator.compare(left, right);
-                if (comparison != 0) {
-                    return comparison;
-                }
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

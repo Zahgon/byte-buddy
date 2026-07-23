@@ -20,7 +20,6 @@ import net.bytebuddy.description.annotation.AnnotationDescription;
 import net.bytebuddy.description.field.FieldDescription;
 import net.bytebuddy.description.type.TypeDescription;
 import org.objectweb.asm.FieldVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -49,18 +48,12 @@ public interface FieldAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(FieldVisitor fieldVisitor, FieldDescription fieldDescription, AnnotationValueFilter annotationValueFilter) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -114,15 +107,8 @@ public interface FieldAttributeAppender {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldAttributeAppender make(TypeDescription typeDescription) {
-                List<FieldAttributeAppender> fieldAttributeAppenders = new ArrayList<FieldAttributeAppender>(factories.size());
-                for (Factory factory : factories) {
-                    fieldAttributeAppenders.add(factory.make(typeDescription));
-                }
-                return new FieldAttributeAppender.Compound(fieldAttributeAppenders);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -137,22 +123,12 @@ public interface FieldAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(FieldVisitor fieldVisitor, FieldDescription fieldDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender annotationAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnField(fieldVisitor));
-            annotationAppender = fieldDescription.getType().accept(AnnotationAppender.ForTypeAnnotations.ofFieldType(annotationAppender, annotationValueFilter));
-            for (AnnotationDescription annotation : fieldDescription.getDeclaredAnnotations()) {
-                annotationAppender = annotationAppender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -177,21 +153,12 @@ public interface FieldAttributeAppender {
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(FieldVisitor fieldVisitor, FieldDescription fieldDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender appender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnField(fieldVisitor));
-            for (AnnotationDescription annotation : annotations) {
-                appender = appender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -234,13 +201,8 @@ public interface FieldAttributeAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(FieldVisitor fieldVisitor, FieldDescription fieldDescription, AnnotationValueFilter annotationValueFilter) {
-            for (FieldAttributeAppender fieldAttributeAppender : fieldAttributeAppenders) {
-                fieldAttributeAppender.apply(fieldVisitor, fieldDescription, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

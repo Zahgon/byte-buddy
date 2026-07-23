@@ -28,7 +28,6 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-
 import java.security.PrivilegedAction;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -91,10 +90,7 @@ public class StackAwareMethodVisitor extends MethodVisitor {
      */
     static {
         SIZE_CHANGE = new int[202];
-        String encoded = "EFFFFFFFFGGFFFGGFFFEEFGFGFEEEEEEEEEEEEEEEEEEEEDEDEDDDDDCD" +
-                "CDEEEEEEEEEEEEEEEEEEEEBABABBBBDCFFFGGGEDCDCDCDCDCDCDCDCDCDCEEEEDDD" +
-                "DDDDCDCDCEFEFDDEEFFDEDEEEBDDBBDDDDDDCCCCCCCCEEEDDDCDCDEEEEEEEEEEFE" +
-                "EEEEEDDEEDDEE";
+        String encoded = "EFFFFFFFFGGFFFGGFFFEEFGFGFEEEEEEEEEEEEEEEEEEEEDEDEDDDDDCD" + "CDEEEEEEEEEEEEEEEEEEEEBABABBBBDCFFFGGGEDCDCDCDCDCDCDCDCDCDCEEEEDDD" + "DDDDCDCDCEFEFDDEEFFDEDEEEBDDBBDDDDDDCCCCCCCCEEEDDDCDCDEEEEEEEEEEFE" + "EEEEEDDEEDDEE";
         for (int index = 0; index < SIZE_CHANGE.length; index++) {
             SIZE_CHANGE[index] = encoded.charAt(index) - 'E';
         }
@@ -129,17 +125,8 @@ public class StackAwareMethodVisitor extends MethodVisitor {
         freeIndex = instrumentedMethod.getStackSize();
     }
 
-    /**
-     * Wraps the provided method visitor within a stack aware method visitor.
-     *
-     * @param methodVisitor      The method visitor to delegate operations to.
-     * @param instrumentedMethod The method description for which this method visitor is applied.
-     * @return An appropriate
-     */
     public static MethodVisitor of(MethodVisitor methodVisitor, MethodDescription instrumentedMethod) {
-        return UNADJUSTED
-                ? methodVisitor
-                : new StackAwareMethodVisitor(methodVisitor, instrumentedMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,41 +188,12 @@ public class StackAwareMethodVisitor extends MethodVisitor {
         }
     }
 
-    /**
-     * Pops all values currently on the stack.
-     */
     public void drainStack() {
-        doDrain(current);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Drains the stack to only contain the top value. For this, the value on top of the stack is temporarily stored
-     * in the local variable array until all values on the stack are popped off. Subsequently, the top value is pushed
-     * back onto the operand stack.
-     *
-     * @param store The opcode used for storing the top value.
-     * @param load  The opcode used for loading the top value.
-     * @param size  The size of the value on top of the operand stack.
-     * @return The minimal size of the local variable array that is required to perform the operation.
-     */
     public int drainStack(int store, int load, StackSize size) {
-        if (current.isEmpty()) {
-            return 0;
-        }
-        int difference = current.get(current.size() - 1).getSize() - size.getSize();
-        if (current.size() == 1 && difference == 0) {
-            return 0;
-        } else {
-            super.visitVarInsn(store, freeIndex);
-            if (difference == 1) {
-                super.visitInsn(Opcodes.POP);
-            } else if (difference != 0) {
-                throw new IllegalStateException("Unexpected remainder on the operand stack: " + difference);
-            }
-            doDrain(current.subList(0, current.size() - 1));
-            super.visitVarInsn(load, freeIndex);
-            return freeIndex + size.getSize();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +205,7 @@ public class StackAwareMethodVisitor extends MethodVisitor {
         ListIterator<StackSize> iterator = stackSizes.listIterator(stackSizes.size());
         while (iterator.hasPrevious()) {
             StackSize current = iterator.previous();
-            switch (current) {
+            switch(current) {
                 case SINGLE:
                     super.visitInsn(Opcodes.POP);
                     break;
@@ -260,225 +218,84 @@ public class StackAwareMethodVisitor extends MethodVisitor {
         }
     }
 
-    /**
-     * Explicitly registers a label to define a given stack state.
-     *
-     * @param label      The label to register a stack state for.
-     * @param stackSizes The stack sizes to assume when reaching the supplied label.
-     */
     public void register(Label label, List<StackSize> stackSizes) {
-        sizes.put(label, stackSizes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitInsn(int opcode) {
-        switch (opcode) {
-            case Opcodes.RETURN:
-            case Opcodes.ARETURN:
-            case Opcodes.IRETURN:
-            case Opcodes.LRETURN:
-            case Opcodes.FRETURN:
-            case Opcodes.DRETURN:
-            case Opcodes.ATHROW:
-                current.clear();
-                break;
-            case Opcodes.DUP_X1:
-            case Opcodes.DUP2_X1:
-                adjustStack(SIZE_CHANGE[opcode], SIZE_CHANGE[opcode] + 1);
-                break;
-            case Opcodes.DUP_X2:
-            case Opcodes.DUP2_X2:
-                adjustStack(SIZE_CHANGE[opcode], SIZE_CHANGE[opcode] + 2);
-                break;
-            case Opcodes.D2I:
-            case Opcodes.D2F:
-            case Opcodes.L2F:
-            case Opcodes.L2I:
-                adjustStack(-2);
-                adjustStack(1);
-                break;
-            case Opcodes.I2D:
-            case Opcodes.I2L:
-            case Opcodes.F2D:
-            case Opcodes.F2L:
-                adjustStack(-1);
-                adjustStack(2);
-                break;
-            case Opcodes.LALOAD:
-            case Opcodes.DALOAD:
-                adjustStack(-2);
-                adjustStack(+2);
-                break;
-            default:
-                adjustStack(SIZE_CHANGE[opcode]);
-        }
-        super.visitInsn(opcode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitIntInsn(int opcode, int operand) {
-        adjustStack(SIZE_CHANGE[opcode]);
-        super.visitIntInsn(opcode, operand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressFBWarnings(value = "SF_SWITCH_NO_DEFAULT", justification = "No action required on default option.")
     public void visitVarInsn(int opcode, int variable) {
-        switch (opcode) {
-            case Opcodes.ASTORE:
-            case Opcodes.ISTORE:
-            case Opcodes.FSTORE:
-                freeIndex = Math.max(freeIndex, variable + 1);
-                break;
-            case Opcodes.LSTORE:
-            case Opcodes.DSTORE:
-                freeIndex = Math.max(freeIndex, variable + 2);
-                break;
-            case Opcodes.RET:
-                current.clear();
-                break;
-        }
-        adjustStack(SIZE_CHANGE[opcode]);
-        super.visitVarInsn(opcode, variable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitTypeInsn(int opcode, String type) {
-        adjustStack(SIZE_CHANGE[opcode]);
-        super.visitTypeInsn(opcode, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitFieldInsn(int opcode, String owner, String name, String descriptor) {
-        int baseline = Type.getType(descriptor).getSize();
-        switch (opcode) {
-            case Opcodes.GETFIELD:
-                adjustStack(-1);
-                adjustStack(baseline);
-                break;
-            case Opcodes.GETSTATIC:
-                adjustStack(baseline);
-                break;
-            case Opcodes.PUTFIELD:
-                adjustStack(-baseline - 1);
-                break;
-            case Opcodes.PUTSTATIC:
-                adjustStack(-baseline);
-                break;
-            default:
-                throw new IllegalStateException("Unexpected opcode: " + opcode);
-        }
-        super.visitFieldInsn(opcode, owner, name, descriptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean isInterface) {
-        int baseline = Type.getArgumentsAndReturnSizes(descriptor);
-        adjustStack(-(baseline >> 2) + (opcode == Opcodes.INVOKESTATIC ? 1 : 0));
-        adjustStack(baseline & 0x03);
-        super.visitMethodInsn(opcode, owner, name, descriptor, isInterface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitInvokeDynamicInsn(String name, String descriptor, Handle bootstrap, Object... bootstrapArguments) {
-        int baseline = Type.getArgumentsAndReturnSizes(descriptor);
-        adjustStack(-(baseline >> 2) + 1);
-        adjustStack(baseline & 0x03);
-        super.visitInvokeDynamicInsn(name, descriptor, bootstrap, bootstrapArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitLdcInsn(Object value) {
-        adjustStack((value instanceof Long || value instanceof Double) ? 2 : 1);
-        super.visitLdcInsn(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitMultiANewArrayInsn(String descriptor, int dimension) {
-        adjustStack(1 - dimension);
-        super.visitMultiANewArrayInsn(descriptor, dimension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitJumpInsn(int opcode, Label label) {
-        adjustStack(SIZE_CHANGE[opcode]);
-        sizes.put(label, new ArrayList<StackSize>(opcode == Opcodes.JSR
-                ? CompoundList.of(current, StackSize.SINGLE)
-                : current));
-        if (opcode == Opcodes.GOTO) {
-            current.clear();
-        }
-        super.visitJumpInsn(opcode, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitLabel(Label label) {
-        List<StackSize> current = sizes.get(label);
-        if (current != null) {
-            this.current = new ArrayList<StackSize>(current);
-        }
-        super.visitLabel(label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitTableSwitchInsn(int minimum, int maximum, Label defaultOption, Label... option) {
-        adjustStack(-1);
-        List<StackSize> current = new ArrayList<StackSize>(this.current);
-        sizes.put(defaultOption, current);
-        for (Label label : option) {
-            sizes.put(label, current);
-        }
-        super.visitTableSwitchInsn(minimum, maximum, defaultOption, option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitLookupSwitchInsn(Label defaultOption, int[] key, Label[] option) {
-        adjustStack(-1);
-        List<StackSize> current = new ArrayList<StackSize>(this.current);
-        sizes.put(defaultOption, current);
-        for (Label label : option) {
-            sizes.put(label, current);
-        }
-        super.visitLookupSwitchInsn(defaultOption, key, option);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitTryCatchBlock(Label start, Label end, Label handler, @MaybeNull String type) {
-        sizes.put(handler, Collections.singletonList(StackSize.SINGLE));
-        super.visitTryCatchBlock(start, end, handler, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressFBWarnings(value = "RC_REF_COMPARISON_BAD_PRACTICE", justification = "ASM models frames by reference identity.")
     public void visitFrame(int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
-        switch (type) {
-            case Opcodes.F_SAME:
-            case Opcodes.F_CHOP:
-            case Opcodes.F_APPEND:
-                current.clear();
-                break;
-            case Opcodes.F_SAME1:
-                current.clear();
-                if (stack[0] == Opcodes.LONG || stack[0] == Opcodes.DOUBLE) {
-                    current.add(StackSize.DOUBLE);
-                } else {
-                    current.add(StackSize.SINGLE);
-                }
-                break;
-            case Opcodes.F_NEW:
-            case Opcodes.F_FULL:
-                current.clear();
-                for (int index = 0; index < stackSize; index++) {
-                    if (stack[index] == Opcodes.LONG || stack[index] == Opcodes.DOUBLE) {
-                        current.add(StackSize.DOUBLE);
-                    } else {
-                        current.add(StackSize.SINGLE);
-                    }
-                }
-                break;
-            default:
-                throw new IllegalStateException("Unknown frame type: " + type);
-        }
-        super.visitFrame(type, localVariableLength, localVariable, stackSize, stack);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

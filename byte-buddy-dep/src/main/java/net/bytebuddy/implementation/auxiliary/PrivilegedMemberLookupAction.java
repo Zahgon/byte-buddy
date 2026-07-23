@@ -29,13 +29,11 @@ import net.bytebuddy.implementation.MethodAccessorFactory;
 import net.bytebuddy.implementation.MethodCall;
 import net.bytebuddy.utility.CompoundList;
 import net.bytebuddy.utility.RandomString;
-
 import java.security.PrivilegedExceptionAction;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
@@ -48,17 +46,14 @@ public enum PrivilegedMemberLookupAction implements AuxiliaryType {
      * Looks up a method using {@link Class#getDeclaredMethod(String, Class[])}.
      */
     FOR_PUBLIC_METHOD("getMethod", "name", String.class, "parameters", Class[].class),
-
     /**
      * Looks up a method using {@link Class#getDeclaredMethod(String, Class[])}.
      */
     FOR_DECLARED_METHOD("getDeclaredMethod", "name", String.class, "parameters", Class[].class),
-
     /**
      * Looks up a method using {@link Class#getConstructor(Class[])}.
      */
     FOR_PUBLIC_CONSTRUCTOR("getConstructor", "parameters", Class[].class),
-
     /**
      * Looks up a method using {@link Class#getDeclaredConstructor(Class[])}.
      */
@@ -72,9 +67,7 @@ public enum PrivilegedMemberLookupAction implements AuxiliaryType {
     /**
      * The default constructor of the {@link Object} class.
      */
-    private static final MethodDescription.InDefinedShape DEFAULT_CONSTRUCTOR = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods()
-            .filter(isConstructor())
-            .getOnly();
+    private static final MethodDescription.InDefinedShape DEFAULT_CONSTRUCTOR = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
 
     /**
      * The method to invoke from the action.
@@ -122,60 +115,15 @@ public enum PrivilegedMemberLookupAction implements AuxiliaryType {
         fields.put(secondField, secondType);
     }
 
-    /**
-     * Returns an auxiliary type for loading the supplied method description as a constant.
-     *
-     * @param methodDescription The method description to represent as a constant.
-     * @return An appropriate auxiliary type.
-     */
     public static AuxiliaryType of(MethodDescription methodDescription) {
-        if (methodDescription.isConstructor()) {
-            return methodDescription.isPublic()
-                    ? FOR_PUBLIC_CONSTRUCTOR
-                    : FOR_DECLARED_CONSTRUCTOR;
-        } else if (methodDescription.isMethod()) {
-            return methodDescription.isPublic()
-                    ? FOR_PUBLIC_METHOD
-                    : FOR_DECLARED_METHOD;
-        } else {
-            throw new IllegalStateException("Cannot load constant for type initializer: " + methodDescription);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getSuffix() {
-        return RandomString.hashOf(name().hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public DynamicType make(String auxiliaryTypeName,
-                            ClassFileVersion classFileVersion,
-                            MethodAccessorFactory methodAccessorFactory) {
-        Implementation.Composable constructor = MethodCall.invoke(DEFAULT_CONSTRUCTOR).andThen(FieldAccessor.ofField(TYPE_FIELD).setsArgumentAt(0));
-        int index = 1;
-        for (String field : fields.keySet()) {
-            constructor = constructor.andThen(FieldAccessor.ofField(field).setsArgumentAt(index++));
-        }
-        DynamicType.Builder<?> builder = new ByteBuddy(classFileVersion)
-                .with(TypeValidation.DISABLED)
-                .subclass(PrivilegedExceptionAction.class, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                .name(auxiliaryTypeName)
-                .modifiers(DEFAULT_TYPE_MODIFIER)
-                .defineConstructor(Visibility.PUBLIC)
-                .withParameters(CompoundList.of(Class.class, new ArrayList<Class<?>>(fields.values())))
-                .intercept(constructor)
-                .method(named("run"))
-                .intercept(MethodCall.invoke(methodDescription)
-                        .onField(TYPE_FIELD)
-                        .withField(fields.keySet().toArray(new String[0])))
-                .defineField(TYPE_FIELD, Class.class, Visibility.PRIVATE);
-        for (Map.Entry<String, Class<?>> entry : fields.entrySet()) {
-            builder = builder.defineField(entry.getKey(), entry.getValue(), Visibility.PRIVATE);
-        }
-        return builder.make();
+    public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

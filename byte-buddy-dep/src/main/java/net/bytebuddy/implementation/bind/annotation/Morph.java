@@ -47,7 +47,6 @@ import net.bytebuddy.matcher.ElementMatchers;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.io.Serializable;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -55,7 +54,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Collections;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
@@ -147,32 +145,12 @@ public @interface Morph {
             this.forwardingMethod = forwardingMethod;
         }
 
-        /**
-         * Installs a given type for use on a {@link net.bytebuddy.implementation.bind.annotation.Morph}
-         * annotation. The given type must be an interface without any super interfaces and a single method which
-         * maps an {@link java.lang.Object} array to a {@link java.lang.Object} type. The use of generics is
-         * permitted.
-         *
-         * @param type The type to install.
-         * @return A binder for the {@link net.bytebuddy.implementation.bind.annotation.Morph}
-         * annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<Morph> install(Class<?> type) {
-            return install(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Installs a given type for use on a {@link net.bytebuddy.implementation.bind.annotation.Morph}
-         * annotation. The given type must be an interface without any super interfaces and a single method which
-         * maps an {@link java.lang.Object} array to a {@link java.lang.Object} type. The use of generics is
-         * permitted.
-         *
-         * @param typeDescription The type to install.
-         * @return A binder for the {@link net.bytebuddy.implementation.bind.annotation.Morph}
-         * annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<Morph> install(TypeDescription typeDescription) {
-            return new Binder(onlyMethod(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -202,41 +180,12 @@ public @interface Morph {
             return methodDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Morph> getHandledType() {
-            return Morph.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Morph> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (!target.getType().asErasure().equals(forwardingMethod.getDeclaringType())) {
-                throw new IllegalStateException("Illegal use of @Morph for " + target + " which was installed for " + forwardingMethod.getDeclaringType());
-            }
-            Implementation.SpecialMethodInvocation specialMethodInvocation;
-            TypeDescription typeDescription = annotation.getValue(DEFAULT_TARGET).resolve(TypeDescription.class);
-            if (typeDescription.represents(void.class) && !annotation.getValue(DEFAULT_METHOD).resolve(Boolean.class)) {
-                specialMethodInvocation = implementationTarget.invokeDominant(source.asSignatureToken()).withCheckedCompatibilityTo(source.asTypeToken());
-            } else {
-                specialMethodInvocation = (typeDescription.represents(void.class)
-                        ? DefaultMethodLocator.Implicit.INSTANCE
-                        : new DefaultMethodLocator.Explicit(typeDescription)).resolve(implementationTarget, source);
-            }
-            return specialMethodInvocation.isValid()
-                    ? new MethodDelegationBinder.ParameterBinding.Anonymous(new RedirectionProxy(forwardingMethod.getDeclaringType().asErasure(),
-                    implementationTarget.getInstrumentedType(),
-                    specialMethodInvocation,
-                    assigner,
-                    annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class)))
-                    : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Morph> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -252,8 +201,7 @@ public @interface Morph {
              * @return A special method invocation of the default method or an illegal special method invocation,
              * if no suitable invocation could be located.
              */
-            Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget,
-                                                           MethodDescription source);
+            Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget, MethodDescription source);
 
             /**
              * An implicit default method locator that only permits the invocation of a default method if the source
@@ -266,11 +214,8 @@ public @interface Morph {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget, MethodDescription source) {
-                    return implementationTarget.invokeDefault(source.asSignatureToken()).withCheckedCompatibilityTo(source.asTypeToken());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -295,16 +240,8 @@ public @interface Morph {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget, MethodDescription source) {
-                    if (!typeDescription.isInterface()) {
-                        throw new IllegalStateException(source + " method carries default method call parameter on non-interface type");
-                    }
-                    return implementationTarget
-                            .invokeDefault(source.asSignatureToken(), typeDescription)
-                            .withCheckedCompatibilityTo(source.asTypeToken());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -356,11 +293,7 @@ public @interface Morph {
              * @param assigner                The assigner to use.
              * @param serializableProxy       {@code true} if the proxy should be serializable.
              */
-            protected RedirectionProxy(TypeDescription morphingType,
-                                       TypeDescription instrumentedType,
-                                       Implementation.SpecialMethodInvocation specialMethodInvocation,
-                                       Assigner assigner,
-                                       boolean serializableProxy) {
+            protected RedirectionProxy(TypeDescription morphingType, TypeDescription instrumentedType, Implementation.SpecialMethodInvocation specialMethodInvocation, Assigner assigner, boolean serializableProxy) {
                 this.morphingType = morphingType;
                 this.instrumentedType = instrumentedType;
                 this.specialMethodInvocation = specialMethodInvocation;
@@ -368,49 +301,16 @@ public @interface Morph {
                 this.serializableProxy = serializableProxy;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSuffix() {
-                return RandomString.hashOf(morphingType.hashCode()) + (serializableProxy ? "S" : "0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType make(String auxiliaryTypeName,
-                                    ClassFileVersion classFileVersion,
-                                    MethodAccessorFactory methodAccessorFactory) {
-                return new ByteBuddy(classFileVersion)
-                        .with(TypeValidation.DISABLED)
-                        .subclass(morphingType, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                        .name(auxiliaryTypeName)
-                        .modifiers(DEFAULT_TYPE_MODIFIER)
-                        .implement(serializableProxy ? new Class<?>[]{Serializable.class} : new Class<?>[0])
-                        .defineConstructor().withParameters(specialMethodInvocation.getMethodDescription().isStatic()
-                                ? Collections.<TypeDescription>emptyList()
-                                : Collections.singletonList(instrumentedType))
-                        .intercept(specialMethodInvocation.getMethodDescription().isStatic()
-                                ? StaticFieldConstructor.INSTANCE
-                                : new InstanceFieldConstructor(instrumentedType))
-                        .method(ElementMatchers.<MethodDescription>isAbstract().and(isDeclaredBy(morphingType)))
-                        .intercept(new MethodCall(methodAccessorFactory.registerAccessorFor(specialMethodInvocation, MethodAccessorFactory.AccessType.DEFAULT), assigner))
-                        .make();
+            public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                TypeDescription forwardingType = implementationContext.register(this);
-                return new Compound(
-                        TypeCreation.of(forwardingType),
-                        Duplication.SINGLE,
-                        specialMethodInvocation.getMethodDescription().isStatic()
-                                ? Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        MethodInvocation.invoke(forwardingType.getDeclaredMethods().filter(isConstructor()).getOnly())
-                ).apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -432,23 +332,15 @@ public @interface Morph {
                  * Creates the constructor call singleton.
                  */
                 StaticFieldConstructor() {
-                    objectTypeDefaultConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods()
-                            .filter(isConstructor())
-                            .getOnly();
+                    objectTypeDefaultConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new ByteCodeAppender.Simple(MethodVariableAccess.loadThis(), MethodInvocation.invoke(objectTypeDefaultConstructor), MethodReturn.VOID);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -472,20 +364,12 @@ public @interface Morph {
                     this.instrumentedType = instrumentedType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType.withField(new FieldDescription.Token(RedirectionProxy.FIELD_NAME,
-                            Opcodes.ACC_FINAL | Opcodes.ACC_PRIVATE,
-                            this.instrumentedType.asGenericType()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -505,26 +389,11 @@ public @interface Morph {
                      * @param implementationTarget The current implementation target.
                      */
                     protected Appender(Target implementationTarget) {
-                        fieldDescription = implementationTarget.getInstrumentedType()
-                                .getDeclaredFields()
-                                .filter((named(RedirectionProxy.FIELD_NAME)))
-                                .getOnly();
+                        fieldDescription = implementationTarget.getInstrumentedType().getDeclaredFields().filter((named(RedirectionProxy.FIELD_NAME))).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Size apply(MethodVisitor methodVisitor,
-                                      Context implementationContext,
-                                      MethodDescription instrumentedMethod) {
-                        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                                MethodVariableAccess.loadThis(),
-                                MethodInvocation.invoke(StaticFieldConstructor.INSTANCE.objectTypeDefaultConstructor),
-                                MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                                FieldAccess.forField(fieldDescription).write(),
-                                MethodReturn.VOID
-                        ).apply(methodVisitor, implementationContext);
-                        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -556,18 +425,12 @@ public @interface Morph {
                     this.assigner = assigner;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -590,36 +453,8 @@ public @interface Morph {
                         typeDescription = implementationTarget.getInstrumentedType();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Size apply(MethodVisitor methodVisitor,
-                                      Context implementationContext,
-                                      MethodDescription instrumentedMethod) {
-                        StackManipulation arrayReference = MethodVariableAccess.REFERENCE.loadFrom(1);
-                        StackManipulation[] parameterLoading = new StackManipulation[accessorMethod.getParameters().size()];
-                        int index = 0;
-                        for (TypeDescription.Generic parameterType : accessorMethod.getParameters().asTypeList()) {
-                            parameterLoading[index] = new StackManipulation.Compound(arrayReference,
-                                    IntegerConstant.forValue(index),
-                                    ArrayAccess.REFERENCE.load(),
-                                    assigner.assign(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), parameterType, Assigner.Typing.DYNAMIC));
-                            index++;
-                        }
-                        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                                accessorMethod.isStatic()
-                                        ? Trivial.INSTANCE
-                                        : new StackManipulation.Compound(
-                                        MethodVariableAccess.loadThis(),
-                                        FieldAccess.forField(typeDescription.getDeclaredFields()
-                                                .filter((named(RedirectionProxy.FIELD_NAME)))
-                                                .getOnly()).read()),
-                                new StackManipulation.Compound(parameterLoading),
-                                MethodInvocation.invoke(accessorMethod),
-                                assigner.assign(accessorMethod.getReturnType(), instrumentedMethod.getReturnType(), Assigner.Typing.DYNAMIC),
-                                MethodReturn.REFERENCE
-                        ).apply(methodVisitor, implementationContext);
-                        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }

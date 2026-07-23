@@ -28,7 +28,6 @@ import net.bytebuddy.utility.privilege.GetSystemPropertyAction;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ClassWriter;
-
 import java.lang.reflect.Method;
 import java.security.PrivilegedAction;
 import java.util.List;
@@ -103,79 +102,53 @@ public interface AsmClassWriter {
              * or {@link Default#ASM_FIRST} if no implicit processor is defined.
              */
             IMPLICIT {
-                /**
-                 * {@inheritDoc}
-                 */
-                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                    return (FACTORY == IMPLICIT ? ASM_FIRST : FACTORY).make(flags, classReader, typePool);
-                }
-            },
 
+                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A factory for a class reader that uses ASM's internal implementation whenever possible.
              */
             ASM_FIRST {
-                /**
-                 * {@inheritDoc}
-                 */
-                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                    return AsmClassWriter.class.getClassLoader() != null && ClassFileVersion.ofThisVm().isGreaterThan(ClassFileVersion.latest())
-                            ? CLASS_FILE_API_ONLY.make(flags, classReader, typePool)
-                            : ASM_ONLY.make(flags, classReader, typePool);
-                }
-            },
 
+                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A factory for a class writer that uses the class file API whenever possible.
              */
             CLASS_FILE_API_FIRST {
-                /**
-                 * {@inheritDoc}
-                 */
-                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                    return ClassFileVersion.ofThisVm().isAtLeast(ClassFileVersion.JAVA_V24)
-                            ? CLASS_FILE_API_ONLY.make(flags, classReader, typePool)
-                            : ASM_ONLY.make(flags, classReader, typePool);
-                }
-            },
 
+                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A factory that will always use ASM's internal implementation.
              */
             ASM_ONLY {
-                /**
-                 * {@inheritDoc}
-                 */
-                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                    ClassReader unwrapped = classReader.unwrap(ClassReader.class);
-                    return new ForAsm(unwrapped == null
-                            ? new FrameComputingClassWriter(flags, typePool)
-                            : new FrameComputingClassWriter(unwrapped, flags, typePool));
-                }
-            },
 
+                public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A factory that will always use the Class File API.
              */
             CLASS_FILE_API_ONLY {
-                /**
-                 * {@inheritDoc}
-                 */
+
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "False positive in FindBugs.")
                 public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                    Object jdkClassReader = JDK_CLASS_READER == null ? null : classReader.unwrap(JDK_CLASS_READER);
-                    if (jdkClassReader == null) {
-                        return new ForClassFileApi(ForClassFileApi.DISPATCHER.make(flags,
-                                SuperClassResolvingJdkClassWriter.GET_SUPER_CLASS,
-                                new SuperClassResolvingJdkClassWriter(typePool)));
-                    } else {
-                        return new ForClassFileApi(ForClassFileApi.DISPATCHER.make(jdkClassReader,
-                                flags,
-                                SuperClassResolvingJdkClassWriter.GET_SUPER_CLASS,
-                                new SuperClassResolvingJdkClassWriter(typePool)));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * The {@code codes.rafael.asmjdkbridge.JdkClassReader} type or {@code null} if not available.
@@ -201,9 +174,7 @@ public interface AsmClassWriter {
                 FACTORY = processor == null ? Default.ASM_FIRST : Default.valueOf(processor);
                 Class<?> type;
                 try {
-                    type = ClassFileVersion.ofThisVm().isAtLeast(ClassFileVersion.JAVA_V24)
-                        ? Class.forName("codes.rafael.asmjdkbridge.JdkClassReader")
-                        : null;
+                    type = ClassFileVersion.ofThisVm().isAtLeast(ClassFileVersion.JAVA_V24) ? Class.forName("codes.rafael.asmjdkbridge.JdkClassReader") : null;
                 } catch (ClassNotFoundException ignored) {
                     type = null;
                 }
@@ -223,25 +194,16 @@ public interface AsmClassWriter {
                 return action.run();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags) {
-                return make(flags, TypePool.Empty.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags, AsmClassReader classReader) {
-                return make(flags, classReader, TypePool.Empty.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags, TypePool typePool) {
-                return make(flags, EmptyAsmClassReader.INSTANCE, typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -254,55 +216,34 @@ public interface AsmClassWriter {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @AlwaysNull
                 public AsmClassWriter toWriter(int flags, TypePool typePool) {
-                    return null;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @AlwaysNull
                 public <T> T unwrap(Class<T> type) {
-                    return null;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    throw new UnsupportedOperationException();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    throw new UnsupportedOperationException();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getSuperClassInternalName() {
-                    throw new UnsupportedOperationException();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<String> getInterfaceInternalNames() {
-                    throw new UnsupportedOperationException();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void accept(ClassVisitor classVisitor, int flags) {
-                    throw new UnsupportedOperationException();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -325,56 +266,35 @@ public interface AsmClassWriter {
                     this.delegate = delegate;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public <T> T unwrap(Class<T> type) {
-                    return delegate.unwrap(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @AlwaysNull
                 public AsmClassWriter toWriter(int flags, TypePool typePool) {
-                    return null;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return delegate.getModifiers();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return delegate.getInternalName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String getSuperClassInternalName() {
-                    return delegate.getSuperClassInternalName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<String> getInterfaceInternalNames() {
-                    return delegate.getInterfaceInternalNames();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void accept(ClassVisitor classVisitor, int flags) {
-                    delegate.accept(classVisitor, flags);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -400,32 +320,20 @@ public interface AsmClassWriter {
                 this.delegate = delegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags) {
-                return delegate.make(flags);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags, AsmClassReader classReader) {
-                return delegate.make(flags);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags, TypePool typePool) {
-                return delegate.make(flags, typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-                return delegate.make(flags, typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -449,18 +357,12 @@ public interface AsmClassWriter {
             this.classWriter = classWriter;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ClassVisitor getVisitor() {
-            return classWriter;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public byte[] getBinaryRepresentation() {
-            return classWriter.toByteArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -472,9 +374,7 @@ public interface AsmClassWriter {
         /**
          * The dispatcher for interacting with a {@code codes.rafael.asmjdkbridge.JdkClassWriter}.
          */
-        private static final JdkClassWriter DISPATCHER = doPrivileged(JavaDispatcher.of(
-                JdkClassWriter.class,
-                ForClassFileApi.class.getClassLoader()));
+        private static final JdkClassWriter DISPATCHER = doPrivileged(JavaDispatcher.of(JdkClassWriter.class, ForClassFileApi.class.getClassLoader()));
 
         /**
          * The represented class writer.
@@ -505,18 +405,12 @@ public interface AsmClassWriter {
             return action.run();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ClassVisitor getVisitor() {
-            return classWriter;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public byte[] getBinaryRepresentation() {
-            return DISPATCHER.toByteArray(classWriter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -555,10 +449,7 @@ public interface AsmClassWriter {
              * @return A new {@code codes.rafael.asmjdkbridge.JdkClassWriter}.
              */
             @JavaDispatcher.IsConstructor
-            ClassVisitor make(@JavaDispatcher.Proxied("codes.rafael.asmjdkbridge.JdkClassReader") Object classReader,
-                              int flags,
-                              Method getSuperClass,
-                              Object target);
+            ClassVisitor make(@JavaDispatcher.Proxied("codes.rafael.asmjdkbridge.JdkClassReader") Object classReader, int flags, Method getSuperClass, Object target);
 
             /**
              * Reads the created class file byte array from a given {@code codes.rafael.asmjdkbridge.JdkClassWriter}.
@@ -604,28 +495,8 @@ public interface AsmClassWriter {
             this.typePool = typePool;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected String getCommonSuperClass(String leftTypeName, String rightTypeName) {
-            TypeDescription leftType = typePool.describe(leftTypeName.replace('/', '.')).resolve();
-            TypeDescription rightType = typePool.describe(rightTypeName.replace('/', '.')).resolve();
-            if (leftType.isAssignableFrom(rightType)) {
-                return leftType.getInternalName();
-            } else if (leftType.isAssignableTo(rightType)) {
-                return rightType.getInternalName();
-            } else if (leftType.isInterface() || rightType.isInterface()) {
-                return TypeDescription.ForLoadedType.of(Object.class).getInternalName();
-            } else {
-                do {
-                    TypeDescription.Generic superClass = leftType.getSuperClass();
-                    if (superClass == null) {
-                        return TypeDescription.ForLoadedType.of(Object.class).getInternalName();
-                    }
-                    leftType = superClass.asErasure();
-                } while (!leftType.isAssignableFrom(rightType));
-                return leftType.getInternalName();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -666,21 +537,10 @@ public interface AsmClassWriter {
             this.typePool = typePool;
         }
 
-        /**
-         * Resolves the super class for a given internal class name, or {@code null} if a given class
-         * represents an interface. The provided class name will never be {@link Object}.
-         *
-         * @param internalName The internal name of the class or interface of which to return a super type.
-         * @return The internal name of the super class or {@code null} if the provided type name represents
-         * an interface.
-         */
         @MaybeNull
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Object class can never be passed.")
         public String getSuperClass(String internalName) {
-            TypeDescription typeDescription = typePool.describe(internalName.replace('/', '.')).resolve();
-            return typeDescription.isInterface()
-                    ? null
-                    : typeDescription.getSuperClass().asErasure().getInternalName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

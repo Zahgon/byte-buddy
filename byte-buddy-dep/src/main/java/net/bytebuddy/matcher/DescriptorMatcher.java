@@ -40,15 +40,12 @@ public class DescriptorMatcher<T extends NamedElement.WithDescriptor> extends El
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getDescriptor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasDescriptor(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

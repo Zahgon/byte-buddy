@@ -26,7 +26,6 @@ public enum EnumerationState implements ModifierContributor.ForType, ModifierCon
      * Modifier for marking a type as a non-enumeration. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for marking a type as an enumeration.
      */
@@ -46,33 +45,19 @@ public enum EnumerationState implements ModifierContributor.ForType, ModifierCon
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_ENUM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes the enum state.
-     *
-     * @return {@code true} if the current state describes an enumeration.
-     */
     public boolean isEnumeration() {
-        return this == ENUMERATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

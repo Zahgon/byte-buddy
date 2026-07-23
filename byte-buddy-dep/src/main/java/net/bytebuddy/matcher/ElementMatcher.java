@@ -19,7 +19,6 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.build.SafeVarargsPlugin;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.nullability.UnknownNull;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -82,20 +81,16 @@ public interface ElementMatcher<T> {
          */
         abstract class AbstractBase<V> implements Junction<V> {
 
-            /**
-             * {@inheritDoc}
-             */
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public <U extends V> Junction<U> and(ElementMatcher<? super U> other) {
-                return new Conjunction<U>(this, other);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public <U extends V> Junction<U> or(ElementMatcher<? super U> other) {
-                return new Disjunction<U>(this, other);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -118,7 +113,8 @@ public interface ElementMatcher<T> {
              * @param matcher The represented matchers in application order.
              */
             @SafeVarargsPlugin.Enhance
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public Conjunction(ElementMatcher<? super W>... matcher) {
                 this(Arrays.asList(matcher));
             }
@@ -140,31 +136,13 @@ public interface ElementMatcher<T> {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean matches(@UnknownNull W target) {
-                for (ElementMatcher<? super W> matcher : matchers) {
-                    if (!matcher.matches(target)) {
-                        return false;
-                    }
-                }
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                StringBuilder stringBuilder = new StringBuilder("(");
-                boolean first = true;
-                for (ElementMatcher<? super W> matcher : matchers) {
-                    if (first) {
-                        first = false;
-                    } else {
-                        stringBuilder.append(" and ");
-                    }
-                    stringBuilder.append(matcher);
-                }
-                return stringBuilder.append(")").toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -187,7 +165,8 @@ public interface ElementMatcher<T> {
              * @param matcher The represented matchers in application order.
              */
             @SafeVarargsPlugin.Enhance
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public Disjunction(ElementMatcher<? super W>... matcher) {
                 this(Arrays.asList(matcher));
             }
@@ -209,31 +188,13 @@ public interface ElementMatcher<T> {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean matches(@UnknownNull W target) {
-                for (ElementMatcher<? super W> matcher : matchers) {
-                    if (matcher.matches(target)) {
-                        return true;
-                    }
-                }
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                StringBuilder stringBuilder = new StringBuilder("(");
-                boolean first = true;
-                for (ElementMatcher<? super W> matcher : matchers) {
-                    if (first) {
-                        first = false;
-                    } else {
-                        stringBuilder.append(" or ");
-                    }
-                    stringBuilder.append(matcher);
-                }
-                return stringBuilder.append(")").toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -245,11 +206,8 @@ public interface ElementMatcher<T> {
         @HashCodeAndEqualsPlugin.Enhance
         abstract class ForNonNullValues<W> extends AbstractBase<W> {
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean matches(@MaybeNull W target) {
-                return target != null && doMatch(target);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**

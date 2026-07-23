@@ -59,19 +59,17 @@ public enum ArgumentTypeResolver implements MethodDelegationBinder.AmbiguityReso
      * @param right               The right method's parameter binding.
      * @return A resolution according to the given parameters.
      */
-    private static Resolution resolveRivalBinding(TypeDescription sourceParameterType,
-                                                  int leftParameterIndex,
-                                                  MethodDelegationBinder.MethodBinding left,
-                                                  int rightParameterIndex,
-                                                  MethodDelegationBinder.MethodBinding right) {
+    private static Resolution resolveRivalBinding(TypeDescription sourceParameterType, int leftParameterIndex, MethodDelegationBinder.MethodBinding left, int rightParameterIndex, MethodDelegationBinder.MethodBinding right) {
         TypeDescription leftParameterType = left.getTarget().getParameters().get(leftParameterIndex).getType().asErasure();
         TypeDescription rightParameterType = right.getTarget().getParameters().get(rightParameterIndex).getType().asErasure();
         if (!leftParameterType.equals(rightParameterType)) {
             if (leftParameterType.isPrimitive() && rightParameterType.isPrimitive()) {
                 return PrimitiveTypePrecedence.forPrimitive(leftParameterType).resolve(PrimitiveTypePrecedence.forPrimitive(rightParameterType));
-            } else if (leftParameterType.isPrimitive() /* && !rightParameterType.isPrimitive() */) {
+            } else if (leftParameterType.isPrimitive()) /* && !rightParameterType.isPrimitive() */
+            {
                 return sourceParameterType.isPrimitive() ? Resolution.LEFT : Resolution.RIGHT;
-            } else if (/* !leftParameterType.isPrimitive() && */ rightParameterType.isPrimitive()) {
+            } else if (/* !leftParameterType.isPrimitive() && */
+            rightParameterType.isPrimitive()) {
                 return sourceParameterType.isPrimitive() ? Resolution.RIGHT : Resolution.LEFT;
             } else {
                 // Note that leftParameterType != rightParameterType, thus both cannot be true.
@@ -101,39 +99,14 @@ public enum ArgumentTypeResolver implements MethodDelegationBinder.AmbiguityReso
             return Resolution.AMBIGUOUS;
         } else if (boundParameterScore > 0) {
             return Resolution.LEFT;
-        } else /* difference < 0*/ {
+        } else /* difference < 0*/
+        {
             return Resolution.RIGHT;
         }
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public Resolution resolve(MethodDescription source,
-                              MethodDelegationBinder.MethodBinding left,
-                              MethodDelegationBinder.MethodBinding right) {
-        Resolution resolution = Resolution.UNKNOWN;
-        ParameterList<?> sourceParameters = source.getParameters();
-        int leftExtra = 0, rightExtra = 0;
-        for (int sourceParameterIndex = 0; sourceParameterIndex < sourceParameters.size(); sourceParameterIndex++) {
-            ParameterIndexToken parameterIndexToken = new ParameterIndexToken(sourceParameterIndex);
-            Integer leftParameterIndex = left.getTargetParameterIndex(parameterIndexToken);
-            Integer rightParameterIndex = right.getTargetParameterIndex(parameterIndexToken);
-            if (leftParameterIndex != null && rightParameterIndex != null) {
-                resolution = resolution.merge(resolveRivalBinding(sourceParameters.get(sourceParameterIndex).getType().asErasure(),
-                        leftParameterIndex,
-                        left,
-                        rightParameterIndex,
-                        right));
-            } else if (leftParameterIndex != null /* && rightParameterIndex == null */) {
-                leftExtra++;
-            } else if (/*leftParameterIndex == null && */ rightParameterIndex != null) {
-                rightExtra++;
-            }
-        }
-        return resolution == Resolution.UNKNOWN
-                ? resolveByScore(leftExtra - rightExtra)
-                : resolution;
+    public Resolution resolve(MethodDescription source, MethodDelegationBinder.MethodBinding left, MethodDelegationBinder.MethodBinding right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,37 +118,30 @@ public enum ArgumentTypeResolver implements MethodDelegationBinder.AmbiguityReso
          * The precedence of the {@code boolean} type.
          */
         BOOLEAN(0),
-
         /**
          * The precedence of the {@code byte} type.
          */
         BYTE(1),
-
         /**
          * The precedence of the {@code short} type.
          */
         SHORT(2),
-
         /**
          * The precedence of the {@code int} type.
          */
         INTEGER(3),
-
         /**
          * The precedence of the {@code char} type.
          */
         CHARACTER(4),
-
         /**
          * The precedence of the {@code long} type.
          */
         LONG(5),
-
         /**
          * The precedence of the {@code float} type.
          */
         FLOAT(6),
-
         /**
          * The precedence of the {@code double} type.
          */
@@ -195,52 +161,12 @@ public enum ArgumentTypeResolver implements MethodDelegationBinder.AmbiguityReso
             this.score = score;
         }
 
-        /**
-         * Locates the primitive type precedence for a given type.
-         *
-         * @param typeDescription The non-void, primitive type for which the precedence should be located.
-         * @return The corresponding primitive type precedence.
-         */
         public static PrimitiveTypePrecedence forPrimitive(TypeDescription typeDescription) {
-            if (typeDescription.represents(boolean.class)) {
-                return BOOLEAN;
-            } else if (typeDescription.represents(byte.class)) {
-                return BYTE;
-            } else if (typeDescription.represents(short.class)) {
-                return SHORT;
-            } else if (typeDescription.represents(int.class)) {
-                return INTEGER;
-            } else if (typeDescription.represents(char.class)) {
-                return CHARACTER;
-            } else if (typeDescription.represents(long.class)) {
-                return LONG;
-            } else if (typeDescription.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDescription.represents(double.class)) {
-                return DOUBLE;
-            } else {
-                throw new IllegalArgumentException("Not a non-void, primitive type " + typeDescription);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves the least specific type of two primitive type precedence with this instance representing a
-         * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver.Resolution#LEFT}
-         * resolution and the argument type representing the
-         * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver.Resolution#RIGHT}
-         * resolution.
-         *
-         * @param right Another primitive type precedence against which this precedence should be resolved.
-         * @return The resolution of
-         */
         public Resolution resolve(PrimitiveTypePrecedence right) {
-            if (score - right.score == 0) {
-                return Resolution.UNKNOWN;
-            } else if (score - right.score > 0) {
-                return Resolution.RIGHT;
-            } else /* score - right.score < 0 */ {
-                return Resolution.LEFT;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -268,18 +194,12 @@ public enum ArgumentTypeResolver implements MethodDelegationBinder.AmbiguityReso
 
         @Override
         public int hashCode() {
-            return parameterIndex;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            ParameterIndexToken parameterIndexToken = (ParameterIndexToken) other;
-            return parameterIndex == parameterIndexToken.parameterIndex;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

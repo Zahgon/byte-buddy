@@ -22,7 +22,6 @@ import net.bytebuddy.matcher.FilterableList;
 import net.bytebuddy.utility.ConstructorComparator;
 import net.bytebuddy.utility.GraalImageCode;
 import net.bytebuddy.utility.MethodComparator;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -78,51 +77,23 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
 
         @Override
         protected MethodList<S> wrap(List<S> values) {
-            return new Explicit<S>(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<MethodDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            List<MethodDescription.Token> tokens = new ArrayList<MethodDescription.Token>(size());
-            for (MethodDescription methodDescription : this) {
-                tokens.add(methodDescription.asToken(matcher));
-            }
-            return new ByteCodeElement.Token.TokenList<MethodDescription.Token>(tokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<MethodDescription.SignatureToken> asSignatureTokenList() {
-            List<MethodDescription.SignatureToken> tokens = new ArrayList<MethodDescription.SignatureToken>(size());
-            for (MethodDescription methodDescription : this) {
-                tokens.add(methodDescription.asSignatureToken());
-            }
-            return tokens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<MethodDescription.SignatureToken> asSignatureTokenList(ElementMatcher<? super TypeDescription> matcher, TypeDescription typeDescription) {
-            List<MethodDescription.SignatureToken> tokens = new ArrayList<MethodDescription.SignatureToken>(size());
-            for (MethodDescription methodDescription : this) {
-                tokens.add(methodDescription.asToken(matcher).asSignatureToken(typeDescription));
-            }
-            return tokens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodList<MethodDescription.InDefinedShape> asDefined() {
-            List<MethodDescription.InDefinedShape> declaredForms = new ArrayList<MethodDescription.InDefinedShape>(size());
-            for (MethodDescription methodDescription : this) {
-                declaredForms.add(methodDescription.asDefined());
-            }
-            return new Explicit<MethodDescription.InDefinedShape>(declaredForms);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -148,8 +119,7 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
          * @param type The type to be represented by this method list.
          */
         public ForLoadedMethods(Class<?> type) {
-            this(GraalImageCode.getCurrent().sorted(type.getDeclaredConstructors(), ConstructorComparator.INSTANCE),
-                    GraalImageCode.getCurrent().sorted(type.getDeclaredMethods(), MethodComparator.INSTANCE));
+            this(GraalImageCode.getCurrent().sorted(type.getDeclaredConstructors(), ConstructorComparator.INSTANCE), GraalImageCode.getCurrent().sorted(type.getDeclaredMethods(), MethodComparator.INSTANCE));
         }
 
         /**
@@ -175,21 +145,12 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
             this.methods = methods;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape get(int index) {
-            return index < constructors.size()
-                    ? new MethodDescription.ForLoadedConstructor(constructors.get(index))
-                    : new MethodDescription.ForLoadedMethod(methods.get(index - constructors.size()));
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return constructors.size() + methods.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -224,18 +185,12 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
             this.methodDescriptions = methodDescriptions;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S get(int index) {
-            return methodDescriptions.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return methodDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -275,18 +230,12 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
             this.tokens = tokens;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape get(int index) {
-            return new MethodDescription.Latent(declaringType, tokens.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return tokens.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -317,26 +266,18 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
          * @param methodDescriptions The list of method descriptions to represent.
          * @param visitor            The visitor to apply to each method description before returning it.
          */
-        public TypeSubstituting(TypeDescription.Generic declaringType,
-                                List<? extends MethodDescription> methodDescriptions,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(TypeDescription.Generic declaringType, List<? extends MethodDescription> methodDescriptions, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringType = declaringType;
             this.methodDescriptions = methodDescriptions;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InGenericShape get(int index) {
-            return new MethodDescription.TypeSubstituting(declaringType, methodDescriptions.get(index), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return methodDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -347,33 +288,21 @@ public interface MethodList<T extends MethodDescription> extends FilterableList<
      */
     class Empty<S extends MethodDescription> extends FilterableList.Empty<S, MethodList<S>> implements MethodList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<MethodDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            return new ByteCodeElement.Token.TokenList<MethodDescription.Token>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<MethodDescription.SignatureToken> asSignatureTokenList() {
-            return Collections.<MethodDescription.SignatureToken>emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<MethodDescription.SignatureToken> asSignatureTokenList(ElementMatcher<? super TypeDescription> matcher, TypeDescription typeDescription) {
-            return Collections.<MethodDescription.SignatureToken>emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public MethodList<MethodDescription.InDefinedShape> asDefined() {
-            return (MethodList<MethodDescription.InDefinedShape>) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

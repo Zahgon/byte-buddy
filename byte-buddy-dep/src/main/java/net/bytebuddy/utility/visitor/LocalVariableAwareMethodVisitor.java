@@ -45,26 +45,10 @@ public class LocalVariableAwareMethodVisitor extends MethodVisitor {
     @Override
     @SuppressFBWarnings(value = "SF_SWITCH_NO_DEFAULT", justification = "No action required on default option.")
     public void visitVarInsn(int opcode, int offset) {
-        switch (opcode) {
-            case Opcodes.ISTORE:
-            case Opcodes.FSTORE:
-            case Opcodes.ASTORE:
-                freeOffset = Math.max(freeOffset, offset + 1);
-                break;
-            case Opcodes.LSTORE:
-            case Opcodes.DSTORE:
-                freeOffset = Math.max(freeOffset, offset + 2);
-                break;
-        }
-        super.visitVarInsn(opcode, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the first offset that was observed to be free.
-     *
-     * @return The first offset that was observed to be free.
-     */
     public int getFreeOffset() {
-        return freeOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

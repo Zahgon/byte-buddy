@@ -27,7 +27,6 @@ import net.bytebuddy.implementation.bytecode.TypeCreation;
 import net.bytebuddy.implementation.bytecode.constant.TextConstant;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import org.objectweb.asm.MethodVisitor;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.takesArguments;
 
@@ -53,89 +52,32 @@ public class ExceptionMethod implements Implementation, ByteCodeAppender {
         this.constructionDelegate = constructionDelegate;
     }
 
-    /**
-     * Creates an implementation that creates a new instance of the given {@link Throwable} type on each method invocation
-     * which is then thrown immediately. For this to be possible, the given type must define a default constructor
-     * which is visible from the instrumented type.
-     *
-     * @param throwableType The type of the {@link Throwable}.
-     * @return An implementation that will throw an instance of the {@link Throwable} on each method invocation of the
-     * instrumented methods.
-     */
     public static Implementation throwing(Class<? extends Throwable> throwableType) {
-        return throwing(TypeDescription.ForLoadedType.of(throwableType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation that creates a new instance of the given {@link Throwable} type on each method invocation
-     * which is then thrown immediately. For this to be possible, the given type must define a default constructor
-     * which is visible from the instrumented type.
-     *
-     * @param throwableType The type of the {@link Throwable}.
-     * @return An implementation that will throw an instance of the {@link Throwable} on each method invocation of the
-     * instrumented methods.
-     */
     public static Implementation throwing(TypeDescription throwableType) {
-        if (!throwableType.isAssignableTo(Throwable.class)) {
-            throw new IllegalArgumentException(throwableType + " does not extend throwable");
-        }
-        return new ExceptionMethod(new ConstructionDelegate.ForDefaultConstructor(throwableType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation that creates a new instance of the given {@link Throwable} type on each method
-     * invocation which is then thrown immediately. For this to be possible, the given type must define a
-     * constructor that takes a single {@link java.lang.String} as its argument.
-     *
-     * @param throwableType The type of the {@link Throwable}.
-     * @param message       The string that is handed to the constructor. Usually an exception message.
-     * @return An implementation that will throw an instance of the {@link Throwable} on each method invocation
-     * of the instrumented methods.
-     */
     public static Implementation throwing(Class<? extends Throwable> throwableType, String message) {
-        return throwing(TypeDescription.ForLoadedType.of(throwableType), message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation that creates a new instance of the given {@link Throwable} type on each method
-     * invocation which is then thrown immediately. For this to be possible, the given type must define a
-     * constructor that takes a single {@link java.lang.String} as its argument.
-     *
-     * @param throwableType The type of the {@link Throwable}.
-     * @param message       The string that is handed to the constructor. Usually an exception message.
-     * @return An implementation that will throw an instance of the {@link Throwable} on each method invocation
-     * of the instrumented methods.
-     */
     public static Implementation throwing(TypeDescription throwableType, String message) {
-        if (!throwableType.isAssignableTo(Throwable.class)) {
-            throw new IllegalArgumentException(throwableType + " does not extend throwable");
-        }
-        return new ExceptionMethod(new ConstructionDelegate.ForStringConstructor(throwableType, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                constructionDelegate.make(),
-                Throw.INSTANCE
-        ).apply(methodVisitor, implementationContext);
-        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,18 +116,11 @@ public class ExceptionMethod implements Implementation, ByteCodeAppender {
              */
             public ForDefaultConstructor(TypeDescription throwableType) {
                 this.throwableType = throwableType;
-                this.targetConstructor = throwableType.getDeclaredMethods()
-                        .filter(isConstructor().and(takesArguments(0))).getOnly();
+                this.targetConstructor = throwableType.getDeclaredMethods().filter(isConstructor().and(takesArguments(0))).getOnly();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation make() {
-                return new StackManipulation.Compound(
-                        TypeCreation.of(throwableType),
-                        Duplication.SINGLE,
-                        MethodInvocation.invoke(targetConstructor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -218,20 +153,12 @@ public class ExceptionMethod implements Implementation, ByteCodeAppender {
              */
             public ForStringConstructor(TypeDescription throwableType, String message) {
                 this.throwableType = throwableType;
-                this.targetConstructor = throwableType.getDeclaredMethods()
-                        .filter(isConstructor().and(takesArguments(String.class))).getOnly();
+                this.targetConstructor = throwableType.getDeclaredMethods().filter(isConstructor().and(takesArguments(String.class))).getOnly();
                 this.message = message;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation make() {
-                return new StackManipulation.Compound(
-                        TypeCreation.of(throwableType),
-                        Duplication.SINGLE,
-                        new TextConstant(message),
-                        MethodInvocation.invoke(targetConstructor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -19,11 +19,9 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.method.MethodDescription;
 import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.isVirtual;
 
 /**
@@ -48,17 +46,8 @@ public class MethodOverrideMatcher<T extends MethodDescription> extends ElementM
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        Set<TypeDescription> duplicates = new HashSet<TypeDescription>();
-        for (TypeDefinition typeDefinition : target.getDeclaringType()) {
-            if (matches(target, typeDefinition) || matches(target, typeDefinition.getInterfaces(), duplicates)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,6 +89,6 @@ public class MethodOverrideMatcher<T extends MethodDescription> extends ElementM
 
     @Override
     public String toString() {
-        return "isOverriddenFrom(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

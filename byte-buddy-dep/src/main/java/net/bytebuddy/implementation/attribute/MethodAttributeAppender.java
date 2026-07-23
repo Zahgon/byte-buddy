@@ -22,11 +22,9 @@ import net.bytebuddy.description.method.ParameterDescription;
 import net.bytebuddy.description.method.ParameterList;
 import net.bytebuddy.description.type.TypeDescription;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.annotationType;
 import static net.bytebuddy.matcher.ElementMatchers.nameStartsWith;
 import static net.bytebuddy.matcher.ElementMatchers.not;
@@ -57,18 +55,12 @@ public interface MethodAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -122,15 +114,8 @@ public interface MethodAttributeAppender {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodAttributeAppender make(TypeDescription typeDescription) {
-                List<MethodAttributeAppender> methodAttributeAppenders = new ArrayList<MethodAttributeAppender>(factories.size());
-                for (Factory factory : factories) {
-                    methodAttributeAppenders.add(factory.make(typeDescription));
-                }
-                return new MethodAttributeAppender.Compound(methodAttributeAppenders);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -151,14 +136,13 @@ public interface MethodAttributeAppender {
          * Appends all annotations of the instrumented method but not the annotations of the method's receiver type if such a type exists.
          */
         EXCLUDING_RECEIVER {
-            @Override
-            protected AnnotationAppender appendReceiver(AnnotationAppender annotationAppender,
-                                                        AnnotationValueFilter annotationValueFilter,
-                                                        MethodDescription methodDescription) {
-                return annotationAppender;
-            }
-        },
 
+            @Override
+            protected AnnotationAppender appendReceiver(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, MethodDescription methodDescription) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * <p>
          * Appends all annotations of the instrumented method including the annotations of the method's receiver type if such a type exists.
@@ -172,55 +156,20 @@ public interface MethodAttributeAppender {
          * </p>
          */
         INCLUDING_RECEIVER {
-            @Override
-            protected AnnotationAppender appendReceiver(AnnotationAppender annotationAppender,
-                                                        AnnotationValueFilter annotationValueFilter,
-                                                        MethodDescription methodDescription) {
-                TypeDescription.Generic receiverType = methodDescription.getReceiverType();
-                return receiverType == null
-                        ? annotationAppender
-                        : receiverType.accept(AnnotationAppender.ForTypeAnnotations.ofReceiverType(annotationAppender, annotationValueFilter));
-            }
-        };
 
-        /**
-         * {@inheritDoc}
-         */
+            @Override
+            protected AnnotationAppender appendReceiver(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, MethodDescription methodDescription) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ;
+
         public MethodAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender annotationAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnMethod(methodVisitor));
-            annotationAppender = methodDescription.getReturnType().accept(AnnotationAppender.ForTypeAnnotations.ofMethodReturnType(annotationAppender,
-                    annotationValueFilter));
-            annotationAppender = AnnotationAppender.ForTypeAnnotations.ofTypeVariable(annotationAppender,
-                    annotationValueFilter,
-                    AnnotationAppender.ForTypeAnnotations.VARIABLE_ON_INVOKEABLE,
-                    methodDescription.getTypeVariables());
-            for (AnnotationDescription annotation : methodDescription.getDeclaredAnnotations().filter(not(annotationType(nameStartsWith("jdk.internal."))))) {
-                annotationAppender = annotationAppender.append(annotation, annotationValueFilter);
-            }
-            for (ParameterDescription parameterDescription : methodDescription.getParameters()) {
-                AnnotationAppender parameterAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnMethodParameter(methodVisitor,
-                        parameterDescription.getIndex()));
-                parameterAppender = parameterDescription.getType().accept(AnnotationAppender.ForTypeAnnotations.ofMethodParameterType(parameterAppender,
-                        annotationValueFilter,
-                        parameterDescription.getIndex()));
-                for (AnnotationDescription annotation : parameterDescription.getDeclaredAnnotations()) {
-                    parameterAppender = parameterAppender.append(annotation, annotationValueFilter);
-                }
-            }
-            annotationAppender = appendReceiver(annotationAppender, annotationValueFilter, methodDescription);
-            int exceptionTypeIndex = 0;
-            for (TypeDescription.Generic exceptionType : methodDescription.getExceptionTypes()) {
-                annotationAppender = exceptionType.accept(AnnotationAppender.ForTypeAnnotations.ofExceptionType(annotationAppender,
-                        annotationValueFilter,
-                        exceptionTypeIndex++));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -231,9 +180,7 @@ public interface MethodAttributeAppender {
          * @param methodDescription     The instrumented method.
          * @return The resulting annotation appender.
          */
-        protected abstract AnnotationAppender appendReceiver(AnnotationAppender annotationAppender,
-                                                             AnnotationValueFilter annotationValueFilter,
-                                                             MethodDescription methodDescription);
+        protected abstract AnnotationAppender appendReceiver(AnnotationAppender annotationAppender, AnnotationValueFilter annotationValueFilter, MethodDescription methodDescription);
     }
 
     /**
@@ -283,58 +230,24 @@ public interface MethodAttributeAppender {
             this.annotations = annotations;
         }
 
-        /**
-         * Creates a method attribute appender factory that writes all annotations of a given method, both the method
-         * annotations themselves and all annotations that are defined for every parameter.
-         *
-         * @param methodDescription The method from which to extract the annotations.
-         * @return A method attribute appender factory for an appender that writes all annotations of the supplied method.
-         */
         public static Factory of(MethodDescription methodDescription) {
-            return new Factory.Compound(ofMethodAnnotations(methodDescription), ofParameterAnnotations(methodDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a method attribute appender factory that writes all method annotations that are defined on the given method.
-         *
-         * @param methodDescription The method from which to extract the method annotations.
-         * @return A method attribute appender factory for an appender that writes all method annotations of the supplied method.
-         */
         public static Factory ofMethodAnnotations(MethodDescription methodDescription) {
-            return new Explicit(methodDescription.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a method attribute appender factory that writes all annotations that are defined for every parameter
-         * of the given method.
-         *
-         * @param methodDescription The method from which to extract the parameter annotations.
-         * @return A method attribute appender factory for an appender that writes all parameter annotations of the supplied method.
-         */
         public static Factory ofParameterAnnotations(MethodDescription methodDescription) {
-            ParameterList<?> parameters = methodDescription.getParameters();
-            List<MethodAttributeAppender.Factory> factories = new ArrayList<MethodAttributeAppender.Factory>(parameters.size());
-            for (ParameterDescription parameter : parameters) {
-                factories.add(new Explicit(parameter.getIndex(), parameter.getDeclaredAnnotations()));
-            }
-            return new Factory.Compound(factories);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender appender = new AnnotationAppender.Default(target.make(methodVisitor, methodDescription));
-            for (AnnotationDescription annotation : annotations) {
-                appender = appender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -363,11 +276,8 @@ public interface MethodAttributeAppender {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationAppender.Target make(MethodVisitor methodVisitor, MethodDescription methodDescription) {
-                    return new AnnotationAppender.Target.OnMethod(methodVisitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -391,14 +301,8 @@ public interface MethodAttributeAppender {
                     this.parameterIndex = parameterIndex;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationAppender.Target make(MethodVisitor methodVisitor, MethodDescription methodDescription) {
-                    if (parameterIndex >= methodDescription.getParameters().size()) {
-                        throw new IllegalArgumentException("Method " + methodDescription + " has less then " + parameterIndex + " parameters");
-                    }
-                    return new AnnotationAppender.Target.OnMethodParameter(methodVisitor, parameterIndex);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -424,18 +328,12 @@ public interface MethodAttributeAppender {
             this.receiverType = receiverType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            receiverType.accept(AnnotationAppender.ForTypeAnnotations.ofReceiverType(new AnnotationAppender.Default(new AnnotationAppender.Target.OnMethod(methodVisitor)), annotationValueFilter));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -478,13 +376,8 @@ public interface MethodAttributeAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            for (MethodAttributeAppender methodAttributeAppender : methodAttributeAppenders) {
-                methodAttributeAppender.apply(methodVisitor, methodDescription, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

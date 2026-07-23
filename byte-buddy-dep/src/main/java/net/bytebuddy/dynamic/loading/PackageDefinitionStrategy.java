@@ -19,7 +19,6 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
@@ -57,11 +56,8 @@ public interface PackageDefinitionStrategy {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Definition define(ClassLoader classLoader, String packageName, String typeName) {
-            return Definition.Undefined.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -75,11 +71,8 @@ public interface PackageDefinitionStrategy {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Definition define(ClassLoader classLoader, String packageName, String typeName) {
-            return Definition.Trivial.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -176,67 +169,40 @@ public interface PackageDefinitionStrategy {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isDefined() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSpecificationTitle() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSpecificationVersion() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSpecificationVendor() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getImplementationTitle() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getImplementationVersion() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getImplementationVendor() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public URL getSealBase() {
-                throw new IllegalStateException("Cannot read property of undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isCompatibleTo(Package definedPackage) {
-                throw new IllegalStateException("Cannot check compatibility to undefined package");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -262,73 +228,46 @@ public interface PackageDefinitionStrategy {
             @AlwaysNull
             private static final URL NOT_SEALED = null;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isDefined() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationTitle() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationVersion() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationVendor() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getImplementationTitle() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getImplementationVersion() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getImplementationVendor() {
-                return NO_VALUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public URL getSealBase() {
-                return NOT_SEALED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isCompatibleTo(Package definedPackage) {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -390,13 +329,7 @@ public interface PackageDefinitionStrategy {
              * @param implementationVendor  The package implementation's vendor or {@code null} if no such vendor exists.
              * @param sealBase              The seal base or {@code null} if the package is not sealed.
              */
-            public Simple(@MaybeNull String specificationTitle,
-                          @MaybeNull String specificationVersion,
-                          @MaybeNull String specificationVendor,
-                          @MaybeNull String implementationTitle,
-                          @MaybeNull String implementationVersion,
-                          @MaybeNull String implementationVendor,
-                          @MaybeNull URL sealBase) {
+            public Simple(@MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
                 this.specificationTitle = specificationTitle;
                 this.specificationVersion = specificationVersion;
                 this.specificationVendor = specificationVendor;
@@ -406,109 +339,59 @@ public interface PackageDefinitionStrategy {
                 this.sealBase = sealBase;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isDefined() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationTitle() {
-                return specificationTitle;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationVersion() {
-                return specificationVersion;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getSpecificationVendor() {
-                return specificationVendor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getImplementationTitle() {
-                return implementationTitle;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getImplementationVersion() {
-                return implementationVersion;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getImplementationVendor() {
-                return implementationVendor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public URL getSealBase() {
-                return sealBase;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isCompatibleTo(Package definedPackage) {
-                if (sealBase == null) {
-                    return !definedPackage.isSealed();
-                } else {
-                    return definedPackage.isSealed(sealBase);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "DMI_BLOCKING_METHODS_ON_URL", justification = "Package sealing relies on URL equality.")
             public int hashCode() {
-                int result = specificationTitle != null ? specificationTitle.hashCode() : 0;
-                result = 31 * result + (specificationVersion != null ? specificationVersion.hashCode() : 0);
-                result = 31 * result + (specificationVendor != null ? specificationVendor.hashCode() : 0);
-                result = 31 * result + (implementationTitle != null ? implementationTitle.hashCode() : 0);
-                result = 31 * result + (implementationVersion != null ? implementationVersion.hashCode() : 0);
-                result = 31 * result + (implementationVendor != null ? implementationVendor.hashCode() : 0);
-                result = 31 * result + (sealBase != null ? sealBase.hashCode() : 0);
-                return result;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "DMI_BLOCKING_METHODS_ON_URL", justification = "Package sealing relies on URL equality.")
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (other == null || getClass() != other.getClass()) {
-                    return false;
-                }
-                Simple simple = (Simple) other;
-                return !(specificationTitle != null ? !specificationTitle.equals(simple.specificationTitle) : simple.specificationTitle != null)
-                        && !(specificationVersion != null ? !specificationVersion.equals(simple.specificationVersion) : simple.specificationVersion != null)
-                        && !(specificationVendor != null ? !specificationVendor.equals(simple.specificationVendor) : simple.specificationVendor != null)
-                        && !(implementationTitle != null ? !implementationTitle.equals(simple.implementationTitle) : simple.implementationTitle != null)
-                        && !(implementationVersion != null ? !implementationVersion.equals(simple.implementationVersion) : simple.implementationVersion != null)
-                        && !(implementationVendor != null ? !implementationVendor.equals(simple.implementationVendor) : simple.implementationVendor != null)
-                        && !(sealBase != null ? !sealBase.equals(simple.sealBase) : simple.sealBase != null);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -528,15 +411,7 @@ public interface PackageDefinitionStrategy {
         /**
          * Contains all attributes that are relevant for defining a package.
          */
-        private static final Attributes.Name[] ATTRIBUTE_NAMES = new Attributes.Name[]{
-                Attributes.Name.SPECIFICATION_TITLE,
-                Attributes.Name.SPECIFICATION_VERSION,
-                Attributes.Name.SPECIFICATION_VENDOR,
-                Attributes.Name.IMPLEMENTATION_TITLE,
-                Attributes.Name.IMPLEMENTATION_VERSION,
-                Attributes.Name.IMPLEMENTATION_VENDOR,
-                Attributes.Name.SEALED
-        };
+        private static final Attributes.Name[] ATTRIBUTE_NAMES = new Attributes.Name[] { Attributes.Name.SPECIFICATION_TITLE, Attributes.Name.SPECIFICATION_VERSION, Attributes.Name.SPECIFICATION_VENDOR, Attributes.Name.IMPLEMENTATION_TITLE, Attributes.Name.IMPLEMENTATION_VERSION, Attributes.Name.IMPLEMENTATION_VENDOR, Attributes.Name.SEALED };
 
         /**
          * A locator for a sealed package's URL.
@@ -559,49 +434,8 @@ public interface PackageDefinitionStrategy {
             this.sealBaseLocator = sealBaseLocator;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Definition define(ClassLoader classLoader, String packageName, String typeName) {
-            InputStream inputStream = classLoader.getResourceAsStream(JarFile.MANIFEST_NAME);
-            if (inputStream != null) {
-                try {
-                    try {
-                        Manifest manifest = new Manifest(inputStream);
-                        Map<Attributes.Name, String> values = new HashMap<Attributes.Name, String>();
-                        Attributes mainAttributes = manifest.getMainAttributes();
-                        if (mainAttributes != null) {
-                            for (Attributes.Name attributeName : ATTRIBUTE_NAMES) {
-                                values.put(attributeName, mainAttributes.getValue(attributeName));
-                            }
-                        }
-                        Attributes attributes = manifest.getAttributes(packageName.replace('.', '/').concat("/"));
-                        if (attributes != null) {
-                            for (Attributes.Name attributeName : ATTRIBUTE_NAMES) {
-                                String value = attributes.getValue(attributeName);
-                                if (value != null) {
-                                    values.put(attributeName, value);
-                                }
-                            }
-                        }
-                        return new Definition.Simple(values.get(Attributes.Name.SPECIFICATION_TITLE),
-                                values.get(Attributes.Name.SPECIFICATION_VERSION),
-                                values.get(Attributes.Name.SPECIFICATION_VENDOR),
-                                values.get(Attributes.Name.IMPLEMENTATION_TITLE),
-                                values.get(Attributes.Name.IMPLEMENTATION_VERSION),
-                                values.get(Attributes.Name.IMPLEMENTATION_VENDOR),
-                                Boolean.parseBoolean(values.get(Attributes.Name.SEALED))
-                                        ? sealBaseLocator.findSealBase(classLoader, typeName)
-                                        : NOT_SEALED);
-                    } finally {
-                        inputStream.close();
-                    }
-                } catch (IOException exception) {
-                    throw new IllegalStateException("Error while reading manifest file", exception);
-                }
-            } else {
-                return Definition.Trivial.INSTANCE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -629,12 +463,9 @@ public interface PackageDefinitionStrategy {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public URL findSealBase(ClassLoader classLoader, String typeName) {
-                    return NOT_SEALED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -660,34 +491,21 @@ public interface PackageDefinitionStrategy {
                     this.sealBase = sealBase;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public URL findSealBase(ClassLoader classLoader, String typeName) {
-                    return sealBase;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @SuppressFBWarnings(value = "DMI_BLOCKING_METHODS_ON_URL", justification = "Package sealing relies on URL equality.")
                 public int hashCode() {
-                    return sealBase == null
-                            ? 17
-                            : sealBase.hashCode();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @SuppressFBWarnings(value = "DMI_BLOCKING_METHODS_ON_URL", justification = "Package sealing relies on URL equality.")
                 public boolean equals(@MaybeNull Object other) {
-                    if (this == other) {
-                        return true;
-                    } else if (other == null || getClass() != other.getClass()) {
-                        return false;
-                    }
-                    ForFixedValue forFixedValue = (ForFixedValue) other;
-                    return sealBase == null
-                            ? forFixedValue.sealBase == null
-                            : sealBase.equals(forFixedValue.sealBase);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -746,30 +564,9 @@ public interface PackageDefinitionStrategy {
                     this.fallback = fallback;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public URL findSealBase(ClassLoader classLoader, String typeName) {
-                    URL url = classLoader.getResource(typeName.replace('.', '/') + CLASS_FILE_EXTENSION);
-                    if (url != null) {
-                        try {
-                            if (url.getProtocol().equals(JAR_FILE)) {
-                                return URI.create(url.getPath().substring(0, url.getPath().indexOf('!'))).toURL();
-                            } else if (url.getProtocol().equals(FILE_SYSTEM)) {
-                                return url;
-                            } else if (url.getProtocol().equals(RUNTIME_IMAGE)) {
-                                String path = url.getPath();
-                                int modulePathIndex = path.indexOf('/', EXCLUDE_INITIAL_SLASH);
-                                return modulePathIndex == -1
-                                        ? url
-                                        : URI.create(RUNTIME_IMAGE + ":" + path.substring(0, modulePathIndex)).toURL();
-                            }
-                        } catch (MalformedURLException exception) {
-                            throw new IllegalStateException("Unexpected URL: " + url, exception);
-                        }
-                    }
-                    return fallback.findSealBase(classLoader, typeName);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

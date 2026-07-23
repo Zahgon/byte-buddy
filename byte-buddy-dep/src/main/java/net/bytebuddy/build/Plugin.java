@@ -32,7 +32,6 @@ import net.bytebuddy.utility.QueueFactory;
 import net.bytebuddy.utility.StreamDrainer;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -81,7 +80,6 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
-
 import static net.bytebuddy.matcher.ElementMatchers.none;
 
 /**
@@ -180,11 +178,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                 this.plugin = plugin;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Plugin make() {
-                return plugin;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -224,57 +219,17 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                 this.argumentResolvers = argumentResolvers;
             }
 
-            /**
-             * Appends the supplied argument resolvers.
-             *
-             * @param argumentResolver A list of argument providers that can be used for instantiating the plugin.
-             * @return A new plugin factory that uses reflection for creating a plugin that also uses the supplied argument resolvers.
-             */
             public UsingReflection with(ArgumentResolver... argumentResolver) {
-                return with(Arrays.asList(argumentResolver));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Appends the supplied argument resolvers.
-             *
-             * @param argumentResolvers A list of argument providers that can be used for instantiating the plugin.
-             * @return A new plugin factory that uses reflection for creating a plugin that also uses the supplied argument resolvers.
-             */
             public UsingReflection with(List<? extends ArgumentResolver> argumentResolvers) {
-                return new UsingReflection(type, CompoundList.of(argumentResolvers, this.argumentResolvers));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressWarnings("unchecked")
             public Plugin make() {
-                Instantiator instantiator = new Instantiator.Unresolved(type);
-                candidates:
-                for (Constructor<?> constructor : type.getConstructors()) {
-                    if (!constructor.isSynthetic()) {
-                        List<Object> arguments = new ArrayList<Object>(constructor.getParameterTypes().length);
-                        int index = 0;
-                        for (Class<?> type : constructor.getParameterTypes()) {
-                            boolean resolved = false;
-                            for (ArgumentResolver argumentResolver : argumentResolvers) {
-                                ArgumentResolver.Resolution resolution = argumentResolver.resolve(index, type);
-                                if (resolution.isResolved()) {
-                                    arguments.add(resolution.getArgument());
-                                    resolved = true;
-                                    break;
-                                }
-                            }
-                            if (resolved) {
-                                index += 1;
-                            } else {
-                                continue candidates;
-                            }
-                        }
-                        instantiator = instantiator.replaceBy(new Instantiator.Resolved((Constructor<? extends Plugin>) constructor, arguments));
-                    }
-                }
-                return instantiator.instantiate();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -317,18 +272,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.type = type;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Instantiator replaceBy(Resolved instantiator) {
-                        return instantiator;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Plugin instantiate() {
-                        throw new IllegalStateException("No constructor resolvable for " + type);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -373,27 +322,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.parameters = parameters;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Instantiator replaceBy(Resolved instantiator) {
-                        Priority priority = instantiator.getConstructor().getAnnotation(Priority.class);
-                        if ((priority == null ? Priority.DEFAULT : priority.value()) > this.priority) {
-                            return instantiator;
-                        } else if ((priority == null ? Priority.DEFAULT : priority.value()) < this.priority) {
-                            return this;
-                        } else if (instantiator.getConstructor().getParameterTypes().length > parameters) {
-                            return instantiator;
-                        } else {
-                            return this;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Plugin instantiate() {
-                        throw new IllegalStateException("Ambiguous constructors " + left + " and " + right);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -424,47 +358,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.arguments = arguments;
                     }
 
-                    /**
-                     * Returns the resolved constructor.
-                     *
-                     * @return The resolved constructor.
-                     */
                     protected Constructor<? extends Plugin> getConstructor() {
-                        return constructor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Instantiator replaceBy(Resolved instantiator) {
-                        Priority left = constructor.getAnnotation(Priority.class), right = instantiator.getConstructor().getAnnotation(Priority.class);
-                        int leftPriority = left == null ? Priority.DEFAULT : left.value(), rightPriority = right == null ? Priority.DEFAULT : right.value();
-                        if (leftPriority > rightPriority) {
-                            return this;
-                        } else if (leftPriority < rightPriority) {
-                            return instantiator;
-                        } else if (constructor.getParameterTypes().length > instantiator.getConstructor().getParameterTypes().length) {
-                            return this;
-                        } else if (constructor.getParameterTypes().length < instantiator.getConstructor().getParameterTypes().length) {
-                            return instantiator;
-                        } else {
-                            return new Ambiguous(constructor, instantiator.getConstructor(), leftPriority, constructor.getParameterTypes().length);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Plugin instantiate() {
-                        try {
-                            return constructor.newInstance(arguments.toArray(new Object[0]));
-                        } catch (InstantiationException exception) {
-                            throw new IllegalStateException("Failed to instantiate plugin via " + constructor, exception);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Failed to access " + constructor, exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Error during construction of" + constructor, exception.getTargetException());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -534,18 +437,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                          */
                         INSTANCE;
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isResolved() {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Object getArgument() {
-                            throw new IllegalStateException("Cannot get the argument for an unresolved parameter");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -571,19 +468,13 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             this.argument = argument;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isResolved() {
-                            return true;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @MaybeNull
                         public Object getArgument() {
-                            return argument;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -598,11 +489,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Resolution resolve(int index, Class<?> type) {
-                        return Resolution.Unresolved.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -635,25 +523,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.value = value;
                     }
 
-                    /**
-                     * Creates an argument resolver for a given type.
-                     *
-                     * @param type  The type being resolved.
-                     * @param value The instance to resolve for the represented type.
-                     * @param <S>   The type being resolved.
-                     * @return An appropriate argument resolver.
-                     */
                     public static <S> ArgumentResolver of(Class<? extends S> type, S value) {
-                        return new ForType<S>(type, value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Resolution resolve(int index, Class<?> type) {
-                        return type == this.type
-                                ? new Resolution.Resolved(value)
-                                : Resolution.Unresolved.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -706,21 +581,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.value = value;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Resolution resolve(int index, Class<?> type) {
-                        if (this.index != index) {
-                            return Resolution.Unresolved.INSTANCE;
-                        } else if (type.isPrimitive()) {
-                            return WRAPPER_TYPES.get(type).isInstance(value)
-                                    ? new Resolution.Resolved(value)
-                                    : Resolution.Unresolved.INSTANCE;
-                        } else {
-                            return value == null || type.isInstance(value)
-                                    ? new Resolution.Resolved(value)
-                                    : Resolution.Unresolved.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -754,33 +616,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             this.value = value;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Resolution resolve(int index, Class<?> type) {
-                            if (this.index != index) {
-                                return Resolution.Unresolved.INSTANCE;
-                            } else if (type == char.class || type == Character.class) {
-                                return value != null && value.length() == 1
-                                        ? new Resolution.Resolved(value.charAt(0))
-                                        : Resolution.Unresolved.INSTANCE;
-                            } else if (type == String.class) {
-                                return new Resolution.Resolved(value);
-                            } else if (type.isPrimitive()) {
-                                type = WRAPPER_TYPES.get(type);
-                            }
-                            try {
-                                Method valueOf = type.getMethod("valueOf", String.class);
-                                return Modifier.isStatic(valueOf.getModifiers()) && type.isAssignableFrom(valueOf.getReturnType())
-                                        ? new Resolution.Resolved(valueOf.invoke(null, value))
-                                        : Resolution.Unresolved.INSTANCE;
-                            } catch (IllegalAccessException exception) {
-                                throw new IllegalStateException(exception);
-                            } catch (InvocationTargetException exception) {
-                                throw new IllegalStateException(exception.getTargetException());
-                            } catch (NoSuchMethodException ignored) {
-                                return Resolution.Unresolved.INSTANCE;
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -966,37 +803,32 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * A type strategy that redefines a type's methods.
                  */
                 REDEFINE {
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-                        return byteBuddy.redefine(typeDescription, classFileLocator);
-                    }
-                },
 
+                    public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A type strategy that rebases a type's methods.
                  */
                 REBASE {
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-                        return byteBuddy.rebase(typeDescription, classFileLocator);
-                    }
-                },
 
+                    public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A type strategy that decorates a type.
                  */
                 DECORATE {
-                    /**
-                     * {@inheritDoc}
-                     */
+
                     public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-                        return byteBuddy.decorate(typeDescription, classFileLocator);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
+
             }
 
             /**
@@ -1026,11 +858,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.methodNameTransformer = methodNameTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DynamicType.Builder<?> builder(ByteBuddy byteBuddy, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-                    return entryPoint.transform(typeDescription, byteBuddy, classFileLocator, methodNameTransformer);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1057,7 +886,6 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * Enables faster class file parsing that does not process debug information of a class file.
                  */
                 FAST(TypePool.Default.ReaderMode.FAST),
-
                 /**
                  * Enables extended class file parsing that extracts parameter names from debug information, if available.
                  */
@@ -1077,14 +905,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.readerMode = readerMode;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypePool typePool(ClassFileLocator classFileLocator) {
-                    return new TypePool.Default.WithLazyResolution(new TypePool.CacheProvider.Simple(),
-                            classFileLocator,
-                            readerMode,
-                            TypePool.ClassLoading.ofPlatformLoader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1098,7 +920,6 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * Enables faster class file parsing that does not process debug information of a class file.
                  */
                 FAST(TypePool.Default.ReaderMode.FAST),
-
                 /**
                  * Enables extended class file parsing that extracts parameter names from debug information, if available.
                  */
@@ -1118,14 +939,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.readerMode = readerMode;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypePool typePool(ClassFileLocator classFileLocator) {
-                    return new TypePool.Default(new TypePool.CacheProvider.Simple(),
-                            classFileLocator,
-                            readerMode,
-                            TypePool.ClassLoading.ofPlatformLoader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1205,113 +1020,75 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * An error handler that fails the build immediatly on the first error.
                  */
                 FAIL_FAST {
-                    /**
-                     * {@inheritDoc}
-                     */
+
                     public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                        throw new IllegalStateException("Failed to transform " + typeDescription + " using " + plugin, throwable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                        throw new IllegalStateException("Failed to transform " + typeDescription + ": " + throwables);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                        throw new IllegalStateException("Failed to transform at least one type: " + throwables);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * An error handler that fails the build after applying all plugins if at least one plugin failed.
                  */
                 FAIL_AFTER_TYPE {
-                    /**
-                     * {@inheritDoc}
-                     */
+
                     public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                        throw new IllegalStateException("Failed to transform " + typeDescription + ": " + throwables);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                        throw new IllegalStateException("Failed to transform at least one type: " + throwables);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * An error handler that fails the build after transforming all types if at least one plugin failed.
                  */
                 FAIL_LAST {
-                    /**
-                     * {@inheritDoc}
-                     */
+
                     public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                        throw new IllegalStateException("Failed to transform at least one type: " + throwables);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    throw new IllegalStateException("Failed to close plugin " + plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(Manifest manifest) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1324,98 +1101,77 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * Enforces that all types could be resolved.
                  */
                 ALL_TYPES_RESOLVED {
+
                     @Override
                     public void onUnresolved(String typeName) {
-                        throw new IllegalStateException("Failed to resolve type description for " + typeName);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * Enforces that no type has a live initializer.
                  */
                 NO_LIVE_INITIALIZERS {
+
                     @Override
                     public void onLiveInitializer(TypeDescription typeDescription, TypeDescription initializedType) {
-                        throw new IllegalStateException("Failed to instrument " + typeDescription + " due to live initializer for " + initializedType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * Enforces that a source only produces class files.
                  */
                 CLASS_FILES_ONLY {
+
                     @Override
                     public void onResource(String name) {
-                        throw new IllegalStateException("Discovered a resource when only class files were allowed: " + name);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * Enforces that a manifest is written to a target.
                  */
                 MANIFEST_REQUIRED {
+
                     @Override
                     public void onManifest(@MaybeNull Manifest manifest) {
-                        if (manifest == null) {
-                            throw new IllegalStateException("Required a manifest but no manifest was found");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1454,77 +1210,36 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onError(typeDescription, plugin, throwable);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onError(typeDescription, throwables);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onError(throwables);
-                    }
-
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onError(plugin, throwable);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onLiveInitializer(typeDescription, definingType);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onUnresolved(typeName);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onManifest(manifest);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    for (ErrorHandler errorHandler : errorHandlers) {
-                        errorHandler.onResource(name);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1592,102 +1307,60 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onDiscovery(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, Plugin plugin) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, Plugin plugin) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, List<Plugin> plugins) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(TypeDescription typeDescription) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1696,102 +1369,60 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
              */
             abstract class Adapter implements Listener {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onDiscovery(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, Plugin plugin) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, Plugin plugin) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, List<Plugin> plugins) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(TypeDescription typeDescription) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1820,116 +1451,60 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.printStream = printStream;
                 }
 
-                /**
-                 * Creates a stream writing listener that prints all events on {@link System#out}.
-                 *
-                 * @return A listener that writes events to the system output stream.
-                 */
                 public static StreamWriting toSystemOut() {
-                    return new StreamWriting(System.out);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a stream writing listener that prints all events on {@link System#err}.
-                 *
-                 * @return A listener that writes events to the system error stream.
-                 */
                 public static StreamWriting toSystemError() {
-                    return new StreamWriting(System.err);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns a new listener that only prints transformation and error events.
-                 *
-                 * @return A new listener that only prints transformation and error events.
-                 */
                 public Listener withTransformationsOnly() {
-                    return new WithTransformationsOnly(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns a new listener that only prints error events.
-                 *
-                 * @return A new listener that only prints error events.
-                 */
                 public Listener withErrorsOnly() {
-                    return new WithErrorsOnly(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onDiscovery(String typeName) {
-                    printStream.printf(PREFIX + " DISCOVERY %s", typeName);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, Plugin plugin) {
-                    printStream.printf(PREFIX + " TRANSFORM %s for %s", typeDescription, plugin);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, Plugin plugin) {
-                    printStream.printf(PREFIX + " IGNORE %s for %s", typeDescription, plugin);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    synchronized (printStream) {
-                        printStream.printf(PREFIX + " ERROR %s for %s", typeDescription, plugin);
-                        throwable.printStackTrace(printStream);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    synchronized (printStream) {
-                        printStream.printf(PREFIX + " ERROR %s", plugin);
-                        throwable.printStackTrace(printStream);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    printStream.printf(PREFIX + " UNRESOLVED %s", typeName);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    printStream.printf(PREFIX + " LIVE %s on %s", typeDescription, definingType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(TypeDescription typeDescription) {
-                    printStream.printf(PREFIX + " COMPLETE %s", typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    printStream.printf(PREFIX + " MANIFEST %b", manifest != null);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    printStream.printf(PREFIX + " RESOURCE %s", name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1955,32 +1530,32 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
 
                 @Override
                 public void onTransformation(TypeDescription typeDescription, Plugin plugin) {
-                    delegate.onTransformation(typeDescription, plugin);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-                    delegate.onTransformation(typeDescription, plugins);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    delegate.onError(typeDescription, plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    delegate.onError(typeDescription, throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    delegate.onError(throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Plugin plugin, Throwable throwable) {
-                    delegate.onError(plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2006,22 +1581,22 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
 
                 @Override
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    delegate.onError(typeDescription, plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    delegate.onError(typeDescription, throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    delegate.onError(throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Plugin plugin, Throwable throwable) {
-                    delegate.onError(plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2047,42 +1622,42 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
 
                 @Override
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    errorHandler.onError(typeDescription, plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    errorHandler.onError(typeDescription, throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    errorHandler.onError(throwables);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onError(Plugin plugin, Throwable throwable) {
-                    errorHandler.onError(plugin, throwable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    errorHandler.onLiveInitializer(typeDescription, definingType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onUnresolved(String typeName) {
-                    errorHandler.onUnresolved(typeName);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    errorHandler.onManifest(manifest);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onResource(String name) {
-                    errorHandler.onResource(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2122,130 +1697,60 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onDiscovery(String typeName) {
-                    for (Listener listener : listeners) {
-                        listener.onDiscovery(typeName);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, Plugin plugin) {
-                    for (Listener listener : listeners) {
-                        listener.onTransformation(typeDescription, plugin);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-                    for (Listener listener : listeners) {
-                        listener.onTransformation(typeDescription, plugins);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, Plugin plugin) {
-                    for (Listener listener : listeners) {
-                        listener.onIgnored(typeDescription, plugin);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onIgnored(TypeDescription typeDescription, List<Plugin> plugins) {
-                    for (Listener listener : listeners) {
-                        listener.onIgnored(typeDescription, plugins);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-                    for (Listener listener : listeners) {
-                        listener.onError(typeDescription, plugin, throwable);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(TypeDescription typeDescription, List<Throwable> throwables) {
-                    for (Listener listener : listeners) {
-                        listener.onError(typeDescription, throwables);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-                    for (Listener listener : listeners) {
-                        listener.onError(throwables);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onError(Plugin plugin, Throwable throwable) {
-                    for (Listener listener : listeners) {
-                        listener.onError(plugin, throwable);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-                    for (Listener listener : listeners) {
-                        listener.onLiveInitializer(typeDescription, definingType);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(TypeDescription typeDescription) {
-                    for (Listener listener : listeners) {
-                        listener.onComplete(typeDescription);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onUnresolved(String typeName) {
-                    for (Listener listener : listeners) {
-                        listener.onUnresolved(typeName);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onManifest(@MaybeNull Manifest manifest) {
-                    for (Listener listener : listeners) {
-                        listener.onManifest(manifest);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onResource(String name) {
-                    for (Listener listener : listeners) {
-                        listener.onResource(name);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2313,35 +1818,21 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.file = file;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public Manifest getManifest() throws IOException {
-                        return file.getManifest();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) throws IOException {
-                        return classFileVersion == null
-                                ? new ClassFileLocator.ForJarFile(file)
-                                : ClassFileLocator.ForJarFile.of(file, classFileVersion);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() throws IOException {
-                        file.close();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<Element> iterator() {
-                        return new JarFileIterator(file.entries());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2363,25 +1854,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             this.enumeration = enumeration;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            return enumeration.hasMoreElements();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Element next() {
-                            return new Element.ForJarEntry(file, enumeration.nextElement());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            throw new UnsupportedOperationException("remove");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2430,33 +1912,21 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.manifest = manifest;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public Manifest getManifest() throws IOException {
-                        return manifest ? delegate.getManifest() : NO_MANIFEST;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) throws IOException {
-                        return delegate.toClassFileLocator(classFileVersion);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<Element> iterator() {
-                        return new FilteringIterator(delegate.iterator(), matcher);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() throws IOException {
-                        delegate.close();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2499,40 +1969,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             }
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            return current != null;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Element next() {
-                            if (current == null) {
-                                throw new NoSuchElementException();
-                            }
-                            try {
-                                return current;
-                            } finally {
-                                current = null;
-                                Element element;
-                                while (iterator.hasNext()) {
-                                    element = iterator.next();
-                                    if (matcher.matches(element)) {
-                                        current = element;
-                                        break;
-                                    }
-                                }
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            iterator.remove();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2599,26 +2045,17 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.binaryRepresentation = binaryRepresentation;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return name;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public InputStream getInputStream() {
-                        return new ByteArrayInputStream(binaryRepresentation);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @AlwaysNull
                     public <T> T resolveAs(Class<T> type) {
-                        return null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2649,29 +2086,18 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.file = file;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return root.getAbsoluteFile().toURI().relativize(file.getAbsoluteFile().toURI()).getPath();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public InputStream getInputStream() throws IOException {
-                        return new FileInputStream(file);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     @SuppressWarnings("unchecked")
                     public <T> T resolveAs(Class<T> type) {
-                        return File.class.isAssignableFrom(type)
-                                ? (T) file
-                                : null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2702,29 +2128,18 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.entry = entry;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return entry.getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public InputStream getInputStream() throws IOException {
-                        return file.getInputStream(entry);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     @SuppressWarnings("unchecked")
                     public <T> T resolveAs(Class<T> type) {
-                        return JarEntry.class.isAssignableFrom(type)
-                                ? (T) entry
-                                : null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2739,40 +2154,25 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Origin read() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) {
-                    return ClassFileLocator.NoOp.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Manifest getManifest() {
-                    return NO_MANIFEST;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<Element> iterator() {
-                    return Collections.<Element>emptySet().iterator();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2796,27 +2196,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.sources = sources;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Source.Origin read() throws IOException {
-                    if (sources.isEmpty()) {
-                        return Empty.INSTANCE;
-                    } else if (sources.size() == 1) {
-                        return sources.iterator().next().read();
-                    }
-                    List<Source.Origin> origins = new ArrayList<Source.Origin>(sources.size());
-                    try {
-                        for (Source source : sources) {
-                            origins.add(source.read());
-                        }
-                    } catch (IOException exception) {
-                        for (Source.Origin origin : origins) {
-                            origin.close();
-                        }
-                        throw exception;
-                    }
-                    return new Origin(origins);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2839,44 +2220,20 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.origins = origins;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Manifest getManifest() throws IOException {
-                        for (Source.Origin origin : origins) {
-                            Manifest manifest = origin.getManifest();
-                            if (manifest != null) {
-                                return manifest;
-                            }
-                        }
-                        return NO_MANIFEST;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) throws IOException {
-                        List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>(origins.size());
-                        for (Source.Origin origin : origins) {
-                            classFileLocators.add(origin.toClassFileLocator(classFileVersion));
-                        }
-                        return new ClassFileLocator.Compound(classFileLocators);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<Element> iterator() {
-                        return new CompoundIterator(origins);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() throws IOException {
-                        for (Source.Origin origin : origins) {
-                            origin.close();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2905,26 +2262,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             forward();
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            return current != null && current.hasNext();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Element next() {
-                            try {
-                                if (current != null) {
-                                    return current.next();
-                                } else {
-                                    throw new NoSuchElementException();
-                                }
-                            } finally {
-                                forward();
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -2936,11 +2279,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             }
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            throw new UnsupportedOperationException("remove");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2966,125 +2306,45 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.storage = storage;
                 }
 
-                /**
-                 * Represents a collection of types as an in-memory source.
-                 *
-                 * @param type The types to represent.
-                 * @return A source representing the supplied types.
-                 */
                 public static Source ofTypes(Class<?>... type) {
-                    return ofTypes(Arrays.asList(type));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Represents a collection of types as an in-memory source.
-                 *
-                 * @param types The types to represent.
-                 * @return A source representing the supplied types.
-                 */
                 public static Source ofTypes(Collection<? extends Class<?>> types) {
-                    return ofTypes(types, Collections.<ClassFileVersion, Collection<? extends Class<?>>>emptyMap());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Represents a collection of types as an in-memory source.
-                 *
-                 * @param types          The types to represent.
-                 * @param versionedTypes A versioned mapping of types to represent.
-                 * @return A source representing the supplied types.
-                 */
                 public static Source ofTypes(Collection<? extends Class<?>> types, Map<ClassFileVersion, Collection<? extends Class<?>>> versionedTypes) {
-                    Map<ClassFileVersion, Map<TypeDescription, byte[]>> versionedBinaryRepresentations = new HashMap<ClassFileVersion, Map<TypeDescription, byte[]>>();
-                    for (Map.Entry<ClassFileVersion, Collection<? extends Class<?>>> entry : versionedTypes.entrySet()) {
-                        Map<TypeDescription, byte[]> binaryRepresentations = new HashMap<TypeDescription, byte[]>();
-                        for (Class<?> type : entry.getValue()) {
-                            binaryRepresentations.put(TypeDescription.ForLoadedType.of(type), ClassFileLocator.ForClassLoader.read(type));
-                        }
-                        versionedBinaryRepresentations.put(entry.getKey(), binaryRepresentations);
-                    }
-                    Map<TypeDescription, byte[]> binaryRepresentations = new HashMap<TypeDescription, byte[]>();
-                    for (Class<?> type : types) {
-                        binaryRepresentations.put(TypeDescription.ForLoadedType.of(type), ClassFileLocator.ForClassLoader.read(type));
-                    }
-                    return ofTypes(binaryRepresentations, versionedBinaryRepresentations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Represents a map of type names to their binary representation as an in-memory source.
-                 *
-                 * @param binaryRepresentations A mapping of type names to their binary representation.
-                 * @return A source representing the supplied types.
-                 */
                 public static Source ofTypes(Map<TypeDescription, byte[]> binaryRepresentations) {
-                    return ofTypes(binaryRepresentations, Collections.<ClassFileVersion, Map<TypeDescription, byte[]>>emptyMap());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Represents a map of type names to their binary representation as an in-memory source.
-                 *
-                 * @param binaryRepresentations          A mapping of type names to their binary representation.
-                 * @param versionedBinaryRepresentations A versioned mapping of type names to their binary representation.
-                 * @return A source representing the supplied types.
-                 */
-                public static Source ofTypes(
-                        Map<TypeDescription, byte[]> binaryRepresentations,
-                        Map<ClassFileVersion, Map<TypeDescription, byte[]>> versionedBinaryRepresentations
-                ) {
-                    Map<String, byte[]> storage = new HashMap<String, byte[]>();
-                    for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                        storage.put(entry.getKey().getInternalName() + ClassFileLocator.CLASS_FILE_EXTENSION, entry.getValue());
-                    }
-                    for (Map.Entry<ClassFileVersion, Map<TypeDescription, byte[]>> versioned : versionedBinaryRepresentations.entrySet()) {
-                        for (Map.Entry<TypeDescription, byte[]> entry : versioned.getValue().entrySet()) {
-                            storage.put(ClassFileLocator.META_INF_VERSIONS
-                                    + versioned.getKey().getJavaVersion()
-                                    + "/"
-                                    + entry.getKey().getInternalName()
-                                    + ClassFileLocator.CLASS_FILE_EXTENSION, entry.getValue());
-                        }
-                    }
-                    return new InMemory(storage);
+                public static Source ofTypes(Map<TypeDescription, byte[]> binaryRepresentations, Map<ClassFileVersion, Map<TypeDescription, byte[]>> versionedBinaryRepresentations) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Origin read() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) {
-                    return ClassFileLocator.Simple.ofResources(storage);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Manifest getManifest() throws IOException {
-                    byte[] binaryRepresentation = storage.get(JarFile.MANIFEST_NAME);
-                    if (binaryRepresentation == null) {
-                        return NO_MANIFEST;
-                    } else {
-                        return new Manifest(new ByteArrayInputStream(binaryRepresentation));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<Element> iterator() {
-                    return new MapEntryIterator(storage.entrySet().iterator());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3106,26 +2366,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.iterator = iterator;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean hasNext() {
-                        return iterator.hasNext();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Element next() {
-                        Map.Entry<String, byte[]> entry = iterator.next();
-                        return new Element.ForByteArray(entry.getKey(), entry.getValue());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void remove() {
-                        throw new UnsupportedOperationException("remove");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3150,54 +2400,25 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.folder = folder;
                 }
 
-                /**
-                 * Initializes a reading from this source.
-                 *
-                 * @return A source that represents the resource of this origin.
-                 */
                 public Origin read() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ClassFileLocator toClassFileLocator(@MaybeNull ClassFileVersion classFileVersion) throws IOException {
-                    return classFileVersion == null
-                            ? new ClassFileLocator.ForFolder(folder)
-                            : ClassFileLocator.ForFolder.of(folder, classFileVersion);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Manifest getManifest() throws IOException {
-                    File file = new File(folder, JarFile.MANIFEST_NAME);
-                    if (file.exists()) {
-                        InputStream inputStream = new FileInputStream(file);
-                        try {
-                            return new Manifest(inputStream);
-                        } finally {
-                            inputStream.close();
-                        }
-                    } else {
-                        return NO_MANIFEST;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<Element> iterator() {
-                    return new FolderIterator(folder);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3227,37 +2448,17 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         }
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean hasNext() {
-                        return !files.isEmpty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "IT_NO_SUCH_ELEMENT", justification = "Exception is thrown by invoking removeFirst on an empty list.")
                     public Element next() {
-                        File next = files.remove();
-                        if (next.isDirectory()) {
-                            File[] file = next.listFiles();
-                            if (file != null) {
-                                for (File candidate : file) {
-                                    if (!candidate.equals(new File(folder, JarFile.MANIFEST_NAME))) {
-                                        files.add(candidate);
-                                    }
-                                }
-                            }
-                        }
-                        return new Element.ForFile(folder, next);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void remove() {
-                        throw new UnsupportedOperationException("remove");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3282,11 +2483,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.file = file;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Origin read() throws IOException {
-                    return new Origin.ForJarFile(new JarFile(file, false));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3334,32 +2532,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.manifest = manifest;
                 }
 
-                /**
-                 * Wraps a source to exclude elements that are above the specified Java version.
-                 *
-                 * @param delegate         The delegate source.
-                 * @param classFileVersion The latest multi-release Java version to retain from the source.
-                 * @return A source that applies an appropriate filter.
-                 */
                 public static Source dropMultiReleaseClassFilesAbove(Source delegate, ClassFileVersion classFileVersion) {
-                    return new Filtering(delegate, new MultiReleaseVersionMatcher(classFileVersion));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Wraps a source to exclude elements that represent folders.
-                 *
-                 * @param delegate The delegate source.
-                 * @return A source that drops folders and delegates to the original source.
-                 */
                 public static Source dropFolders(Source delegate) {
-                    return new Filtering(delegate, NoFolderMatcher.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Origin read() throws IOException {
-                    return new Origin.Filtering(delegate.read(), matcher, manifest);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3382,29 +2564,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.classFileVersion = classFileVersion;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean matches(@MaybeNull Element target) {
-                        if (target == null) {
-                            return true;
-                        }
-                        String name = target.getName();
-                        if (name.startsWith("/")) {
-                            name = name.substring(1);
-                        }
-                        if (name.startsWith(ClassFileLocator.META_INF_VERSIONS)) {
-                            int version;
-                            try {
-                                version = Integer.parseInt(name.substring(
-                                        ClassFileLocator.META_INF_VERSIONS.length(),
-                                        name.indexOf('/', ClassFileLocator.META_INF_VERSIONS.length())));
-                            } catch (NumberFormatException ignored) {
-                                return true;
-                            }
-                            return version <= classFileVersion.getJavaVersion();
-                        }
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3419,11 +2580,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean matches(@MaybeNull Element target) {
-                        return target == null || !target.getName().endsWith("/");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3493,61 +2651,20 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.outputStream = outputStream;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void store(Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                        for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                            outputStream.putNextEntry(new JarEntry(FileSystem.validated(entry.getKey().getInternalName() + ClassFileLocator.CLASS_FILE_EXTENSION)));
-                            outputStream.write(entry.getValue());
-                            outputStream.closeEntry();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void store(ClassFileVersion classFileVersion, Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                        for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                            outputStream.putNextEntry(new JarEntry(FileSystem.validated(ClassFileLocator.META_INF_VERSIONS
-                                    + classFileVersion.getJavaVersion()
-                                    + "/"
-                                    + entry.getKey().getInternalName()
-                                    + ClassFileLocator.CLASS_FILE_EXTENSION)));
-                            outputStream.write(entry.getValue());
-                            outputStream.closeEntry();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void retain(Source.Element element) throws IOException {
-                        JarEntry entry = element.resolveAs(JarEntry.class);
-                        String name = element.getName();
-                        outputStream.putNextEntry(entry == null
-                                ? new JarEntry(name)
-                                : entry);
-                        if (entry != null || !name.endsWith("/")) {
-                            InputStream inputStream = element.getInputStream();
-                            try {
-                                byte[] buffer = new byte[1024];
-                                int length;
-                                while ((length = inputStream.read(buffer)) != -1) {
-                                    outputStream.write(buffer, 0, length);
-                                }
-                            } finally {
-                                inputStream.close();
-                            }
-                        }
-                        outputStream.closeEntry();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() throws IOException {
-                        outputStream.close();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3562,39 +2679,24 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sink write(@MaybeNull Manifest manifest) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(Map<TypeDescription, byte[]> binaryRepresentations) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(ClassFileVersion classFileVersion, Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void retain(Source.Element element) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3626,140 +2728,36 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.storage = storage;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sink write(@MaybeNull Manifest manifest) throws IOException {
-                    if (manifest != null) {
-                        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                        try {
-                            manifest.write(outputStream);
-                        } finally {
-                            outputStream.close();
-                        }
-                        storage.put(JarFile.MANIFEST_NAME, outputStream.toByteArray());
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(Map<TypeDescription, byte[]> binaryRepresentations) {
-                    for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                        storage.put(entry.getKey().getInternalName() + ClassFileLocator.CLASS_FILE_EXTENSION, entry.getValue());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(ClassFileVersion classFileVersion, Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                    for (Map.Entry<TypeDescription, byte[]> entry : binaryRepresentations.entrySet()) {
-                        storage.put(ClassFileLocator.META_INF_VERSIONS
-                                + classFileVersion.getJavaVersion()
-                                + "/"
-                                + entry.getKey().getInternalName()
-                                + ClassFileLocator.CLASS_FILE_EXTENSION, entry.getValue());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void retain(Source.Element element) throws IOException {
-                    String name = element.getName();
-                    if (!name.endsWith("/")) {
-                        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                        try {
-                            InputStream inputStream = element.getInputStream();
-                            try {
-                                byte[] buffer = new byte[1024];
-                                int length;
-                                while ((length = inputStream.read(buffer)) != -1) {
-                                    outputStream.write(buffer, 0, length);
-                                }
-                            } finally {
-                                inputStream.close();
-                            }
-                        } finally {
-                            outputStream.close();
-                        }
-                        storage.put(element.getName(), outputStream.toByteArray());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the in-memory storage.
-                 *
-                 * @return The in-memory storage.
-                 */
                 public Map<String, byte[]> getStorage() {
-                    return storage;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the in-memory storage as a type-map where all non-class files are discarded.
-                 *
-                 * @return The in-memory storage as a type map.
-                 */
                 public Map<String, byte[]> toTypeMap() {
-                    Map<String, byte[]> binaryRepresentations = new HashMap<String, byte[]>();
-                    for (Map.Entry<String, byte[]> entry : storage.entrySet()) {
-                        if (entry.getKey().endsWith(ClassFileLocator.CLASS_FILE_EXTENSION) && !entry.getKey().startsWith(ClassFileLocator.META_INF_VERSIONS)) {
-                            binaryRepresentations.put(entry.getKey()
-                                    .substring(0, entry.getKey().length() - ClassFileLocator.CLASS_FILE_EXTENSION.length())
-                                    .replace('/', '.'), entry.getValue());
-                        }
-                    }
-                    return binaryRepresentations;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the in-memory storage as a type-map where all non-class files are discarded.
-                 *
-                 * @param classFileVersion The class file version to consider when encountering multi-release class files.
-                 * @return The in-memory storage as a type map.
-                 */
                 public Map<String, byte[]> toTypeMap(ClassFileVersion classFileVersion) {
-                    Map<String, byte[]> binaryRepresentations = new HashMap<String, byte[]>();
-                    Map<String, Integer> versions = new HashMap<String, Integer>();
-                    for (Map.Entry<String, byte[]> entry : storage.entrySet()) {
-                        if (entry.getKey().endsWith(ClassFileLocator.CLASS_FILE_EXTENSION)) {
-                            String suffix;
-                            int version;
-                            if (entry.getKey().startsWith(ClassFileLocator.META_INF_VERSIONS)) {
-                                suffix = entry.getKey().substring(entry.getKey().indexOf('/', ClassFileLocator.META_INF_VERSIONS.length()) + 1);
-                                try {
-                                    int candidate = Integer.parseInt(entry.getKey().substring(ClassFileLocator.META_INF_VERSIONS.length(), entry.getKey().indexOf('/', ClassFileLocator.META_INF_VERSIONS.length())));
-                                    if (candidate < 7 || candidate > classFileVersion.getJavaVersion()) {
-                                        continue;
-                                    }
-                                    version = candidate;
-                                } catch (NumberFormatException ignored) {
-                                    continue;
-                                }
-                            } else {
-                                suffix = entry.getKey();
-                                version = 0;
-                            }
-                            Integer current = versions.get(suffix);
-                            if (current == null || current < version) {
-                                versions.put(suffix, version);
-                                binaryRepresentations.put(suffix
-                                        .substring(0, suffix.length() - ClassFileLocator.CLASS_FILE_EXTENSION.length())
-                                        .replace('/', '.'), entry.getValue());
-                            }
-                        }
-                    }
-                    return binaryRepresentations;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3821,82 +2819,24 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sink write(@MaybeNull Manifest manifest) throws IOException {
-                    if (manifest != null) {
-                        File target = new File(folder, JarFile.MANIFEST_NAME);
-                        if (!target.getParentFile().isDirectory() && !target.getParentFile().mkdirs()) {
-                            throw new IOException("Could not create directory: " + target.getParent());
-                        }
-                        OutputStream outputStream = new FileOutputStream(target);
-                        try {
-                            manifest.write(outputStream);
-                        } finally {
-                            outputStream.close();
-                        }
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                    doStore(folder, binaryRepresentations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void store(ClassFileVersion classFileVersion, Map<TypeDescription, byte[]> binaryRepresentations) throws IOException {
-                    doStore(new File(folder, ClassFileLocator.META_INF_VERSIONS + classFileVersion.getJavaVersion()), binaryRepresentations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void retain(Source.Element element) throws IOException {
-                    String name = element.getName();
-                    File target = FileSystem.validated(folder, new File(folder, name));
-                    if (!name.endsWith("/")) {
-                        File resolved = element.resolveAs(File.class);
-                        if (!target.getParentFile().isDirectory() && !target.getParentFile().mkdirs()) {
-                            throw new IOException("Could not create directory: " + target.getParent());
-                        } else if (resolved != null && !resolved.equals(target)) {
-                            if (link) {
-                                FileSystem.getInstance().link(resolved, target);
-                            } else {
-                                FileSystem.getInstance().copy(resolved, target);
-                            }
-                        } else if (!target.equals(resolved)) {
-                            InputStream inputStream = element.getInputStream();
-                            try {
-                                OutputStream outputStream = new FileOutputStream(target);
-                                try {
-                                    byte[] buffer = new byte[1024];
-                                    int length;
-                                    while ((length = inputStream.read(buffer)) != -1) {
-                                        outputStream.write(buffer, 0, length);
-                                    }
-                                } finally {
-                                    outputStream.close();
-                                }
-                            } finally {
-                                inputStream.close();
-                            }
-                        }
-                    } else if (!target.isDirectory() && !target.mkdirs()) {
-                        throw new IllegalStateException("Cannot create requested directory: " + target);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3920,25 +2860,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.file = file;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sink write(@MaybeNull Manifest manifest) throws IOException {
-                    OutputStream outputStream = new FileOutputStream(file);
-                    try {
-                        return manifest == null
-                                ? new Sink.ForJarOutputStream(new JarOutputStream(outputStream))
-                                : new Sink.ForJarOutputStream(new JarOutputStream(outputStream, manifest));
-                    } catch (RuntimeException exception) {
-                        outputStream.close();
-                        throw exception;
-                    } catch (IOException exception) {
-                        outputStream.close();
-                        throw exception;
-                    } catch (Error error) {
-                        outputStream.close();
-                        throw error;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3980,11 +2903,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * @param unresolved  A list of type names that could not be resolved.
                  * @throws IOException If an I/O exception occurs.
                  */
-                void materialize(Target.Sink sink,
-                                 List<TypeDescription> transformed,
-                                 Map<TypeDescription,
-                                         List<Throwable>> failed,
-                                 List<String> unresolved) throws IOException;
+                void materialize(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) throws IOException;
 
                 /**
                  * A materializable for a successfully transformed type.
@@ -4013,20 +2932,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.dynamicType = dynamicType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void materialize(Target.Sink sink,
-                                            List<TypeDescription> transformed,
-                                            Map<TypeDescription,
-                                                    List<Throwable>> failed,
-                                            List<String> unresolved) throws IOException {
-                        if (classFileVersion == null) {
-                            sink.store(dynamicType.getAllTypes());
-                        } else {
-                            sink.store(classFileVersion, dynamicType.getAllTypes());
-                        }
-                        transformed.add(dynamicType.getTypeDescription());
+                    public void materialize(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) throws IOException {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4049,15 +2956,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.element = element;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void materialize(Target.Sink sink,
-                                            List<TypeDescription> transformed,
-                                            Map<TypeDescription,
-                                                    List<Throwable>> failed,
-                                            List<String> unresolved) throws IOException {
-                        sink.retain(element);
+                    public void materialize(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) throws IOException {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4094,16 +2994,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.errored = errored;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void materialize(Target.Sink sink,
-                                            List<TypeDescription> transformed,
-                                            Map<TypeDescription,
-                                                    List<Throwable>> failed,
-                                            List<String> unresolved) throws IOException {
-                        sink.retain(element);
-                        failed.put(typeDescription, errored);
+                    public void materialize(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) throws IOException {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4133,16 +3025,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.typeName = typeName;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void materialize(Target.Sink sink,
-                                            List<TypeDescription> transformed,
-                                            Map<TypeDescription,
-                                                    List<Throwable>> failed,
-                                            List<String> unresolved) throws IOException {
-                        sink.retain(element);
-                        unresolved.add(typeName);
+                    public void materialize(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) throws IOException {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4161,11 +3045,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * @param unresolved  A list of type names that could not be resolved.
                  * @return The dispatcher to use.
                  */
-                Dispatcher make(Target.Sink sink,
-                                List<TypeDescription> transformed,
-                                Map<TypeDescription,
-                                        List<Throwable>> failed,
-                                List<String> unresolved);
+                Dispatcher make(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved);
             }
 
             /**
@@ -4206,10 +3086,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * @param failed      A mapping of all types that failed during transformation to the exceptions that explain the failure.
                  * @param unresolved  A list of type names that could not be resolved.
                  */
-                protected ForSerialTransformation(Target.Sink sink,
-                                                  List<TypeDescription> transformed,
-                                                  Map<TypeDescription, List<Throwable>> failed,
-                                                  List<String> unresolved) {
+                protected ForSerialTransformation(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
                     this.sink = sink;
                     this.transformed = transformed;
                     this.failed = failed;
@@ -4217,56 +3094,16 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     preprocessings = new ArrayList<Callable<? extends Materializable>>();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void accept(Callable<? extends Callable<? extends Materializable>> work, boolean eager) throws IOException {
-                    try {
-                        Callable<? extends Materializable> preprocessed = work.call();
-                        if (eager) {
-                            preprocessed.call().materialize(sink, transformed, failed, unresolved);
-                        } else {
-                            preprocessings.add(preprocessed);
-                        }
-                    } catch (Exception exception) {
-                        if (exception instanceof IOException) {
-                            throw (IOException) exception;
-                        } else if (exception instanceof RuntimeException) {
-                            throw (RuntimeException) exception;
-                        } else {
-                            throw new IllegalStateException(exception);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void complete() throws IOException {
-                    for (Callable<? extends Materializable> preprocessing : preprocessings) {
-                        if (Thread.interrupted()) {
-                            Thread.currentThread().interrupt();
-                            throw new IllegalStateException("Interrupted during plugin engine completion");
-                        }
-                        try {
-                            preprocessing.call().materialize(sink, transformed, failed, unresolved);
-                        } catch (Exception exception) {
-                            if (exception instanceof IOException) {
-                                throw (IOException) exception;
-                            } else if (exception instanceof RuntimeException) {
-                                throw (RuntimeException) exception;
-                            } else {
-                                throw new IllegalStateException(exception);
-                            }
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4279,15 +3116,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Dispatcher make(Target.Sink sink,
-                                           List<TypeDescription> transformed,
-                                           Map<TypeDescription,
-                                                   List<Throwable>> failed,
-                                           List<String> unresolved) {
-                        return new ForSerialTransformation(sink, transformed, failed, unresolved);
+                    public Dispatcher make(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4346,12 +3176,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * @param failed      A mapping of all types that failed during transformation to the exceptions that explain the failure.
                  * @param unresolved  A list of type names that could not be resolved.
                  */
-                protected ForParallelTransformation(Executor executor,
-                                                    Target.Sink sink,
-                                                    List<TypeDescription> transformed,
-                                                    Map<TypeDescription,
-                                                            List<Throwable>> failed,
-                                                    List<String> unresolved) {
+                protected ForParallelTransformation(Executor executor, Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
                     this.sink = sink;
                     this.transformed = transformed;
                     this.failed = failed;
@@ -4361,62 +3186,17 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     futures = new HashSet<Future<?>>();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressWarnings("unchecked")
                 public void accept(Callable<? extends Callable<? extends Materializable>> work, boolean eager) {
-                    if (eager) {
-                        futures.add(materializers.submit(new EagerWork(work)));
-                    } else {
-                        deferred += 1;
-                        futures.add(preprocessings.submit((Callable<Callable<Materializable>>) work));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void complete() throws IOException {
-                    try {
-                        List<Callable<Materializable>> preprocessings = new ArrayList<Callable<Materializable>>(deferred);
-                        while (deferred-- > 0) {
-                            Future<Callable<Materializable>> future = this.preprocessings.take();
-                            futures.remove(future);
-                            preprocessings.add(future.get());
-                        }
-                        for (Callable<Materializable> preprocessing : preprocessings) {
-                            futures.add(materializers.submit(preprocessing));
-                        }
-                        while (!futures.isEmpty()) {
-                            Future<Materializable> future = materializers.take();
-                            futures.remove(future);
-                            future.get().materialize(sink, transformed, failed, unresolved);
-                        }
-                    } catch (InterruptedException exception) {
-                        Thread.currentThread().interrupt();
-                        throw new IllegalStateException(exception);
-                    } catch (ExecutionException exception) {
-                        Throwable cause = exception.getCause();
-                        if (cause instanceof IOException) {
-                            throw (IOException) cause;
-                        } else if (cause instanceof RuntimeException) {
-                            throw (RuntimeException) cause;
-                        } else if (cause instanceof Error) {
-                            throw (Error) cause;
-                        } else {
-                            throw new IllegalStateException(cause);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    for (Future<?> future : futures) {
-                        future.cancel(true);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4439,22 +3219,14 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                      * @param failed          A mapping of all types that failed during transformation to the exceptions that explain the failure.
                      * @param unresolved      A list of type names that could not be resolved.
                      */
-                    protected WithThrowawayExecutorService(ExecutorService executorService,
-                                                           Target.Sink sink,
-                                                           List<TypeDescription> transformed,
-                                                           Map<TypeDescription, List<Throwable>> failed,
-                                                           List<String> unresolved) {
+                    protected WithThrowawayExecutorService(ExecutorService executorService, Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
                         super(executorService, sink, transformed, failed, unresolved);
                         this.executorService = executorService;
                     }
 
                     @Override
                     public void close() {
-                        try {
-                            super.close();
-                        } finally {
-                            executorService.shutdown();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -4477,14 +3249,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                             this.threads = threads;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Dispatcher make(Target.Sink sink,
-                                               List<TypeDescription> transformed,
-                                               Map<TypeDescription, List<Throwable>> failed,
-                                               List<String> unresolved) {
-                            return new WithThrowawayExecutorService(Executors.newFixedThreadPool(threads), sink, transformed, failed, unresolved);
+                        public Dispatcher make(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -4509,14 +3275,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.executor = executor;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Dispatcher make(Target.Sink sink,
-                                           List<TypeDescription> transformed,
-                                           Map<TypeDescription, List<Throwable>> failed,
-                                           List<String> unresolved) {
-                        return new ForParallelTransformation(executor, sink, transformed, failed, unresolved);
+                    public Dispatcher make(Target.Sink sink, List<TypeDescription> transformed, Map<TypeDescription, List<Throwable>> failed, List<String> unresolved) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4540,11 +3300,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.work = work;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Materializable call() throws Exception {
-                        return work.call().call();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4583,52 +3340,26 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                 this.unresolved = unresolved;
             }
 
-            /**
-             * Returns a list of all types that were transformed.
-             *
-             * @return A list of all types that were transformed.
-             */
             public List<TypeDescription> getTransformed() {
-                return transformed;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a mapping of all types that failed during transformation to the exceptions that explain the failure.
-             *
-             * @return A mapping of all types that failed during transformation to the exceptions that explain the failure.
-             */
             public Map<TypeDescription, List<Throwable>> getFailed() {
-                return failed;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a list of type names that could not be resolved.
-             *
-             * @return A list of type names that could not be resolved.
-             */
             public List<String> getUnresolved() {
-                return unresolved;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                int result = transformed.hashCode();
-                result = 31 * result + failed.hashCode();
-                result = 31 * result + unresolved.hashCode();
-                return result;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (other == null || getClass() != other.getClass()) {
-                    return false;
-                }
-                Summary summary = (Summary) other;
-                return transformed.equals(summary.transformed)
-                        && failed.equals(summary.failed)
-                        && unresolved.equals(summary.unresolved);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4637,46 +3368,24 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
          */
         abstract class AbstractBase implements Engine {
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine withErrorHandlers(ErrorHandler... errorHandler) {
-                return withErrorHandlers(Arrays.asList(errorHandler));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine withParallelTransformation(int threads) {
-                if (threads < 1) {
-                    throw new IllegalArgumentException("Number of threads must be positive: " + threads);
-                }
-                return with(new Dispatcher.ForParallelTransformation.WithThrowawayExecutorService.Factory(threads));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Summary apply(File source, File target, Factory... factory) throws IOException {
-                return apply(source, target, Arrays.asList(factory));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Summary apply(File source, File target, List<? extends Factory> factories) throws IOException {
-                return apply(source.isDirectory()
-                        ? new Source.ForFolder(source)
-                        : new Source.ForJarFile(source), target.isDirectory()
-                        ? new Target.ForFolder(target)
-                        : new Target.ForJarFile(target), factories);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Summary apply(Source source, Target target, Factory... factory) throws IOException {
-                return apply(source, target, Arrays.asList(factory));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4756,17 +3465,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
              * @param typeStrategy The type strategy to use.
              */
             protected Default(ByteBuddy byteBuddy, TypeStrategy typeStrategy) {
-                this(byteBuddy,
-                        typeStrategy,
-                        PoolStrategy.Default.FAST,
-                        ClassFileLocator.NoOp.INSTANCE,
-                        null,
-                        Listener.NoOp.INSTANCE,
-                        new ErrorHandler.Compound(ErrorHandler.Failing.FAIL_FAST,
-                                ErrorHandler.Enforcing.ALL_TYPES_RESOLVED,
-                                ErrorHandler.Enforcing.NO_LIVE_INITIALIZERS),
-                        Dispatcher.ForSerialTransformation.Factory.INSTANCE,
-                        none());
+                this(byteBuddy, typeStrategy, PoolStrategy.Default.FAST, ClassFileLocator.NoOp.INSTANCE, null, Listener.NoOp.INSTANCE, new ErrorHandler.Compound(ErrorHandler.Failing.FAIL_FAST, ErrorHandler.Enforcing.ALL_TYPES_RESOLVED, ErrorHandler.Enforcing.NO_LIVE_INITIALIZERS), Dispatcher.ForSerialTransformation.Factory.INSTANCE, none());
             }
 
             /**
@@ -4782,15 +3481,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
              * @param dispatcherFactory  The dispatcher factory to use.
              * @param ignoredTypeMatcher A matcher for types to exclude from transformation.
              */
-            protected Default(ByteBuddy byteBuddy,
-                              TypeStrategy typeStrategy,
-                              PoolStrategy poolStrategy,
-                              ClassFileLocator classFileLocator,
-                              @MaybeNull ClassFileVersion classFileVersion,
-                              Listener listener,
-                              ErrorHandler errorHandler,
-                              Dispatcher.Factory dispatcherFactory,
-                              ElementMatcher.Junction<? super TypeDescription> ignoredTypeMatcher) {
+            protected Default(ByteBuddy byteBuddy, TypeStrategy typeStrategy, PoolStrategy poolStrategy, ClassFileLocator classFileLocator, @MaybeNull ClassFileVersion classFileVersion, Listener listener, ErrorHandler errorHandler, Dispatcher.Factory dispatcherFactory, ElementMatcher.Junction<? super TypeDescription> ignoredTypeMatcher) {
                 this.byteBuddy = byteBuddy;
                 this.typeStrategy = typeStrategy;
                 this.poolStrategy = poolStrategy;
@@ -4802,327 +3493,61 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                 this.ignoredTypeMatcher = ignoredTypeMatcher;
             }
 
-            /**
-             * Creates a plugin engine from an {@link EntryPoint}.
-             *
-             * @param entryPoint            The entry point to resolve into a plugin engine.
-             * @param classFileVersion      The class file version to assume.
-             * @param methodNameTransformer The method name transformer to use.
-             * @return An appropriate plugin engine.
-             */
             public static Engine of(EntryPoint entryPoint, ClassFileVersion classFileVersion, MethodNameTransformer methodNameTransformer) {
-                return new Default(entryPoint.byteBuddy(classFileVersion), new TypeStrategy.ForEntryPoint(entryPoint, methodNameTransformer));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Scans a class loader for plugins declared in a <i>META-INF/net.bytebuddy/build.plugins</i> file.
-             *
-             * @param classLoader The class loader to scan.
-             * @return A set containing all plugins that were found.
-             * @throws IOException If an I/O exception occurred.
-             */
             public static Set<String> scan(ClassLoader classLoader) throws IOException {
-                Set<String> plugins = new HashSet<String>();
-                Enumeration<URL> enumeration = classLoader.getResources(PLUGIN_FILE);
-                while (enumeration.hasMoreElements()) {
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(enumeration.nextElement().openStream(), "UTF-8"));
-                    try {
-                        String line;
-                        while ((line = reader.readLine()) != null) {
-                            plugins.add(line);
-                        }
-                    } finally {
-                        reader.close();
-                    }
-                }
-                return plugins;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Runs a plugin engine using the first and second argument as source and target file location and any additional argument as
-             * the fully qualified name of any plugin to apply.
-             *
-             * @param argument The arguments for running the plugin engine.
-             * @throws ClassNotFoundException If a plugin class cannot be found on the system class loader.
-             * @throws IOException            If an I/O exception occurs.
-             */
             @SuppressWarnings("unchecked")
             public static void main(String... argument) throws ClassNotFoundException, IOException {
-                if (argument.length < 2) {
-                    throw new IllegalArgumentException("Expected arguments: <source> <target> [<plugin>, ...]");
-                }
-                List<Plugin.Factory> factories = new ArrayList<Factory>(argument.length - 2);
-                for (String plugin : Arrays.asList(argument).subList(2, argument.length)) {
-                    factories.add(new Factory.UsingReflection((Class<? extends Plugin>) Class.forName(plugin)));
-                }
-                new Default().apply(new File(argument[0]), new File(argument[1]), factories);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(ByteBuddy byteBuddy) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(TypeStrategy typeStrategy) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(PoolStrategy poolStrategy) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(ClassFileLocator classFileLocator) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        new ClassFileLocator.Compound(this.classFileLocator, classFileLocator),
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(@MaybeNull ClassFileVersion classFileVersion) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(Listener listener) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        new Listener.Compound(this.listener, listener),
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine withoutErrorHandlers() {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        Listener.NoOp.INSTANCE,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine withErrorHandlers(List<? extends ErrorHandler> errorHandlers) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        new ErrorHandler.Compound(errorHandlers),
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine with(Dispatcher.Factory dispatcherFactory) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Engine ignore(ElementMatcher<? super TypeDescription> matcher) {
-                return new Default(byteBuddy,
-                        typeStrategy,
-                        poolStrategy,
-                        classFileLocator,
-                        classFileVersion,
-                        listener,
-                        errorHandler,
-                        dispatcherFactory,
-                        ignoredTypeMatcher.<TypeDescription>or(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Summary apply(Source source, Target target, List<? extends Plugin.Factory> factories) throws IOException {
-                Listener listener = new Listener.Compound(this.listener, new Listener.ForErrorHandler(errorHandler));
-                List<TypeDescription> transformed = new ArrayList<TypeDescription>();
-                Map<TypeDescription, List<Throwable>> failed = new LinkedHashMap<TypeDescription, List<Throwable>>();
-                List<String> unresolved = new ArrayList<String>();
-                Throwable rethrown = null;
-                List<Plugin> plugins = new ArrayList<Plugin>(factories.size());
-                List<WithInitialization> initializers = new ArrayList<WithInitialization>();
-                List<WithPreprocessor> preprocessors = new ArrayList<WithPreprocessor>();
-                try {
-                    for (Plugin.Factory factory : factories) {
-                        Plugin plugin = factory.make();
-                        plugins.add(plugin);
-                        if (plugin instanceof WithPreprocessor) {
-                            preprocessors.add((WithPreprocessor) plugin);
-                        }
-                        if (plugin instanceof WithInitialization) {
-                            initializers.add((WithInitialization) plugin);
-                        }
-                    }
-                    Source.Origin origin = source.read();
-                    try {
-                        ClassFileLocator classFileLocator = new ClassFileLocator.Compound(origin.toClassFileLocator(classFileVersion), this.classFileLocator);
-                        TypePool typePool = poolStrategy.typePool(classFileLocator);
-                        Manifest manifest = origin.getManifest();
-                        listener.onManifest(manifest);
-                        Target.Sink sink = target.write(manifest);
-                        try {
-                            for (WithInitialization initializer : initializers) {
-                                sink.store(initializer.initialize(classFileLocator));
-                            }
-                            Dispatcher dispatcher = dispatcherFactory.make(sink, transformed, failed, unresolved);
-                            try {
-                                for (Source.Element element : origin) {
-                                    if (Thread.interrupted()) {
-                                        Thread.currentThread().interrupt();
-                                        throw new IllegalStateException("Thread interrupted during plugin engine application");
-                                    }
-                                    String name = element.getName();
-                                    while (name.startsWith("/")) {
-                                        name = name.substring(1);
-                                    }
-                                    if (name.endsWith(ClassFileLocator.CLASS_FILE_EXTENSION) && (!name.startsWith("META-INF") || name.startsWith(ClassFileLocator.META_INF_VERSIONS))) {
-                                        try {
-                                            ClassFileVersion classFileVersion = name.startsWith(ClassFileLocator.META_INF_VERSIONS)
-                                                    ? ClassFileVersion.ofJavaVersion(Integer.parseInt(name.substring(ClassFileLocator.META_INF_VERSIONS.length(), name.indexOf('/', ClassFileLocator.META_INF_VERSIONS.length()))))
-                                                    : null;
-                                            if (classFileVersion == null || classFileVersion.isAtLeast(ClassFileVersion.JAVA_V8)
-                                                    && this.classFileVersion != null
-                                                    && this.classFileVersion.isAtLeast(ClassFileVersion.JAVA_V9)
-                                                    && classFileVersion.isAtMost(this.classFileVersion)) {
-                                                String typeName = name.substring(name.startsWith(ClassFileLocator.META_INF_VERSIONS)
-                                                        ? name.indexOf('/', ClassFileLocator.META_INF_VERSIONS.length()) + 1
-                                                        : 0, name.length() - ClassFileLocator.CLASS_FILE_EXTENSION.length()).replace('/', '.');
-                                                dispatcher.accept(new Preprocessor(element,
-                                                        typeName,
-                                                        new SourceEntryPrependingClassFileLocator(typeName, element, classFileLocator),
-                                                        classFileVersion,
-                                                        typePool,
-                                                        listener,
-                                                        plugins,
-                                                        preprocessors), preprocessors.isEmpty());
-                                            } else {
-                                                listener.onResource(name);
-                                                sink.retain(element);
-                                            }
-                                        } catch (NumberFormatException ignored) {
-                                            listener.onResource(name);
-                                            sink.retain(element);
-                                        }
-                                    } else if (!name.equals(JarFile.MANIFEST_NAME)) {
-                                        listener.onResource(name);
-                                        sink.retain(element);
-                                    }
-                                }
-                                dispatcher.complete();
-                            } finally {
-                                dispatcher.close();
-                            }
-                            if (!failed.isEmpty()) {
-                                listener.onError(failed);
-                            }
-                        } finally {
-                            sink.close();
-                        }
-                    } finally {
-                        origin.close();
-                    }
-                } finally {
-                    for (Plugin plugin : plugins) {
-                        try {
-                            plugin.close();
-                        } catch (Throwable throwable) {
-                            try {
-                                listener.onError(plugin, throwable);
-                            } catch (Throwable chained) {
-                                rethrown = rethrown == null
-                                        ? chained
-                                        : rethrown;
-                            }
-                        }
-                    }
-                }
-                if (rethrown == null) {
-                    return new Summary(transformed, failed, unresolved);
-                } else if (rethrown instanceof IOException) {
-                    throw (IOException) rethrown;
-                } else if (rethrown instanceof RuntimeException) {
-                    throw (RuntimeException) rethrown;
-                } else {
-                    throw new IllegalStateException(rethrown);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -5160,27 +3585,12 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.delegate = delegate;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Resolution locate(String name) throws IOException {
-                    if (name.endsWith(this.name)) {
-                        InputStream inputStream = element.getInputStream();
-                        try {
-                            return new Resolution.Explicit(StreamDrainer.DEFAULT.drain(inputStream));
-                        } finally {
-                            inputStream.close();
-                        }
-                    } else {
-                        return delegate.locate(name);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() throws IOException {
-                    delegate.close();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -5243,14 +3653,7 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  * @param plugins          The plugins to apply.
                  * @param preprocessors    The plugins with preprocessors to preprocess.
                  */
-                private Preprocessor(Source.Element element,
-                                     String typeName,
-                                     ClassFileLocator classFileLocator,
-                                     @MaybeNull ClassFileVersion classFileVersion,
-                                     TypePool typePool,
-                                     Listener listener,
-                                     List<Plugin> plugins,
-                                     List<WithPreprocessor> preprocessors) {
+                private Preprocessor(Source.Element element, String typeName, ClassFileLocator classFileLocator, @MaybeNull ClassFileVersion classFileVersion, TypePool typePool, Listener listener, List<Plugin> plugins, List<WithPreprocessor> preprocessors) {
                     this.element = element;
                     this.typeName = typeName;
                     this.classFileLocator = classFileLocator;
@@ -5261,36 +3664,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                     this.preprocessors = preprocessors;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Callable<Dispatcher.Materializable> call() throws Exception {
-                    listener.onDiscovery(typeName);
-                    TypePool.Resolution resolution = typePool.describe(typeName);
-                    if (resolution.isResolved()) {
-                        TypeDescription typeDescription = resolution.resolve();
-                        try {
-                            if (!ignoredTypeMatcher.matches(typeDescription)) {
-                                for (WithPreprocessor preprocessor : preprocessors) {
-                                    preprocessor.onPreprocess(typeDescription, classFileLocator);
-                                }
-                                return new Resolved(classFileVersion, typeDescription);
-                            } else {
-                                return new Ignored(typeDescription);
-                            }
-                        } catch (Throwable throwable) {
-                            listener.onComplete(typeDescription);
-                            if (throwable instanceof Exception) {
-                                throw (Exception) throwable;
-                            } else if (throwable instanceof Error) {
-                                throw (Error) throwable;
-                            } else {
-                                throw new IllegalStateException(throwable);
-                            }
-                        }
-                    } else {
-                        return new Unresolved();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5320,54 +3695,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Dispatcher.Materializable call() {
-                        List<Plugin> applied = new ArrayList<Plugin>(), ignored = new ArrayList<Plugin>();
-                        List<Throwable> errored = new ArrayList<Throwable>();
-                        try {
-                            DynamicType.Builder<?> builder = typeStrategy.builder(byteBuddy, typeDescription, classFileLocator);
-                            for (Plugin plugin : plugins) {
-                                try {
-                                    if (plugin.matches(typeDescription)) {
-                                        builder = plugin.apply(builder, typeDescription, classFileLocator);
-                                        listener.onTransformation(typeDescription, plugin);
-                                        applied.add(plugin);
-                                    } else {
-                                        listener.onIgnored(typeDescription, plugin);
-                                        ignored.add(plugin);
-                                    }
-                                } catch (Throwable throwable) {
-                                    listener.onError(typeDescription, plugin, throwable);
-                                    errored.add(throwable);
-                                }
-                            }
-                            if (!errored.isEmpty()) {
-                                listener.onError(typeDescription, errored);
-                                return new Dispatcher.Materializable.ForFailedElement(element, typeDescription, errored);
-                            } else if (!applied.isEmpty()) {
-                                try {
-                                    DynamicType dynamicType = builder.make(TypeResolutionStrategy.Disabled.INSTANCE, typePool);
-                                    listener.onTransformation(typeDescription, applied);
-                                    for (Map.Entry<TypeDescription, LoadedTypeInitializer> entry : dynamicType.getLoadedTypeInitializers().entrySet()) {
-                                        if (entry.getValue().isAlive()) {
-                                            listener.onLiveInitializer(typeDescription, entry.getKey());
-                                        }
-                                    }
-                                    return new Dispatcher.Materializable.ForTransformedElement(classFileVersion, dynamicType);
-                                } catch (Throwable throwable) {
-                                    errored.add(throwable);
-                                    listener.onError(typeDescription, errored);
-                                    return new Dispatcher.Materializable.ForFailedElement(element, typeDescription, errored);
-                                }
-                            } else {
-                                listener.onIgnored(typeDescription, ignored);
-                                return new Dispatcher.Materializable.ForRetainedElement(element);
-                            }
-                        } finally {
-                            listener.onComplete(typeDescription);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -5390,16 +3719,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Dispatcher.Materializable call() {
-                        try {
-                            listener.onIgnored(typeDescription, plugins);
-                        } finally {
-                            listener.onComplete(typeDescription);
-                        }
-                        return new Dispatcher.Materializable.ForRetainedElement(element);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -5408,12 +3729,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
                  */
                 private class Unresolved implements Callable<Dispatcher.Materializable> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Dispatcher.Materializable call() {
-                        listener.onUnresolved(typeName);
-                        return new Dispatcher.Materializable.ForUnresolvedElement(element, typeName);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -5426,32 +3743,20 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
     @HashCodeAndEqualsPlugin.Enhance
     class NoOp implements Plugin, Plugin.Factory {
 
-        /**
-         * {@inheritDoc}
-         */
         public Plugin make() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean matches(@MaybeNull TypeDescription target) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-            throw new IllegalStateException("Cannot apply non-operational plugin");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -5475,11 +3780,8 @@ public interface Plugin extends ElementMatcher<TypeDescription>, Closeable {
             this.matcher = matcher;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean matches(@MaybeNull TypeDescription target) {
-            return matcher.matches(target);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

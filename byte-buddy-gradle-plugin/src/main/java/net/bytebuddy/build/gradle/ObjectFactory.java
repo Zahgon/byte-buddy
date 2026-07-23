@@ -18,7 +18,6 @@ package net.bytebuddy.build.gradle;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.gradle.api.Project;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
@@ -38,8 +37,7 @@ public class ObjectFactory {
     static {
         Dispatcher dispatcher;
         try {
-            dispatcher = new Dispatcher.ForApi4CapableGradle(Project.class.getMethod("getObjects"),
-                    Class.forName("org.gradle.api.model.ObjectFactory").getMethod("newInstance", Class.class, Object[].class));
+            dispatcher = new Dispatcher.ForApi4CapableGradle(Project.class.getMethod("getObjects"), Class.forName("org.gradle.api.model.ObjectFactory").getMethod("newInstance", Class.class, Object[].class));
         } catch (Throwable ignored) {
             dispatcher = Dispatcher.ForLegacyGradle.INSTANCE;
         }
@@ -53,20 +51,10 @@ public class ObjectFactory {
         throw new UnsupportedOperationException("This class is a utility class and not supposed to be instantiated");
     }
 
-    /**
-     * Returns a new instance of the supplied class by invoking a constructor or returns {@code null} if the feature
-     * is not available.
-     *
-     * @param project  The Gradle project to use.
-     * @param type     The type of the class to be instantiated.
-     * @param argument The arguments to supply.
-     * @param <T>      The type of the created class.
-     * @return The created instance or {@code null} if the feature is not available.
-     */
     @SuppressWarnings("unchecked")
     @MaybeNull
     public static <T> T newInstance(Project project, Class<T> type, Object... argument) {
-        return (T) DISPATCHER.newInstance(project, type, argument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,12 +84,9 @@ public class ObjectFactory {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @AlwaysNull
             public Object newInstance(Project project, Class<?> type, Object... argument) {
-                return null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -131,24 +116,8 @@ public class ObjectFactory {
                 this.newInstance = newInstance;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Object newInstance(Project project, Class<?> type, Object... argument) {
-                try {
-                    return newInstance.invoke(getObjects.invoke(project), type, argument);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    Throwable cause = exception.getCause();
-                    if (cause instanceof RuntimeException) {
-                        throw (RuntimeException) cause;
-                    } else if (cause instanceof Error) {
-                        throw (Error) cause;
-                    } else {
-                        throw new RuntimeException(exception);
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -32,7 +32,6 @@ import net.bytebuddy.dynamic.loading.ClassLoadingStrategy;
 import net.bytebuddy.utility.RandomString;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -107,14 +106,7 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
     static {
         FileProcessor fileProcessor;
         try {
-            fileProcessor = new FileProcessor.ForReadOnlyClassFile(
-                    Class.forName("java.nio.file.Files").getMethod("setPosixFilePermissions",
-                            Class.forName("java.nio.file.Path"),
-                            Set.class),
-                    File.class.getMethod("toPath"),
-                    Collections.singleton(Class.forName("java.nio.file.attribute.PosixFilePermission")
-                            .getMethod("valueOf", String.class)
-                            .invoke(null, "OWNER_READ")));
+            fileProcessor = new FileProcessor.ForReadOnlyClassFile(Class.forName("java.nio.file.Files").getMethod("setPosixFilePermissions", Class.forName("java.nio.file.Path"), Set.class), File.class.getMethod("toPath"), Collections.singleton(Class.forName("java.nio.file.attribute.PosixFilePermission").getMethod("valueOf", String.class).invoke(null, "OWNER_READ")));
         } catch (Throwable ignored) {
             fileProcessor = FileProcessor.Disabled.INSTANCE;
         }
@@ -154,38 +146,8 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
         randomString = new RandomString();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-        DexProcessor.Conversion conversion = dexProcessor.create();
-        for (Map.Entry<TypeDescription, byte[]> entry : types.entrySet()) {
-            conversion.register(entry.getKey().getName(), entry.getValue());
-        }
-        File jar = new File(privateDirectory, randomString.nextString() + JAR_FILE_EXTENSION);
-        try {
-            if (!jar.createNewFile()) {
-                throw new IllegalStateException("Cannot create " + jar);
-            }
-            OutputStream outputStream = new FileOutputStream(jar);
-            try {
-                JarOutputStream jarOutputStream = new JarOutputStream(outputStream);
-                jarOutputStream.putNextEntry(new JarEntry(DEX_CLASS_FILE));
-                conversion.drainTo(jarOutputStream);
-                jarOutputStream.closeEntry();
-                jarOutputStream.close();
-            } finally {
-                outputStream.close();
-            }
-            FILE_PROCESSOR.accept(jar);
-            return doLoad(classLoader, types.keySet(), jar);
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot write to zip file " + jar, exception);
-        } finally {
-            if (!jar.delete()) {
-                Logger.getLogger("net.bytebuddy").warning("Could not delete " + jar);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,11 +183,8 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public void accept(File file) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -262,19 +221,8 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                 this.permissions = permissions;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void accept(File file) {
-                try {
-                    setPosixFilePermissions.invoke(null, toPath.invoke(file), permissions);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException("Cannot access file system permissions", exception);
-                } catch (InvocationTargetException exception) {
-                    if (!(exception.getTargetException() instanceof UnsupportedOperationException)) {
-                        throw new IllegalStateException("Cannot invoke file system permissions method", exception.getTargetException());
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -337,29 +285,13 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                 Dispatcher dispatcher;
                 try {
                     Class<?> dxContextType = Class.forName("com.android.dx.command.dexer.DxContext");
-                    dispatcher = new Dispatcher.ForApi26LevelCompatibleVm(CfTranslator.class.getMethod("translate",
-                            dxContextType,
-                            DirectClassFile.class,
-                            byte[].class,
-                            CfOptions.class,
-                            DexOptions.class,
-                            DexFile.class), dxContextType.getConstructor());
+                    dispatcher = new Dispatcher.ForApi26LevelCompatibleVm(CfTranslator.class.getMethod("translate", dxContextType, DirectClassFile.class, byte[].class, CfOptions.class, DexOptions.class, DexFile.class), dxContextType.getConstructor());
                 } catch (Throwable ignored) {
                     try {
-                        dispatcher = new Dispatcher.ForLegacyVm(CfTranslator.class.getMethod("translate",
-                                DirectClassFile.class,
-                                byte[].class,
-                                CfOptions.class,
-                                DexOptions.class,
-                                DexFile.class), DexOptions.class.getField("minSdkVersion"));
+                        dispatcher = new Dispatcher.ForLegacyVm(CfTranslator.class.getMethod("translate", DirectClassFile.class, byte[].class, CfOptions.class, DexOptions.class, DexFile.class), DexOptions.class.getField("minSdkVersion"));
                     } catch (Throwable suppressed) {
                         try {
-                            dispatcher = new Dispatcher.ForLegacyVm(CfTranslator.class.getMethod("translate",
-                                    DirectClassFile.class,
-                                    byte[].class,
-                                    CfOptions.class,
-                                    DexOptions.class,
-                                    DexFile.class), DexOptions.class.getField("targetApiLevel"));
+                            dispatcher = new Dispatcher.ForLegacyVm(CfTranslator.class.getMethod("translate", DirectClassFile.class, byte[].class, CfOptions.class, DexOptions.class, DexFile.class), DexOptions.class.getField("targetApiLevel"));
                         } catch (Throwable throwable) {
                             dispatcher = new Dispatcher.Unavailable(throwable.getMessage());
                         }
@@ -368,15 +300,8 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                 DISPATCHER = dispatcher;
             }
 
-            /**
-             * Creates a default dex processor that ensures API version compatibility.
-             *
-             * @return A dex processor using an SDK compiler that ensures compatibility.
-             */
             protected static DexProcessor makeDefault() {
-                DexOptions dexOptions = new DexOptions();
-                DISPATCHER.setTargetApi(dexOptions, DEX_COMPATIBLE_API_VERSION);
-                return new ForSdkCompiler(dexOptions, new CfOptions());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -416,11 +341,8 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                 this.dexCompilerOptions = dexCompilerOptions;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DexProcessor.Conversion create() {
-                return new Conversion(new DexFile(dexFileOptions));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -448,26 +370,12 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                     this.dexFile = dexFile;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void register(String name, byte[] binaryRepresentation) {
-                    DirectClassFile directClassFile = new DirectClassFile(binaryRepresentation,
-                            name.replace('.', '/') + CLASS_FILE_EXTENSION,
-                            NON_STRICT);
-                    directClassFile.setAttributeFactory(new StdAttributeFactory());
-                    dexFile.add(DISPATCHER.translate(directClassFile,
-                            binaryRepresentation,
-                            dexCompilerOptions,
-                            dexFileOptions,
-                            new DexFile(dexFileOptions)));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void drainTo(OutputStream outputStream) throws IOException {
-                    dexFile.writeTo(outputStream, NO_PRINT_OUTPUT, NOT_VERBOSE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -486,11 +394,7 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                  * @param dexFile              The dex file.
                  * @return The translated class file definition.
                  */
-                ClassDefItem translate(DirectClassFile directClassFile,
-                                       byte[] binaryRepresentation,
-                                       CfOptions dexCompilerOptions,
-                                       DexOptions dexFileOptions,
-                                       DexFile dexFile);
+                ClassDefItem translate(DirectClassFile directClassFile, byte[] binaryRepresentation, CfOptions dexCompilerOptions, DexOptions dexFileOptions, DexFile dexFile);
 
                 /**
                  * Sets the target API level if available.
@@ -519,22 +423,12 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                         this.message = message;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ClassDefItem translate(DirectClassFile directClassFile,
-                                                  byte[] binaryRepresentation,
-                                                  CfOptions dexCompilerOptions,
-                                                  DexOptions dexFileOptions,
-                                                  DexFile dexFile) {
-                        throw new IllegalStateException("Could not resolve dispatcher: " + message);
+                    public ClassDefItem translate(DirectClassFile directClassFile, byte[] binaryRepresentation, CfOptions dexCompilerOptions, DexOptions dexFileOptions, DexFile dexFile) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void setTargetApi(DexOptions dexOptions, int targetApiLevel) {
-                        throw new IllegalStateException("Could not resolve dispatcher: " + message);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -564,37 +458,12 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                         this.targetApi = targetApi;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ClassDefItem translate(DirectClassFile directClassFile,
-                                                  byte[] binaryRepresentation,
-                                                  CfOptions dexCompilerOptions,
-                                                  DexOptions dexFileOptions,
-                                                  DexFile dexFile) {
-                        try {
-                            return (ClassDefItem) translate.invoke(null,
-                                    directClassFile,
-                                    binaryRepresentation,
-                                    dexCompilerOptions,
-                                    dexFileOptions,
-                                    dexFile);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access an Android dex file translation method", exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Cannot invoke Android dex file translation method", exception.getTargetException());
-                        }
+                    public ClassDefItem translate(DirectClassFile directClassFile, byte[] binaryRepresentation, CfOptions dexCompilerOptions, DexOptions dexFileOptions, DexFile dexFile) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void setTargetApi(DexOptions dexOptions, int targetApiLevel) {
-                        try {
-                            targetApi.set(dexOptions, targetApiLevel);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access an Android dex file translation method", exception);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -624,36 +493,12 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                         this.dxContext = dxContext;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ClassDefItem translate(DirectClassFile directClassFile,
-                                                  byte[] binaryRepresentation,
-                                                  CfOptions dexCompilerOptions,
-                                                  DexOptions dexFileOptions,
-                                                  DexFile dexFile) {
-                        try {
-                            return (ClassDefItem) translate.invoke(null,
-                                    dxContext.newInstance(),
-                                    directClassFile,
-                                    binaryRepresentation,
-                                    dexCompilerOptions,
-                                    dexFileOptions,
-                                    dexFile);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access an Android dex file translation method", exception);
-                        } catch (InstantiationException exception) {
-                            throw new IllegalStateException("Cannot instantiate dex context", exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Cannot invoke Android dex file translation method", exception.getTargetException());
-                        }
+                    public ClassDefItem translate(DirectClassFile directClassFile, byte[] binaryRepresentation, CfOptions dexCompilerOptions, DexOptions dexFileOptions, DexFile dexFile) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void setTargetApi(DexOptions dexOptions, int targetApiLevel) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -687,21 +532,9 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
             super(privateDirectory, dexProcessor);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "Android discourages the use of access controllers")
         protected Map<TypeDescription, Class<?>> doLoad(@MaybeNull ClassLoader classLoader, Set<TypeDescription> typeDescriptions, File jar) {
-            ClassLoader dexClassLoader = new DexClassLoader(jar.getAbsolutePath(), privateDirectory.getAbsolutePath(), EMPTY_LIBRARY_PATH, classLoader);
-            Map<TypeDescription, Class<?>> loadedTypes = new HashMap<TypeDescription, Class<?>>();
-            for (TypeDescription typeDescription : typeDescriptions) {
-                try {
-                    loadedTypes.put(typeDescription, Class.forName(typeDescription.getName(), false, dexClassLoader));
-                } catch (ClassNotFoundException exception) {
-                    throw new IllegalStateException("Cannot load " + typeDescription, exception);
-                }
-            }
-            return loadedTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -750,38 +583,12 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
             super(privateDirectory, dexProcessor);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            if (classLoader == null) {
-                throw new IllegalArgumentException("Cannot inject classes into the bootstrap class loader on Android");
-            }
-            return super.load(classLoader, types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected Map<TypeDescription, Class<?>> doLoad(@MaybeNull ClassLoader classLoader, Set<TypeDescription> typeDescriptions, File jar) throws IOException {
-            dalvik.system.DexFile dexFile = DISPATCHER.loadDex(privateDirectory, jar, classLoader, randomString);
-            try {
-                Map<TypeDescription, Class<?>> loadedTypes = new HashMap<TypeDescription, Class<?>>();
-                for (TypeDescription typeDescription : typeDescriptions) {
-                    synchronized (classLoader) { // Guaranteed to be non-null by check in 'load' method.
-                        Class<?> type = DISPATCHER.loadClass(dexFile, classLoader, typeDescription);
-                        if (type == null) {
-                            throw new IllegalStateException("Could not load " + typeDescription);
-                        }
-                        loadedTypes.put(typeDescription, type);
-                    }
-                }
-                return loadedTypes;
-            } finally {
-                if (dexFile != null) {
-                    dexFile.close();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -833,25 +640,14 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                  */
                 private static final String EXTENSION = ".data";
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
-                public dalvik.system.DexFile loadDex(File privateDirectory,
-                                                     File jar,
-                                                     @MaybeNull ClassLoader classLoader,
-                                                     RandomString randomString) throws IOException {
-                    return dalvik.system.DexFile.loadDex(jar.getAbsolutePath(),
-                            new File(privateDirectory.getAbsolutePath(), randomString.nextString() + EXTENSION).getAbsolutePath(),
-                            NO_FLAGS);
+                public dalvik.system.DexFile loadDex(File privateDirectory, File jar, @MaybeNull ClassLoader classLoader, RandomString randomString) throws IOException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Class<?> loadClass(dalvik.system.DexFile dexFile, @MaybeNull ClassLoader classLoader, TypeDescription typeDescription) {
-                    return dexFile.loadClass(typeDescription.getName(), classLoader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -880,41 +676,13 @@ public abstract class AndroidClassLoadingStrategy implements ClassLoadingStrateg
                     this.addDexPath = addDexPath;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
-                public dalvik.system.DexFile loadDex(File privateDirectory,
-                                                     File jar,
-                                                     @MaybeNull ClassLoader classLoader,
-                                                     RandomString randomString) throws IOException {
-                    if (!(classLoader instanceof BaseDexClassLoader)) {
-                        throw new IllegalArgumentException("On Android P, a class injection can only be applied to BaseDexClassLoader: " + classLoader);
-                    }
-                    try {
-                        addDexPath.invoke(classLoader, jar.getAbsolutePath(), false);
-                        return NO_RETURN_VALUE;
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException("Cannot access BaseDexClassLoader#addDexPath(String, boolean)", exception);
-                    } catch (InvocationTargetException exception) {
-                        Throwable cause = exception.getTargetException();
-                        if (cause instanceof IOException) {
-                            throw (IOException) cause;
-                        } else {
-                            throw new IllegalStateException("Cannot invoke BaseDexClassLoader#addDexPath(String, boolean)", cause);
-                        }
-                    }
+                public dalvik.system.DexFile loadDex(File privateDirectory, File jar, @MaybeNull ClassLoader classLoader, RandomString randomString) throws IOException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> loadClass(@MaybeNull dalvik.system.DexFile dexFile, @MaybeNull ClassLoader classLoader, TypeDescription typeDescription) {
-                    try {
-                        return Class.forName(typeDescription.getName(), false, classLoader);
-                    } catch (ClassNotFoundException exception) {
-                        throw new IllegalStateException("Could not locate " + typeDescription, exception);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

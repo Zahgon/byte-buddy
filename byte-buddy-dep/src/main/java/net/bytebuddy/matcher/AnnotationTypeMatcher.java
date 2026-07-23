@@ -41,15 +41,12 @@ public class AnnotationTypeMatcher<T extends AnnotationDescription> extends Elem
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getAnnotationType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ofAnnotationType(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

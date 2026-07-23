@@ -45,7 +45,6 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.signature.SignatureVisitor;
 import org.objectweb.asm.signature.SignatureWriter;
-
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AccessibleObject;
@@ -73,7 +72,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.is;
 
 /**
@@ -747,39 +745,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onGenericArray(Generic genericArray) {
-                    return genericArray;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    return wildcard;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    return parameterizedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    return typeVariable;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onNonGenericType(Generic typeDescription) {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -793,39 +776,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onGenericArray(Generic genericArray) {
-                    return genericArray.asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    throw new IllegalArgumentException("Cannot erase a wildcard type: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    return parameterizedType.asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    return typeVariable.asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onNonGenericType(Generic typeDescription) {
-                    return typeDescription.asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -840,54 +808,26 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onGenericArray(Generic genericArray) {
-                    int arity = 0;
-                    do {
-                        arity++;
-                        genericArray = genericArray.getComponentType();
-                    } while (genericArray.isArray());
-                    return ArrayProjection.of(TypeDescription.ForLoadedType.of(Object.class), arity).asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    throw new IllegalArgumentException("Cannot erase a wildcard type: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    return TypeDescription.ForLoadedType.of(Object.class).asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    return TypeDescription.ForLoadedType.of(Object.class).asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onNonGenericType(Generic typeDescription) {
-                    int arity = 0;
-                    Generic componentType = typeDescription;
-                    while (componentType.isArray()) {
-                        arity++;
-                        componentType = componentType.getComponentType();
-                    }
-                    return componentType.isPrimitive()
-                            ? typeDescription
-                            : ArrayProjection.of(TypeDescription.ForLoadedType.of(Object.class), arity).asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -901,49 +841,26 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onGenericArray(Generic genericArray) {
-                    return new OfGenericArray.Latent(genericArray.getComponentType().accept(this), Empty.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    return new OfWildcardType.Latent(wildcard.getUpperBounds().accept(this), wildcard.getLowerBounds().accept(this), Empty.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    Generic ownerType = parameterizedType.getOwnerType();
-                    return new OfParameterizedType.Latent(parameterizedType.asErasure(),
-                            ownerType == null
-                                    ? UNDEFINED
-                                    : ownerType.accept(this),
-                            parameterizedType.getTypeArguments().accept(this),
-                            Empty.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    return new NonAnnotatedTypeVariable(typeVariable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onNonGenericType(Generic typeDescription) {
-                    return typeDescription.isArray()
-                            ? new OfGenericArray.Latent(onNonGenericType(typeDescription.getComponentType()), Empty.INSTANCE)
-                            : new OfNonGenericType.Latent(typeDescription.asErasure(), Empty.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -965,32 +882,20 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.typeVariable = typeVariable;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getUpperBounds() {
-                        return typeVariable.getUpperBounds();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeVariableSource getTypeVariableSource() {
-                        return typeVariable.getTypeVariableSource();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getSymbol() {
-                        return typeVariable.getSymbol();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return new AnnotationList.Empty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1007,39 +912,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher onGenericArray(Generic genericArray) {
-                    return new Dispatcher.ForGenericArray(genericArray);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher onWildcard(Generic wildcard) {
-                    throw new IllegalArgumentException("A wildcard is not a first level type: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher onParameterizedType(Generic parameterizedType) {
-                    return new Dispatcher.ForParameterizedType(parameterizedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher onTypeVariable(Generic typeVariable) {
-                    return new Dispatcher.ForTypeVariable(typeVariable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher onNonGenericType(Generic typeDescription) {
-                    return new Dispatcher.ForNonGenericType(typeDescription.asErasure());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1060,11 +950,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                      */
                     abstract class AbstractBase implements Dispatcher, Visitor<Boolean> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isAssignableFrom(Generic typeDescription) {
-                            return typeDescription.accept(this);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -1088,59 +975,25 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.typeDescription = typeDescription;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                         public Boolean onGenericArray(Generic genericArray) {
-                            return typeDescription.isArray()
-                                    ? genericArray.getComponentType().accept(new ForNonGenericType(typeDescription.getComponentType()))
-                                    : typeDescription.represents(Object.class) || TypeDescription.ARRAY_INTERFACES.contains(typeDescription.asGenericType());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onWildcard(Generic wildcard) {
-                            throw new IllegalArgumentException("A wildcard is not a first-level type: " + wildcard);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onParameterizedType(Generic parameterizedType) {
-                            if (typeDescription.equals(parameterizedType.asErasure())) {
-                                return true;
-                            }
-                            Generic superClass = parameterizedType.getSuperClass();
-                            if (superClass != null && isAssignableFrom(superClass)) {
-                                return true;
-                            }
-                            for (Generic interfaceType : parameterizedType.getInterfaces()) {
-                                if (isAssignableFrom(interfaceType)) {
-                                    return true;
-                                }
-                            }
-                            return typeDescription.represents(Object.class);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onTypeVariable(Generic typeVariable) {
-                            for (Generic upperBound : typeVariable.getUpperBounds()) {
-                                if (isAssignableFrom(upperBound)) {
-                                    return true;
-                                }
-                            }
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onNonGenericType(Generic typeDescription) {
-                            return this.typeDescription.isAssignableFrom(typeDescription.asErasure());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -1164,47 +1017,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.typeVariable = typeVariable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onGenericArray(Generic genericArray) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onWildcard(Generic wildcard) {
-                            throw new IllegalArgumentException("A wildcard is not a first-level type: " + wildcard);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onParameterizedType(Generic parameterizedType) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onTypeVariable(Generic typeVariable) {
-                            if (typeVariable.equals(this.typeVariable)) {
-                                return true;
-                            }
-                            for (Generic upperBound : typeVariable.getUpperBounds()) {
-                                if (isAssignableFrom(upperBound)) {
-                                    return true;
-                                }
-                            }
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onNonGenericType(Generic typeDescription) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -1228,82 +1058,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.parameterizedType = parameterizedType;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onGenericArray(Generic genericArray) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onWildcard(Generic wildcard) {
-                            throw new IllegalArgumentException("A wildcard is not a first-level type: " + wildcard);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onParameterizedType(Generic parameterizedType) {
-                            if (this.parameterizedType.asErasure().equals(parameterizedType.asErasure())) {
-                                Generic fromOwner = this.parameterizedType.getOwnerType(), toOwner = parameterizedType.getOwnerType();
-                                if (fromOwner != null && toOwner != null && !fromOwner.accept(Assigner.INSTANCE).isAssignableFrom(toOwner)) {
-                                    return false;
-                                }
-                                TypeList.Generic fromArguments = this.parameterizedType.getTypeArguments(), toArguments = parameterizedType.getTypeArguments();
-                                if (fromArguments.size() == toArguments.size()) {
-                                    for (int index = 0; index < fromArguments.size(); index++) {
-                                        if (!fromArguments.get(index).accept(ParameterAssigner.INSTANCE).isAssignableFrom(toArguments.get(index))) {
-                                            return false;
-                                        }
-                                    }
-                                    return true;
-                                } else {
-                                    throw new IllegalArgumentException("Incompatible generic types: " + parameterizedType + " and " + this.parameterizedType);
-                                }
-                            }
-                            Generic superClass = parameterizedType.getSuperClass();
-                            if (superClass != null && isAssignableFrom(superClass)) {
-                                return true;
-                            }
-                            for (Generic interfaceType : parameterizedType.getInterfaces()) {
-                                if (isAssignableFrom(interfaceType)) {
-                                    return true;
-                                }
-                            }
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onTypeVariable(Generic typeVariable) {
-                            for (Generic upperBound : typeVariable.getUpperBounds()) {
-                                if (isAssignableFrom(upperBound)) {
-                                    return true;
-                                }
-                            }
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onNonGenericType(Generic typeDescription) {
-                            if (parameterizedType.asErasure().equals(typeDescription.asErasure())) {
-                                return true;
-                            }
-                            Generic superClass = typeDescription.getSuperClass();
-                            if (superClass != null && isAssignableFrom(superClass)) {
-                                return true;
-                            }
-                            for (Generic interfaceType : typeDescription.getInterfaces()) {
-                                if (isAssignableFrom(interfaceType)) {
-                                    return true;
-                                }
-                            }
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -1316,42 +1088,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                              */
                             INSTANCE;
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher onGenericArray(Generic genericArray) {
-                                return new InvariantBinding(genericArray);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher onWildcard(Generic wildcard) {
-                                TypeList.Generic lowerBounds = wildcard.getLowerBounds();
-                                return lowerBounds.isEmpty()
-                                        ? new CovariantBinding(wildcard.getUpperBounds().getOnly())
-                                        : new ContravariantBinding(lowerBounds.getOnly());
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher onParameterizedType(Generic parameterizedType) {
-                                return new InvariantBinding(parameterizedType);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher onTypeVariable(Generic typeVariable) {
-                                return new InvariantBinding(typeVariable);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher onNonGenericType(Generic typeDescription) {
-                                return new InvariantBinding(typeDescription);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -1374,11 +1128,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                                     this.typeDescription = typeDescription;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public boolean isAssignableFrom(Generic typeDescription) {
-                                    return typeDescription.equals(this.typeDescription);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -1402,16 +1153,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                                     this.upperBound = upperBound;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public boolean isAssignableFrom(Generic typeDescription) {
-                                    if (typeDescription.getSort().isWildcard()) {
-                                        return typeDescription.getLowerBounds().isEmpty() && upperBound.accept(Assigner.INSTANCE)
-                                                .isAssignableFrom(typeDescription.getUpperBounds().getOnly());
-                                    } else {
-                                        return upperBound.accept(Assigner.INSTANCE).isAssignableFrom(typeDescription);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -1435,16 +1178,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                                     this.lowerBound = lowerBound;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public boolean isAssignableFrom(Generic typeDescription) {
-                                    if (typeDescription.getSort().isWildcard()) {
-                                        TypeList.Generic lowerBounds = typeDescription.getLowerBounds();
-                                        return !lowerBounds.isEmpty() && lowerBounds.getOnly().accept(Assigner.INSTANCE).isAssignableFrom(lowerBound);
-                                    } else {
-                                        return typeDescription.getSort().isWildcard() || typeDescription.accept(Assigner.INSTANCE).isAssignableFrom(lowerBound);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -1470,42 +1205,26 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.genericArray = genericArray;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                         public Boolean onGenericArray(Generic genericArray) {
-                            return this.genericArray.getComponentType().accept(Assigner.INSTANCE).isAssignableFrom(genericArray.getComponentType());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onWildcard(Generic wildcard) {
-                            throw new IllegalArgumentException("A wildcard is not a first-level type: " + wildcard);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onParameterizedType(Generic parameterizedType) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Boolean onTypeVariable(Generic typeVariable) {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                         public Boolean onNonGenericType(Generic typeDescription) {
-                            return typeDescription.isArray()
-                                    && genericArray.getComponentType().accept(Assigner.INSTANCE).isAssignableFrom(typeDescription.getComponentType());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -1520,77 +1239,64 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * A validator for checking a type's non-null super class.
                  */
                 SUPER_CLASS(false, false, false, false) {
-                    /** {@inheritDoc} */
+
                     public Boolean onNonGenericType(Generic typeDescription) {
-                        return super.onNonGenericType(typeDescription) && !typeDescription.isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public Boolean onParameterizedType(Generic parameterizedType) {
-                        return !parameterizedType.isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A validator for an interface type.
                  */
                 INTERFACE(false, false, false, false) {
-                    /** {@inheritDoc} */
+
                     public Boolean onNonGenericType(Generic typeDescription) {
-                        return super.onNonGenericType(typeDescription) && typeDescription.isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public Boolean onParameterizedType(Generic parameterizedType) {
-                        return parameterizedType.isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A validator for a type variable.
                  */
                 TYPE_VARIABLE(false, false, true, false),
-
                 /**
                  * A validator for a field type.
                  */
                 FIELD(true, true, true, false),
-
                 /**
                  * A validator for a method return type.
                  */
                 METHOD_RETURN(true, true, true, true),
-
                 /**
                  * A validator for a method parameter type.
                  */
                 METHOD_PARAMETER(true, true, true, false),
-
                 /**
                  * A validator for a method exception type.
                  */
                 EXCEPTION(false, false, true, false) {
-                    /** {@inheritDoc} */
+
                     public Boolean onParameterizedType(Generic parameterizedType) {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public Boolean onTypeVariable(Generic typeVariable) {
-                        for (TypeDescription.Generic bound : typeVariable.getUpperBounds()) {
-                            if (bound.accept(this)) {
-                                return true;
-                            }
-                        }
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public Boolean onNonGenericType(Generic typeDescription) {
-                        return typeDescription.asErasure().isAssignableTo(Throwable.class);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A validator for a method receiver type.
                  */
@@ -1631,41 +1337,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.acceptsVoid = acceptsVoid;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Boolean onGenericArray(Generic genericArray) {
-                    return acceptsArray;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Boolean onWildcard(Generic wildcard) {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Boolean onParameterizedType(Generic parameterizedType) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Boolean onTypeVariable(Generic typeVariable) {
-                    return acceptsVariable;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Boolean onNonGenericType(Generic typeDescription) {
-                    return (acceptsArray || !typeDescription.isArray())
-                            && (acceptsPrimitive || !typeDescription.isPrimitive())
-                            && (acceptsVoid || !typeDescription.represents(void.class));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1688,75 +1377,30 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                      */
                     private static final String TYPE_PARAMETER = "TYPE_PARAMETER";
 
-                    /**
-                     * Validates the type annotations on a formal type variable but not on its bounds..
-                     *
-                     * @param typeVariable The type variable to validate.
-                     * @return {@code true} if the formal type variable declares invalid type annotations.
-                     */
                     public static boolean ofFormalTypeVariable(Generic typeVariable) {
-                        Set<TypeDescription> annotationTypes = new HashSet<TypeDescription>();
-                        for (AnnotationDescription annotationDescription : typeVariable.getDeclaredAnnotations()) {
-                            if (!annotationDescription.isSupportedOn(TYPE_PARAMETER) || !annotationTypes.add(annotationDescription.getAnnotationType())) {
-                                return false;
-                            }
-                        }
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                     public Boolean onGenericArray(Generic genericArray) {
-                        return isValid(genericArray) && genericArray.getComponentType().accept(this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Boolean onWildcard(Generic wildcard) {
-                        if (!isValid(wildcard)) {
-                            return false;
-                        }
-                        TypeList.Generic lowerBounds = wildcard.getLowerBounds();
-                        return (lowerBounds.isEmpty()
-                                ? wildcard.getUpperBounds()
-                                : lowerBounds).getOnly().accept(this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Boolean onParameterizedType(Generic parameterizedType) {
-                        if (!isValid(parameterizedType)) {
-                            return false;
-                        }
-                        Generic ownerType = parameterizedType.getOwnerType();
-                        if (ownerType != null && !ownerType.accept(this)) {
-                            return false;
-                        }
-                        for (Generic typeArgument : parameterizedType.getTypeArguments()) {
-                            if (!typeArgument.accept(this)) {
-                                return false;
-                            }
-                        }
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Boolean onTypeVariable(Generic typeVariable) {
-                        return isValid(typeVariable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                     public Boolean onNonGenericType(Generic typeDescription) {
-                        return isValid(typeDescription) && (!typeDescription.isArray() || typeDescription.getComponentType().accept(this));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -1787,52 +1431,38 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * visiting a potential raw type.
                  */
                 INITIATING {
-                    /** {@inheritDoc} */
-                    public Generic onParameterizedType(Generic parameterizedType) {
-                        return parameterizedType;
-                    }
-                },
 
+                    public Generic onParameterizedType(Generic parameterizedType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A visitor that reifies non-generic types if they represent raw types or are parameterized types. This visitor
                  * should only be applied when a type was inherited from a reified type.
                  */
                 INHERITING {
-                    /** {@inheritDoc} */
+
                     public Generic onParameterizedType(Generic parameterizedType) {
-                        return new OfParameterizedType.ForReifiedType(parameterizedType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onGenericArray(Generic genericArray) {
-                    throw new IllegalArgumentException("Cannot reify a generic array: " + genericArray);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    throw new IllegalArgumentException("Cannot reify a wildcard: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    throw new IllegalArgumentException("Cannot reify a type variable: " + typeVariable);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onNonGenericType(Generic typeDescription) {
-                    TypeDescription erasure = typeDescription.asErasure();
-                    return erasure.isGenerified()
-                            ? new OfNonGenericType.ForReifiedErasure(erasure)
-                            : typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1861,29 +1491,17 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.signatureVisitor = signatureVisitor;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public SignatureVisitor onGenericArray(Generic genericArray) {
-                    genericArray.getComponentType().accept(new ForSignatureVisitor(signatureVisitor.visitArrayType()));
-                    return signatureVisitor;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor onWildcard(Generic wildcard) {
-                    throw new IllegalStateException("Unexpected wildcard: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor onParameterizedType(Generic parameterizedType) {
-                    onOwnableType(parameterizedType);
-                    signatureVisitor.visitEnd();
-                    return signatureVisitor;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1904,28 +1522,13 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor onTypeVariable(Generic typeVariable) {
-                    signatureVisitor.visitTypeVariable(typeVariable.getSymbol());
-                    return signatureVisitor;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public SignatureVisitor onNonGenericType(Generic typeDescription) {
-                    if (typeDescription.isArray()) {
-                        typeDescription.getComponentType().accept(new ForSignatureVisitor(signatureVisitor.visitArrayType()));
-                    } else if (typeDescription.isPrimitive()) {
-                        signatureVisitor.visitBaseType(typeDescription.asErasure().getDescriptor().charAt(ONLY_CHARACTER));
-                    } else {
-                        signatureVisitor.visitClassType(typeDescription.asErasure().getInternalName());
-                        signatureVisitor.visitEnd();
-                    }
-                    return signatureVisitor;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1942,51 +1545,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         super(signatureVisitor);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor onWildcard(Generic wildcard) {
-                        TypeList.Generic upperBounds = wildcard.getUpperBounds(), lowerBounds = wildcard.getLowerBounds();
-                        if (lowerBounds.isEmpty() && upperBounds.getOnly().represents(Object.class)) {
-                            signatureVisitor.visitTypeArgument();
-                        } else if (!lowerBounds.isEmpty() /* && upperBounds.isEmpty() */) {
-                            lowerBounds.getOnly().accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.SUPER)));
-                        } else /* if (!upperBounds.isEmpty() && lowerBounds.isEmpty()) */ {
-                            upperBounds.getOnly().accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.EXTENDS)));
-                        }
-                        return signatureVisitor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor onGenericArray(Generic genericArray) {
-                        genericArray.accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.INSTANCEOF)));
-                        return signatureVisitor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor onParameterizedType(Generic parameterizedType) {
-                        parameterizedType.accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.INSTANCEOF)));
-                        return signatureVisitor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor onTypeVariable(Generic typeVariable) {
-                        typeVariable.accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.INSTANCEOF)));
-                        return signatureVisitor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor onNonGenericType(Generic typeDescription) {
-                        typeDescription.accept(new ForSignatureVisitor(signatureVisitor.visitTypeArgument(SignatureVisitor.INSTANCEOF)));
-                        return signatureVisitor;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1997,51 +1573,22 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             abstract class Substitutor implements Visitor<Generic> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    Generic ownerType = parameterizedType.getOwnerType();
-                    List<Generic> typeArguments;
-                    if (TypeDescription.AbstractBase.RAW_TYPES) {
-                        typeArguments = Collections.<Generic>emptyList();
-                    } else {
-                        typeArguments = new ArrayList<Generic>(parameterizedType.getTypeArguments().size());
-                        for (Generic typeArgument : parameterizedType.getTypeArguments()) {
-                            typeArguments.add(typeArgument.accept(this));
-                        }
-                    }
-                    return new OfParameterizedType.Latent(parameterizedType.asRawType().accept(this).asErasure(),
-                            ownerType == null
-                                    ? UNDEFINED
-                                    : ownerType.accept(this),
-                            typeArguments,
-                            parameterizedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onGenericArray(Generic genericArray) {
-                    return new OfGenericArray.Latent(genericArray.getComponentType().accept(this), genericArray);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    return new OfWildcardType.Latent(wildcard.getUpperBounds().accept(this), wildcard.getLowerBounds().accept(this), wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Generic onNonGenericType(Generic typeDescription) {
-                    return typeDescription.isArray()
-                            ? new OfGenericArray.Latent(typeDescription.getComponentType().accept(this), typeDescription)
-                            : onSimpleType(typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2057,16 +1604,13 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 public abstract static class WithoutTypeSubstitution extends Substitutor {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onNonGenericType(Generic typeDescription) {
-                        return typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Generic onSimpleType(Generic typeDescription) {
-                        return typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2108,69 +1652,34 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.typeVariableSource = typeVariableSource;
                     }
 
-                    /**
-                     * Attaches all types to the given type description.
-                     *
-                     * @param typeDescription The type description to which visited types should be attached to.
-                     * @return A substitutor that attaches visited types to the given type's type context.
-                     */
                     public static ForAttachment of(TypeDescription typeDescription) {
-                        return new ForAttachment(typeDescription, typeDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Attaches all types to the given field description.
-                     *
-                     * @param fieldDescription The field description to which visited types should be attached to.
-                     * @return A substitutor that attaches visited types to the given field's type context.
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                     public static ForAttachment of(FieldDescription fieldDescription) {
-                        return new ForAttachment(fieldDescription.getDeclaringType(), fieldDescription.getDeclaringType().asErasure());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Attaches all types to the given method description.
-                     *
-                     * @param methodDescription The method description to which visited types should be attached to.
-                     * @return A substitutor that attaches visited types to the given method's type context.
-                     */
                     public static ForAttachment of(MethodDescription methodDescription) {
-                        return new ForAttachment(methodDescription.getDeclaringType(), methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Attaches all types to the given parameter description.
-                     *
-                     * @param parameterDescription The parameter description to which visited types should be attached to.
-                     * @return A substitutor that attaches visited types to the given parameter's type context.
-                     */
                     public static ForAttachment of(ParameterDescription parameterDescription) {
-                        return new ForAttachment(parameterDescription.getDeclaringMethod().getDeclaringType(), parameterDescription.getDeclaringMethod());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Attaches all types to the given record component description.
-                     *
-                     * @param recordComponentDescription The record component description to which visited types should be attached to.
-                     * @return A substitutor that attaches visited types to the given record component's type context.
-                     */
                     public static ForAttachment of(RecordComponentDescription recordComponentDescription) {
-                        return new ForAttachment(recordComponentDescription.getDeclaringType(), recordComponentDescription.getDeclaringType().asErasure());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onTypeVariable(Generic typeVariable) {
-                        return new OfTypeVariable.WithAnnotationOverlay(typeVariableSource.findExpectedVariable(typeVariable.getSymbol()), typeVariable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Generic onSimpleType(Generic typeDescription) {
-                        return typeDescription.represents(TargetType.class)
-                                ? new OfNonGenericType.Latent(declaringType, typeDescription)
-                                : typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2196,28 +1705,17 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.typeMatcher = typeMatcher;
                     }
 
-                    /**
-                     * Returns a new detachment visitor that detaches any type matching the supplied type description.
-                     *
-                     * @param typeDefinition The type to detach.
-                     * @return A detachment visitor for the supplied type description.
-                     */
                     public static Visitor<Generic> of(TypeDefinition typeDefinition) {
-                        return new ForDetachment(is(typeDefinition));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onTypeVariable(Generic typeVariable) {
-                        return new OfTypeVariable.Symbolic(typeVariable.getSymbol(), typeVariable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Generic onSimpleType(Generic typeDescription) {
-                        return typeMatcher.matches(typeDescription.asErasure())
-                                ? new OfNonGenericType.Latent(TargetType.DESCRIPTION, typeDescription.getOwnerType(), typeDescription)
-                                : typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2241,11 +1739,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.parameterizedType = parameterizedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onTypeVariable(Generic typeVariable) {
-                        return typeVariable.getTypeVariableSource().accept(new TypeVariableSubstitutor(typeVariable));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2269,22 +1764,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.typeVariable = typeVariable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic onType(TypeDescription typeDescription) {
-                            // A type variable might be undeclared due to breaking inner class semantics or due to incorrect scoping by a compiler.
-                            Generic typeArgument = parameterizedType.findBindingOf(typeVariable);
-                            return typeArgument == null
-                                    ? typeVariable.asRawType()
-                                    : typeArgument;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic onMethod(MethodDescription.InDefinedShape methodDescription) {
-                            return new RetainedMethodTypeVariable(typeVariable);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2307,32 +1792,20 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                             this.typeVariable = typeVariable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            return typeVariable.getUpperBounds().accept(ForTypeVariableBinding.this);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableSource getTypeVariableSource() {
-                            return typeVariable.getTypeVariableSource();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public String getSymbol() {
-                            return typeVariable.getSymbol();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return typeVariable.getDeclaredAnnotations();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2359,16 +1832,11 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                     @Override
                     protected Generic onSimpleType(Generic typeDescription) {
-                        return typeDescription.represents(TargetType.class)
-                                ? new OfNonGenericType.Latent(this.typeDescription, typeDescription)
-                                : typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onTypeVariable(Generic typeVariable) {
-                        return new OfTypeVariable.Symbolic(typeVariable.getSymbol(), typeVariable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2392,18 +1860,13 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic onTypeVariable(Generic typeVariable) {
-                        return typeVariable;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Generic onSimpleType(Generic typeDescription) {
-                        return typeDescription.asErasure().equals(this.typeDescription)
-                                ? new OfNonGenericType.Latent(this.typeDescription, typeDescription)
-                                : typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2428,45 +1891,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.declaringType = declaringType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onGenericArray(Generic genericArray) {
-                    return declaringType.isGenerified()
-                            ? new Generic.OfNonGenericType.Latent(genericArray.asErasure(), genericArray)
-                            : genericArray;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onWildcard(Generic wildcard) {
-                    throw new IllegalStateException("Did not expect wildcard on top-level: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onParameterizedType(Generic parameterizedType) {
-                    return declaringType.isGenerified()
-                            ? new Generic.OfNonGenericType.Latent(parameterizedType.asErasure(), parameterizedType)
-                            : parameterizedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onTypeVariable(Generic typeVariable) {
-                    return declaringType.isGenerified()
-                            ? new Generic.OfNonGenericType.Latent(typeVariable.asErasure(), typeVariable)
-                            : typeVariable;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic onNonGenericType(Generic typeDescription) {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2507,62 +1949,25 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.typeVariableTokens = typeVariableTokens;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public TypeDescription onGenericArray(Generic genericArray) {
-                    Generic targetType = genericArray;
-                    int arity = 0;
-                    do {
-                        targetType = targetType.getComponentType();
-                        arity++;
-                    } while (targetType.isArray());
-                    if (targetType.getSort().isTypeVariable()) {
-                        for (TypeVariableToken typeVariableToken : typeVariableTokens) {
-                            if (targetType.getSymbol().equals(typeVariableToken.getSymbol())) {
-                                return TypeDescription.ArrayProjection.of(typeVariableToken.getBounds().get(0).accept(this), arity);
-                            }
-                        }
-                        return TargetType.resolve(TypeDescription.ArrayProjection.of(
-                                declaringType.findExpectedVariable(targetType.getSymbol()).asErasure(),
-                                arity), declaringType);
-                    } else {
-                        return TargetType.resolve(genericArray.asErasure(), declaringType);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription onWildcard(Generic wildcard) {
-                    throw new IllegalStateException("A wildcard cannot be a top-level type: " + wildcard);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription onParameterizedType(Generic parameterizedType) {
-                    return TargetType.resolve(parameterizedType.asErasure(), declaringType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription onTypeVariable(Generic typeVariable) {
-                    for (TypeVariableToken typeVariableToken : typeVariableTokens) {
-                        if (typeVariable.getSymbol().equals(typeVariableToken.getSymbol())) {
-                            return typeVariableToken.getBounds().get(0).accept(this);
-                        }
-                    }
-                    return TargetType.resolve(declaringType.findExpectedVariable(typeVariable.getSymbol()).asErasure(), declaringType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription onNonGenericType(Generic typeDescription) {
-                    return TargetType.resolve(typeDescription.asErasure(), declaringType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2660,95 +2065,56 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotatedElement resolve() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList asList() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofWildcardUpperBoundType(int index) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofWildcardLowerBoundType(int index) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofTypeVariableBoundType(int index) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofTypeArgument(int index) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofOwnerType() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofOuterClass() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofComponentType() {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAnnotationPresent(Class<? extends Annotation> annotationClass) {
-                    throw new IllegalStateException("Cannot resolve annotations for no-op reader: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public <T extends Annotation> T getAnnotation(Class<T> annotationClass) {
-                    throw new IllegalStateException("Cannot resolve annotations for no-op reader: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Annotation[] getAnnotations() {
-                    throw new IllegalStateException("Cannot resolve annotations for no-op reader: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Annotation[] getDeclaredAnnotations() {
-                    return new Annotation[0];
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2757,72 +2123,41 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             abstract class Delegator implements AnnotationReader {
 
-                /**
-                 * A proxy for {@code java.security.AccessController#doPrivileged} that is activated if available.
-                 *
-                 * @param action The action to execute from a privileged context.
-                 * @param <T>    The type of the action's resolved value.
-                 * @return The action's resolved value.
-                 */
                 @AccessControllerPlugin.Enhance
                 static <T> T doPrivileged(PrivilegedAction<T> action) {
-                    return action.run();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofWildcardUpperBoundType(int index) {
-                    return new ForWildcardUpperBoundType(this, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofWildcardLowerBoundType(int index) {
-                    return new ForWildcardLowerBoundType(this, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofTypeVariableBoundType(int index) {
-                    return new ForTypeVariableBoundType(this, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofTypeArgument(int index) {
-                    return new ForTypeArgument(this, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofOwnerType() {
-                    return new ForOwnerType(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofOuterClass() {
-                    return new ForOwnerType(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationReader ofComponentType() {
-                    return new ForComponentType(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList asList() {
-                    return new AnnotationList.ForLoadedAnnotations(resolve().getDeclaredAnnotations());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2845,11 +2180,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotatedElement = annotatedElement;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        return annotatedElement;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2873,11 +2205,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotationReader = annotationReader;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        return resolve(annotationReader.resolve());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2909,22 +2238,13 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.typeVariable = typeVariable;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "BC_VACUOUS_INSTANCEOF", justification = "Cast is required for JVMs before Java 8.")
                     public AnnotatedElement resolve() {
-                        // Older JVMs require this check and cast as the hierarchy was introduced in a later version.
-                        return typeVariable instanceof AnnotatedElement
-                                ? (AnnotatedElement) typeVariable
-                                : NoOp.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationReader ofTypeVariableBoundType(int index) {
-                        return new ForTypeVariableBoundType.OfFormalTypeVariable(typeVariable, index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2948,14 +2268,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.type = type;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement element = ForLoadedType.DISPATCHER.getAnnotatedSuperclass(type);
-                        return element == null
-                                ? NoOp.INSTANCE
-                                : element;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2986,12 +2300,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement[] element = ForLoadedType.DISPATCHER.getAnnotatedInterfaces(type);
-                        return element.length == 0 ? NoOp.INSTANCE : element[index];
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3020,14 +2330,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.field = field;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement element = DISPATCHER.getAnnotatedType(field);
-                        return element == null
-                                ? NoOp.INSTANCE
-                                : element;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3073,14 +2377,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.method = method;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement element = DISPATCHER.getAnnotatedReturnType(method);
-                        return element == null
-                                ? NoOp.INSTANCE
-                                : element;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3133,12 +2431,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement[] element = DISPATCHER.getAnnotatedParameterTypes(executable);
-                        return element.length == 0 ? NoOp.INSTANCE : element[index];
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3190,12 +2484,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        AnnotatedElement[] element = DISPATCHER.getAnnotatedExceptionTypes(executable);
-                        return element.length == 0 ? NoOp.INSTANCE : element[index];
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3234,11 +2524,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.recordComponent = recordComponent;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        return RecordComponentDescription.ForLoadedRecordComponent.RECORD_COMPONENT.getAnnotatedType(recordComponent);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3272,17 +2559,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    if (!ANNOTATED_WILDCARD_TYPE.isInstance(annotatedElement)) { // Avoid problem with Kotlin compiler.
-                        return NoOp.INSTANCE;
-                    }
-                    try {
-                        AnnotatedElement[] annotatedUpperBound = ANNOTATED_WILDCARD_TYPE.getAnnotatedUpperBounds(annotatedElement);
-                        return annotatedUpperBound.length == 0 // Wildcards with a lower bound do not define annotations for their implicit upper bound.
-                                ? NoOp.INSTANCE
-                                : annotatedUpperBound[index];
-                    } catch (ClassCastException ignored) { // To avoid a bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3339,14 +2616,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    if (!ANNOTATED_WILDCARD_TYPE.isInstance(annotatedElement)) {
-                        return NoOp.INSTANCE;
-                    }
-                    try {
-                        return ANNOTATED_WILDCARD_TYPE.getAnnotatedLowerBounds(annotatedElement)[index];
-                    } catch (ClassCastException ignored) { // To avoid a bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3403,14 +2673,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    if (!ANNOTATED_TYPE_VARIABLE.isInstance(annotatedElement)) { // Avoid problem with Kotlin compiler.
-                        return NoOp.INSTANCE;
-                    }
-                    try {
-                        return ANNOTATED_TYPE_VARIABLE.getAnnotatedBounds(annotatedElement)[index];
-                    } catch (ClassCastException ignored) { // To avoid bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3469,18 +2732,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotatedElement resolve() {
-                        try {
-                            AnnotatedElement[] annotatedBound = TYPE_VARIABLE.getAnnotatedBounds(typeVariable);
-                            return annotatedBound.length == 0
-                                    ? NoOp.INSTANCE
-                                    : annotatedBound[index];
-                        } catch (ClassCastException ignored) { // To avoid bug on early releases of Java 8.
-                            return NoOp.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3532,14 +2785,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    if (!ANNOTATED_PARAMETERIZED_TYPE.isInstance(annotatedElement)) { // Avoid problem with Kotlin compiler.
-                        return NoOp.INSTANCE;
-                    }
-                    try {
-                        return ANNOTATED_PARAMETERIZED_TYPE.getAnnotatedActualTypeArguments(annotatedElement)[index];
-                    } catch (ClassCastException ignored) { // To avoid bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3588,14 +2834,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    if (!ANNOTATED_PARAMETERIZED_TYPE.isInstance(annotatedElement)) { // Avoid problem with Kotlin compiler.
-                        return NoOp.INSTANCE;
-                    }
-                    try {
-                        return ANNOTATED_PARAMETERIZED_TYPE.getAnnotatedGenericComponentType(annotatedElement);
-                    } catch (ClassCastException ignored) { // To avoid bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3644,14 +2883,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected AnnotatedElement resolve(AnnotatedElement annotatedElement) {
-                    try {
-                        AnnotatedElement annotatedOwnerType = ANNOTATED_TYPE.getAnnotatedOwnerType(annotatedElement);
-                        return annotatedOwnerType == null
-                                ? NoOp.INSTANCE
-                                : annotatedOwnerType;
-                    } catch (ClassCastException ignored) { // To avoid bug on early releases of Java 8.
-                        return NoOp.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3678,32 +2910,20 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         abstract class AbstractBase extends ModifierReviewable.AbstractBase implements Generic {
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return asErasure().getModifiers();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic asGenericType() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic asRawType() {
-                return asErasure().asGenericType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return equals(Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3728,27 +2948,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 this.type = type;
             }
 
-            /**
-             * Resolves a lazy proxy for a loaded type as a generic type description.
-             *
-             * @param type The represented loaded type.
-             * @return The lazy proxy.
-             */
             protected static Generic of(Class<?> type) {
-                return (Generic) Proxy.newProxyInstance(Generic.class.getClassLoader(),
-                        new Class<?>[]{Generic.class},
-                        new LazyProxy(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Object invoke(Object proxy, Method method, @MaybeNull Object[] argument) throws Throwable {
-                try {
-                    return method.invoke(OfNonGenericType.ForLoadedType.of(type), argument);
-                } catch (InvocationTargetException exception) {
-                    throw exception.getTargetException();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3764,189 +2969,106 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         abstract class OfNonGenericType extends AbstractBase {
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return Sort.NON_GENERIC;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                TypeDescription erasure = asErasure();
-                Generic superClass = erasure.getSuperClass();
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return superClass;
-                }
-                return superClass == null
-                        ? Generic.UNDEFINED
-                        : new Generic.LazyProjection.WithResolvedErasure(superClass, new Visitor.ForRawType(erasure), Empty.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                TypeDescription erasure = asErasure();
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return erasure.getInterfaces();
-                }
-                return new TypeList.Generic.ForDetachedTypes.WithResolvedErasure(erasure.getInterfaces(), new Visitor.ForRawType(erasure));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                TypeDescription erasure = asErasure();
-                return new FieldList.TypeSubstituting(this, erasure.getDeclaredFields(), TypeDescription.AbstractBase.RAW_TYPES
-                        ? Visitor.NoOp.INSTANCE
-                        : new Visitor.ForRawType(erasure));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                TypeDescription erasure = asErasure();
-                return new MethodList.TypeSubstituting(this, erasure.getDeclaredMethods(), TypeDescription.AbstractBase.RAW_TYPES
-                        ? Visitor.NoOp.INSTANCE
-                        : new Visitor.ForRawType(erasure));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                TypeDescription erasure = asErasure();
-                return new RecordComponentList.TypeSubstituting(this, erasure.getRecordComponents(), TypeDescription.AbstractBase.RAW_TYPES
-                        ? Visitor.NoOp.INSTANCE
-                        : new Visitor.ForRawType(erasure));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeArguments() {
-                throw new IllegalStateException("A non-generic type does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic findBindingOf(Generic typeVariable) {
-                throw new IllegalStateException("A non-generic type does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return visitor.onNonGenericType(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return asErasure().getTypeName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getUpperBounds() {
-                throw new IllegalStateException("A non-generic type does not imply upper type bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getLowerBounds() {
-                throw new IllegalStateException("A non-generic type does not imply lower type bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource getTypeVariableSource() {
-                throw new IllegalStateException("A non-generic type does not imply a type variable source: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSymbol() {
-                throw new IllegalStateException("A non-generic type does not imply a symbol: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return asErasure().getStackSize();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return asErasure().getActualName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return asErasure().isArray();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return asErasure().isPrimitive();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return asErasure().isRecord();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return asErasure().represents(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                return new SuperClassIterator(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                return asErasure().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", justification = "Type check is performed by erasure implementation.")
             public boolean equals(@MaybeNull Object other) {
-                return this == other || asErasure().equals(other);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return asErasure().toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4021,60 +3143,30 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationReader = annotationReader;
                 }
 
-                /**
-                 * Returns a new immutable generic type description for a loaded type.
-                 *
-                 * @param type The type to be represented by this generic type description.
-                 * @return The generic type description representing the given type.
-                 */
                 public static Generic of(Class<?> type) {
-                    Generic typeDescription = TYPE_CACHE.get(type);
-                    return typeDescription == null
-                            ? new ForLoadedType(type)
-                            : typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    Class<?> declaringClass = this.type.getDeclaringClass();
-                    return declaringClass == null
-                            ? Generic.UNDEFINED
-                            : new ForLoadedType(declaringClass, annotationReader.ofOuterClass());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getComponentType() {
-                    Class<?> componentType = type.getComponentType();
-                    return componentType == null
-                            ? Generic.UNDEFINED
-                            : new ForLoadedType(componentType, annotationReader.ofComponentType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationReader.asList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    return this.type == type || super.represents(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4099,40 +3191,22 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    TypeDescription declaringType = typeDescription.getDeclaringType();
-                    return declaringType == null
-                            ? Generic.UNDEFINED
-                            : declaringType.asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getComponentType() {
-                    TypeDescription componentType = typeDescription.getComponentType();
-                    return componentType == null
-                            ? Generic.UNDEFINED
-                            : componentType.asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4175,11 +3249,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param annotationSource The annotation source to query for the declared annotations.
                  */
                 private Latent(TypeDescription typeDescription, @MaybeNull TypeDescription declaringType, AnnotationSource annotationSource) {
-                    this(typeDescription,
-                            declaringType == null
-                                    ? Generic.UNDEFINED
-                                    : declaringType.asGenericType(),
-                            annotationSource);
+                    this(typeDescription, declaringType == null ? Generic.UNDEFINED : declaringType.asGenericType(), annotationSource);
                 }
 
                 /**
@@ -4195,37 +3265,22 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    return declaringType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getComponentType() {
-                    TypeDescription componentType = typeDescription.getComponentType();
-                    return componentType == null
-                            ? Generic.UNDEFINED
-                            : componentType.asGenericType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4249,84 +3304,43 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * Creates a new generic type representation for an erasure where any generified type is reified.
-                 *
-                 * @param typeDescription The erasure to represent.
-                 * @return An appropriate generic type representation where any generified type is reified.
-                 */
                 protected static Generic of(TypeDescription typeDescription) {
-                    return typeDescription.isGenerified()
-                            ? new ForReifiedErasure(typeDescription)
-                            : new ForErasure(typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    Generic superClass = typeDescription.getSuperClass();
-                    return superClass == null
-                            ? Generic.UNDEFINED
-                            : new LazyProjection.WithResolvedErasure(superClass, Visitor.Reifying.INHERITING);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    return new TypeList.Generic.ForDetachedTypes.WithResolvedErasure(typeDescription.getInterfaces(), Visitor.Reifying.INHERITING);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                    return new FieldList.TypeSubstituting(this, typeDescription.getDeclaredFields(), Visitor.TypeErasing.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                    return new MethodList.TypeSubstituting(this, typeDescription.getDeclaredMethods(), Visitor.TypeErasing.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    TypeDescription declaringType = typeDescription.getDeclaringType();
-                    return declaringType == null
-                            ? Generic.UNDEFINED
-                            : of(declaringType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getComponentType() {
-                    TypeDescription componentType = typeDescription.getComponentType();
-                    return componentType == null
-                            ? Generic.UNDEFINED
-                            : of(componentType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4337,204 +3351,115 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         abstract class OfGenericArray extends AbstractBase {
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public Sort getSort() {
-                return getComponentType().getSort().isNonGeneric()
-                        ? Sort.NON_GENERIC
-                        : Sort.GENERIC_ARRAY;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public TypeDescription asErasure() {
-                return ArrayProjection.of(getComponentType().asErasure(), 1);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                return ARRAY_INTERFACES;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                return new FieldList.Empty<FieldDescription.InGenericShape>();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                return new MethodList.Empty<MethodDescription.InGenericShape>();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                return new RecordComponentList.Empty<RecordComponentDescription.InGenericShape>();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getUpperBounds() {
-                throw new IllegalStateException("A generic array type does not imply upper type bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getLowerBounds() {
-                throw new IllegalStateException("A generic array type does not imply lower type bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource getTypeVariableSource() {
-                throw new IllegalStateException("A generic array type does not imply a type variable source: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeArguments() {
-                throw new IllegalStateException("A generic array type does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic findBindingOf(Generic typeVariable) {
-                throw new IllegalStateException("A generic array type does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getOwnerType() {
-                return Generic.UNDEFINED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSymbol() {
-                throw new IllegalStateException("A generic array type does not imply a symbol: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return getSort().isNonGeneric()
-                        ? asErasure().getTypeName()
-                        : toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return getSort().isNonGeneric()
-                        ? asErasure().getActualName()
-                        : toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                return new SuperClassIterator(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return getSort().isNonGeneric()
-                        ? visitor.onNonGenericType(this)
-                        : visitor.onGenericArray(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return StackSize.SINGLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public int hashCode() {
-                return getSort().isNonGeneric()
-                        ? asErasure().hashCode()
-                        : getComponentType().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            @SuppressFBWarnings(
-                    value = {"EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"},
-                    justification = "Type check is performed by erasure implementation. Assuming component type for array type.")
+            @SuppressFBWarnings(value = { "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" }, justification = "Type check is performed by erasure implementation. Assuming component type for array type.")
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (getSort().isNonGeneric()) {
-                    return asErasure().equals(other);
-                }
-                if (!(other instanceof Generic)) {
-                    return false;
-                }
-                Generic typeDescription = (Generic) other;
-                return typeDescription.getSort().isGenericArray() && getComponentType().equals(typeDescription.getComponentType());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public String toString() {
-                return getSort().isNonGeneric()
-                        ? asErasure().toString()
-                        : getComponentType().getTypeName() + "[]";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4572,26 +3497,17 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationReader = annotationReader;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getComponentType() {
-                    return Sort.describeOrNull(genericArrayType.getGenericComponentType(), annotationReader.ofComponentType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationReader.asList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    return genericArrayType == type || super.represents(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4621,18 +3537,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getComponentType() {
-                    return componentType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4647,201 +3557,109 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             public static final String SYMBOL = "?";
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return Sort.WILDCARD;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription asErasure() {
-                throw new IllegalStateException("A wildcard does not represent an erasable type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                throw new IllegalStateException("A wildcard does not imply a super type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                throw new IllegalStateException("A wildcard does not imply an interface type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                throw new IllegalStateException("A wildcard does not imply field definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                throw new IllegalStateException("A wildcard does not imply method definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                throw new IllegalStateException("A wildcard does not imply record component definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic getComponentType() {
-                throw new IllegalStateException("A wildcard does not imply a component type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource getTypeVariableSource() {
-                throw new IllegalStateException("A wildcard does not imply a type variable source: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeArguments() {
-                throw new IllegalStateException("A wildcard does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic findBindingOf(Generic typeVariable) {
-                throw new IllegalStateException("A wildcard does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic getOwnerType() {
-                throw new IllegalStateException("A wildcard does not imply an owner type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSymbol() {
-                throw new IllegalStateException("A wildcard does not imply a symbol: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return equals(Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                throw new IllegalStateException("A wildcard does not imply a super type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return visitor.onWildcard(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                throw new IllegalStateException("A wildcard does not imply an operand stack size: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                int lowerHash = 1, upperHash = 1;
-                for (Generic lowerBound : getLowerBounds()) {
-                    lowerHash = 31 * lowerHash + lowerBound.hashCode();
-                }
-                for (Generic upperBound : getUpperBounds()) {
-                    upperHash = 31 * upperHash + upperBound.hashCode();
-                }
-                return lowerHash ^ upperHash;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof Generic)) {
-                    return false;
-                }
-                Generic typeDescription = (Generic) other;
-                return typeDescription.getSort().isWildcard()
-                        && getUpperBounds().equals(typeDescription.getUpperBounds())
-                        && getLowerBounds().equals(typeDescription.getLowerBounds());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                StringBuilder stringBuilder = new StringBuilder(SYMBOL);
-                TypeList.Generic bounds = getLowerBounds();
-                if (!bounds.isEmpty()) {
-                    stringBuilder.append(" super ");
-                } else {
-                    bounds = getUpperBounds();
-                    if (bounds.getOnly().equals(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class))) {
-                        return SYMBOL;
-                    }
-                    stringBuilder.append(" extends ");
-                }
-                return stringBuilder.append(bounds.getOnly().getTypeName()).toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4879,32 +3697,20 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationReader = annotationReader;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getUpperBounds() {
-                    return new WildcardUpperBoundTypeList(wildcardType.getUpperBounds(), annotationReader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getLowerBounds() {
-                    return new WildcardLowerBoundTypeList(wildcardType.getLowerBounds(), annotationReader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationReader.asList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    return wildcardType == type || super.represents(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4933,18 +3739,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotationReader = annotationReader;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return Sort.describeOrNull(upperBound[index], annotationReader.ofWildcardUpperBoundType(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return upperBound.length;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4974,18 +3774,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotationReader = annotationReader;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return Sort.describeOrNull(lowerBound[index], annotationReader.ofWildcardLowerBoundType(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return lowerBound.length;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -5023,57 +3817,28 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * Creates an unbounded wildcard. Such a wildcard is implicitly bound above by the {@link Object} type.
-                 *
-                 * @param annotationSource The annotation source to query for the declared annotations.
-                 * @return A description of an unbounded wildcard.
-                 */
                 public static Generic unbounded(AnnotationSource annotationSource) {
-                    return new Latent(Collections.singletonList(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)), Collections.<Generic>emptyList(), annotationSource);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a wildcard with an upper bound.
-                 *
-                 * @param upperBound       The upper bound of the wildcard.
-                 * @param annotationSource The annotation source to query for the declared annotations.
-                 * @return A wildcard with the given upper bound.
-                 */
                 public static Generic boundedAbove(Generic upperBound, AnnotationSource annotationSource) {
-                    return new Latent(Collections.singletonList(upperBound), Collections.<Generic>emptyList(), annotationSource);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a wildcard with a lower bound. Such a wildcard is implicitly bounded above by the {@link Object} type.
-                 *
-                 * @param lowerBound       The lower bound of the wildcard.
-                 * @param annotationSource The annotation source to query for the declared annotations.
-                 * @return A wildcard with the given lower bound.
-                 */
                 public static Generic boundedBelow(Generic lowerBound, AnnotationSource annotationSource) {
-                    return new Latent(Collections.singletonList(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)), Collections.singletonList(lowerBound), annotationSource);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getUpperBounds() {
-                    return new TypeList.Generic.Explicit(upperBounds);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getLowerBounds() {
-                    return new TypeList.Generic.Explicit(lowerBounds);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -5083,216 +3848,106 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         abstract class OfParameterizedType extends AbstractBase {
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return Sort.PARAMETERIZED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                Generic superClass = asErasure().getSuperClass();
-                return superClass == null
-                        ? Generic.UNDEFINED
-                        : new LazyProjection.WithResolvedErasure(superClass, new Visitor.Substitutor.ForTypeVariableBinding(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                return new TypeList.Generic.ForDetachedTypes.WithResolvedErasure(asErasure().getInterfaces(), new Visitor.Substitutor.ForTypeVariableBinding(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                return new FieldList.TypeSubstituting(this, asErasure().getDeclaredFields(), new Visitor.Substitutor.ForTypeVariableBinding(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                return new MethodList.TypeSubstituting(this, asErasure().getDeclaredMethods(), new Visitor.Substitutor.ForTypeVariableBinding(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                return new RecordComponentList.TypeSubstituting(this, asErasure().getRecordComponents(), new Visitor.Substitutor.ForTypeVariableBinding(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic findBindingOf(Generic typeVariable) {
-                Generic typeDescription = this;
-                do {
-                    TypeList.Generic typeArguments = typeDescription.getTypeArguments(), typeVariables = typeDescription.asErasure().getTypeVariables();
-                    for (int index = 0; index < Math.min(typeArguments.size(), typeVariables.size()); index++) {
-                        if (typeVariable.equals(typeVariables.get(index))) {
-                            return typeArguments.get(index);
-                        }
-                    }
-                    typeDescription = typeDescription.getOwnerType();
-                } while (typeDescription != null && typeDescription.getSort().isParameterized());
-                return Generic.UNDEFINED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getUpperBounds() {
-                throw new IllegalStateException("A parameterized type does not imply upper bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getLowerBounds() {
-                throw new IllegalStateException("A parameterized type does not imply lower bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic getComponentType() {
-                throw new IllegalStateException("A parameterized type does not imply a component type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource getTypeVariableSource() {
-                throw new IllegalStateException("A parameterized type does not imply a type variable source: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSymbol() {
-                throw new IllegalStateException("A parameterized type does not imply a symbol: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return asErasure().isRecord();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return equals(Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                return new SuperClassIterator(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return visitor.onParameterizedType(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return StackSize.SINGLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                int result = 1;
-                for (Generic typeArgument : getTypeArguments()) {
-                    result = 31 * result + typeArgument.hashCode();
-                }
-                Generic ownerType = getOwnerType();
-                return result ^ (ownerType == null
-                        ? asErasure().hashCode()
-                        : ownerType.hashCode());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof Generic)) {
-                    return false;
-                }
-                Generic typeDescription = (Generic) other;
-                if (!typeDescription.getSort().isParameterized()) {
-                    return false;
-                }
-                Generic ownerType = getOwnerType(), otherOwnerType = typeDescription.getOwnerType();
-                return asErasure().equals(typeDescription.asErasure())
-                        && !(ownerType == null && otherOwnerType != null) && !(ownerType != null && !ownerType.equals(otherOwnerType))
-                        && getTypeArguments().equals(typeDescription.getTypeArguments());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                StringBuilder stringBuilder = new StringBuilder();
-                RenderingDelegate.CURRENT.apply(stringBuilder, asErasure(), getOwnerType());
-                TypeList.Generic typeArguments = getTypeArguments();
-                if (!typeArguments.isEmpty()) {
-                    stringBuilder.append('<');
-                    boolean multiple = false;
-                    for (Generic typeArgument : typeArguments) {
-                        if (multiple) {
-                            stringBuilder.append(", ");
-                        }
-                        stringBuilder.append(typeArgument.getTypeName());
-                        multiple = true;
-                    }
-                    stringBuilder.append('>');
-                }
-                return stringBuilder.toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -5305,43 +3960,29 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * and where the fully qualified names are appended to non-parameterized types.
                  */
                 FOR_LEGACY_VM {
+
                     @Override
                     protected void apply(StringBuilder stringBuilder, TypeDescription erasure, @MaybeNull Generic ownerType) {
-                        if (ownerType != null) {
-                            stringBuilder.append(ownerType.getTypeName()).append('.').append(ownerType.getSort().isParameterized()
-                                    ? erasure.getSimpleName()
-                                    : erasure.getName());
-                        } else {
-                            stringBuilder.append(erasure.getName());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A rendering delegate for any VM supporting Java 8 or newer where a type's simple name is appended.
                  */
                 FOR_JAVA_8_CAPABLE_VM {
+
                     @Override
                     protected void apply(StringBuilder stringBuilder, TypeDescription erasure, @MaybeNull Generic ownerType) {
-                        if (ownerType != null) {
-                            stringBuilder.append(ownerType.getTypeName()).append('$');
-                            if (ownerType.getSort().isParameterized()) {
-                                stringBuilder.append(erasure.getName().replace(ownerType.asErasure().getName() + "$", ""));
-                            } else {
-                                stringBuilder.append(erasure.getSimpleName());
-                            }
-                        } else {
-                            stringBuilder.append(erasure.getName());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * A rendering delegate for the current VM.
                  */
-                protected static final RenderingDelegate CURRENT = ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtLeast(ClassFileVersion.JAVA_V8)
-                        ? RenderingDelegate.FOR_JAVA_8_CAPABLE_VM
-                        : RenderingDelegate.FOR_LEGACY_VM;
+                protected static final RenderingDelegate CURRENT = ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtLeast(ClassFileVersion.JAVA_V8) ? RenderingDelegate.FOR_JAVA_8_CAPABLE_VM : RenderingDelegate.FOR_LEGACY_VM;
 
                 /**
                  * Applies this rendering delegate.
@@ -5388,43 +4029,25 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationReader = annotationReader;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeArguments() {
-                    return new ParameterArgumentTypeList(parameterizedType.getActualTypeArguments(), annotationReader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    java.lang.reflect.Type ownerType = parameterizedType.getOwnerType();
-                    return ownerType == null
-                            ? Generic.UNDEFINED
-                            : Sort.describe(ownerType, annotationReader.ofOwnerType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of((Class<?>) parameterizedType.getRawType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationReader.asList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    return parameterizedType == type || super.represents(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5453,18 +4076,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotationReader = annotationReader;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return Sort.describeOrNull(argumentType[index], annotationReader.ofTypeArgument(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return argumentType.length;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -5503,43 +4120,28 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param parameters       The parameters of this parameterized type.
                  * @param annotationSource The annotation source to query for the declared annotations.
                  */
-                public Latent(TypeDescription rawType,
-                              @MaybeNull Generic ownerType,
-                              List<? extends Generic> parameters,
-                              AnnotationSource annotationSource) {
+                public Latent(TypeDescription rawType, @MaybeNull Generic ownerType, List<? extends Generic> parameters, AnnotationSource annotationSource) {
                     this.rawType = rawType;
                     this.ownerType = ownerType;
                     this.parameters = parameters;
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return rawType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    return ownerType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeArguments() {
-                    return new TypeList.Generic.Explicit(parameters);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -5564,68 +4166,38 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.parameterizedType = parameterizedType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    Generic superClass = super.getSuperClass();
-                    return superClass == null
-                            ? Generic.UNDEFINED
-                            : new LazyProjection.WithResolvedErasure(superClass, Visitor.Reifying.INHERITING);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    return new TypeList.Generic.ForDetachedTypes.WithResolvedErasure(super.getInterfaces(), Visitor.Reifying.INHERITING);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                    return new FieldList.TypeSubstituting(this, super.getDeclaredFields(), Visitor.TypeErasing.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                    return new MethodList.TypeSubstituting(this, super.getDeclaredMethods(), Visitor.TypeErasing.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeArguments() {
-                    return new TypeList.Generic.ForDetachedTypes(parameterizedType.getTypeArguments(), Visitor.TypeErasing.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    Generic ownerType = parameterizedType.getOwnerType();
-                    return ownerType == null
-                            ? Generic.UNDEFINED
-                            : ownerType.accept(Visitor.Reifying.INHERITING);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return parameterizedType.asErasure();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -5648,48 +4220,25 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * Represents the supplied type description as a generified erasure if it is generified or as a non-generic type if not so.
-                 *
-                 * @param typeDescription The represented erasure.
-                 * @return An appropriate generic type.
-                 */
                 public static Generic of(TypeDescription typeDescription) {
-                    return typeDescription.isGenerified()
-                            ? new ForGenerifiedErasure(typeDescription)
-                            : new OfNonGenericType.ForErasure(typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeArguments() {
-                    return new TypeList.Generic.ForDetachedTypes(typeDescription.getTypeVariables(), Visitor.AnnotationStripper.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getOwnerType() {
-                    TypeDescription declaringType = typeDescription.getDeclaringType();
-                    return declaringType == null
-                            ? Generic.UNDEFINED
-                            : of(declaringType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -5699,179 +4248,105 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         abstract class OfTypeVariable extends AbstractBase {
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return Sort.VARIABLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription asErasure() {
-                TypeList.Generic upperBounds = getUpperBounds();
-                return upperBounds.isEmpty()
-                        ? TypeDescription.ForLoadedType.of(Object.class)
-                        : upperBounds.get(0).asErasure();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                throw new IllegalStateException("A type variable does not imply a super type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                throw new IllegalStateException("A type variable does not imply an interface type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                throw new IllegalStateException("A type variable does not imply field definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                throw new IllegalStateException("A type variable does not imply method definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                throw new IllegalStateException("A type variable does not imply record component definitions: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic getComponentType() {
-                throw new IllegalStateException("A type variable does not imply a component type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeArguments() {
-                throw new IllegalStateException("A type variable does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic findBindingOf(Generic typeVariable) {
-                throw new IllegalStateException("A type variable does not imply type arguments: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getLowerBounds() {
-                throw new IllegalStateException("A type variable does not imply lower bounds: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic getOwnerType() {
-                throw new IllegalStateException("A type variable does not imply an owner type: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return getSymbol();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return visitor.onTypeVariable(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return StackSize.SINGLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return equals(Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                throw new IllegalStateException("A type variable does not imply a super type definition: " + this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                return getTypeVariableSource().hashCode() ^ getSymbol().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof Generic)) {
-                    return false;
-                }
-                Generic typeDescription = (Generic) other;
-                return typeDescription.getSort().isTypeVariable()
-                        && getSymbol().equals(typeDescription.getSymbol())
-                        && getTypeVariableSource().equals(typeDescription.getTypeVariableSource());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return getSymbol();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -5900,204 +4375,120 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sort getSort() {
-                    return Sort.VARIABLE_SYMBOLIC;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getSymbol() {
-                    return symbol;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    throw new IllegalStateException("A symbolic type variable does not imply an erasure: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getUpperBounds() {
-                    throw new IllegalStateException("A symbolic type variable does not imply an upper type bound: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableSource getTypeVariableSource() {
-                    throw new IllegalStateException("A symbolic type variable does not imply a variable source: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    throw new IllegalStateException("A symbolic type variable does not imply a super type definition: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    throw new IllegalStateException("A symbolic type variable does not imply an interface type definition: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                    throw new IllegalStateException("A symbolic type variable does not imply field definitions: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                    throw new IllegalStateException("A symbolic type variable does not imply method definitions: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                    throw new IllegalStateException("A symbolic type variable does not imply record component definitions: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getComponentType() {
-                    throw new IllegalStateException("A symbolic type variable does not imply a component type: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeArguments() {
-                    throw new IllegalStateException("A symbolic type variable does not imply type arguments: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic findBindingOf(Generic typeVariable) {
-                    throw new IllegalStateException("A symbolic type variable does not imply type arguments: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getLowerBounds() {
-                    throw new IllegalStateException("A symbolic type variable does not imply lower bounds: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getOwnerType() {
-                    throw new IllegalStateException("A symbolic type variable does not imply an owner type: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getTypeName() {
-                    return toString();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getActualName() {
-                    return getSymbol();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public <T> T accept(Visitor<T> visitor) {
-                    return visitor.onTypeVariable(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackSize getStackSize() {
-                    return StackSize.SINGLE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isArray() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isPrimitive() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isRecord() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    if (type == null) {
-                        throw new NullPointerException();
-                    }
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<TypeDefinition> iterator() {
-                    throw new IllegalStateException("A symbolic type variable does not imply a super type definition: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public int hashCode() {
-                    return symbol.hashCode();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean equals(@MaybeNull Object other) {
-                    if (this == other) {
-                        return true;
-                    } else if (!(other instanceof Generic)) {
-                        return false;
-                    }
-                    Generic typeDescription = (Generic) other;
-                    return typeDescription.getSort().isTypeVariable() && getSymbol().equals(typeDescription.getSymbol());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String toString() {
-                    return getSymbol();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6136,48 +4527,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationReader = annotationReader;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableSource getTypeVariableSource() {
-                    GenericDeclaration genericDeclaration = typeVariable.getGenericDeclaration();
-                    if (genericDeclaration instanceof Class) {
-                        return TypeDescription.ForLoadedType.of((Class<?>) genericDeclaration);
-                    } else if (genericDeclaration instanceof Method) {
-                        return new MethodDescription.ForLoadedMethod((Method) genericDeclaration);
-                    } else if (genericDeclaration instanceof Constructor) {
-                        return new MethodDescription.ForLoadedConstructor((Constructor<?>) genericDeclaration);
-                    } else {
-                        throw new IllegalStateException("Unknown declaration: " + genericDeclaration);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getUpperBounds() {
-                    return new TypeVariableBoundList(typeVariable.getBounds(), annotationReader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getSymbol() {
-                    return typeVariable.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationReader.asList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(java.lang.reflect.Type type) {
-                    return typeVariable == type || super.represents(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6206,18 +4573,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.annotationReader = annotationReader;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return Sort.describeOrNull(bound[index], annotationReader.ofTypeVariableBoundType(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return bound.length;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6248,32 +4609,20 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getUpperBounds() {
-                    return typeVariable.getUpperBounds();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableSource getTypeVariableSource() {
-                    return typeVariable.getTypeVariableSource();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getSymbol() {
-                    return typeVariable.getSymbol();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6292,163 +4641,103 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             protected abstract Generic resolve();
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return resolve().getSort();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InGenericShape> getDeclaredFields() {
-                return resolve().getDeclaredFields();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InGenericShape> getDeclaredMethods() {
-                return resolve().getDeclaredMethods();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InGenericShape> getRecordComponents() {
-                return resolve().getRecordComponents();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getUpperBounds() {
-                return resolve().getUpperBounds();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getLowerBounds() {
-                return resolve().getLowerBounds();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getComponentType() {
-                return resolve().getComponentType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeArguments() {
-                return resolve().getTypeArguments();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic findBindingOf(Generic typeVariable) {
-                return resolve().findBindingOf(typeVariable);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource getTypeVariableSource() {
-                return resolve().getTypeVariableSource();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getOwnerType() {
-                return resolve().getOwnerType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getTypeName() {
-                return resolve().getTypeName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSymbol() {
-                return resolve().getSymbol();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getActualName() {
-                return resolve().getActualName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T> T accept(Visitor<T> visitor) {
-                return resolve().accept(visitor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return asErasure().getStackSize();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return asErasure().isArray();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return asErasure().isPrimitive();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return asErasure().isRecord();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(java.lang.reflect.Type type) {
-                return resolve().represents(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                return resolve().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                return this == other || other instanceof TypeDefinition && resolve().equals(other);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return resolve().toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6459,26 +4748,17 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             public abstract static class WithLazyNavigation extends LazyProjection {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    return LazySuperClass.of(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    return LazyInterfaceList.of(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<TypeDefinition> iterator() {
-                    return new TypeDefinition.SuperClassIterator(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6500,39 +4780,25 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.delegate = delegate;
                     }
 
-                    /**
-                     * Resolves a lazy super class description.
-                     *
-                     * @param delegate The lazy projection for which this description is a delegate.
-                     * @return A lazy description of the super class or {@code null} if the delegate does not define a super class.
-                     */
                     @MaybeNull
                     protected static Generic of(LazyProjection delegate) {
-                        return delegate.asErasure().getSuperClass() == null
-                                ? Generic.UNDEFINED
-                                : new LazySuperClass(delegate);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return resolve().getDeclaredAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming super class for given instance.")
                     public TypeDescription asErasure() {
-                        return delegate.asErasure().getSuperClass().asErasure();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming super class for given instance.")
                     protected Generic resolve() {
-                        return delegate.resolve().getSuperClass();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6569,24 +4835,18 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.rawInterface = rawInterface;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return resolve().getDeclaredAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return rawInterface.asErasure();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
                     protected Generic resolve() {
-                        return delegate.resolve().getInterfaces().get(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6616,28 +4876,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                         this.rawInterfaces = rawInterfaces;
                     }
 
-                    /**
-                     * Resolves a lazy interface list.
-                     *
-                     * @param delegate The delegate for which to represent interfaces.
-                     * @return A lazy list representing the delegate's interfaces lazily.
-                     */
                     protected static TypeList.Generic of(LazyProjection delegate) {
-                        return new LazyInterfaceList(delegate, delegate.asErasure().getInterfaces());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return new LazyInterfaceType(delegate, index, rawInterfaces.get(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return rawInterfaces.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6653,11 +4901,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                      */
                     protected abstract AnnotationReader getAnnotationReader();
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return getAnnotationReader().asList();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6667,26 +4912,17 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             public abstract static class WithEagerNavigation extends LazyProjection {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    return resolve().getSuperClass();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    return resolve().getInterfaces();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterator<TypeDefinition> iterator() {
-                    return resolve().iterator();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6701,11 +4937,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                      */
                     protected abstract AnnotationReader getAnnotationReader();
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return getAnnotationReader().asList();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6729,37 +4962,23 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.type = type;
                 }
 
-                /**
-                 * Creates a new lazy projection of a type's super class.
-                 *
-                 * @param type The type of which the super class is represented.
-                 * @return A representation of the supplied type's super class or {@code null} if no such class exists.
-                 */
                 @MaybeNull
                 public static Generic of(Class<?> type) {
-                    return type.getSuperclass() == null
-                            ? TypeDescription.Generic.UNDEFINED
-                            : new Generic.LazyProjection.ForLoadedSuperClass(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return Sort.describe(type.getGenericSuperclass(), getAnnotationReader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return ForLoadedType.of(type.getSuperclass());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedSuperClass(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6785,19 +5004,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return Sort.describeOrNull(field.getGenericType(), getAnnotationReader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return ForLoadedType.of(field.getType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedField(field);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6823,19 +5039,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return Sort.describeOrNull(method.getGenericReturnType(), getAnnotationReader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return ForLoadedType.of(method.getReturnType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedMethodReturnType(method);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6876,22 +5089,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 @Override
                 @CachedReturnPlugin.Enhance("delegate")
                 protected Generic resolve() {
-                    java.lang.reflect.Type[] type = constructor.getGenericParameterTypes();
-                    return erasure.length == type.length
-                            ? Sort.describeOrNull(type[index], getAnnotationReader())
-                            : OfNonGenericType.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedExecutableParameterType(constructor, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6932,22 +5139,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    java.lang.reflect.Type[] type = method.getGenericParameterTypes();
-                    return erasure.length == type.length
-                            ? Sort.describeOrNull(type[index], getAnnotationReader())
-                            : OfNonGenericType.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedExecutableParameterType(method, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6973,19 +5174,16 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return Sort.describeOrNull(RecordComponentDescription.ForLoadedRecordComponent.RECORD_COMPONENT.getGenericType(recordComponent), getAnnotationReader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return ForLoadedType.of(RecordComponentDescription.ForLoadedRecordComponent.RECORD_COMPONENT.getType(recordComponent));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedRecordComponent(recordComponent);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7032,24 +5230,18 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                     this.annotationSource = annotationSource;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return annotationSource.getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return delegate.asErasure();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return delegate.accept(visitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7080,388 +5272,140 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 this.annotations = annotations;
             }
 
-            /**
-             * Resolves a generic type to a builder of the same type.
-             *
-             * @param type The type to resolve.
-             * @return A builder for the given type.
-             */
             public static Builder of(java.lang.reflect.Type type) {
-                return of(Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Resolves a generic type description to a builder of the same type.
-             *
-             * @param typeDescription The type to resolve.
-             * @return A builder for the given type.
-             */
             public static Builder of(TypeDescription.Generic typeDescription) {
-                return typeDescription.accept(Visitor.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a raw type of a type description.
-             *
-             * @param type The type to represent as a raw type.
-             * @return A builder for creating a raw type.
-             */
             public static Builder rawType(Class<?> type) {
-                return rawType(ForLoadedType.of(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a raw type of a type description.
-             *
-             * @param type The type to represent as a raw type.
-             * @return A builder for creating a raw type.
-             */
             public static Builder rawType(TypeDescription type) {
-                return new Builder.OfNonGenericType(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a raw type of a type description where the supplied owner type is used as .
-             *
-             * @param type      The type to represent as a raw type.
-             * @param ownerType The raw type's (annotated) declaring type or {@code null} if no owner type should be declared.
-             * @return A builder for creating a raw type.
-             */
             public static Builder rawType(Class<?> type, @MaybeNull Generic ownerType) {
-                return rawType(ForLoadedType.of(type), ownerType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a raw type of a type description.
-             *
-             * @param type      The type to represent as a raw type.
-             * @param ownerType The raw type's (annotated) declaring type or {@code null} if no owner type should be declared.
-             * @return A builder for creating a raw type.
-             */
             public static Builder rawType(TypeDescription type, @MaybeNull Generic ownerType) {
-                TypeDescription declaringType = type.getDeclaringType();
-                if (declaringType == null && ownerType != null) {
-                    throw new IllegalArgumentException(type + " does not have a declaring type: " + ownerType);
-                } else if (declaringType != null && (ownerType == null || !declaringType.equals(ownerType.asErasure()))) {
-                    throw new IllegalArgumentException(ownerType + " is not the declaring type of " + type);
-                }
-                return new Builder.OfNonGenericType(type, ownerType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an unbound wildcard without type annotations.
-             *
-             * @return A description of an unbound wildcard without type annotations.
-             */
             public static Generic unboundWildcard() {
-                return unboundWildcard(Collections.<AnnotationDescription>emptySet());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an unbound wildcard.
-             *
-             * @param annotation The type annotations of the unbound wildcard.
-             * @return A description of an unbound wildcard.
-             */
             public static Generic unboundWildcard(Annotation... annotation) {
-                return unboundWildcard(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an unbound wildcard.
-             *
-             * @param annotations The type annotations of the unbound wildcard.
-             * @return A description of an unbound wildcard.
-             */
             public static Generic unboundWildcard(List<? extends Annotation> annotations) {
-                return unboundWildcard(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an unbound wildcard.
-             *
-             * @param annotation The type annotations of the unbound wildcard.
-             * @return A description of an unbound wildcard.
-             */
             public static Generic unboundWildcard(AnnotationDescription... annotation) {
-                return unboundWildcard(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an unbound wildcard.
-             *
-             * @param annotations The type annotations of the unbound wildcard.
-             * @return A description of an unbound wildcard.
-             */
             public static Generic unboundWildcard(Collection<? extends AnnotationDescription> annotations) {
-                return OfWildcardType.Latent.unbounded(new Explicit(new ArrayList<AnnotationDescription>(annotations)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a symbolic type variable of the given name.
-             *
-             * @param symbol The symbolic name of the type variable.
-             * @return A builder for creating a type variable.
-             */
             public static Builder typeVariable(String symbol) {
-                return new OfTypeVariable(symbol);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type without an owner type or with a non-generic owner type.
-             *
-             * @param rawType   A raw version of the type to describe as a parameterized type.
-             * @param parameter The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
             public static Builder parameterizedType(Class<?> rawType, java.lang.reflect.Type... parameter) {
-                return parameterizedType(rawType, Arrays.asList(parameter));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type without an owner type or with a non-generic owner type.
-             *
-             * @param rawType    A raw version of the type to describe as a parameterized type.
-             * @param parameters The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
             public static Builder parameterizedType(Class<?> rawType, List<? extends java.lang.reflect.Type> parameters) {
-                return parameterizedType(rawType, UNDEFINED, parameters);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type.
-             *
-             * @param rawType    A raw version of the type to describe as a parameterized type.
-             * @param ownerType  The owner type of the parameterized type.
-             * @param parameters The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
-            public static Builder parameterizedType(Class<?> rawType,
-                                                    @MaybeNull java.lang.reflect.Type ownerType,
-                                                    List<? extends java.lang.reflect.Type> parameters) {
-                return parameterizedType(ForLoadedType.of(rawType),
-                        ownerType == null
-                                ? null
-                                : Sort.describe(ownerType),
-                        new TypeList.Generic.ForLoadedTypes(parameters));
+            public static Builder parameterizedType(Class<?> rawType, @MaybeNull java.lang.reflect.Type ownerType, List<? extends java.lang.reflect.Type> parameters) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type without an owner type or with a non-generic owner type.
-             *
-             * @param rawType   A raw version of the type to describe as a parameterized type.
-             * @param parameter The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
             public static Builder parameterizedType(TypeDescription rawType, TypeDefinition... parameter) {
-                return parameterizedType(rawType, Arrays.asList(parameter));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type without an owner type or with a non-generic owner type.
-             *
-             * @param rawType    A raw version of the type to describe as a parameterized type.
-             * @param parameters The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
             public static Builder parameterizedType(TypeDescription rawType, Collection<? extends TypeDefinition> parameters) {
-                return parameterizedType(rawType, Generic.UNDEFINED, parameters);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a parameterized type.
-             *
-             * @param rawType    A raw version of the type to describe as a parameterized type.
-             * @param ownerType  The owner type of the parameterized type.
-             * @param parameters The type arguments to attach to the raw type as parameters.
-             * @return A builder for creating a parameterized type.
-             */
-            public static Builder parameterizedType(TypeDescription rawType,
-                                                    @MaybeNull Generic ownerType,
-                                                    Collection<? extends TypeDefinition> parameters) {
-                TypeDescription declaringType = rawType.getDeclaringType();
-                if (ownerType == null && declaringType != null && rawType.isStatic()) {
-                    ownerType = declaringType.asGenericType();
-                }
-                if (!rawType.represents(TargetType.class)) {
-                    if (!rawType.isGenerified()) {
-                        throw new IllegalArgumentException(rawType + " is not a parameterized type");
-                    } else if (ownerType == null && declaringType != null && !rawType.isStatic()) {
-                        throw new IllegalArgumentException(rawType + " requires an owner type");
-                    } else if (ownerType != null && !ownerType.asErasure().equals(declaringType)) {
-                        throw new IllegalArgumentException(ownerType + " does not represent required owner for " + rawType);
-                    } else if (ownerType != null && (rawType.isStatic() ^ ownerType.getSort().isNonGeneric())) {
-                        throw new IllegalArgumentException(ownerType + " does not define the correct parameters for owning " + rawType);
-                    } else if (rawType.getTypeVariables().size() != parameters.size()) {
-                        throw new IllegalArgumentException(parameters + " does not contain number of required parameters for " + rawType);
-                    }
-                }
-                return new Builder.OfParameterizedType(rawType, ownerType, new TypeList.Generic.Explicit(new ArrayList<TypeDefinition>(parameters)));
+            public static Builder parameterizedType(TypeDescription rawType, @MaybeNull Generic ownerType, Collection<? extends TypeDefinition> parameters) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the upper bound of a wildcard type.
-             *
-             * @return A generic type description of a wildcard type with this builder's type as an upper bound.
-             */
             public Generic asWildcardUpperBound() {
-                return asWildcardUpperBound(Collections.<AnnotationDescription>emptySet());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the upper bound of a wildcard type.
-             *
-             * @param annotation Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an upper bound.
-             */
             public Generic asWildcardUpperBound(Annotation... annotation) {
-                return asWildcardUpperBound(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the upper bound of a wildcard type.
-             *
-             * @param annotations Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an upper bound.
-             */
             public Generic asWildcardUpperBound(List<? extends Annotation> annotations) {
-                return asWildcardUpperBound(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the upper bound of a wildcard type.
-             *
-             * @param annotation Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an upper bound.
-             */
             public Generic asWildcardUpperBound(AnnotationDescription... annotation) {
-                return asWildcardUpperBound(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the upper bound of a wildcard type.
-             *
-             * @param annotations Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an upper bound.
-             */
             public Generic asWildcardUpperBound(Collection<? extends AnnotationDescription> annotations) {
-                return OfWildcardType.Latent.boundedAbove(build(), new Explicit(new ArrayList<AnnotationDescription>(annotations)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the lower bound of a wildcard type.
-             *
-             * @return A generic type description of a wildcard type with this builder's type as an lower bound.
-             */
             public Generic asWildcardLowerBound() {
-                return asWildcardLowerBound(Collections.<AnnotationDescription>emptySet());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the lower bound of a wildcard type.
-             *
-             * @param annotation Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an lower bound.
-             */
             public Generic asWildcardLowerBound(Annotation... annotation) {
-                return asWildcardLowerBound(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the lower bound of a wildcard type.
-             *
-             * @param annotations Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an lower bound.
-             */
             public Generic asWildcardLowerBound(List<? extends Annotation> annotations) {
-                return asWildcardLowerBound(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the lower bound of a wildcard type.
-             *
-             * @param annotation Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an lower bound.
-             */
             public Generic asWildcardLowerBound(AnnotationDescription... annotation) {
-                return asWildcardLowerBound(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this type into the lower bound of a wildcard type.
-             *
-             * @param annotations Type annotations to be declared by the wildcard type.
-             * @return A generic type description of a wildcard type with this builder's type as an lower bound.
-             */
             public Generic asWildcardLowerBound(Collection<? extends AnnotationDescription> annotations) {
-                return OfWildcardType.Latent.boundedBelow(build(), new Explicit(new ArrayList<AnnotationDescription>(annotations)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Represents the built type into an array.
-             *
-             * @return A builder for creating an array of the currently built type.
-             */
             public Builder asArray() {
-                return asArray(1);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Represents the built type into an array.
-             *
-             * @param arity The arity of the array.
-             * @return A builder for creating an array of the currently built type.
-             */
             public Builder asArray(int arity) {
-                if (arity < 1) {
-                    throw new IllegalArgumentException("Cannot define an array of a non-positive arity: " + arity);
-                }
-                TypeDescription.Generic typeDescription = build();
-                while (--arity > 0) {
-                    typeDescription = new OfGenericArray.Latent(typeDescription, Empty.INSTANCE);
-                }
-                return new Builder.OfGenericArrayType(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Defines type annotations to be declared by the current type.
-             *
-             * @param annotation Type annotations to be declared by the current type.
-             * @return A new builder where the current type declares the supplied type annotations.
-             */
             public Builder annotate(Annotation... annotation) {
-                return annotate(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Defines type annotations to be declared by the current type.
-             *
-             * @param annotations Type annotations to be declared by the current type.
-             * @return A new builder where the current type declares the supplied type annotations.
-             */
             public Builder annotate(List<? extends Annotation> annotations) {
-                return annotate(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Defines type annotations to be declared by the current type.
-             *
-             * @param annotation Type annotations to be declared by the current type.
-             * @return A new builder where the current type declares the supplied type annotations.
-             */
             public Builder annotate(AnnotationDescription... annotation) {
-                return annotate(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Defines type annotations to be declared by the current type.
-             *
-             * @param annotations Type annotations to be declared by the current type.
-             * @return A new builder where the current type declares the supplied type annotations.
-             */
             public Builder annotate(Collection<? extends AnnotationDescription> annotations) {
-                return doAnnotate(new ArrayList<AnnotationDescription>(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -7472,53 +5416,24 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
              */
             protected abstract Builder doAnnotate(List<? extends AnnotationDescription> annotations);
 
-            /**
-             * Finalizes the build and finalizes the created type as a generic type description.
-             *
-             * @return A generic type description of the built type.
-             */
             public Generic build() {
-                return doBuild();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Finalizes the build and finalizes the created type as a generic type description.
-             *
-             * @param annotation Type annotations place for the built generic type to declare.
-             * @return A generic type description of the built type.
-             */
             public Generic build(Annotation... annotation) {
-                return build(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Finalizes the build and finalizes the created type as a generic type description.
-             *
-             * @param annotations Type annotations place for the built generic type to declare.
-             * @return A generic type description of the built type.
-             */
             public Generic build(List<? extends Annotation> annotations) {
-                return build(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Finalizes the build and finalizes the created type as a generic type description.
-             *
-             * @param annotation Type annotations place for the built generic type to declare.
-             * @return A generic type description of the built type.
-             */
             public Generic build(AnnotationDescription... annotation) {
-                return build(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Finalizes the build and finalizes the created type as a generic type description.
-             *
-             * @param annotations Type annotations place for the built generic type to declare.
-             * @return A generic type description of the built type.
-             */
             public Generic build(Collection<? extends AnnotationDescription> annotations) {
-                return doAnnotate(new ArrayList<AnnotationDescription>(annotations)).doBuild();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -7538,46 +5453,26 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Builder onGenericArray(Generic genericArray) {
-                    return new OfGenericArrayType(genericArray.getComponentType(), genericArray.getDeclaredAnnotations());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder onWildcard(Generic wildcard) {
-                    throw new IllegalArgumentException("Cannot resolve wildcard type " + wildcard + " to builder");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder onParameterizedType(Generic parameterizedType) {
-                    return new OfParameterizedType(parameterizedType.asErasure(),
-                            parameterizedType.getOwnerType(),
-                            parameterizedType.getTypeArguments(),
-                            parameterizedType.getDeclaredAnnotations());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder onTypeVariable(Generic typeVariable) {
-                    return new OfTypeVariable(typeVariable.getSymbol(), typeVariable.getDeclaredAnnotations());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 public Builder onNonGenericType(Generic typeDescription) {
-                    return typeDescription.isArray()
-                            ? typeDescription.getComponentType().accept(this).asArray().annotate(typeDescription.getDeclaredAnnotations())
-                            : new OfNonGenericType(typeDescription.asErasure(), typeDescription.getOwnerType(), typeDescription.getDeclaredAnnotations());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7615,9 +5510,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param ownerType       The raw type's raw declaring type or {@code null} if no such type is defined.
                  */
                 protected OfNonGenericType(TypeDescription typeDescription, @MaybeNull TypeDescription ownerType) {
-                    this(typeDescription, ownerType == null
-                            ? Generic.UNDEFINED
-                            : ownerType.asGenericType());
+                    this(typeDescription, ownerType == null ? Generic.UNDEFINED : ownerType.asGenericType());
                 }
 
                 /**
@@ -7637,9 +5530,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param ownerType       The raw type's (annotated) declaring type.
                  * @param annotations     The type's type annotations.
                  */
-                protected OfNonGenericType(TypeDescription typeDescription,
-                                           @MaybeNull Generic ownerType,
-                                           List<? extends AnnotationDescription> annotations) {
+                protected OfNonGenericType(TypeDescription typeDescription, @MaybeNull Generic ownerType, List<? extends AnnotationDescription> annotations) {
                     super(annotations);
                     this.ownerType = ownerType;
                     this.typeDescription = typeDescription;
@@ -7647,15 +5538,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected Builder doAnnotate(List<? extends AnnotationDescription> annotations) {
-                    return new OfNonGenericType(typeDescription, ownerType, CompoundList.of(this.annotations, annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Generic doBuild() {
-                    if (typeDescription.represents(void.class) && !annotations.isEmpty()) {
-                        throw new IllegalArgumentException("The void non-type cannot be annotated");
-                    }
-                    return new Generic.OfNonGenericType.Latent(typeDescription, ownerType, new Explicit(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7689,9 +5577,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param ownerType      The generic owner type.
                  * @param parameterTypes The parameter types.
                  */
-                protected OfParameterizedType(TypeDescription rawType,
-                                              @MaybeNull Generic ownerType,
-                                              List<? extends Generic> parameterTypes) {
+                protected OfParameterizedType(TypeDescription rawType, @MaybeNull Generic ownerType, List<? extends Generic> parameterTypes) {
                     this(rawType, ownerType, parameterTypes, Collections.<AnnotationDescription>emptyList());
                 }
 
@@ -7703,10 +5589,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  * @param parameterTypes The parameter types.
                  * @param annotations    The type's type annotations.
                  */
-                protected OfParameterizedType(TypeDescription rawType,
-                                              @MaybeNull Generic ownerType,
-                                              List<? extends Generic> parameterTypes,
-                                              List<? extends AnnotationDescription> annotations) {
+                protected OfParameterizedType(TypeDescription rawType, @MaybeNull Generic ownerType, List<? extends Generic> parameterTypes, List<? extends AnnotationDescription> annotations) {
                     super(annotations);
                     this.rawType = rawType;
                     this.ownerType = ownerType;
@@ -7715,12 +5598,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected Builder doAnnotate(List<? extends AnnotationDescription> annotations) {
-                    return new OfParameterizedType(rawType, ownerType, parameterTypes, CompoundList.of(this.annotations, annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Generic doBuild() {
-                    return new Generic.OfParameterizedType.Latent(rawType, ownerType, parameterTypes, new Explicit(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7757,12 +5640,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected Builder doAnnotate(List<? extends AnnotationDescription> annotations) {
-                    return new OfGenericArrayType(componentType, CompoundList.of(this.annotations, annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Generic doBuild() {
-                    return new Generic.OfGenericArray.Latent(componentType, new Explicit(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7799,12 +5682,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
 
                 @Override
                 protected Builder doAnnotate(List<? extends AnnotationDescription> annotations) {
-                    return new OfTypeVariable(symbol, CompoundList.of(this.annotations, annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Generic doBuild() {
-                    return new Generic.OfTypeVariable.Symbolic(symbol, new Explicit(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7862,9 +5745,7 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             }
             // (2) For arrays, there are special assignment rules.
             if (targetType.isArray()) {
-                return sourceType.isArray()
-                        ? isAssignable(sourceType.getComponentType(), targetType.getComponentType())
-                        : sourceType.represents(Object.class) || ARRAY_INTERFACES.contains(sourceType.asGenericType());
+                return sourceType.isArray() ? isAssignable(sourceType.getComponentType(), targetType.getComponentType()) : sourceType.represents(Object.class) || ARRAY_INTERFACES.contains(sourceType.asGenericType());
             }
             // (3) Interfaces do not extend the Object type but are assignable to the Object type.
             if (sourceType.represents(Object.class)) {
@@ -7887,571 +5768,215 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             return false;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAssignableFrom(Class<?> type) {
-            return isAssignableFrom(ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAssignableFrom(TypeDescription typeDescription) {
-            return isAssignable(this, typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAssignableTo(Class<?> type) {
-            return isAssignableTo(ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAssignableTo(TypeDescription typeDescription) {
-            return isAssignable(typeDescription, this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInHierarchyWith(Class<?> type) {
-            return isAssignableTo(type) || isAssignableFrom(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInHierarchyWith(TypeDescription typeDescription) {
-            return isAssignableTo(typeDescription) || isAssignableFrom(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription asErasure() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Generic asGenericType() {
-            return new Generic.OfNonGenericType.ForErasure(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.NON_GENERIC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInstance(Object value) {
-            return isAssignableFrom(value.getClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotationValue(Object value) {
-            if ((represents(Class.class) && value instanceof TypeDescription)
-                    || (value instanceof AnnotationDescription && ((AnnotationDescription) value).getAnnotationType().equals(this))
-                    || (value instanceof EnumerationDescription && ((EnumerationDescription) value).getEnumerationType().equals(this))
-                    || (represents(String.class) && value instanceof String)
-                    || (represents(boolean.class) && value instanceof Boolean)
-                    || (represents(byte.class) && value instanceof Byte)
-                    || (represents(short.class) && value instanceof Short)
-                    || (represents(char.class) && value instanceof Character)
-                    || (represents(int.class) && value instanceof Integer)
-                    || (represents(long.class) && value instanceof Long)
-                    || (represents(float.class) && value instanceof Float)
-                    || (represents(double.class) && value instanceof Double)
-                    || (represents(String[].class) && value instanceof String[])
-                    || (represents(boolean[].class) && value instanceof boolean[])
-                    || (represents(byte[].class) && value instanceof byte[])
-                    || (represents(short[].class) && value instanceof short[])
-                    || (represents(char[].class) && value instanceof char[])
-                    || (represents(int[].class) && value instanceof int[])
-                    || (represents(long[].class) && value instanceof long[])
-                    || (represents(float[].class) && value instanceof float[])
-                    || (represents(double[].class) && value instanceof double[])
-                    || (represents(Class[].class) && value instanceof TypeDescription[])) {
-                return true;
-            } else if (isAssignableTo(Annotation[].class) && value instanceof AnnotationDescription[]) {
-                for (AnnotationDescription annotationDescription : (AnnotationDescription[]) value) {
-                    if (!annotationDescription.getAnnotationType().equals(getComponentType())) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (isAssignableTo(Enum[].class) && value instanceof EnumerationDescription[]) {
-                for (EnumerationDescription enumerationDescription : (EnumerationDescription[]) value) {
-                    if (!enumerationDescription.getEnumerationType().equals(getComponentType())) {
-                        return false;
-                    }
-                }
-                return true;
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return getName().replace('.', '/');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getActualModifiers(boolean superFlag) {
-            if (isModuleType()) {
-                return Opcodes.ACC_MODULE;
-            }
-            int actualModifiers = getModifiers()
-                    | (getDeclaredAnnotations().isAnnotationPresent(Deprecated.class) ? Opcodes.ACC_DEPRECATED : EMPTY_MASK)
-                    | (isRecord() ? Opcodes.ACC_RECORD : EMPTY_MASK)
-                    | (superFlag ? Opcodes.ACC_SUPER : EMPTY_MASK);
-            if (isPrivate()) {
-                return actualModifiers & ~(Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC);
-            } else if (isProtected()) {
-                return actualModifiers & ~(Opcodes.ACC_PROTECTED | Opcodes.ACC_STATIC) | Opcodes.ACC_PUBLIC;
-            } else {
-                return actualModifiers & ~Opcodes.ACC_STATIC;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getGenericSignature() {
-            try {
-                SignatureWriter signatureWriter = new SignatureWriter();
-                boolean generic = false;
-                for (Generic typeVariable : getTypeVariables()) {
-                    signatureWriter.visitFormalTypeParameter(typeVariable.getSymbol());
-                    for (Generic upperBound : typeVariable.getUpperBounds()) {
-                        upperBound.accept(new Generic.Visitor.ForSignatureVisitor(upperBound.asErasure().isInterface()
-                                ? signatureWriter.visitInterfaceBound()
-                                : signatureWriter.visitClassBound()));
-                    }
-                    generic = true;
-                }
-                Generic superClass = getSuperClass();
-                // The object type itself is non generic and implicitly returns a non-generic signature
-                if (superClass == null) {
-                    superClass = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
-                }
-                superClass.accept(new Generic.Visitor.ForSignatureVisitor(signatureWriter.visitSuperclass()));
-                generic = generic || !superClass.getSort().isNonGeneric();
-                for (Generic interfaceType : getInterfaces()) {
-                    interfaceType.accept(new Generic.Visitor.ForSignatureVisitor(signatureWriter.visitInterface()));
-                    generic = generic || !interfaceType.getSort().isNonGeneric();
-                }
-                return generic
-                        ? signatureWriter.toString()
-                        : NON_GENERIC_SIGNATURE;
-            } catch (GenericSignatureFormatError ignored) {
-                return NON_GENERIC_SIGNATURE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isModuleType() {
-            return getName().equals(ModuleDescription.MODULE_CLASS_NAME);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSamePackage(TypeDescription typeDescription) {
-            PackageDescription thisPackage = getPackage(), otherPackage = typeDescription.getPackage();
-            return thisPackage == null || otherPackage == null
-                    ? thisPackage == otherPackage
-                    : thisPackage.equals(otherPackage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public boolean isVisibleTo(TypeDescription typeDescription) {
-            return isPrimitive() || (isArray()
-                    ? getComponentType().isVisibleTo(typeDescription)
-                    : isPublic() || isProtected() || isSamePackage(typeDescription)/* || equals(typeDescription.asErasure()) */);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public boolean isAccessibleTo(TypeDescription typeDescription) {
-            return isPrimitive() || (isArray()
-                    ? getComponentType().isVisibleTo(typeDescription)
-                    : isPublic() || isSamePackage(typeDescription)/* || equals(typeDescription.asErasure()) */);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getInheritedAnnotations() {
-            Generic superClass = getSuperClass();
-            AnnotationList declaredAnnotations = getDeclaredAnnotations();
-            if (superClass == null) {
-                return declaredAnnotations;
-            } else {
-                Set<TypeDescription> annotationTypes = new HashSet<TypeDescription>();
-                for (AnnotationDescription annotationDescription : declaredAnnotations) {
-                    annotationTypes.add(annotationDescription.getAnnotationType());
-                }
-                return new AnnotationList.Explicit(CompoundList.of(declaredAnnotations, superClass.asErasure().getInheritedAnnotations().inherited(annotationTypes)));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public String getActualName() {
-            if (isArray()) {
-                TypeDescription typeDescription = this;
-                int dimensions = 0;
-                do {
-                    dimensions++;
-                    typeDescription = typeDescription.getComponentType();
-                } while (typeDescription.isArray());
-                StringBuilder stringBuilder = new StringBuilder();
-                stringBuilder.append(typeDescription.getActualName());
-                for (int i = 0; i < dimensions; i++) {
-                    stringBuilder.append("[]");
-                }
-                return stringBuilder.toString();
-            } else {
-                return getName();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getLongSimpleName() {
-            TypeDescription declaringType = getDeclaringType();
-            return declaringType == null
-                    ? getSimpleName()
-                    : declaringType.getLongSimpleName() + "." + getSimpleName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPrimitiveWrapper() {
-            return represents(Boolean.class)
-                    || represents(Byte.class)
-                    || represents(Short.class)
-                    || represents(Character.class)
-                    || represents(Integer.class)
-                    || represents(Long.class)
-                    || represents(Float.class)
-                    || represents(Double.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public boolean isAnnotationReturnType() {
-            return isPrimitive()
-                    || represents(String.class)
-                    || (isAssignableTo(Enum.class) && !represents(Enum.class))
-                    || (isAssignableTo(Annotation.class) && !represents(Annotation.class))
-                    || represents(Class.class)
-                    || (isArray() && !getComponentType().isArray() && getComponentType().isAnnotationReturnType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public boolean isAnnotationValue() {
-            return isPrimitive()
-                    || represents(String.class)
-                    || isAssignableTo(TypeDescription.class)
-                    || isAssignableTo(AnnotationDescription.class)
-                    || isAssignableTo(EnumerationDescription.class)
-                    || (isArray() && !getComponentType().isArray() && getComponentType().isAnnotationValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "EC_UNRELATED_CLASS_AND_INTERFACE", justification = "Fits equality contract for type definitions.")
         public boolean represents(java.lang.reflect.Type type) {
-            return equals(Sort.describe(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getTypeName() {
-            return getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeVariableSource getEnclosingSource() {
-            MethodDescription enclosingMethod = getEnclosingMethod();
-            return enclosingMethod == null
-                    ? (isStatic() ? TypeVariableSource.UNDEFINED : getEnclosingType()) // Top-level classes (non-static) have no enclosing type.
-                    : enclosingMethod;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInferrable() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public <T> T accept(TypeVariableSource.Visitor<T> visitor) {
-            return visitor.onType(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPackageType() {
-            return getSimpleName().equals(PackageDescription.PACKAGE_CLASS_NAME);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isGenerified() {
-            if (!getTypeVariables().isEmpty()) {
-                return true;
-            } else if (!isStatic()) {
-                TypeDescription declaringType = getDeclaringType();
-                if (declaringType != null && declaringType.isGenerified()) {
-                    return true;
-                }
-            }
-            try {
-                MethodDescription.InDefinedShape enclosingMethod = getEnclosingMethod();
-                return enclosingMethod != null && enclosingMethod.isGenerified();
-            } catch (Throwable ignored) { // Avoid exception in case of an illegal declaration.
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getInnerClassCount() {
-            if (isStatic()) {
-                return 0;
-            }
-            TypeDescription declaringType = getDeclaringType();
-            return declaringType == null
-                    ? 0
-                    : declaringType.getInnerClassCount() + 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInnerClass() {
-            return !isStatic() && isNestedClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNestedClass() {
-            return getDeclaringType() != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription asBoxed() {
-            if (represents(boolean.class)) {
-                return ForLoadedType.of(Boolean.class);
-            } else if (represents(byte.class)) {
-                return ForLoadedType.of(Byte.class);
-            } else if (represents(short.class)) {
-                return ForLoadedType.of(Short.class);
-            } else if (represents(char.class)) {
-                return ForLoadedType.of(Character.class);
-            } else if (represents(int.class)) {
-                return ForLoadedType.of(Integer.class);
-            } else if (represents(long.class)) {
-                return ForLoadedType.of(Long.class);
-            } else if (represents(float.class)) {
-                return ForLoadedType.of(Float.class);
-            } else if (represents(double.class)) {
-                return ForLoadedType.of(Double.class);
-            } else {
-                return this;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription asUnboxed() {
-            if (represents(Boolean.class)) {
-                return ForLoadedType.of(boolean.class);
-            } else if (represents(Byte.class)) {
-                return ForLoadedType.of(byte.class);
-            } else if (represents(Short.class)) {
-                return ForLoadedType.of(short.class);
-            } else if (represents(Character.class)) {
-                return ForLoadedType.of(char.class);
-            } else if (represents(Integer.class)) {
-                return ForLoadedType.of(int.class);
-            } else if (represents(Long.class)) {
-                return ForLoadedType.of(long.class);
-            } else if (represents(Float.class)) {
-                return ForLoadedType.of(float.class);
-            } else if (represents(Double.class)) {
-                return ForLoadedType.of(double.class);
-            } else {
-                return this;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Object getDefaultValue() {
-            if (represents(boolean.class)) {
-                return false;
-            } else if (represents(byte.class)) {
-                return (byte) 0;
-            } else if (represents(short.class)) {
-                return (short) 0;
-            } else if (represents(char.class)) {
-                return (char) 0;
-            } else if (represents(int.class)) {
-                return 0;
-            } else if (represents(long.class)) {
-                return 0L;
-            } else if (represents(float.class)) {
-                return 0f;
-            } else if (represents(double.class)) {
-                return 0d;
-            } else {
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNestHost() {
-            return equals(getNestHost());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNestMateOf(Class<?> type) {
-            return isNestMateOf(ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNestMateOf(TypeDescription typeDescription) {
-            return getNestHost().equals(typeDescription.getNestHost());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isMemberType() {
-            return !isLocalType() && !isAnonymousType() && getDeclaringType() != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isCompileTimeConstant() {
-            return represents(int.class)
-                    || represents(long.class)
-                    || represents(float.class)
-                    || represents(double.class)
-                    || represents(String.class)
-                    || represents(Class.class)
-                    || equals(JavaType.METHOD_TYPE.getTypeStub())
-                    || equals(JavaType.METHOD_HANDLE.getTypeStub());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSealed() {
-            return !isPrimitive() && !isArray() && !getPermittedSubtypes().isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ClassFileVersion getClassFileVersion() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Iterator<TypeDefinition> iterator() {
-            return new SuperClassIterator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            return getName().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof TypeDefinition)) {
-                return false;
-            }
-            TypeDefinition typeDefinition = (TypeDefinition) other;
-            return typeDefinition.getSort().isNonGeneric() && getName().equals(typeDefinition.asErasure().getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return (isPrimitive() ? "" : (isInterface() ? "interface" : "class") + " ") + getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String toSafeString() {
-            return toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -8460,78 +5985,34 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
          */
         public abstract static class OfSimpleType extends TypeDescription.AbstractBase {
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrimitive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isArray() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public TypeDescription getComponentType() {
-                return TypeDescription.UNDEFINED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getDescriptor() {
-                return "L" + getInternalName() + ";";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getCanonicalName() {
-                if (isAnonymousType() || isLocalType()) {
-                    return NO_NAME;
-                }
-                String internalName = getInternalName();
-                TypeDescription enclosingType = getEnclosingType();
-                if (enclosingType != null && internalName.startsWith(enclosingType.getInternalName() + "$")) {
-                    return enclosingType.getCanonicalName() + "." + internalName.substring(enclosingType.getInternalName().length() + 1);
-                } else {
-                    return getName();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSimpleName() {
-                String internalName = getInternalName();
-                TypeDescription enclosingType = getEnclosingType();
-                int simpleNameIndex;
-                if (enclosingType != null && internalName.startsWith(enclosingType.getInternalName() + "$")) {
-                    simpleNameIndex = enclosingType.getInternalName().length() + 1;
-                } else {
-                    simpleNameIndex = internalName.lastIndexOf('/');
-                    if (simpleNameIndex == -1) {
-                        return internalName;
-                    }
-                }
-                while (simpleNameIndex < internalName.length() && !Character.isJavaIdentifierStart(internalName.charAt(simpleNameIndex))) {
-                    simpleNameIndex += 1;
-                }
-                return internalName.substring(simpleNameIndex);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackSize getStackSize() {
-                return StackSize.SINGLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -8546,194 +6027,132 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 protected abstract TypeDescription delegate();
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getSuperClass() {
-                    return delegate().getSuperClass();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getInterfaces() {
-                    return delegate().getInterfaces();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-                    return delegate().getDeclaredFields();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-                    return delegate().getDeclaredMethods();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public TypeDescription getDeclaringType() {
-                    return delegate().getDeclaringType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public MethodDescription.InDefinedShape getEnclosingMethod() {
-                    return delegate().getEnclosingMethod();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public TypeDescription getEnclosingType() {
-                    return delegate().getEnclosingType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList getDeclaredTypes() {
-                    return delegate().getDeclaredTypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAnonymousType() {
-                    return delegate().isAnonymousType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isLocalType() {
-                    return delegate().isLocalType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public PackageDescription getPackage() {
-                    return delegate().getPackage();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public ModuleDescription toModuleDescription() {
-                    return delegate().toModuleDescription();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return delegate().getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return delegate().getTypeVariables();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return delegate().getModifiers();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAbstract() {
-                    return delegate().isAbstract();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isEnum() {
-                    return delegate().isEnum();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isInterface() {
-                    return delegate().isInterface();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAnnotation() {
-                    return delegate().isAnnotation();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public String getGenericSignature() {
-                    // Embrace use of native generic signature by direct delegation.
-                    return delegate().getGenericSignature();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public int getActualModifiers(boolean superFlag) {
-                    // Embrace use of native actual modifiers by direct delegation.
-                    return delegate().getActualModifiers(superFlag);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getNestHost() {
-                    return delegate().getNestHost();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList getNestMembers() {
-                    return delegate().getNestMembers();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-                    return delegate().getRecordComponents();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isRecord() {
-                    return delegate().isRecord();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isSealed() {
-                    return delegate().isSealed();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList getPermittedSubtypes() {
-                    return delegate().getPermittedSubtypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public ClassFileVersion getClassFileVersion() {
-                    return delegate().getClassFileVersion();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8760,27 +6179,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             this.type = type;
         }
 
-        /**
-         * Resolves a lazy proxy for a loaded type as a type description.
-         *
-         * @param type The represented loaded type.
-         * @return The lazy proxy.
-         */
         protected static TypeDescription of(Class<?> type) {
-            return (TypeDescription) Proxy.newProxyInstance(TypeDescription.class.getClassLoader(),
-                    new Class<?>[]{TypeDescription.class},
-                    new LazyProxy(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Object invoke(Object proxy, Method method, @MaybeNull Object[] argument) throws Throwable {
-            try {
-                return method.invoke(ForLoadedType.of(type), argument);
-            } catch (InvocationTargetException exception) {
-                throw exception.getTargetException();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -8862,412 +6266,210 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             return action.run();
         }
 
-        /**
-         * Returns the type's actual name where it is taken into consideration that this type might be loaded anonymously.
-         * In this case, the remainder of the types name is suffixed by {@code /<id>} which is removed when using this method
-         * but is retained when calling {@link Class#getName()}.
-         *
-         * @param type The type for which to resolve its name.
-         * @return The type's actual name.
-         */
         public static String getName(Class<?> type) {
-            String name = type.getName();
-            int anonymousLoaderIndex = name.indexOf('/');
-            return anonymousLoaderIndex == -1
-                    ? name
-                    : name.substring(0, anonymousLoaderIndex);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a new immutable type description for a loaded type.
-         *
-         * @param type The type to be represented by this type description.
-         * @return The type description representing the given type.
-         */
         public static TypeDescription of(Class<?> type) {
-            TypeDescription typeDescription = TYPE_CACHE.get(type);
-            return typeDescription == null
-                    ? new ForLoadedType(type)
-                    : typeDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAssignableFrom(Class<?> type) {
-            return this.type.isAssignableFrom(type) || super.isAssignableFrom(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAssignableFrom(TypeDescription typeDescription) {
-            return typeDescription instanceof ForLoadedType && type.isAssignableFrom(((ForLoadedType) typeDescription).type) || super.isAssignableFrom(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAssignableTo(Class<?> type) {
-            return type.isAssignableFrom(this.type) || super.isAssignableTo(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAssignableTo(TypeDescription typeDescription) {
-            return typeDescription instanceof ForLoadedType && ((ForLoadedType) typeDescription).type.isAssignableFrom(type) || super.isAssignableTo(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInHierarchyWith(Class<?> type) {
-            return type.isAssignableFrom(this.type) || this.type.isAssignableFrom(type) || super.isInHierarchyWith(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInHierarchyWith(TypeDescription typeDescription) {
-            return typeDescription instanceof ForLoadedType && (((ForLoadedType) typeDescription).type.isAssignableFrom(type)
-                    || type.isAssignableFrom(((ForLoadedType) typeDescription).type)) || super.isInHierarchyWith(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean represents(java.lang.reflect.Type type) {
-            return type == this.type || super.represents(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getComponentType() {
-            Class<?> componentType = type.getComponentType();
-            return componentType == null
-                    ? TypeDescription.UNDEFINED
-                    : ForLoadedType.of(componentType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isArray() {
-            return type.isArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPrimitive() {
-            return type.isPrimitive();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isAnnotation() {
-            return type.isAnnotation();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Generic getSuperClass() {
-            if (RAW_TYPES) {
-                return type.getSuperclass() == null
-                        ? TypeDescription.Generic.UNDEFINED
-                        : Generic.OfNonGenericType.ForLoadedType.of(type.getSuperclass());
-            }
-            return Generic.LazyProjection.ForLoadedSuperClass.of(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getInterfaces() {
-            if (RAW_TYPES) {
-                return isArray()
-                        ? ARRAY_INTERFACES
-                        : new TypeList.Generic.ForLoadedTypes(type.getInterfaces());
-            }
-            return isArray()
-                    ? ARRAY_INTERFACES
-                    : new TypeList.Generic.OfLoadedInterfaceTypes(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getDeclaringType() {
-            Class<?> declaringType = type.getDeclaringClass();
-            return declaringType == null
-                    ? TypeDescription.UNDEFINED
-                    : ForLoadedType.of(declaringType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public MethodDescription.InDefinedShape getEnclosingMethod() {
-            Method enclosingMethod = type.getEnclosingMethod();
-            Constructor<?> enclosingConstructor = type.getEnclosingConstructor();
-            if (enclosingMethod != null) {
-                return new MethodDescription.ForLoadedMethod(enclosingMethod);
-            } else if (enclosingConstructor != null) {
-                return new MethodDescription.ForLoadedConstructor(enclosingConstructor);
-            } else {
-                return MethodDescription.UNDEFINED;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getEnclosingType() {
-            Class<?> enclosingType = type.getEnclosingClass();
-            return enclosingType == null
-                    ? TypeDescription.UNDEFINED
-                    : ForLoadedType.of(enclosingType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getDeclaredTypes() {
-            return new TypeList.ForLoadedTypes(GraalImageCode.getCurrent().sorted(type.getDeclaredClasses(), TypeComparator.INSTANCE));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getSimpleName() {
-            String simpleName = type.getSimpleName();
-            int anonymousLoaderIndex = simpleName.indexOf('/');
-            if (anonymousLoaderIndex == -1) {
-                return simpleName;
-            } else {
-                StringBuilder normalized = new StringBuilder(simpleName.substring(0, anonymousLoaderIndex));
-                Class<?> type = this.type;
-                while (type.isArray()) {
-                    normalized.append("[]");
-                    type = type.getComponentType();
-                }
-                return normalized.toString();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnonymousType() {
-            return type.isAnonymousClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isLocalType() {
-            return type.isLocalClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isMemberType() {
-            return type.isMemberClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("declaredFields")
         public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-            return new FieldList.ForLoadedFields(GraalImageCode.getCurrent().sorted(type.getDeclaredFields(), FieldComparator.INSTANCE));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("declaredMethods")
         public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-            return new MethodList.ForLoadedMethods(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public PackageDescription getPackage() {
-            if (type.isArray() || type.isPrimitive()) {
-                return PackageDescription.UNDEFINED;
-            } else {
-                Package aPackage = type.getPackage();
-                if (aPackage == null) {
-                    String name = type.getName();
-                    int index = name.lastIndexOf('.');
-                    return index == -1
-                            ? PackageDescription.DEFAULT
-                            : new PackageDescription.Simple(name.substring(0, index));
-                } else {
-                    return new PackageDescription.ForLoadedPackage(aPackage);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ModuleDescription toModuleDescription() {
-            return ModuleDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackSize getStackSize() {
-            return StackSize.of(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return getName(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getCanonicalName() {
-            String canonicalName = type.getCanonicalName();
-            if (canonicalName == null) {
-                return NO_NAME;
-            }
-            int anonymousLoaderIndex = canonicalName.indexOf('/');
-            if (anonymousLoaderIndex == -1) {
-                return canonicalName;
-            } else {
-                StringBuilder normalized = new StringBuilder(canonicalName.substring(0, anonymousLoaderIndex));
-                Class<?> type = this.type;
-                while (type.isArray()) {
-                    normalized.append("[]");
-                    type = type.getComponentType();
-                }
-                return normalized.toString();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            String name = type.getName();
-            int anonymousLoaderIndex = name.indexOf('/');
-            return anonymousLoaderIndex == -1
-                    ? Type.getDescriptor(type)
-                    : "L" + name.substring(0, anonymousLoaderIndex).replace('.', '/') + ";";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return type.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            if (RAW_TYPES) {
-                return new TypeList.Generic.Empty();
-            }
-            return TypeList.Generic.ForLoadedTypes.OfTypeVariables.of(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("declaredAnnotations")
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(type.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Generic asGenericType() {
-            return Generic.OfNonGenericType.ForLoadedType.of(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getNestHost() {
-            Class<?> host = DISPATCHER.getNestHost(type);
-            return host == null
-                    ? this
-                    : TypeDescription.ForLoadedType.of(host);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getNestMembers() {
-            Class<?>[] member = DISPATCHER.getNestMembers(type);
-            return new TypeList.ForLoadedTypes(member.length == 0
-                    ? new Class<?>[]{type}
-                    : member);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isNestHost() {
-            Class<?> host = DISPATCHER.getNestHost(type);
-            return host == null || host == type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isNestMateOf(Class<?> type) {
-            return DISPATCHER.isNestmateOf(this.type, type) || super.isNestMateOf(ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isNestMateOf(TypeDescription typeDescription) {
-            return typeDescription instanceof ForLoadedType && DISPATCHER.isNestmateOf(type, ((ForLoadedType) typeDescription).type) || super.isNestMateOf(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-            Object[] recordComponent = DISPATCHER.getRecordComponents(type);
-            return recordComponent == null
-                    ? new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>()
-                    : new RecordComponentList.ForLoadedRecordComponents(recordComponent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isRecord() {
-            return DISPATCHER.isRecord(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSealed() {
-            return DISPATCHER.isSealed(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getPermittedSubtypes() {
-            Class<?>[] permittedSubclass = DISPATCHER.getPermittedSubclasses(type);
-            return permittedSubclass == null
-                    ? new TypeList.Empty()
-                    : new TypeList.ForLoadedTypes(permittedSubclass);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         @CachedReturnPlugin.Enhance("classFileVersion")
         public ClassFileVersion getClassFileVersion() {
-            try {
-                return ClassFileVersion.of(type);
-            } catch (Throwable ignored) {
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -9393,279 +6595,143 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             this.arity = arity;
         }
 
-        /**
-         * Creates an array projection of an arity of one.
-         *
-         * @param componentType The component type of the array.
-         * @return A projection of the component type as an array of the given value with an arity of one.
-         */
         public static TypeDescription of(TypeDescription componentType) {
-            return of(componentType, 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an array projection.
-         *
-         * @param componentType The component type of the array.
-         * @param arity         The arity of this array.
-         * @return A projection of the component type as an array of the given value with the supplied arity.
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public static TypeDescription of(TypeDescription componentType, int arity) {
-            if (arity < 0) {
-                throw new IllegalArgumentException("Arrays cannot have a negative arity");
-            }
-            while (componentType.isArray()) {
-                componentType = componentType.getComponentType();
-                arity++;
-            }
-            return arity == 0
-                    ? componentType
-                    : new ArrayProjection(componentType, arity);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isArray() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getComponentType() {
-            return arity == 1
-                    ? componentType
-                    : new ArrayProjection(componentType, arity - 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPrimitive() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Generic getSuperClass() {
-            return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getInterfaces() {
-            return ARRAY_INTERFACES;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public MethodDescription.InDefinedShape getEnclosingMethod() {
-            return MethodDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getEnclosingType() {
-            return TypeDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getDeclaredTypes() {
-            return new TypeList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getSimpleName() {
-            StringBuilder stringBuilder = new StringBuilder(componentType.getSimpleName());
-            for (int i = 0; i < arity; i++) {
-                stringBuilder.append("[]");
-            }
-            return stringBuilder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getCanonicalName() {
-            String canonicalName = componentType.getCanonicalName();
-            if (canonicalName == null) {
-                return NO_NAME;
-            }
-            StringBuilder stringBuilder = new StringBuilder(canonicalName);
-            for (int i = 0; i < arity; i++) {
-                stringBuilder.append("[]");
-            }
-            return stringBuilder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnonymousType() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isLocalType() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isMemberType() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-            return new FieldList.Empty<FieldDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-            return new MethodList.Empty<MethodDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackSize getStackSize() {
-            return StackSize.SINGLE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getInheritedAnnotations() {
-            return new AnnotationList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public PackageDescription getPackage() {
-            return PackageDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ModuleDescription toModuleDescription() {
-            return ModuleDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            String descriptor = componentType.getDescriptor();
-            StringBuilder stringBuilder = new StringBuilder(descriptor.length() + arity);
-            for (int index = 0; index < arity; index++) {
-                stringBuilder.append('[');
-            }
-            for (int index = 0; index < descriptor.length(); index++) {
-                char character = descriptor.charAt(index);
-                stringBuilder.append(character == '/' ? '.' : character);
-            }
-            return stringBuilder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            StringBuilder stringBuilder = new StringBuilder();
-            for (int i = 0; i < arity; i++) {
-                stringBuilder.append('[');
-            }
-            return stringBuilder.append(componentType.getDescriptor()).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @AlwaysNull
         public TypeDescription getDeclaringType() {
-            return TypeDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public int getModifiers() {
-            return (getComponentType().getModifiers() & ~ARRAY_EXCLUDED) | ARRAY_IMPLIED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return new TypeList.Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getNestHost() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getNestMembers() {
-            return new TypeList.Explicit(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-            return new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isRecord() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getPermittedSubtypes() {
-            return new TypeList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -9728,158 +6794,91 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             this.interfaces = interfaces;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Generic getSuperClass() {
-            return superClass;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getInterfaces() {
-            return new TypeList.Generic.Explicit(interfaces);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape getEnclosingMethod() {
-            throw new IllegalStateException("Cannot resolve enclosing method of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getEnclosingType() {
-            throw new IllegalStateException("Cannot resolve enclosing type of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getDeclaredTypes() {
-            throw new IllegalStateException("Cannot resolve inner types of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnonymousType() {
-            throw new IllegalStateException("Cannot resolve anonymous type property of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isLocalType() {
-            throw new IllegalStateException("Cannot resolve local class property of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-            throw new IllegalStateException("Cannot resolve declared fields of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-            throw new IllegalStateException("Cannot resolve declared methods of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public PackageDescription getPackage() {
-            String name = getName();
-            int index = name.lastIndexOf('.');
-            return index == -1
-                    ? PackageDescription.DEFAULT
-                    : new PackageDescription.Simple(name.substring(0, index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ModuleDescription toModuleDescription() {
-            return ModuleDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            throw new IllegalStateException("Cannot resolve declared annotations of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getDeclaringType() {
-            throw new IllegalStateException("Cannot resolve declared type of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            throw new IllegalStateException("Cannot resolve type variables of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getNestHost() {
-            throw new IllegalStateException("Cannot resolve nest host of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getNestMembers() {
-            throw new IllegalStateException("Cannot resolve nest mates of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-            throw new IllegalStateException("Cannot resolve record components of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isRecord() {
-            throw new IllegalStateException("Cannot resolve record attribute of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getPermittedSubtypes() {
-            throw new IllegalStateException("Cannot resolve permitted subclasses of a latent type description: " + this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -9902,156 +6901,93 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             this.packageDescription = packageDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Generic getSuperClass() {
-            return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getInterfaces() {
-            return new TypeList.Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public MethodDescription.InDefinedShape getEnclosingMethod() {
-            return MethodDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getEnclosingType() {
-            return TypeDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnonymousType() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isLocalType() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getDeclaredTypes() {
-            return new TypeList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-            return new FieldList.Empty<FieldDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-            return new MethodList.Empty<MethodDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public PackageDescription getPackage() {
-            return packageDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ModuleDescription toModuleDescription() {
-            return ModuleDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return packageDescription.getDeclaredAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getDeclaringType() {
-            return TypeDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return new TypeList.Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return PackageDescription.PACKAGE_MODIFIERS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return packageDescription.getName() + "." + PackageDescription.PACKAGE_CLASS_NAME;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getNestHost() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getNestMembers() {
-            return new TypeList.Explicit(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-            return new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isRecord() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getPermittedSubtypes() {
-            return new TypeList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -10099,222 +7035,135 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
             this.classLoadingDelegate = classLoadingDelegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return delegate.getDeclaredAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return delegate.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return delegate.getTypeVariables();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            return delegate.getDescriptor();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return delegate.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Generic getSuperClass() {
-            Generic superClass = delegate.getSuperClass();
-            return superClass == null
-                    ? Generic.UNDEFINED
-                    : new ClassLoadingTypeProjection(superClass, classLoader, classLoadingDelegate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getInterfaces() {
-            return new ClassLoadingTypeList(delegate.getInterfaces(), classLoader, classLoadingDelegate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-            return delegate.getDeclaredFields();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-            return delegate.getDeclaredMethods();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackSize getStackSize() {
-            return delegate.getStackSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isArray() {
-            return delegate.isArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPrimitive() {
-            return delegate.isPrimitive();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getComponentType() {
-            return delegate.getComponentType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getDeclaringType() {
-            return delegate.getDeclaringType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getDeclaredTypes() {
-            return delegate.getDeclaredTypes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public MethodDescription.InDefinedShape getEnclosingMethod() {
-            return delegate.getEnclosingMethod();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription getEnclosingType() {
-            return delegate.getEnclosingType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getSimpleName() {
-            return delegate.getSimpleName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getCanonicalName() {
-            return delegate.getCanonicalName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnonymousType() {
-            return delegate.isAnonymousType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isLocalType() {
-            return delegate.isLocalType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public PackageDescription getPackage() {
-            return delegate.getPackage();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ModuleDescription toModuleDescription() {
-            return delegate.toModuleDescription();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getNestHost() {
-            return delegate.getNestHost();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getNestMembers() {
-            return delegate.getNestMembers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-            return delegate.getRecordComponents();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isRecord() {
-            return delegate.isRecord();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSealed() {
-            return delegate.isSealed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList getPermittedSubtypes() {
-            return delegate.getPermittedSubtypes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @MaybeNull
         @Override
         public ClassFileVersion getClassFileVersion() {
-            return delegate.getClassFileVersion();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -10342,11 +7191,8 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> load(String name, @MaybeNull ClassLoader classLoader) throws ClassNotFoundException {
-                    return Class.forName(name, false, classLoader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -10385,70 +7231,33 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 this.classLoadingDelegate = classLoadingDelegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return delegate.getDeclaredAnnotations();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @CachedReturnPlugin.Enhance("erasure")
             public TypeDescription asErasure() {
-                try {
-                    return ForLoadedType.of(classLoadingDelegate.load(delegate.asErasure().getName(), classLoader));
-                } catch (ClassNotFoundException ignored) {
-                    return delegate.asErasure();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Generic resolve() {
-                return delegate;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             @CachedReturnPlugin.Enhance("superClass")
             public Generic getSuperClass() {
-                Generic superClass = delegate.getSuperClass();
-                if (superClass == null) {
-                    return Generic.UNDEFINED;
-                } else {
-                    try {
-                        return new ClassLoadingTypeProjection(superClass,
-                                classLoadingDelegate.load(delegate.asErasure().getName(), classLoader).getClassLoader(),
-                                classLoadingDelegate);
-                    } catch (ClassNotFoundException ignored) {
-                        return superClass;
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @CachedReturnPlugin.Enhance("interfaces")
             public TypeList.Generic getInterfaces() {
-                TypeList.Generic interfaces = delegate.getInterfaces();
-                try {
-                    return new ClassLoadingTypeList(interfaces,
-                            classLoadingDelegate.load(delegate.asErasure().getName(), classLoader).getClassLoader(),
-                            classLoadingDelegate);
-                } catch (ClassNotFoundException ignored) {
-                    return interfaces;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Iterator<TypeDefinition> iterator() {
-                return new SuperClassIterator(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -10486,18 +7295,12 @@ public interface TypeDescription extends TypeDefinition, ByteCodeElement, TypeVa
                 this.classLoadingDelegate = classLoadingDelegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic get(int index) {
-                return new ClassLoadingTypeProjection(delegate.get(index), classLoader, classLoadingDelegate);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return delegate.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

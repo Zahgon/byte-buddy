@@ -41,23 +41,12 @@ public class HasSuperClassMatcher<T extends TypeDescription> extends ElementMatc
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        if (target.isInterface()) {
-            return matcher.matches(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class));
-        }
-        for (TypeDefinition typeDefinition : target) {
-            if (matcher.matches(typeDefinition.asGenericType())) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasSuperClass(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

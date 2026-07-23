@@ -84,7 +84,6 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.NotSerializableException;
@@ -132,7 +131,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.hasMethodName;
 import static net.bytebuddy.matcher.ElementMatchers.isBootstrapClassLoader;
@@ -565,9 +563,7 @@ public interface AgentBuilder {
      * {@link net.bytebuddy.agent.builder.AgentBuilder.Transformer}s to be applied when both the given
      * {@code typeMatcher} and {@code classLoaderMatcher} indicate a match.
      */
-    Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher,
-                               ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                               ElementMatcher<? super JavaModule> moduleMatcher);
+    Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
     /**
      * <p>
@@ -691,9 +687,7 @@ public interface AgentBuilder {
      * @return A new instance of this agent builder that ignores all types that are matched by the provided matcher.
      * All previous matchers for ignored types are discarded.
      */
-    Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher,
-                   ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                   ElementMatcher<? super JavaModule> moduleMatcher);
+    Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
     /**
      * <p>
@@ -913,9 +907,7 @@ public interface AgentBuilder {
          * @param moduleMatcher      A matcher for the type's module. On a JVM that does not support modules, the Java module is represented by {@code null}.
          * @return A chained matcher.
          */
-        T and(ElementMatcher<? super TypeDescription> typeMatcher,
-              ElementMatcher<? super ClassLoader> classLoaderMatcher,
-              ElementMatcher<? super JavaModule> moduleMatcher);
+        T and(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
         /**
          * Defines a matching that is positive if both the previous matcher and the supplied matcher are matched.
@@ -951,9 +943,7 @@ public interface AgentBuilder {
          * @param moduleMatcher      A matcher for the type's module. On a JVM that does not support modules, the Java module is represented by {@code null}.
          * @return A chained matcher.
          */
-        T or(ElementMatcher<? super TypeDescription> typeMatcher,
-             ElementMatcher<? super ClassLoader> classLoaderMatcher,
-             ElementMatcher<? super JavaModule> moduleMatcher);
+        T or(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
         /**
          * Defines a matching that is positive if the previous matcher or the supplied matcher are matched.
@@ -1025,7 +1015,6 @@ public interface AgentBuilder {
                  * Always matches a type.
                  */
                 MATCHING(true),
-
                 /**
                  * Never matches a type.
                  */
@@ -1045,11 +1034,8 @@ public interface AgentBuilder {
                     this.matching = matching;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(Throwable throwable, String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return matching;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1089,16 +1075,8 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(Throwable throwable, String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    for (ResubmissionOnErrorMatcher matcher : matchers) {
-                        if (!matcher.matches(throwable, typeName, classLoader, module)) {
-                            return false;
-                        }
-                    }
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1138,16 +1116,8 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(Throwable throwable, String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    for (ResubmissionOnErrorMatcher matcher : matchers) {
-                        if (matcher.matches(throwable, typeName, classLoader, module)) {
-                            return true;
-                        }
-                    }
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1185,24 +1155,15 @@ public interface AgentBuilder {
                  * @param classLoaderMatcher The matcher to use for the instrumented type's class loader.
                  * @param moduleMatcher      The matcher to use for the instrumented type's module.
                  */
-                public ForElementMatchers(ElementMatcher<? super Throwable> exceptionMatcher,
-                                          ElementMatcher<String> typeNameMatcher,
-                                          ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                          ElementMatcher<? super JavaModule> moduleMatcher) {
+                public ForElementMatchers(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
                     this.exceptionMatcher = exceptionMatcher;
                     this.typeNameMatcher = typeNameMatcher;
                     this.classLoaderMatcher = classLoaderMatcher;
                     this.moduleMatcher = moduleMatcher;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(Throwable throwable, String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return exceptionMatcher.matches(throwable)
-                            && typeNameMatcher.matches(typeName)
-                            && classLoaderMatcher.matches(classLoader)
-                            && moduleMatcher.matches(module);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1231,7 +1192,6 @@ public interface AgentBuilder {
                  * Always matches a type.
                  */
                 MATCHING(true),
-
                 /**
                  * Never matches a type.
                  */
@@ -1251,11 +1211,8 @@ public interface AgentBuilder {
                     this.matching = matching;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return matching;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1295,16 +1252,8 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    for (ResubmissionImmediateMatcher matcher : matchers) {
-                        if (!matcher.matches(typeName, classLoader, module)) {
-                            return false;
-                        }
-                    }
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1344,16 +1293,8 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    for (ResubmissionImmediateMatcher matcher : matchers) {
-                        if (matcher.matches(typeName, classLoader, module)) {
-                            return true;
-                        }
-                    }
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1385,21 +1326,14 @@ public interface AgentBuilder {
                  * @param classLoaderMatcher The matcher to use for the instrumented type's class loader.
                  * @param moduleMatcher      The matcher to use for the instrumented type's module.
                  */
-                public ForElementMatchers(ElementMatcher<String> typeNameMatcher,
-                                          ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                          ElementMatcher<? super JavaModule> moduleMatcher) {
+                public ForElementMatchers(ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
                     this.typeNameMatcher = typeNameMatcher;
                     this.classLoaderMatcher = classLoaderMatcher;
                     this.moduleMatcher = moduleMatcher;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return typeNameMatcher.matches(typeName)
-                            && classLoaderMatcher.matches(classLoader)
-                            && moduleMatcher.matches(module);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1434,8 +1368,7 @@ public interface AgentBuilder {
              * @param typeNameMatcher  Determines if a type should be resubmitted if the type has a given name.
              * @return A new agent builder that allows for further resubmission specifications.
              */
-            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                          ElementMatcher<String> typeNameMatcher);
+            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher);
 
             /**
              * Specifies that transformations of unloaded types that yield an error are resubmitted as transformation of the
@@ -1446,9 +1379,7 @@ public interface AgentBuilder {
              * @param classLoaderMatcher Determines if a type should be resubmitted upon being loaded by a given class loader.
              * @return A new agent builder that allows for further resubmission specifications.
              */
-            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                          ElementMatcher<String> typeNameMatcher,
-                                                          ElementMatcher<? super ClassLoader> classLoaderMatcher);
+            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher);
 
             /**
              * Specifies that transformations of unloaded types that yield an error are resubmitted as transformation of the
@@ -1460,10 +1391,7 @@ public interface AgentBuilder {
              * @param moduleMatcher      Determines if a type should be resubmitted upon a given Java module.
              * @return A new agent builder that allows for further resubmission specifications.
              */
-            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                          ElementMatcher<String> typeNameMatcher,
-                                                          ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                                          ElementMatcher<? super JavaModule> moduleMatcher);
+            WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
             /**
              * Specifies that transformations of unloaded types that yield an error are resubmitted as transformation of the
@@ -1499,8 +1427,7 @@ public interface AgentBuilder {
              * @param classLoaderMatcher Determines if a type should be resubmitted upon being loaded by a given class loader.
              * @return A new agent builder that allows for further resubmission specifications.
              */
-            WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher,
-                                                            ElementMatcher<? super ClassLoader> classLoaderMatcher);
+            WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher);
 
             /**
              * Specifies that transformations of unloaded types should not be transformed when they are loaded for the first
@@ -1511,9 +1438,7 @@ public interface AgentBuilder {
              * @param moduleMatcher      Determines if a type should be resubmitted upon a given Java module.
              * @return A new agent builder that allows for further resubmission specifications.
              */
-            WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher,
-                                                            ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                                            ElementMatcher<? super JavaModule> moduleMatcher);
+            WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher);
 
             /**
              * Specifies that transformations of unloaded types should not be transformed when they are loaded for the first
@@ -1634,11 +1559,7 @@ public interface AgentBuilder {
          * @return {@code true} if the entailed {@link net.bytebuddy.agent.builder.AgentBuilder.Transformer}s should
          * be applied for the given {@code typeDescription}.
          */
-        boolean matches(TypeDescription typeDescription,
-                        @MaybeNull ClassLoader classLoader,
-                        @MaybeNull JavaModule module,
-                        @MaybeNull Class<?> classBeingRedefined,
-                        @MaybeNull ProtectionDomain protectionDomain);
+        boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain);
 
         /**
          * A matcher that always or never matches a type.
@@ -1649,7 +1570,6 @@ public interface AgentBuilder {
              * Always matches a type.
              */
             MATCHING(true),
-
             /**
              * Never matches a type.
              */
@@ -1669,15 +1589,8 @@ public interface AgentBuilder {
                 this.matches = matches;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                return matches;
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1690,7 +1603,6 @@ public interface AgentBuilder {
              * Indicates that a type was already loaded.
              */
             LOADED(false),
-
             /**
              * Indicates that a type was not yet loaded.
              */
@@ -1710,15 +1622,8 @@ public interface AgentBuilder {
                 this.unloaded = unloaded;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                return classBeingRedefined == null == unloaded;
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1733,32 +1638,12 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                if (classBeingRedefined != null) {
-                    try {
-                        return Class.forName(classBeingRedefined.getName(), true, classLoader) == classBeingRedefined;
-                    } catch (Throwable ignored) {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns an inverted version of this matcher.
-             *
-             * @return An inverted version of this matcher.
-             */
             public RawMatcher inverted() {
-                return new Inversion(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1798,20 +1683,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                for (RawMatcher matcher : matchers) {
-                    if (!matcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                        return false;
-                    }
-                }
-                return true;
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1851,20 +1724,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                for (RawMatcher matcher : matchers) {
-                    if (matcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                        return true;
-                    }
-                }
-                return false;
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1888,15 +1749,8 @@ public interface AgentBuilder {
                 this.matcher = matcher;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                return !matcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain);
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1923,7 +1777,6 @@ public interface AgentBuilder {
              */
             private final ElementMatcher<? super JavaModule> moduleMatcher;
 
-
             /**
              * Creates a new {@link net.bytebuddy.agent.builder.AgentBuilder.RawMatcher} that only matches the
              * supplied {@link TypeDescription} against a supplied matcher.
@@ -1942,8 +1795,7 @@ public interface AgentBuilder {
              * @param typeMatcher        The type matcher to apply to a {@link TypeDescription}.
              * @param classLoaderMatcher The class loader matcher to apply to a {@link java.lang.ClassLoader}.
              */
-            public ForElementMatchers(ElementMatcher<? super TypeDescription> typeMatcher,
-                                      ElementMatcher<? super ClassLoader> classLoaderMatcher) {
+            public ForElementMatchers(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
                 this(typeMatcher, classLoaderMatcher, any());
             }
 
@@ -1956,23 +1808,14 @@ public interface AgentBuilder {
              * @param classLoaderMatcher The class loader matcher to apply to a {@link java.lang.ClassLoader}.
              * @param moduleMatcher      A module matcher to apply to a {@code java.lang.Module}.
              */
-            public ForElementMatchers(ElementMatcher<? super TypeDescription> typeMatcher,
-                                      ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                      ElementMatcher<? super JavaModule> moduleMatcher) {
+            public ForElementMatchers(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
                 this.typeMatcher = typeMatcher;
                 this.classLoaderMatcher = classLoaderMatcher;
                 this.moduleMatcher = moduleMatcher;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean matches(TypeDescription typeDescription,
-                                   @MaybeNull ClassLoader classLoader,
-                                   @MaybeNull JavaModule module,
-                                   @MaybeNull Class<?> classBeingRedefined,
-                                   @MaybeNull ProtectionDomain protectionDomain) {
-                return moduleMatcher.matches(module) && classLoaderMatcher.matches(classLoader) && typeMatcher.matches(typeDescription);
+            public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2049,39 +1892,24 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public void onDiscovery(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onIgnored(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onComplete(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2090,39 +1918,24 @@ public interface AgentBuilder {
          */
         abstract class Adapter implements Listener {
 
-            /**
-             * {@inheritDoc}
-             */
             public void onDiscovery(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onIgnored(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onComplete(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2152,78 +1965,40 @@ public interface AgentBuilder {
                 this.printStream = printStream;
             }
 
-            /**
-             * Creates a new stream writing listener that writes to {@link System#out}.
-             *
-             * @return A listener writing events to the standard output stream.
-             */
             public static StreamWriting toSystemOut() {
-                return new StreamWriting(System.out);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a new stream writing listener that writes to {@link System#err}.
-             *
-             * @return A listener writing events to the standard error stream.
-             */
             public static StreamWriting toSystemError() {
-                return new StreamWriting(System.err);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a version of this listener that only reports successfully transformed classes and failed transformations.
-             *
-             * @return A version of this listener that only reports successfully transformed classes and failed transformations.
-             */
             public Listener withTransformationsOnly() {
-                return new WithTransformationsOnly(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a version of this listener that only reports failed transformations.
-             *
-             * @return A version of this listener that only reports failed transformations.
-             */
             public Listener withErrorsOnly() {
-                return new WithErrorsOnly(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onDiscovery(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                printStream.printf(PREFIX + " DISCOVERY %s [%s, %s, %s, loaded=%b]%n", typeName, classLoader, module, Thread.currentThread(), loaded);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                printStream.printf(PREFIX + " TRANSFORM %s [%s, %s, %s, loaded=%b]%n", typeDescription.getName(), classLoader, module, Thread.currentThread(), loaded);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onIgnored(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                printStream.printf(PREFIX + " IGNORE %s [%s, %s, %s, loaded=%b]%n", typeDescription.getName(), classLoader, module, Thread.currentThread(), loaded);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                synchronized (printStream) {
-                    printStream.printf(PREFIX + " ERROR %s [%s, %s, %s, loaded=%b]%n", typeName, classLoader, module, Thread.currentThread(), loaded);
-                    throwable.printStackTrace(printStream);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onComplete(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                printStream.printf(PREFIX + " COMPLETE %s [%s, %s, %s, loaded=%b]%n", typeName, classLoader, module, Thread.currentThread(), loaded);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2254,49 +2029,24 @@ public interface AgentBuilder {
                 this.delegate = delegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onDiscovery(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                if (matcher.matches(typeName)) {
-                    delegate.onDiscovery(typeName, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                if (matcher.matches(typeDescription.getName())) {
-                    delegate.onTransformation(typeDescription, classLoader, module, loaded, dynamicType);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onIgnored(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                if (matcher.matches(typeDescription.getName())) {
-                    delegate.onIgnored(typeDescription, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                if (matcher.matches(typeName)) {
-                    delegate.onError(typeName, classLoader, module, loaded, throwable);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onComplete(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                if (matcher.matches(typeName)) {
-                    delegate.onComplete(typeName, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2322,12 +2072,12 @@ public interface AgentBuilder {
 
             @Override
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                delegate.onTransformation(typeDescription, classLoader, module, loaded, dynamicType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                delegate.onError(typeName, classLoader, module, loaded, throwable);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2353,7 +2103,7 @@ public interface AgentBuilder {
 
             @Override
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                delegate.onError(typeName, classLoader, module, loaded, throwable);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2394,53 +2144,13 @@ public interface AgentBuilder {
                 this.modules = modules;
             }
 
-            /**
-             * Resolves a listener that adds module edges from and to the instrumented type's module.
-             *
-             * @param instrumentation The instrumentation instance used for adding read edges.
-             * @param addTargetEdge   {@code true} if the listener should also add a read-edge from the supplied
-             *                        modules to the instrumented type's module. This will also ensure that the package
-             *                        of the instrumented type is exported to the target module.
-             * @param type            The types for which to extract the modules.
-             * @return An appropriate listener.
-             */
             public static Listener of(Instrumentation instrumentation, boolean addTargetEdge, Class<?>... type) {
-                Set<JavaModule> modules = new HashSet<JavaModule>();
-                for (Class<?> aType : type) {
-                    modules.add(JavaModule.ofType(aType));
-                }
-                return modules.isEmpty()
-                        ? Listener.NoOp.INSTANCE
-                        : new Listener.ModuleReadEdgeCompleting(instrumentation, addTargetEdge, modules);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                if (module != JavaModule.UNSUPPORTED && module.isNamed()) {
-                    for (JavaModule target : modules) {
-                        if (!module.canRead(target) || addTargetEdge && !module.isOpened(typeDescription.getPackage(), target)) {
-                            PackageDescription location = typeDescription.getPackage();
-                            ClassInjector.UsingInstrumentation.redefineModule(instrumentation,
-                                    module,
-                                    Collections.singleton(target),
-                                    Collections.<String, Set<JavaModule>>emptyMap(),
-                                    !addTargetEdge || location == null || location.isDefault()
-                                            ? Collections.<String, Set<JavaModule>>emptyMap()
-                                            : Collections.singletonMap(location.getName(), Collections.singleton(target)),
-                                    Collections.<Class<?>>emptySet(),
-                                    Collections.<Class<?>, List<Class<?>>>emptyMap());
-                        }
-                        if (addTargetEdge && !target.canRead(module)) {
-                            ClassInjector.UsingInstrumentation.redefineModule(instrumentation,
-                                    target,
-                                    Collections.singleton(module),
-                                    Collections.<String, Set<JavaModule>>emptyMap(),
-                                    Collections.<String, Set<JavaModule>>emptyMap(),
-                                    Collections.<Class<?>>emptySet(),
-                                    Collections.<Class<?>, List<Class<?>>>emptyMap());
-                        }
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2480,49 +2190,24 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onDiscovery(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                for (Listener listener : listeners) {
-                    listener.onDiscovery(typeName, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onTransformation(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, DynamicType dynamicType) {
-                for (Listener listener : listeners) {
-                    listener.onTransformation(typeDescription, classLoader, module, loaded, dynamicType);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onIgnored(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                for (Listener listener : listeners) {
-                    listener.onIgnored(typeDescription, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                for (Listener listener : listeners) {
-                    listener.onError(typeName, classLoader, module, loaded, throwable);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onComplete(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded) {
-                for (Listener listener : listeners) {
-                    listener.onComplete(typeName, classLoader, module, loaded);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2557,18 +2242,12 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean acquire() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void release() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2601,32 +2280,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean acquire() {
-                if (lock.length == 0) {
-                    return doAcquire();
-                }
-                TrivialLock lock;
-                if (this.lock.length == 1) {
-                    lock = this.lock[0];
-                } else {
-                    int hash = System.identityHashCode(Thread.currentThread());
-                    lock = this.lock[hash == Integer.MIN_VALUE ? 0 : Math.abs(hash) % this.lock.length];
-                }
-                synchronized (lock) { // avoid that different class loaders skip class loading of each other
-                    if (lock.locked) {
-                        return false;
-                    } else {
-                        lock.locked = true;
-                        try {
-                            return doAcquire();
-                        } finally {
-                            lock.locked = false;
-                        }
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2680,23 +2335,15 @@ public interface AgentBuilder {
 
             @Override
             protected boolean doAcquire() {
-                return threads.putIfAbsent(Thread.currentThread(), true) == null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void release() {
-                threads.remove(Thread.currentThread());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns {@code true} if the current thread is currently locked.
-             *
-             * @return {@code true} if the current thread is currently locked.
-             */
             protected boolean isLocked() {
-                return threads.containsKey(Thread.currentThread());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2764,20 +2411,11 @@ public interface AgentBuilder {
 
             @Override
             protected boolean doAcquire() {
-                try {
-                    return time == 0
-                            ? lock.tryLock()
-                            : lock.tryLock(time, timeUnit);
-                } catch (InterruptedException ignored) {
-                    return false;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void release() {
-                lock.unlock();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2799,13 +2437,7 @@ public interface AgentBuilder {
          * @param protectionDomain      The instrumented type's protection domain or {@code null} if it does not define a protection domain.
          * @return A type builder for the given arguments.
          */
-        DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                       ByteBuddy byteBuddy,
-                                       ClassFileLocator classFileLocator,
-                                       MethodNameTransformer methodNameTransformer,
-                                       @MaybeNull ClassLoader classLoader,
-                                       @MaybeNull JavaModule module,
-                                       @MaybeNull ProtectionDomain protectionDomain);
+        DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain);
 
         /**
          * Default implementations of type strategies.
@@ -2816,18 +2448,12 @@ public interface AgentBuilder {
              * A definition handler that performs a rebasing for all types.
              */
             REBASE {
-                /** {@inheritDoc} */
-                public DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                                      ByteBuddy byteBuddy,
-                                                      ClassFileLocator classFileLocator,
-                                                      MethodNameTransformer methodNameTransformer,
-                                                      @MaybeNull ClassLoader classLoader,
-                                                      @MaybeNull JavaModule module,
-                                                      @MaybeNull ProtectionDomain protectionDomain) {
-                    return byteBuddy.rebase(typeDescription, classFileLocator, methodNameTransformer);
-                }
-            },
 
+                public DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * <p>
              * A definition handler that performs a redefinition for all types.
@@ -2842,18 +2468,12 @@ public interface AgentBuilder {
              * </p>
              */
             REDEFINE {
-                /** {@inheritDoc} */
-                public DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                                      ByteBuddy byteBuddy,
-                                                      ClassFileLocator classFileLocator,
-                                                      MethodNameTransformer methodNameTransformer,
-                                                      @MaybeNull ClassLoader classLoader,
-                                                      @MaybeNull JavaModule module,
-                                                      @MaybeNull ProtectionDomain protectionDomain) {
-                    return byteBuddy.redefine(typeDescription, classFileLocator);
-                }
-            },
 
+                public DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * <p>
              * A definition handler that performs a redefinition for all types and ignores all methods that were not declared by the instrumented type.
@@ -2869,21 +2489,12 @@ public interface AgentBuilder {
              * </p>
              */
             REDEFINE_FROZEN {
-                /** {@inheritDoc} */
-                public DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                                      ByteBuddy byteBuddy,
-                                                      ClassFileLocator classFileLocator,
-                                                      MethodNameTransformer methodNameTransformer,
-                                                      @MaybeNull ClassLoader classLoader,
-                                                      @MaybeNull JavaModule module,
-                                                      @MaybeNull ProtectionDomain protectionDomain) {
-                    return byteBuddy.with(InstrumentedType.Factory.Default.FROZEN)
-                            .with(VisibilityBridgeStrategy.Default.NEVER)
-                            .redefine(typeDescription, classFileLocator)
-                            .ignoreAlso(LatentMatcher.ForSelfDeclaredMethod.NOT_DECLARED);
-                }
-            },
 
+                public DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * <p>
              * A definition handler that performs a decoration of declared methods only. Using this type strategy
@@ -2902,17 +2513,12 @@ public interface AgentBuilder {
              * </p>
              */
             DECORATE {
-                /** {@inheritDoc} */
-                public DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                                      ByteBuddy byteBuddy,
-                                                      ClassFileLocator classFileLocator,
-                                                      MethodNameTransformer methodNameTransformer,
-                                                      @MaybeNull ClassLoader classLoader,
-                                                      @MaybeNull JavaModule module,
-                                                      @MaybeNull ProtectionDomain protectionDomain) {
-                    return byteBuddy.decorate(typeDescription, classFileLocator);
+
+                public DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
+
         }
 
         /**
@@ -2935,17 +2541,8 @@ public interface AgentBuilder {
                 this.entryPoint = entryPoint;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType.Builder<?> builder(TypeDescription typeDescription,
-                                                  ByteBuddy byteBuddy,
-                                                  ClassFileLocator classFileLocator,
-                                                  MethodNameTransformer methodNameTransformer,
-                                                  @MaybeNull ClassLoader classLoader,
-                                                  @MaybeNull JavaModule module,
-                                                  @MaybeNull ProtectionDomain protectionDomain) {
-                return entryPoint.transform(typeDescription, byteBuddy, classFileLocator, methodNameTransformer);
+            public DynamicType.Builder<?> builder(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2966,11 +2563,7 @@ public interface AgentBuilder {
          * @param protectionDomain The protection domain of the transformed type or {@code null} if not available
          * @return A transformed version of the supplied {@code builder}.
          */
-        DynamicType.Builder<?> transform(DynamicType.Builder<?> builder,
-                                         TypeDescription typeDescription,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull JavaModule module,
-                                         @MaybeNull ProtectionDomain protectionDomain);
+        DynamicType.Builder<?> transform(DynamicType.Builder<?> builder, TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain);
 
         /**
          * A transformer that applies a build {@link Plugin}. Note that a transformer is never completed as class loading
@@ -2993,15 +2586,8 @@ public interface AgentBuilder {
                 this.plugin = plugin;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType.Builder<?> transform(DynamicType.Builder<?> builder,
-                                                    TypeDescription typeDescription,
-                                                    @MaybeNull ClassLoader classLoader,
-                                                    @MaybeNull JavaModule module,
-                                                    @MaybeNull ProtectionDomain protectionDomain) {
-                return plugin.apply(builder, typeDescription, ClassFileLocator.ForClassLoader.of(classLoader));
+            public DynamicType.Builder<?> transform(DynamicType.Builder<?> builder, TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3068,14 +2654,7 @@ public interface AgentBuilder {
              * @param advice The configured advice to use.
              */
             public ForAdvice(Advice.WithCustomMapping advice) {
-                this(advice,
-                        Advice.ExceptionHandler.Default.SUPPRESSING,
-                        Assigner.DEFAULT,
-                        ClassFileLocator.NoOp.INSTANCE,
-                        PoolStrategy.Default.FAST,
-                        LocationStrategy.ForClassLoader.STRONG,
-                        Collections.<Entry>emptyList(),
-                        Collections.<String>emptyList());
+                this(advice, Advice.ExceptionHandler.Default.SUPPRESSING, Assigner.DEFAULT, ClassFileLocator.NoOp.INSTANCE, PoolStrategy.Default.FAST, LocationStrategy.ForClassLoader.STRONG, Collections.<Entry>emptyList(), Collections.<String>emptyList());
             }
 
             /**
@@ -3090,14 +2669,7 @@ public interface AgentBuilder {
              * @param entries          The advice entries to apply.
              * @param auxiliaries      The names of auxiliary types to inject.
              */
-            protected ForAdvice(Advice.WithCustomMapping advice,
-                                Advice.ExceptionHandler exceptionHandler,
-                                Assigner assigner,
-                                ClassFileLocator classFileLocator,
-                                PoolStrategy poolStrategy,
-                                LocationStrategy locationStrategy,
-                                List<Entry> entries,
-                                List<String> auxiliaries) {
+            protected ForAdvice(Advice.WithCustomMapping advice, Advice.ExceptionHandler exceptionHandler, Assigner assigner, ClassFileLocator classFileLocator, PoolStrategy poolStrategy, LocationStrategy locationStrategy, List<Entry> entries, List<String> auxiliaries) {
                 this.advice = advice;
                 this.exceptionHandler = exceptionHandler;
                 this.assigner = assigner;
@@ -3108,247 +2680,69 @@ public interface AgentBuilder {
                 this.auxiliaries = auxiliaries;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType.Builder<?> transform(DynamicType.Builder<?> builder,
-                                                    TypeDescription typeDescription,
-                                                    @MaybeNull ClassLoader classLoader,
-                                                    @MaybeNull JavaModule module,
-                                                    @MaybeNull ProtectionDomain protectionDomain) {
-                ClassFileLocator classFileLocator = new ClassFileLocator.Compound(this.classFileLocator, locationStrategy.classFileLocator(classLoader, module));
-                TypePool typePool = poolStrategy.typePool(classFileLocator, classLoader);
-                for (String auxiliary : auxiliaries) {
-                    builder = builder.require(new LazyDynamicType(typePool.describe(auxiliary).resolve(), classFileLocator));
-                }
-                AsmVisitorWrapper.ForDeclaredMethods asmVisitorWrapper = new AsmVisitorWrapper.ForDeclaredMethods();
-                for (Entry entry : entries) {
-                    asmVisitorWrapper = asmVisitorWrapper.invokable(entry.getMatcher().resolve(typeDescription), wrap(typeDescription,
-                            classLoader,
-                            module,
-                            protectionDomain,
-                            entry.resolve(advice, typePool, classFileLocator).withAssigner(assigner).withExceptionHandler(exceptionHandler)));
-                }
-                return builder.visit(asmVisitorWrapper);
+            public DynamicType.Builder<?> transform(DynamicType.Builder<?> builder, TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Allows for decoration of advice for subclass implementations of this transformer. Note that a subclass is not retained when
-             * using the builder methods of this class. Subclasses should also override the {@code make} method of this class to allow
-             * propagating the custom configuration.
-             *
-             * @param typeDescription  The description of the type currently being instrumented.
-             * @param classLoader      The class loader of the instrumented class. Might be {@code null} to represent the bootstrap class loader.
-             * @param module           The class's module or {@code null} if the current VM does not support modules.
-             * @param protectionDomain The protection domain of the transformed type or {@code null} if not available
-             * @param advice           The advice to wrap.
-             * @return A visitor wrapper that represents the supplied advice.
-             */
             @SuppressWarnings("unused")
-            protected AsmVisitorWrapper.ForDeclaredMethods.MethodVisitorWrapper wrap(TypeDescription typeDescription,
-                                                                                     @MaybeNull ClassLoader classLoader,
-                                                                                     @MaybeNull JavaModule module,
-                                                                                     @MaybeNull ProtectionDomain protectionDomain,
-                                                                                     Advice advice) {
-                return advice;
+            protected AsmVisitorWrapper.ForDeclaredMethods.MethodVisitorWrapper wrap(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain, Advice advice) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates an advice transformer. This method is to be overridden when overriding the {@code wrap} method.
-             *
-             * @param advice           The configured advice to use.
-             * @param exceptionHandler The exception handler to use.
-             * @param assigner         The assigner to use.
-             * @param classFileLocator The class file locator to use.
-             * @param poolStrategy     The pool strategy to use for looking up an advice.
-             * @param locationStrategy The location strategy to use for class loaders when resolving advice classes.
-             * @param entries          The advice entries to apply.
-             * @param auxiliaries      The names of auxiliary types to inject.
-             * @return An appropriate advice transformer.
-             */
-            protected ForAdvice make(Advice.WithCustomMapping advice,
-                                     Advice.ExceptionHandler exceptionHandler,
-                                     Assigner assigner,
-                                     ClassFileLocator classFileLocator,
-                                     PoolStrategy poolStrategy,
-                                     LocationStrategy locationStrategy,
-                                     List<Entry> entries,
-                                     List<String> auxiliaries) {
-                return new ForAdvice(advice, exceptionHandler, assigner, classFileLocator, poolStrategy, locationStrategy, entries, auxiliaries);
+            protected ForAdvice make(Advice.WithCustomMapping advice, Advice.ExceptionHandler exceptionHandler, Assigner assigner, ClassFileLocator classFileLocator, PoolStrategy poolStrategy, LocationStrategy locationStrategy, List<Entry> entries, List<String> auxiliaries) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Registers a pool strategy for creating a {@link TypePool} that should be used for creating the advice class.
-             *
-             * @param poolStrategy The pool strategy to use.
-             * @return A new instance of this advice transformer that applies the supplied pool strategy.
-             */
             public ForAdvice with(PoolStrategy poolStrategy) {
-                return make(advice, exceptionHandler, assigner, classFileLocator, poolStrategy, locationStrategy, entries, auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Registers a location strategy for creating a {@link ClassFileLocator} from the class loader that is supplied during transformation
-             * that should be used for looking up advice-relevant classes.
-             *
-             * @param locationStrategy The location strategy to use.
-             * @return A new instance of this advice transformer that applies the supplied location strategy.
-             */
             public ForAdvice with(LocationStrategy locationStrategy) {
-                return make(advice, exceptionHandler, assigner, classFileLocator, poolStrategy, locationStrategy, entries, auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Registers an exception handler for suppressed exceptions to use by the registered advice.
-             *
-             * @param exceptionHandler The exception handler to use.
-             * @return A new instance of this advice transformer that applies the supplied exception handler.
-             * @see Advice#withExceptionHandler(StackManipulation)
-             */
             public ForAdvice withExceptionHandler(Advice.ExceptionHandler exceptionHandler) {
-                return make(advice, exceptionHandler, assigner, classFileLocator, poolStrategy, locationStrategy, entries, auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Registers an assigner to be used by the advice class.
-             *
-             * @param assigner The assigner to use.
-             * @return A new instance of this advice transformer that applies the supplied assigner.
-             * @see Advice#withAssigner(Assigner)
-             */
             public ForAdvice with(Assigner assigner) {
-                return make(advice, exceptionHandler, assigner, classFileLocator, poolStrategy, locationStrategy, entries, auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Includes the supplied class loaders as a source for looking up an advice class or its dependencies.
-             * Note that the supplied class loaders are queried for types before the class loader of the instrumented class.
-             *
-             * @param classLoader The class loaders to include when looking up classes in their order. Duplicates are filtered.
-             * @return A new instance of this advice transformer that considers the supplied class loaders as a lookup source.
-             */
             public ForAdvice include(ClassLoader... classLoader) {
-                Set<ClassFileLocator> classFileLocators = new LinkedHashSet<ClassFileLocator>();
-                for (ClassLoader aClassLoader : classLoader) {
-                    classFileLocators.add(ClassFileLocator.ForClassLoader.of(aClassLoader));
-                }
-                return include(new ArrayList<ClassFileLocator>(classFileLocators));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Includes the supplied class file locators as a source for looking up an advice class or its dependencies.
-             * Note that the supplied class loaders are queried for types before the class loader of the instrumented class.
-             *
-             * @param classFileLocator The class file locators to include when looking up classes in their order. Duplicates are filtered.
-             * @return A new instance of this advice transformer that considers the supplied class file locators as a lookup source.
-             */
             public ForAdvice include(ClassFileLocator... classFileLocator) {
-                return include(Arrays.asList(classFileLocator));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Includes the supplied class file locators as a source for looking up an advice class or its dependencies.
-             * Note that the supplied class loaders are queried for types before the class loader of the instrumented class.
-             *
-             * @param classFileLocators The class file locators to include when looking up classes in their order. Duplicates are filtered.
-             * @return A new instance of this advice transformer that considers the supplied class file locators as a lookup source.
-             */
             public ForAdvice include(List<? extends ClassFileLocator> classFileLocators) {
-                return make(advice,
-                        exceptionHandler,
-                        assigner,
-                        new ClassFileLocator.Compound(CompoundList.of(classFileLocator, classFileLocators)),
-                        poolStrategy,
-                        locationStrategy,
-                        entries,
-                        auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Applies the given advice class onto all methods that satisfy the supplied matcher.
-             *
-             * @param matcher The matcher to determine what methods the advice should be applied to.
-             * @param name    The fully-qualified, binary name of the advice class.
-             * @return A new instance of this advice transformer that applies the given advice to all matched methods of an instrumented type.
-             */
             public ForAdvice advice(ElementMatcher<? super MethodDescription> matcher, String name) {
-                return advice(new LatentMatcher.Resolved<MethodDescription>(matcher), name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Applies the given advice class onto all methods that satisfy the supplied matcher.
-             *
-             * @param matcher The matcher to determine what methods the advice should be applied to.
-             * @param name    The fully-qualified, binary name of the advice class.
-             * @return A new instance of this advice transformer that applies the given advice to all matched methods of an instrumented type.
-             */
             public ForAdvice advice(LatentMatcher<? super MethodDescription> matcher, String name) {
-                return make(advice,
-                        exceptionHandler,
-                        assigner,
-                        classFileLocator,
-                        poolStrategy,
-                        locationStrategy,
-                        CompoundList.of(entries, new Entry.ForUnifiedAdvice(matcher, name)),
-                        auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Applies the given advice class onto all methods that satisfy the supplied matcher.
-             *
-             * @param matcher The matcher to determine what methods the advice should be applied to.
-             * @param enter   The fully-qualified, binary name of the enter advice class.
-             * @param exit    The fully-qualified, binary name of the exit advice class.
-             * @return A new instance of this advice transformer that applies the given advice to all matched methods of an instrumented type.
-             */
             public ForAdvice advice(ElementMatcher<? super MethodDescription> matcher, String enter, String exit) {
-                return advice(new LatentMatcher.Resolved<MethodDescription>(matcher), enter, exit);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Applies the given advice class onto all methods that satisfy the supplied matcher.
-             *
-             * @param matcher The matcher to determine what methods the advice should be applied to.
-             * @param enter   The fully-qualified, binary name of the enter advice class.
-             * @param exit    The fully-qualified, binary name of the exit advice class.
-             * @return A new instance of this advice transformer that applies the given advice to all matched methods of an instrumented type.
-             */
             public ForAdvice advice(LatentMatcher<? super MethodDescription> matcher, String enter, String exit) {
-                return make(advice,
-                        exceptionHandler,
-                        assigner,
-                        classFileLocator,
-                        poolStrategy,
-                        locationStrategy,
-                        CompoundList.of(entries, new Entry.ForSplitAdvice(matcher, enter, exit)),
-                        auxiliaries);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Adds the given auxiliary types for injection.
-             *
-             * @param auxiliary The names of the auxiliary types to inject.
-             * @return A new instance of this advice transformer that resolves and adds the specified auxiliary types.
-             */
             public ForAdvice auxiliary(String... auxiliary) {
-                return auxiliary(Arrays.asList(auxiliary));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Adds the given auxiliary types for injection.
-             *
-             * @param auxiliaries The names of the auxiliary types to inject.
-             * @return A new instance of this advice transformer that resolves and adds the specified auxiliary types.
-             */
             public ForAdvice auxiliary(List<String> auxiliaries) {
-                return make(advice,
-                        exceptionHandler,
-                        assigner,
-                        classFileLocator,
-                        poolStrategy,
-                        locationStrategy,
-                        entries,
-                        CompoundList.of(this.auxiliaries, auxiliaries));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3371,13 +2765,8 @@ public interface AgentBuilder {
                     this.matcher = matcher;
                 }
 
-                /**
-                 * Returns the matcher for advised methods.
-                 *
-                 * @return The matcher for advised methods.
-                 */
                 protected LatentMatcher<? super MethodDescription> getMatcher() {
-                    return matcher;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3414,7 +2803,7 @@ public interface AgentBuilder {
 
                     @Override
                     protected Advice resolve(Advice.WithCustomMapping advice, TypePool typePool, ClassFileLocator classFileLocator) {
-                        return advice.to(typePool.describe(name).resolve(), classFileLocator);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3449,7 +2838,7 @@ public interface AgentBuilder {
 
                     @Override
                     protected Advice resolve(Advice.WithCustomMapping advice, TypePool typePool, ClassFileLocator classFileLocator) {
-                        return advice.to(typePool.describe(enter).resolve(), typePool.describe(exit).resolve(), classFileLocator);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3481,36 +2870,20 @@ public interface AgentBuilder {
                     this.classFileLocator = classFileLocator;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getTypeDescription() {
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public byte[] getBytes() {
-                    try {
-                        return classFileLocator.locate(typeDescription.getName()).resolve();
-                    } catch (IOException exception) {
-                        throw new IllegalStateException("Failed to resolve class file for " + typeDescription, exception);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<? extends DynamicType> getAuxiliaries() {
-                    return Collections.<DynamicType>emptyList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public LoadedTypeInitializer getLoadedTypeInitializer() {
-                    return LoadedTypeInitializer.NoOp.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3561,7 +2934,6 @@ public interface AgentBuilder {
              * @see net.bytebuddy.pool.TypePool.Default.ReaderMode#EXTENDED
              */
             EXTENDED(TypePool.Default.ReaderMode.EXTENDED),
-
             /**
              * A type locator that skips the code segment of each method and does therefore not extract information
              * about parameter names. Parameter names are still included if they are explicitly included in a class file.
@@ -3584,20 +2956,12 @@ public interface AgentBuilder {
                 this.readerMode = readerMode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader) {
-                return new TypePool.LazyFacade(new TypePool.Default.WithLazyResolution(TypePool.CacheProvider.Simple.withObjectType(),
-                        classFileLocator,
-                        readerMode));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
-                return typePool(classFileLocator, classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3621,7 +2985,6 @@ public interface AgentBuilder {
              * @see net.bytebuddy.pool.TypePool.Default.ReaderMode#EXTENDED
              */
             EXTENDED(TypePool.Default.ReaderMode.EXTENDED),
-
             /**
              * A type locator that skips the code segment of each method and does therefore not extract information
              * about parameter names. Parameter names are still included if they are explicitly included in a class file.
@@ -3644,21 +3007,12 @@ public interface AgentBuilder {
                 this.readerMode = readerMode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader) {
-                return new TypePool.LazyFacade(new TypePool.Default.WithLazyResolution(TypePool.CacheProvider.Simple.withObjectType(),
-                        classFileLocator,
-                        readerMode,
-                        TypePool.Default.WithLazyResolution.LazinessMode.EXTENDED));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
-                return typePool(classFileLocator, classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3680,7 +3034,6 @@ public interface AgentBuilder {
              * @see net.bytebuddy.pool.TypePool.Default.ReaderMode#EXTENDED
              */
             EXTENDED(TypePool.Default.ReaderMode.EXTENDED),
-
             /**
              * A type locator that skips the code segment of each method and does therefore not extract information
              * about parameter names. Parameter names are still included if they are explicitly included in a class file.
@@ -3703,18 +3056,12 @@ public interface AgentBuilder {
                 this.readerMode = readerMode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader) {
-                return new TypePool.Default(TypePool.CacheProvider.Simple.withObjectType(), classFileLocator, readerMode);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
-                return typePool(classFileLocator, classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3737,7 +3084,6 @@ public interface AgentBuilder {
              * @see net.bytebuddy.pool.TypePool.Default.ReaderMode#EXTENDED
              */
             EXTENDED(TypePool.Default.ReaderMode.EXTENDED),
-
             /**
              * A type locator that skips the code segment of each method and does therefore not extract information
              * about parameter names. Parameter names are still included if they are explicitly included in a class file.
@@ -3760,18 +3106,12 @@ public interface AgentBuilder {
                 this.readerMode = readerMode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader) {
-                return TypePool.ClassLoading.of(classLoader, new TypePool.Default.WithLazyResolution(TypePool.CacheProvider.Simple.withObjectType(), classFileLocator, readerMode));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
-                return typePool(classFileLocator, classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -3819,20 +3159,12 @@ public interface AgentBuilder {
                 this.lazinessMode = lazinessMode;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader) {
-                return new TypePool.LazyFacade(new TypePool.Default.WithLazyResolution(locate(classLoader), classFileLocator, readerMode, lazinessMode));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool typePool(ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
-                return new TypePool.LazyFacade(new TypePool.Default.WithLazyResolution(new TypePool.CacheProvider.Discriminating(ElementMatchers.<String>is(name),
-                        new TypePool.CacheProvider.Simple(),
-                        locate(classLoader)), classFileLocator, readerMode, lazinessMode));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3908,32 +3240,11 @@ public interface AgentBuilder {
 
                 @Override
                 protected TypePool.CacheProvider locate(@MaybeNull ClassLoader classLoader) {
-                    classLoader = classLoader == null ? getBootstrapMarkerLoader() : classLoader;
-                    TypePool.CacheProvider cacheProvider = cacheProviders.get(classLoader);
-                    while (cacheProvider == null) {
-                        cacheProvider = TypePool.CacheProvider.Simple.withObjectType();
-                        TypePool.CacheProvider previous = cacheProviders.putIfAbsent(classLoader, cacheProvider);
-                        if (previous != null) {
-                            cacheProvider = previous;
-                        }
-                    }
-                    return cacheProvider;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * <p>
-                 * Returns the class loader to serve as a cache key if a cache provider for the bootstrap class loader is requested.
-                 * This class loader is represented by {@code null} in the JVM which is an invalid value for many {@link ConcurrentMap}
-                 * implementations.
-                 * </p>
-                 * <p>
-                 * By default, a custom class loader is created to use as a marker.
-                 * </p>
-                 *
-                 * @return A class loader to represent the bootstrap class loader.
-                 */
                 protected ClassLoader getBootstrapMarkerLoader() {
-                    return BOOTSTRAP_MARKER;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3946,11 +3257,8 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ClassLoader run() {
-                        return new URLClassLoader(new URL[0], ClassLoadingStrategy.BOOTSTRAP_LOADER);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3992,10 +3300,7 @@ public interface AgentBuilder {
              * @param protectionDomain  The instrumented type's protection domain or {@code null} if no protection domain is available.
              * @param injectionStrategy The injection strategy to use.
              */
-            void register(DynamicType dynamicType,
-                          @MaybeNull ClassLoader classLoader,
-                          @MaybeNull ProtectionDomain protectionDomain,
-                          InjectionStrategy injectionStrategy);
+            void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy);
         }
 
         /**
@@ -4008,28 +3313,16 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Dispatcher dispatcher() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder) {
-                return builder;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void register(DynamicType dynamicType,
-                                 @MaybeNull ClassLoader classLoader,
-                                 @MaybeNull ProtectionDomain protectionDomain,
-                                 InjectionStrategy injectionStrategy) {
-                /* do nothing */
+            public void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4045,40 +3338,16 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Dispatcher dispatcher() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder) {
-                return builder;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void register(DynamicType dynamicType,
-                                 @MaybeNull ClassLoader classLoader,
-                                 @MaybeNull ProtectionDomain protectionDomain,
-                                 InjectionStrategy injectionStrategy) {
-                Set<TypeDescription> auxiliaryTypes = dynamicType.getAuxiliaryTypeDescriptions(), independentTypes = new LinkedHashSet<TypeDescription>(auxiliaryTypes);
-                for (TypeDescription auxiliaryType : auxiliaryTypes) {
-                    if (!auxiliaryType.getDeclaredAnnotations().isAnnotationPresent(AuxiliaryType.SignatureRelevant.class)) {
-                        independentTypes.remove(auxiliaryType);
-                    }
-                }
-                if (!independentTypes.isEmpty()) {
-                    ClassInjector classInjector = injectionStrategy.resolve(classLoader, protectionDomain);
-                    Map<TypeDescription, LoadedTypeInitializer> loadedTypeInitializers = dynamicType.getLoadedTypeInitializers();
-                    for (Map.Entry<TypeDescription, Class<?>> entry : classInjector.inject(independentTypes, dynamicType).entrySet()) {
-                        loadedTypeInitializers.get(entry.getKey()).onLoad(entry.getValue());
-                    }
-                }
+            public void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4103,12 +3372,9 @@ public interface AgentBuilder {
                 this.nexusAccessor = nexusAccessor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "DMI_RANDOM_USED_ONLY_ONCE", justification = "Avoids thread-contention.")
             public InitializationStrategy.Dispatcher dispatcher() {
-                return dispatcher(new Random().nextInt());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4146,11 +3412,8 @@ public interface AgentBuilder {
                     this.identification = identification;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder) {
-                    return builder.initializer(new NexusAccessor.InitializationAppender(identification));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4194,11 +3457,7 @@ public interface AgentBuilder {
                      * @param loadedTypeInitializers The instrumented types and auxiliary types mapped to their loaded type initializers.
                      * @param classInjector          The class injector to use.
                      */
-                    protected InjectingInitializer(TypeDescription instrumentedType,
-                                                   Set<TypeDescription> auxiliaryTypes,
-                                                   ClassFileLocator classFileLocator,
-                                                   Map<TypeDescription, LoadedTypeInitializer> loadedTypeInitializers,
-                                                   ClassInjector classInjector) {
+                    protected InjectingInitializer(TypeDescription instrumentedType, Set<TypeDescription> auxiliaryTypes, ClassFileLocator classFileLocator, Map<TypeDescription, LoadedTypeInitializer> loadedTypeInitializers, ClassInjector classInjector) {
                         this.instrumentedType = instrumentedType;
                         this.auxiliaryTypes = auxiliaryTypes;
                         this.classFileLocator = classFileLocator;
@@ -4206,21 +3465,12 @@ public interface AgentBuilder {
                         this.classInjector = classInjector;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onLoad(Class<?> type) {
-                        for (Map.Entry<TypeDescription, Class<?>> auxiliary : classInjector.inject(auxiliaryTypes, classFileLocator).entrySet()) {
-                            loadedTypeInitializers.get(auxiliary.getKey()).onLoad(auxiliary.getValue());
-                        }
-                        loadedTypeInitializers.get(instrumentedType).onLoad(type);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isAlive() {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4250,7 +3500,7 @@ public interface AgentBuilder {
 
                 @Override
                 protected InitializationStrategy.Dispatcher dispatcher(int identification) {
-                    return new Dispatcher(nexusAccessor, identification);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4268,40 +3518,8 @@ public interface AgentBuilder {
                         super(nexusAccessor, identification);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void register(DynamicType dynamicType,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull ProtectionDomain protectionDomain,
-                                         InjectionStrategy injectionStrategy) {
-                        Set<TypeDescription> auxiliaryTypes = dynamicType.getAuxiliaryTypeDescriptions();
-                        LoadedTypeInitializer loadedTypeInitializer;
-                        if (!auxiliaryTypes.isEmpty()) {
-                            TypeDescription instrumentedType = dynamicType.getTypeDescription();
-                            ClassInjector classInjector = injectionStrategy.resolve(classLoader, protectionDomain);
-                            Set<TypeDescription> independentTypes = new LinkedHashSet<TypeDescription>(auxiliaryTypes);
-                            Set<TypeDescription> dependentTypes = new LinkedHashSet<TypeDescription>(auxiliaryTypes);
-                            for (TypeDescription auxiliaryType : auxiliaryTypes) {
-                                (auxiliaryType.getDeclaredAnnotations().isAnnotationPresent(AuxiliaryType.SignatureRelevant.class)
-                                        ? dependentTypes
-                                        : independentTypes).remove(auxiliaryType);
-                            }
-                            Map<TypeDescription, LoadedTypeInitializer> loadedTypeInitializers = dynamicType.getLoadedTypeInitializers();
-                            if (!independentTypes.isEmpty()) {
-                                for (Map.Entry<TypeDescription, Class<?>> entry : classInjector.inject(independentTypes, dynamicType).entrySet()) {
-                                    loadedTypeInitializers.get(entry.getKey()).onLoad(entry.getValue());
-                                }
-                            }
-                            Map<TypeDescription, LoadedTypeInitializer> lazyInitializers = new HashMap<TypeDescription, LoadedTypeInitializer>(loadedTypeInitializers);
-                            loadedTypeInitializers.keySet().removeAll(independentTypes);
-                            loadedTypeInitializer = lazyInitializers.size() > 1 // there exist auxiliary types that need lazy loading
-                                    ? new Dispatcher.InjectingInitializer(instrumentedType, dependentTypes, dynamicType, lazyInitializers, classInjector)
-                                    : lazyInitializers.get(instrumentedType);
-                        } else {
-                            loadedTypeInitializer = dynamicType.getLoadedTypeInitializers().get(dynamicType.getTypeDescription());
-                        }
-                        nexusAccessor.register(dynamicType.getTypeDescription().getName(), classLoader, identification, loadedTypeInitializer);
+                    public void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4329,7 +3547,7 @@ public interface AgentBuilder {
 
                 @Override
                 protected InitializationStrategy.Dispatcher dispatcher(int identification) {
-                    return new Dispatcher(nexusAccessor, identification);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4347,18 +3565,8 @@ public interface AgentBuilder {
                         super(nexusAccessor, identification);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void register(DynamicType dynamicType,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull ProtectionDomain protectionDomain,
-                                         InjectionStrategy injectionStrategy) {
-                        Set<TypeDescription> auxiliaryTypes = dynamicType.getAuxiliaryTypeDescriptions();
-                        LoadedTypeInitializer loadedTypeInitializer = auxiliaryTypes.isEmpty()
-                                ? dynamicType.getLoadedTypeInitializers().get(dynamicType.getTypeDescription())
-                                : new Dispatcher.InjectingInitializer(dynamicType.getTypeDescription(), auxiliaryTypes, dynamicType, dynamicType.getLoadedTypeInitializers(), injectionStrategy.resolve(classLoader, protectionDomain));
-                        nexusAccessor.register(dynamicType.getTypeDescription().getName(), classLoader, identification, loadedTypeInitializer);
+                    public void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4386,7 +3594,7 @@ public interface AgentBuilder {
 
                 @Override
                 protected InitializationStrategy.Dispatcher dispatcher(int identification) {
-                    return new Dispatcher(nexusAccessor, identification);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4404,22 +3612,8 @@ public interface AgentBuilder {
                         super(nexusAccessor, identification);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void register(DynamicType dynamicType,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull ProtectionDomain protectionDomain,
-                                         InjectionStrategy injectionStrategy) {
-                        Set<TypeDescription> auxiliaryTypes = dynamicType.getAuxiliaryTypeDescriptions();
-                        Map<TypeDescription, LoadedTypeInitializer> loadedTypeInitializers = dynamicType.getLoadedTypeInitializers();
-                        if (!auxiliaryTypes.isEmpty()) {
-                            for (Map.Entry<TypeDescription, Class<?>> entry : injectionStrategy.resolve(classLoader, protectionDomain).inject(auxiliaryTypes, dynamicType).entrySet()) {
-                                loadedTypeInitializers.get(entry.getKey()).onLoad(entry.getValue());
-                            }
-                        }
-                        LoadedTypeInitializer loadedTypeInitializer = loadedTypeInitializers.get(dynamicType.getTypeDescription());
-                        nexusAccessor.register(dynamicType.getTypeDescription().getName(), classLoader, identification, loadedTypeInitializer);
+                    public void register(DynamicType dynamicType, @MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, InjectionStrategy injectionStrategy) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4450,11 +3644,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                throw new IllegalStateException("Class injection is disabled");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4468,17 +3659,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                if (classLoader == null) {
-                    throw new IllegalStateException("Cannot inject auxiliary class into bootstrap loader using reflection");
-                } else if (ClassInjector.UsingReflection.isAvailable()) {
-                    return new ClassInjector.UsingReflection(classLoader, protectionDomain);
-                } else {
-                    throw new IllegalStateException("Reflection-based injection is not available on the current VM");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4492,15 +3674,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                if (ClassInjector.UsingUnsafe.isAvailable()) {
-                    return new ClassInjector.UsingUnsafe(classLoader, protectionDomain);
-                } else {
-                    throw new IllegalStateException("Unsafe-based injection is not available on the current VM");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4523,11 +3698,8 @@ public interface AgentBuilder {
                     this.factory = factory;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                    return factory.make(classLoader, protectionDomain);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4542,15 +3714,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                if (ClassInjector.UsingJna.isAvailable()) {
-                    return new ClassInjector.UsingJna(classLoader, protectionDomain);
-                } else {
-                    throw new IllegalStateException("JNA-based injection is not available on the current VM");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4581,13 +3746,8 @@ public interface AgentBuilder {
                 this.folder = folder;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassInjector resolve(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                return classLoader == null
-                        ? ClassInjector.UsingInstrumentation.of(folder, ClassInjector.UsingInstrumentation.Target.BOOTSTRAP, instrumentation)
-                        : UsingReflection.INSTANCE.resolve(classLoader, protectionDomain);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -4636,19 +3796,12 @@ public interface AgentBuilder {
              * @see FallbackStrategy.ByThrowableType#ofOptionalTypes()
              */
             HYBRID(true) {
-                /** {@inheritDoc} */
-                public TypeDescription apply(String name,
-                                             @MaybeNull Class<?> type,
-                                             TypePool typePool,
-                                             CircularityLock circularityLock,
-                                             @MaybeNull ClassLoader classLoader,
-                                             @MaybeNull JavaModule module) {
-                    return type == null
-                            ? typePool.describe(name).resolve()
-                            : TypeDescription.ForLoadedType.of(type);
-                }
-            },
 
+                public TypeDescription apply(String name, @MaybeNull Class<?> type, TypePool typePool, CircularityLock circularityLock, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * <p>
              * A description strategy that always describes Java types using a {@link TypePool}. This requires that any type - even if it is already
@@ -4663,17 +3816,12 @@ public interface AgentBuilder {
              * </p>
              */
             POOL_ONLY(false) {
-                /** {@inheritDoc} */
-                public TypeDescription apply(String name,
-                                             @MaybeNull Class<?> type,
-                                             TypePool typePool,
-                                             CircularityLock circularityLock,
-                                             @MaybeNull ClassLoader classLoader,
-                                             @MaybeNull JavaModule module) {
-                    return typePool.describe(name).resolve();
-                }
-            },
 
+                public TypeDescription apply(String name, @MaybeNull Class<?> type, TypePool typePool, CircularityLock circularityLock, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * <p>
              * A description strategy that always describes Java types using a {@link TypePool} unless a type cannot be resolved by a pool and a loaded
@@ -4687,19 +3835,12 @@ public interface AgentBuilder {
              * </p>
              */
             POOL_FIRST(false) {
-                /** {@inheritDoc} */
-                public TypeDescription apply(String name,
-                                             @MaybeNull Class<?> type,
-                                             TypePool typePool,
-                                             CircularityLock circularityLock,
-                                             @MaybeNull ClassLoader classLoader,
-                                             @MaybeNull JavaModule module) {
-                    TypePool.Resolution resolution = typePool.describe(name);
-                    return resolution.isResolved() || type == null
-                            ? resolution.resolve()
-                            : TypeDescription.ForLoadedType.of(type);
+
+                public TypeDescription apply(String name, @MaybeNull Class<?> type, TypePool typePool, CircularityLock circularityLock, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Indicates if loaded type information is preferred over using a type pool for describing a type.
@@ -4715,37 +3856,16 @@ public interface AgentBuilder {
                 this.loadedFirst = loadedFirst;
             }
 
-            /**
-             * Creates a description strategy that uses this strategy but loads any super type. If a super type is not yet loaded,
-             * this causes this super type to never be instrumented. Therefore, this option should only be used if all instrumented
-             * types are guaranteed to be top-level types.
-             *
-             * @return This description strategy where all super types are loaded during the instrumentation.
-             * @see SuperTypeLoading
-             */
             public DescriptionStrategy withSuperTypeLoading() {
-                return new SuperTypeLoading(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isLoadedFirst() {
-                return loadedFirst;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a description strategy that uses this strategy but loads any super type asynchronously. Super types are loaded via
-             * another thread supplied by the executor service to enforce the instrumentation of any such super type. It is recommended
-             * to allow the executor service to create new threads without bound as class loading blocks any thread until all super types
-             * were instrumented.
-             *
-             * @param executorService The executor service to use.
-             * @return This description strategy where all super types are loaded asynchronously during the instrumentation.
-             * @see SuperTypeLoading.Asynchronous
-             */
             public DescriptionStrategy withSuperTypeLoading(ExecutorService executorService) {
-                return new SuperTypeLoading.Asynchronous(this, executorService);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4776,26 +3896,12 @@ public interface AgentBuilder {
                 this.delegate = delegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isLoadedFirst() {
-                return delegate.isLoadedFirst();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public TypeDescription apply(String name,
-                                         @MaybeNull Class<?> type,
-                                         TypePool typePool,
-                                         CircularityLock circularityLock,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull JavaModule module) {
-                TypeDescription typeDescription = delegate.apply(name, type, typePool, circularityLock, classLoader, module);
-                return typeDescription instanceof TypeDescription.ForLoadedType
-                        ? typeDescription
-                        : new TypeDescription.SuperTypeLoading(typeDescription, classLoader, new UnlockingClassLoadingDelegate(circularityLock));
+            public TypeDescription apply(String name, @MaybeNull Class<?> type, TypePool typePool, CircularityLock circularityLock, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4818,16 +3924,8 @@ public interface AgentBuilder {
                     this.circularityLock = circularityLock;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> load(String name, @MaybeNull ClassLoader classLoader) throws ClassNotFoundException {
-                    circularityLock.release();
-                    try {
-                        return Class.forName(name, false, classLoader);
-                    } finally {
-                        circularityLock.acquire();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4885,26 +3983,12 @@ public interface AgentBuilder {
                     this.executorService = executorService;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isLoadedFirst() {
-                    return delegate.isLoadedFirst();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public TypeDescription apply(String name,
-                                             @MaybeNull Class<?> type,
-                                             TypePool typePool,
-                                             CircularityLock circularityLock,
-                                             @MaybeNull ClassLoader classLoader,
-                                             @MaybeNull JavaModule module) {
-                    TypeDescription typeDescription = delegate.apply(name, type, typePool, circularityLock, classLoader, module);
-                    return typeDescription instanceof TypeDescription.ForLoadedType
-                            ? typeDescription
-                            : new TypeDescription.SuperTypeLoading(typeDescription, classLoader, new ThreadSwitchingClassLoadingDelegate(executorService));
+                public TypeDescription apply(String name, @MaybeNull Class<?> type, TypePool typePool, CircularityLock circularityLock, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4927,25 +4011,8 @@ public interface AgentBuilder {
                         this.executorService = executorService;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<?> load(String name, @MaybeNull ClassLoader classLoader) {
-                        boolean holdsLock = classLoader != null && Thread.holdsLock(classLoader);
-                        AtomicBoolean signal = new AtomicBoolean(holdsLock);
-                        Future<Class<?>> future = executorService.submit(holdsLock
-                                ? new NotifyingClassLoadingAction(name, classLoader, signal)
-                                : new SimpleClassLoadingAction(name, classLoader));
-                        try {
-                            while (holdsLock && signal.get()) {
-                                classLoader.wait();
-                            }
-                            return future.get();
-                        } catch (ExecutionException exception) {
-                            throw new IllegalStateException("Could not load " + name + " asynchronously", exception.getCause());
-                        } catch (Exception exception) {
-                            throw new IllegalStateException("Could not load " + name + " asynchronously", exception);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -4977,11 +4044,8 @@ public interface AgentBuilder {
                             this.classLoader = classLoader;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Class<?> call() throws ClassNotFoundException {
-                            return Class.forName(name, false, classLoader);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5019,18 +4083,8 @@ public interface AgentBuilder {
                             this.signal = signal;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Class<?> call() throws ClassNotFoundException {
-                            synchronized (classLoader) {
-                                try {
-                                    return Class.forName(name, false, classLoader);
-                                } finally {
-                                    signal.set(false);
-                                    classLoader.notifyAll();
-                                }
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -5062,11 +4116,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                return ClassFileLocator.NoOp.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5079,70 +4130,38 @@ public interface AgentBuilder {
              * A location strategy that keeps a strong reference to the class loader the created class file locator represents.
              */
             STRONG {
-                /** {@inheritDoc} */
-                public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return ClassFileLocator.ForClassLoader.of(classLoader);
-                }
-            },
 
+                public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A location strategy that keeps a weak reference to the class loader the created class file locator represents.
              * As a consequence, any returned class file locator stops working once the represented class loader is garbage collected.
              */
             WEAK {
-                /** {@inheritDoc} */
+
                 public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                    return ClassFileLocator.ForClassLoader.WeaklyReferenced.of(classLoader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
-            /**
-             * Adds additional location strategies as fallbacks to this location strategy.
-             *
-             * @param classFileLocator The class file locators to query if this location strategy cannot locate a class file.
-             * @return A compound location strategy that first applies this location strategy and then queries the supplied class file locators.
-             */
             public LocationStrategy withFallbackTo(ClassFileLocator... classFileLocator) {
-                return withFallbackTo(Arrays.asList(classFileLocator));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Adds additional location strategies as fallbacks to this location strategy.
-             *
-             * @param classFileLocators The class file locators to query if this location strategy cannot locate a class file.
-             * @return A compound location strategy that first applies this location strategy and then queries the supplied class file locators.
-             */
             public LocationStrategy withFallbackTo(Collection<? extends ClassFileLocator> classFileLocators) {
-                List<LocationStrategy> locationStrategies = new ArrayList<LocationStrategy>(classFileLocators.size());
-                for (ClassFileLocator classFileLocator : classFileLocators) {
-                    locationStrategies.add(new Simple(classFileLocator));
-                }
-                return withFallbackTo(locationStrategies);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Adds additional location strategies as fallbacks to this location strategy.
-             *
-             * @param locationStrategy The fallback location strategies to use.
-             * @return A compound location strategy that first applies this location strategy and then the supplied fallback location strategies
-             * in the supplied order.
-             */
             public LocationStrategy withFallbackTo(LocationStrategy... locationStrategy) {
-                return withFallbackTo(Arrays.asList(locationStrategy));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Adds additional location strategies as fallbacks to this location strategy.
-             *
-             * @param locationStrategies The fallback location strategies to use.
-             * @return A compound location strategy that first applies this location strategy and then the supplied fallback location strategies
-             * in the supplied order.
-             */
             public LocationStrategy withFallbackTo(List<? extends LocationStrategy> locationStrategies) {
-                List<LocationStrategy> allLocationStrategies = new ArrayList<LocationStrategy>(locationStrategies.size() + 1);
-                allLocationStrategies.add(this);
-                allLocationStrategies.addAll(locationStrategies);
-                return new Compound(allLocationStrategies);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5166,11 +4185,8 @@ public interface AgentBuilder {
                 this.classFileLocator = classFileLocator;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                return classFileLocator;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5210,15 +4226,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassFileLocator classFileLocator(@MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module) {
-                List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>(locationStrategies.size());
-                for (LocationStrategy locationStrategy : locationStrategies) {
-                    classFileLocators.add(locationStrategy.classFileLocator(classLoader, module));
-                }
-                return new ClassFileLocator.Compound(classFileLocators);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -5250,7 +4259,6 @@ public interface AgentBuilder {
              * An enabled fallback strategy that always attempts a new trial.
              */
             ENABLED(true),
-
             /**
              * A disabled fallback strategy that never attempts a new trial.
              */
@@ -5270,11 +4278,8 @@ public interface AgentBuilder {
                 this.enabled = enabled;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isFallback(Class<?> type, Throwable throwable) {
-                return enabled;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5295,7 +4300,8 @@ public interface AgentBuilder {
              * @param type The throwable types that should trigger a fallback.
              */
             @SafeVarargsPlugin.Enhance
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public ByThrowableType(Class<? extends Throwable>... type) {
                 this(new HashSet<Class<? extends Throwable>>(Arrays.asList(type)));
             }
@@ -5309,26 +4315,14 @@ public interface AgentBuilder {
                 this.types = types;
             }
 
-            /**
-             * Creates a fallback strategy that attempts a fallback if an error indicating a type error is the reason for requesting a reattempt.
-             *
-             * @return A fallback strategy that triggers a reattempt if a {@link LinkageError} or a {@link TypeNotPresentException} is raised.
-             */
-            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+            // In absence of @SafeVarargs
+            @SuppressWarnings("unchecked")
             public static FallbackStrategy ofOptionalTypes() {
-                return new ByThrowableType(LinkageError.class, TypeNotPresentException.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isFallback(Class<?> type, Throwable throwable) {
-                for (Class<? extends Throwable> aType : types) {
-                    if (aType.isInstance(throwable)) {
-                        return true;
-                    }
-                }
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -5418,53 +4412,32 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Throwable onError(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                return throwable;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeWarmUp(Set<Class<?>> types, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onWarmUpError(Class<?> type, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onAfterWarmUp(Map<Class<?>, byte[]> types, ResettableClassFileTransformer classFileTransformer, boolean transformed) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5478,54 +4451,33 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Throwable onError(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                return SUPPRESS_ERROR;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeWarmUp(Set<Class<?>> types, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onWarmUpError(Class<?> type, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onAfterWarmUp(Map<Class<?>, byte[]> types, ResettableClassFileTransformer classFileTransformer, boolean transformed) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5534,53 +4486,32 @@ public interface AgentBuilder {
          */
         abstract class Adapter implements InstallationListener {
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Throwable onError(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                return throwable;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeWarmUp(Set<Class<?>> types, ResettableClassFileTransformer classFileTransformer) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onWarmUpError(Class<?> type, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onAfterWarmUp(Map<Class<?>, byte[]> types, ResettableClassFileTransformer classFileTransformer, boolean transformed) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5609,78 +4540,40 @@ public interface AgentBuilder {
                 this.printStream = printStream;
             }
 
-            /**
-             * Creates a stream writing installation listener that prints to {@link System#out}.
-             *
-             * @return An installation listener that prints to {@link System#out}.
-             */
             public static InstallationListener toSystemOut() {
-                return new StreamWriting(System.out);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a stream writing installation listener that prints to {@link System#err}.
-             *
-             * @return An installation listener that prints to {@link System#err}.
-             */
             public static InstallationListener toSystemError() {
-                return new StreamWriting(System.err);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                printStream.printf(PREFIX + " BEFORE_INSTALL %s on %s%n", classFileTransformer, instrumentation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                printStream.printf(PREFIX + " INSTALL %s on %s%n", classFileTransformer, instrumentation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Throwable onError(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                synchronized (printStream) {
-                    printStream.printf(PREFIX + " ERROR %s on %s%n", classFileTransformer, instrumentation);
-                    throwable.printStackTrace(printStream);
-                }
-                return throwable;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                printStream.printf(PREFIX + " RESET %s on %s%n", classFileTransformer, instrumentation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeWarmUp(Set<Class<?>> types, ResettableClassFileTransformer classFileTransformer) {
-                printStream.printf(PREFIX + " BEFORE_WARMUP %s on %s%n", classFileTransformer, types);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onWarmUpError(Class<?> type, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                synchronized (printStream) {
-                    printStream.printf(PREFIX + " ERROR_WARMUP %s on %s%n", classFileTransformer, type);
-                    throwable.printStackTrace(printStream);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onAfterWarmUp(Map<Class<?>, byte[]> types, ResettableClassFileTransformer classFileTransformer, boolean transformed) {
-                printStream.printf(PREFIX + " AFTER_WARMUP %s %s on %s%n", transformed ? "transformed" : "not transformed", classFileTransformer, types.keySet());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5720,72 +4613,33 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onBeforeInstall(instrumentation, classFileTransformer);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onInstall(instrumentation, classFileTransformer);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Throwable onError(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                for (InstallationListener installationListener : installationListeners) {
-                    if (throwable == SUPPRESS_ERROR) {
-                        return SUPPRESS_ERROR;
-                    }
-                    throwable = installationListener.onError(instrumentation, classFileTransformer, throwable);
-                }
-                return throwable;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onReset(instrumentation, classFileTransformer);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onBeforeWarmUp(Set<Class<?>> types, ResettableClassFileTransformer classFileTransformer) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onBeforeWarmUp(types, classFileTransformer);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onWarmUpError(Class<?> type, ResettableClassFileTransformer classFileTransformer, Throwable throwable) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onWarmUpError(type, classFileTransformer, throwable);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void onAfterWarmUp(Map<Class<?>, byte[]> types, ResettableClassFileTransformer classFileTransformer, boolean transformed) {
-                for (InstallationListener installationListener : installationListeners) {
-                    installationListener.onAfterWarmUp(types, classFileTransformer, transformed);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -5805,11 +4659,7 @@ public interface AgentBuilder {
          * @param protectionDomain     The instrumented type's protection domain or {@code null} if not available
          * @return An appropriate class file locator.
          */
-        ClassFileLocator resolve(String name,
-                                 byte[] binaryRepresentation,
-                                 @MaybeNull ClassLoader classLoader,
-                                 @MaybeNull JavaModule module,
-                                 @MaybeNull ProtectionDomain protectionDomain);
+        ClassFileLocator resolve(String name, byte[] binaryRepresentation, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain);
 
         /**
          * Resolves the type pool for a given type name by the supplied {@link PoolStrategy}.
@@ -5831,24 +4681,16 @@ public interface AgentBuilder {
              * A class file buffer strategy that retains the original class file buffer.
              */
             RETAINING {
-                /** {@inheritDoc} */
-                public ClassFileLocator resolve(String name,
-                                                byte[] binaryRepresentation,
-                                                @MaybeNull ClassLoader classLoader,
-                                                @MaybeNull JavaModule module,
-                                                @MaybeNull ProtectionDomain protectionDomain) {
-                    return ClassFileLocator.Simple.of(name, binaryRepresentation);
+
+                public ClassFileLocator resolve(String name, byte[] binaryRepresentation, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /** {@inheritDoc} */
-                public TypePool typePool(PoolStrategy poolStrategy,
-                                         ClassFileLocator classFileLocator,
-                                         @MaybeNull ClassLoader classLoader,
-                                         String name) {
-                    return poolStrategy.typePool(classFileLocator, classLoader, name);
+                public TypePool typePool(PoolStrategy poolStrategy, ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * <p>
              * A class file buffer strategy that discards the original class file buffer.
@@ -5858,23 +4700,16 @@ public interface AgentBuilder {
              * </p>
              */
             DISCARDING {
-                /** {@inheritDoc} */
-                public ClassFileLocator resolve(String name,
-                                                byte[] binaryRepresentation,
-                                                @MaybeNull ClassLoader classLoader,
-                                                @MaybeNull JavaModule module,
-                                                @MaybeNull ProtectionDomain protectionDomain) {
-                    return ClassFileLocator.NoOp.INSTANCE;
+
+                public ClassFileLocator resolve(String name, byte[] binaryRepresentation, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /** {@inheritDoc} */
-                public TypePool typePool(PoolStrategy poolStrategy,
-                                         ClassFileLocator classFileLocator,
-                                         @MaybeNull ClassLoader classLoader,
-                                         String name) {
-                    return poolStrategy.typePool(classFileLocator, classLoader);
+                public TypePool typePool(PoolStrategy poolStrategy, ClassFileLocator classFileLocator, @MaybeNull ClassLoader classLoader, String name) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
+
         }
     }
 
@@ -5901,11 +4736,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer decorate(ResettableClassFileTransformer classFileTransformer) {
-                return classFileTransformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5919,11 +4751,8 @@ public interface AgentBuilder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer decorate(ResettableClassFileTransformer classFileTransformer) {
-                return ResettableClassFileTransformer.WithDelegation.Substitutable.of(classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5963,14 +4792,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer decorate(ResettableClassFileTransformer classFileTransformer) {
-                for (TransformerDecorator transformerDecorator : transformerDecorators) {
-                    classFileTransformer = transformerDecorator.decorate(classFileTransformer);
-                }
-                return classFileTransformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -5991,30 +4814,23 @@ public interface AgentBuilder {
          * Disables redefinition such that already loaded classes are not affected by the agent.
          */
         DISABLED(false, false) {
+
             @Override
-            public void apply(Instrumentation instrumentation,
-                              PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, DiscoveryStrategy discoveryStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, AgentBuilder.Listener listener,
-                              Listener redefinitionListener, RawMatcher matcher, BatchAllocator redefinitionBatchAllocator, CircularityLock circularityLock) {
-                /* do nothing */
+            public void apply(Instrumentation instrumentation, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, DiscoveryStrategy discoveryStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, AgentBuilder.Listener listener, Listener redefinitionListener, RawMatcher matcher, BatchAllocator redefinitionBatchAllocator, CircularityLock circularityLock) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void check(Instrumentation instrumentation) {
-                throw new IllegalStateException("Cannot apply redefinition on disabled strategy");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected Collector make(PoolStrategy poolStrategy,
-                                     LocationStrategy locationStrategy,
-                                     DescriptionStrategy descriptionStrategy,
-                                     FallbackStrategy fallbackStrategy,
-                                     AgentBuilder.Listener listener,
-                                     RawMatcher matcher,
-                                     CircularityLock circularityLock) {
-                throw new IllegalStateException("A disabled redefinition strategy cannot create a collector");
+            protected Collector make(PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, RawMatcher matcher, CircularityLock circularityLock) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * <p>
          * Applies a <b>redefinition</b> to all classes that are already loaded and that would have been transformed if
@@ -6032,31 +4848,18 @@ public interface AgentBuilder {
          * </p>
          */
         REDEFINITION(true, false) {
+
             @Override
             protected void check(Instrumentation instrumentation) {
-                if (!instrumentation.isRedefineClassesSupported()) {
-                    throw new IllegalStateException("Cannot apply redefinition on " + instrumentation);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected Collector make(PoolStrategy poolStrategy,
-                                     LocationStrategy locationStrategy,
-                                     DescriptionStrategy descriptionStrategy,
-                                     FallbackStrategy fallbackStrategy,
-                                     AgentBuilder.Listener listener,
-                                     RawMatcher matcher,
-                                     CircularityLock circularityLock) {
-                return new Collector.ForRedefinition(matcher,
-                        poolStrategy,
-                        locationStrategy,
-                        descriptionStrategy,
-                        listener,
-                        fallbackStrategy,
-                        circularityLock);
+            protected Collector make(PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, RawMatcher matcher, CircularityLock circularityLock) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * <p>
          * Applies a <b>retransformation</b> to all classes that are already loaded and that would have been transformed if
@@ -6074,30 +4877,18 @@ public interface AgentBuilder {
          * </p>
          */
         RETRANSFORMATION(true, true) {
+
             @Override
             protected void check(Instrumentation instrumentation) {
-                if (!DISPATCHER.isRetransformClassesSupported(instrumentation)) {
-                    throw new IllegalStateException("Cannot apply retransformation on " + instrumentation);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected Collector make(PoolStrategy poolStrategy,
-                                     LocationStrategy locationStrategy,
-                                     DescriptionStrategy descriptionStrategy,
-                                     FallbackStrategy fallbackStrategy,
-                                     AgentBuilder.Listener listener,
-                                     RawMatcher matcher,
-                                     CircularityLock circularityLock) {
-                return new Collector.ForRetransformation(matcher,
-                        poolStrategy,
-                        locationStrategy,
-                        descriptionStrategy,
-                        listener,
-                        fallbackStrategy,
-                        circularityLock);
+            protected Collector make(PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, RawMatcher matcher, CircularityLock circularityLock) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * A dispatcher to use for interacting with the instrumentation API.
@@ -6125,14 +4916,8 @@ public interface AgentBuilder {
             this.retransforming = retransforming;
         }
 
-        /**
-         * Indicates if this strategy requires a class file transformer to be registered with a hint to apply the
-         * transformer for retransformation.
-         *
-         * @return {@code true} if a class file transformer must be registered with a hint for retransformation.
-         */
         protected boolean isRetransforming() {
-            return retransforming;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -6142,13 +4927,8 @@ public interface AgentBuilder {
          */
         protected abstract void check(Instrumentation instrumentation);
 
-        /**
-         * Indicates that this redefinition strategy applies a modification of already loaded classes.
-         *
-         * @return {@code true} if this redefinition strategy applies a modification of already loaded classes.
-         */
         protected boolean isEnabled() {
-            return enabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -6163,62 +4943,10 @@ public interface AgentBuilder {
          * @param circularityLock     The circularity lock to use.
          * @return A new collector for collecting already loaded classes for transformation.
          */
-        protected abstract Collector make(PoolStrategy poolStrategy,
-                                          LocationStrategy locationStrategy,
-                                          DescriptionStrategy descriptionStrategy,
-                                          FallbackStrategy fallbackStrategy,
-                                          AgentBuilder.Listener listener,
-                                          RawMatcher matcher,
-                                          CircularityLock circularityLock);
+        protected abstract Collector make(PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, RawMatcher matcher, CircularityLock circularityLock);
 
-        /**
-         * Applies this redefinition strategy by submitting all loaded types to redefinition. If this redefinition strategy is disabled,
-         * this method is non-operational.
-         *
-         * @param instrumentation               The instrumentation instance to use.
-         * @param poolStrategy                  The type locator to use.
-         * @param locationStrategy              The location strategy to use.
-         * @param descriptionStrategy           The description strategy for resolving type descriptions for types.
-         * @param fallbackStrategy              The fallback strategy to apply.
-         * @param redefinitionDiscoveryStrategy The discovery strategy for loaded types to be redefined.
-         * @param lambdaInstrumentationStrategy A strategy to determine of the {@code LambdaMetafactory} should be instrumented to allow for the
-         *                                      instrumentation of classes that represent lambda expressions.
-         * @param listener                      The listener to notify on transformations.
-         * @param redefinitionListener          The redefinition listener for the redefinition strategy to apply.
-         * @param matcher                       The matcher to identify what types to redefine.
-         * @param redefinitionBatchAllocator    The batch allocator for the redefinition strategy to apply.
-         * @param circularityLock               The circularity lock to use.
-         */
-        protected void apply(Instrumentation instrumentation,
-                             PoolStrategy poolStrategy,
-                             LocationStrategy locationStrategy,
-                             DescriptionStrategy descriptionStrategy,
-                             FallbackStrategy fallbackStrategy,
-                             DiscoveryStrategy redefinitionDiscoveryStrategy,
-                             LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                             AgentBuilder.Listener listener,
-                             Listener redefinitionListener,
-                             RawMatcher matcher,
-                             BatchAllocator redefinitionBatchAllocator,
-                             CircularityLock circularityLock) {
-            check(instrumentation);
-            int batch = RedefinitionStrategy.BatchAllocator.FIRST_BATCH;
-            for (Iterable<Class<?>> types : redefinitionDiscoveryStrategy.resolve(instrumentation)) {
-                RedefinitionStrategy.Collector collector = make(poolStrategy,
-                        locationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        listener,
-                        matcher,
-                        circularityLock);
-                for (Class<?> type : types) {
-                    if (type == null || type.isArray() || type.isPrimitive() || !lambdaInstrumentationStrategy.isInstrumented(type)) {
-                        continue;
-                    }
-                    collector.consider(type, DISPATCHER.isModifiableClass(instrumentation, type) || ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtMost(ClassFileVersion.JAVA_V5));
-                }
-                batch = collector.apply(instrumentation, redefinitionBatchAllocator, redefinitionListener, batch);
-            }
+        protected void apply(Instrumentation instrumentation, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, DiscoveryStrategy redefinitionDiscoveryStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, AgentBuilder.Listener listener, Listener redefinitionListener, RawMatcher matcher, BatchAllocator redefinitionBatchAllocator, CircularityLock circularityLock) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -6252,13 +4980,8 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> batch(List<Class<?>> types) {
-                    return types.isEmpty()
-                            ? Collections.<List<Class<?>>>emptySet()
-                            : Collections.singleton(types);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6282,31 +5005,12 @@ public interface AgentBuilder {
                     this.size = size;
                 }
 
-                /**
-                 * Creates a new batch allocator that creates chunks of a fixed size.
-                 *
-                 * @param size The size of each chunk or {@code 0} if the batch should be included in a single chunk.
-                 * @return An appropriate batch allocator.
-                 */
                 public static BatchAllocator ofSize(int size) {
-                    if (size > 0) {
-                        return new ForFixedSize(size);
-                    } else if (size == 0) {
-                        return ForTotal.INSTANCE;
-                    } else {
-                        throw new IllegalArgumentException("Cannot define a batch with a negative size: " + size);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> batch(List<Class<?>> types) {
-                    List<List<Class<?>>> batches = new ArrayList<List<Class<?>>>();
-                    for (int index = 0; index < types.size(); index += size) {
-                        batches.add(new ArrayList<Class<?>>(types.subList(index, Math.min(types.size(), index + size))));
-                    }
-                    return batches;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6328,7 +5032,8 @@ public interface AgentBuilder {
                  * @param matcher The type matchers to apply in their application order.
                  */
                 @SafeVarargsPlugin.Enhance
-                @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                // In absence of @SafeVarargs
+                @SuppressWarnings("unchecked")
                 public ForMatchedGrouping(ElementMatcher<? super TypeDescription>... matcher) {
                     this(new LinkedHashSet<ElementMatcher<? super TypeDescription>>(Arrays.asList(matcher)));
                 }
@@ -6343,69 +5048,20 @@ public interface AgentBuilder {
                     this.matchers = matchers;
                 }
 
-                /**
-                 * Assures that any group is at least of a given size. If a group is smaller than a given size, it is merged with its types
-                 * are merged with its subsequent group(s) as long as such groups exist.
-                 *
-                 * @param threshold The minimum threshold for any batch.
-                 * @return An appropriate batch allocator.
-                 */
                 public BatchAllocator withMinimum(int threshold) {
-                    return Slicing.withMinimum(threshold, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Assures that any group is at least of a given size. If a group is bigger than a given size, it is split into two several
-                 * batches.
-                 *
-                 * @param threshold The maximum threshold for any batch.
-                 * @return An appropriate batch allocator.
-                 */
                 public BatchAllocator withMaximum(int threshold) {
-                    return Slicing.withMaximum(threshold, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Assures that any group is within a size range described by the supplied minimum and maximum. Groups are split and merged
-                 * according to the supplied thresholds. The last group contains might be smaller than the supplied minimum.
-                 *
-                 * @param minimum The minimum threshold for any batch.
-                 * @param maximum The maximum threshold for any batch.
-                 * @return An appropriate batch allocator.
-                 */
                 public BatchAllocator withinRange(int minimum, int maximum) {
-                    return Slicing.withinRange(minimum, maximum, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> batch(List<Class<?>> types) {
-                    Map<ElementMatcher<? super TypeDescription>, List<Class<?>>> matched = new LinkedHashMap<ElementMatcher<? super TypeDescription>, List<Class<?>>>();
-                    List<Class<?>> unmatched = new ArrayList<Class<?>>();
-                    for (ElementMatcher<? super TypeDescription> matcher : matchers) {
-                        matched.put(matcher, new ArrayList<Class<?>>());
-                    }
-                    typeLoop:
-                    for (Class<?> type : types) {
-                        for (ElementMatcher<? super TypeDescription> matcher : matchers) {
-                            if (matcher.matches(TypeDescription.ForLoadedType.of(type))) {
-                                matched.get(matcher).add(type);
-                                continue typeLoop;
-                            }
-                        }
-                        unmatched.add(type);
-                    }
-                    List<List<Class<?>>> batches = new ArrayList<List<Class<?>>>(matchers.size() + 1);
-                    for (List<Class<?>> batch : matched.values()) {
-                        if (!batch.isEmpty()) {
-                            batches.add(batch);
-                        }
-                    }
-                    if (!unmatched.isEmpty()) {
-                        batches.add(unmatched);
-                    }
-                    return batches;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6443,50 +5099,20 @@ public interface AgentBuilder {
                     this.batchAllocator = batchAllocator;
                 }
 
-                /**
-                 * Creates a new slicing batch allocator.
-                 *
-                 * @param minimum        The minimum size of each slice.
-                 * @param batchAllocator The delegate batch allocator.
-                 * @return An appropriate slicing batch allocator.
-                 */
                 public static BatchAllocator withMinimum(int minimum, BatchAllocator batchAllocator) {
-                    return withinRange(minimum, Integer.MAX_VALUE, batchAllocator);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a new slicing batch allocator.
-                 *
-                 * @param maximum        The maximum size of each slice.
-                 * @param batchAllocator The delegate batch allocator.
-                 * @return An appropriate slicing batch allocator.
-                 */
                 public static BatchAllocator withMaximum(int maximum, BatchAllocator batchAllocator) {
-                    return withinRange(1, maximum, batchAllocator);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a new slicing batch allocator.
-                 *
-                 * @param minimum        The minimum size of each slice.
-                 * @param maximum        The maximum size of each slice.
-                 * @param batchAllocator The delegate batch allocator.
-                 * @return An appropriate slicing batch allocator.
-                 */
                 public static BatchAllocator withinRange(int minimum, int maximum, BatchAllocator batchAllocator) {
-                    if (minimum <= 0) {
-                        throw new IllegalArgumentException("Minimum must be a positive number: " + minimum);
-                    } else if (minimum > maximum) {
-                        throw new IllegalArgumentException("Minimum must not be bigger than maximum: " + minimum + " >" + maximum);
-                    }
-                    return new Slicing(minimum, maximum, batchAllocator);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> batch(List<Class<?>> types) {
-                    return new SlicingIterable(minimum, maximum, batchAllocator.batch(types));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6522,11 +5148,8 @@ public interface AgentBuilder {
                         this.iterable = iterable;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<List<Class<?>>> iterator() {
-                        return new SlicingIterator(minimum, maximum, iterable.iterator());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -6568,43 +5191,16 @@ public interface AgentBuilder {
                             buffer = new ArrayList<Class<?>>();
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            return !buffer.isEmpty() || iterator.hasNext();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public List<Class<?>> next() {
-                            if (buffer.isEmpty()) {
-                                buffer = iterator.next();
-                            }
-                            while (buffer.size() < minimum && iterator.hasNext()) {
-                                buffer.addAll(iterator.next());
-                            }
-                            if (buffer.size() > maximum) {
-                                try {
-                                    return buffer.subList(0, maximum);
-                                } finally {
-                                    buffer = new ArrayList<Class<?>>(buffer.subList(maximum, buffer.size()));
-                                }
-                            } else {
-                                try {
-                                    return buffer;
-                                } finally {
-                                    buffer = new ArrayList<Class<?>>();
-                                }
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            throw new UnsupportedOperationException("remove");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6630,38 +5226,12 @@ public interface AgentBuilder {
                     this.parts = parts;
                 }
 
-                /**
-                 * Creates a part-splitting batch allocator.
-                 *
-                 * @param parts The amount of parts to create.
-                 * @return A batch allocator that splits the redefined types into a fixed amount of batches.
-                 */
                 public static BatchAllocator of(int parts) {
-                    if (parts < 1) {
-                        throw new IllegalArgumentException("A batch size must be positive: " + parts);
-                    }
-                    return new Partitioning(parts);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> batch(List<Class<?>> types) {
-                    if (types.isEmpty()) {
-                        return Collections.emptyList();
-                    } else {
-                        List<List<Class<?>>> batches = new ArrayList<List<Class<?>>>();
-                        int size = types.size() / parts, reminder = types.size() % parts;
-                        for (int index = reminder; index < types.size(); index += size) {
-                            batches.add(new ArrayList<Class<?>>(types.subList(index, index + size)));
-                        }
-                        if (batches.isEmpty()) {
-                            return Collections.singletonList(types);
-                        } else {
-                            batches.get(0).addAll(0, types.subList(0, reminder));
-                            return batches;
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6711,25 +5281,16 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    return Collections.emptyList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6743,27 +5304,16 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    if (index > 0) {
-                        Thread.yield();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    return Collections.emptyList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6776,39 +5326,33 @@ public interface AgentBuilder {
                  * A listener that fails the retransformation upon the first failed retransformation of a batch.
                  */
                 FAIL_FAST {
-                    /** {@inheritDoc} */
+
                     public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                        throw new IllegalStateException("Could not transform any of " + batch, throwable);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A listener that fails the retransformation after all batches were executed if any error occurred.
                  */
                 FAIL_LAST {
-                    /** {@inheritDoc} */
+
                     public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                        return Collections.emptyList();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                        if (!failures.isEmpty()) {
-                            throw new IllegalStateException("Could not transform any of " + failures);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6818,25 +5362,16 @@ public interface AgentBuilder {
             @HashCodeAndEqualsPlugin.Enhance
             abstract class Adapter implements Listener {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    return Collections.emptyList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6868,20 +5403,13 @@ public interface AgentBuilder {
                     this.batchAllocator = batchAllocator;
                 }
 
-                /**
-                 * Creates a batch allocator that splits any batch into two parts and resubmits these parts as two batches.
-                 *
-                 * @return A batch reallocating batch listener that splits failed batches into two parts for resubmission.
-                 */
                 public static Listener splitting() {
-                    return new BatchReallocator(new BatchAllocator.Partitioning(2));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    return batch.size() < 2
-                            ? Collections.<List<Class<?>>>emptyList()
-                            : batchAllocator.batch(batch);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6905,34 +5433,13 @@ public interface AgentBuilder {
                     this.value = value;
                 }
 
-                /**
-                 * Creates a listener that pauses for the specified amount of time. If the specified value is {@code 0}, a
-                 * non-operational listener is returned.
-                 *
-                 * @param value    The amount of time to pause between redefinition batches.
-                 * @param timeUnit The time unit of {@code value}.
-                 * @return An appropriate listener.
-                 */
                 public static Listener of(long value, TimeUnit timeUnit) {
-                    if (value > 0L) {
-                        return new Pausing(timeUnit.toMillis(value));
-                    } else if (value == 0L) {
-                        return NoOp.INSTANCE;
-                    } else {
-                        throw new IllegalArgumentException("Cannot sleep for a non-positive amount of time: " + value);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    if (index > 0) {
-                        try {
-                            Thread.sleep(value);
-                        } catch (InterruptedException exception) {
-                            Thread.currentThread().interrupt();
-                            throw new IllegalStateException(exception);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6956,47 +5463,24 @@ public interface AgentBuilder {
                     this.printStream = printStream;
                 }
 
-                /**
-                 * Writes the stream result to {@link System#out}.
-                 *
-                 * @return An appropriate listener.
-                 */
                 public static Listener toSystemOut() {
-                    return new StreamWriting(System.out);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Writes the stream result to {@link System#err}.
-                 *
-                 * @return An appropriate listener.
-                 */
                 public static Listener toSystemError() {
-                    return new StreamWriting(System.err);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    printStream.printf(AgentBuilder.Listener.StreamWriting.PREFIX + " REDEFINE BATCH #%d [%d of %d type(s)]%n", index, batch.size(), types.size());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    synchronized (printStream) {
-                        printStream.printf(AgentBuilder.Listener.StreamWriting.PREFIX + " REDEFINE ERROR #%d [%d of %d type(s)]%n", index, batch.size(), types.size());
-                        throwable.printStackTrace(printStream);
-                    }
-                    return Collections.emptyList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                    printStream.printf(AgentBuilder.Listener.StreamWriting.PREFIX + " REDEFINE COMPLETE %d batch(es) containing %d types [%d failed batch(es)]%n", amount, types.size(), failures.size());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7036,33 +5520,16 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBatch(int index, List<Class<?>> batch, List<Class<?>> types) {
-                    for (Listener listener : listeners) {
-                        listener.onBatch(index, batch, types);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<? extends List<Class<?>>> onError(int index, List<Class<?>> batch, Throwable throwable, List<Class<?>> types) {
-                    List<Iterable<? extends List<Class<?>>>> reattempts = new ArrayList<Iterable<? extends List<Class<?>>>>();
-                    for (Listener listener : listeners) {
-                        reattempts.add(listener.onError(index, batch, throwable, types));
-                    }
-                    return new CompoundIterable(reattempts);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete(int amount, List<Class<?>> types, Map<List<Class<?>>, Throwable> failures) {
-                    for (Listener listener : listeners) {
-                        listener.onComplete(amount, types, failures);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7085,11 +5552,8 @@ public interface AgentBuilder {
                         this.iterables = iterables;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<List<Class<?>>> iterator() {
-                        return new CompoundIterator(new ArrayList<Iterable<? extends List<Class<?>>>>(iterables));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -7118,26 +5582,12 @@ public interface AgentBuilder {
                             forward();
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            return current != null && current.hasNext();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public List<Class<?>> next() {
-                            try {
-                                if (current != null) {
-                                    return current.next();
-                                } else {
-                                    throw new NoSuchElementException();
-                                }
-                            } finally {
-                                forward();
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -7149,11 +5599,8 @@ public interface AgentBuilder {
                             }
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            throw new UnsupportedOperationException("remove");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -7184,11 +5631,8 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<Iterable<Class<?>>> resolve(Instrumentation instrumentation) {
-                    return Collections.<Iterable<Class<?>>>singleton(Arrays.<Class<?>>asList(instrumentation.getAllLoadedClasses()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7204,11 +5648,8 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<Iterable<Class<?>>> resolve(Instrumentation instrumentation) {
-                    return new ReiteratingIterable(instrumentation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7231,11 +5672,8 @@ public interface AgentBuilder {
                         this.instrumentation = instrumentation;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterator<Iterable<Class<?>>> iterator() {
-                        return new ReiteratingIterator(instrumentation);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7270,41 +5708,16 @@ public interface AgentBuilder {
                         processed = new HashSet<Class<?>>();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean hasNext() {
-                        if (types == null) {
-                            types = new ArrayList<Class<?>>();
-                            for (Class<?> type : instrumentation.getAllLoadedClasses()) {
-                                if (type != null && processed.add(type)) {
-                                    types.add(type);
-                                }
-                            }
-                        }
-                        return !types.isEmpty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterable<Class<?>> next() {
-                        if (hasNext()) {
-                            try {
-                                return types;
-                            } finally {
-                                types = null;
-                            }
-                        } else {
-                            throw new NoSuchElementException();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void remove() {
-                        throw new UnsupportedOperationException("remove");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7327,11 +5740,8 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Iterable<Iterable<Class<?>>> resolve(Instrumentation instrumentation) {
-                        return new OrderedReiteratingIterable(instrumentation);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -7354,11 +5764,8 @@ public interface AgentBuilder {
                             this.instrumentation = instrumentation;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Iterator<Iterable<Class<?>>> iterator() {
-                            return new OrderedReiteratingIterator(instrumentation);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -7393,38 +5800,16 @@ public interface AgentBuilder {
                             index = 0;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean hasNext() {
-                            if (types == null) {
-                                Class<?>[] type = instrumentation.getAllLoadedClasses();
-                                types = new ArrayList<Class<?>>(Arrays.asList(type).subList(index, type.length));
-                                index = type.length;
-                            }
-                            return !types.isEmpty();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Iterable<Class<?>> next() {
-                            if (hasNext()) {
-                                try {
-                                    return types;
-                                } finally {
-                                    types = null;
-                                }
-                            } else {
-                                throw new NoSuchElementException();
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void remove() {
-                            throw new UnsupportedOperationException("remove");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -7459,11 +5844,8 @@ public interface AgentBuilder {
                     this.types = types;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Iterable<Iterable<Class<?>>> resolve(Instrumentation instrumentation) {
-                    return Collections.<Iterable<Class<?>>>singleton(types);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7508,11 +5890,8 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void cancel() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7536,11 +5915,8 @@ public interface AgentBuilder {
                         this.future = future;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void cancel() {
-                        future.cancel(true);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -7555,18 +5931,12 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAlive() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Cancelable schedule(Runnable job) {
-                    return Cancelable.NoOp.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7604,18 +5974,12 @@ public interface AgentBuilder {
                     this.timeUnit = timeUnit;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAlive() {
-                    return !scheduledExecutorService.isShutdown();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Cancelable schedule(Runnable job) {
-                    return new Cancelable.ForFuture(scheduledExecutorService.scheduleAtFixedRate(job, time, time, timeUnit));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7653,18 +6017,12 @@ public interface AgentBuilder {
                     this.timeUnit = timeUnit;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAlive() {
-                    return !scheduledExecutorService.isShutdown();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Cancelable schedule(Runnable job) {
-                    return new Cancelable.ForFuture(scheduledExecutorService.scheduleWithFixedDelay(job, time, time, timeUnit));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7691,18 +6049,7 @@ public interface AgentBuilder {
              * @param redefinitionBatchListener  The batch listener to notify.
              * @return A potentially modified listener to apply.
              */
-            Installation apply(Instrumentation instrumentation,
-                               PoolStrategy poolStrategy,
-                               LocationStrategy locationStrategy,
-                               DescriptionStrategy descriptionStrategy,
-                               FallbackStrategy fallbackStrategy,
-                               AgentBuilder.Listener listener,
-                               InstallationListener installationListener,
-                               CircularityLock circularityLock,
-                               RawMatcher matcher,
-                               RedefinitionStrategy redefinitionStrategy,
-                               RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                               RedefinitionStrategy.Listener redefinitionBatchListener);
+            Installation apply(Instrumentation instrumentation, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, InstallationListener installationListener, CircularityLock circularityLock, RawMatcher matcher, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionBatchListener);
 
             /**
              * A disabled resubmission strategy.
@@ -7714,22 +6061,8 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Installation apply(Instrumentation instrumentation,
-                                          PoolStrategy poolStrategy,
-                                          LocationStrategy locationStrategy,
-                                          DescriptionStrategy descriptionStrategy,
-                                          FallbackStrategy fallbackStrategy,
-                                          AgentBuilder.Listener listener,
-                                          InstallationListener installationListener,
-                                          CircularityLock circularityLock,
-                                          RawMatcher matcher,
-                                          RedefinitionStrategy redefinitionStrategy,
-                                          RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                                          RedefinitionStrategy.Listener redefinitionBatchListener) {
-                    return new Installation(listener, installationListener, ResubmissionEnforcer.Disabled.INSTANCE);
+                public Installation apply(Instrumentation instrumentation, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, InstallationListener installationListener, CircularityLock circularityLock, RawMatcher matcher, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionBatchListener) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7761,50 +6094,14 @@ public interface AgentBuilder {
                  * @param resubmissionOnErrorMatcher   A matcher to determine resubmissions on errors.
                  * @param resubmissionImmediateMatcher A matcher to determine resubmissions without errors.
                  */
-                protected Enabled(ResubmissionScheduler resubmissionScheduler,
-                                  RedefinitionListenable.ResubmissionOnErrorMatcher resubmissionOnErrorMatcher,
-                                  RedefinitionListenable.ResubmissionImmediateMatcher resubmissionImmediateMatcher) {
+                protected Enabled(ResubmissionScheduler resubmissionScheduler, RedefinitionListenable.ResubmissionOnErrorMatcher resubmissionOnErrorMatcher, RedefinitionListenable.ResubmissionImmediateMatcher resubmissionImmediateMatcher) {
                     this.resubmissionScheduler = resubmissionScheduler;
                     this.resubmissionOnErrorMatcher = resubmissionOnErrorMatcher;
                     this.resubmissionImmediateMatcher = resubmissionImmediateMatcher;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Installation apply(Instrumentation instrumentation,
-                                          PoolStrategy poolStrategy,
-                                          LocationStrategy locationStrategy,
-                                          DescriptionStrategy descriptionStrategy,
-                                          FallbackStrategy fallbackStrategy,
-                                          AgentBuilder.Listener listener,
-                                          InstallationListener installationListener,
-                                          CircularityLock circularityLock,
-                                          RawMatcher matcher,
-                                          RedefinitionStrategy redefinitionStrategy,
-                                          RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                                          RedefinitionStrategy.Listener redefinitionBatchListener) {
-                    if (resubmissionScheduler.isAlive()) {
-                        ConcurrentMap<StorageKey, Set<String>> types = new ConcurrentHashMap<StorageKey, Set<String>>();
-                        Resubmitter resubmitter = new Resubmitter(resubmissionOnErrorMatcher, resubmissionImmediateMatcher, types);
-                        return new Installation(new AgentBuilder.Listener.Compound(resubmitter, listener),
-                                new InstallationListener.Compound(new ResubmissionInstallationListener(instrumentation,
-                                        resubmissionScheduler,
-                                        poolStrategy,
-                                        locationStrategy,
-                                        descriptionStrategy,
-                                        fallbackStrategy,
-                                        listener,
-                                        circularityLock,
-                                        matcher,
-                                        redefinitionStrategy,
-                                        redefinitionBatchAllocator,
-                                        redefinitionBatchListener,
-                                        types), installationListener),
-                                resubmitter);
-                    } else {
-                        throw new IllegalStateException("Resubmission scheduler " + resubmissionScheduler + " is not alive");
-                    }
+                public Installation apply(Instrumentation instrumentation, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, InstallationListener installationListener, CircularityLock circularityLock, RawMatcher matcher, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionBatchListener) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7834,51 +6131,20 @@ public interface AgentBuilder {
                      * @param resubmissionImmediateMatcher A matcher to determine resubmissions without errors.
                      * @param types                        A map of class loaders to their types to resubmit.
                      */
-                    protected Resubmitter(RedefinitionListenable.ResubmissionOnErrorMatcher resubmissionOnErrorMatcher,
-                                          RedefinitionListenable.ResubmissionImmediateMatcher resubmissionImmediateMatcher,
-                                          ConcurrentMap<StorageKey, Set<String>> types) {
+                    protected Resubmitter(RedefinitionListenable.ResubmissionOnErrorMatcher resubmissionOnErrorMatcher, RedefinitionListenable.ResubmissionImmediateMatcher resubmissionImmediateMatcher, ConcurrentMap<StorageKey, Set<String>> types) {
                         this.resubmissionOnErrorMatcher = resubmissionOnErrorMatcher;
                         this.resubmissionImmediateMatcher = resubmissionImmediateMatcher;
                         this.types = types;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "GC_UNRELATED_TYPES", justification = "Cross-comparison is intended.")
                     public void onError(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, boolean loaded, Throwable throwable) {
-                        if (!loaded && resubmissionOnErrorMatcher.matches(throwable, typeName, classLoader, module)) {
-                            Set<String> types = this.types.get(new LookupKey(classLoader));
-                            if (types == null) {
-                                types = new ConcurrentHashSet<String>();
-                                Set<String> previous = this.types.putIfAbsent(new StorageKey(classLoader), types);
-                                if (previous != null) {
-                                    types = previous;
-                                }
-                            }
-                            types.add(typeName);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "GC_UNRELATED_TYPES", justification = "Cross-comparison is intended.")
                     public boolean isEnforced(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined) {
-                        if (classBeingRedefined == null && resubmissionImmediateMatcher.matches(typeName, classLoader, module)) {
-                            Set<String> types = this.types.get(new LookupKey(classLoader));
-                            if (types == null) {
-                                types = new ConcurrentHashSet<String>();
-                                Set<String> previous = this.types.putIfAbsent(new StorageKey(classLoader), types);
-                                if (previous != null) {
-                                    types = previous;
-                                }
-                            }
-                            types.add(typeName);
-                            return true;
-                        } else {
-                            return false;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -7902,26 +6168,20 @@ public interface AgentBuilder {
 
                         @Override
                         public boolean add(T value) {
-                            return delegate.put(value, Boolean.TRUE) == null;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public boolean remove(Object value) {
-                            return delegate.remove(value) != null;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Iterator<T> iterator() {
-                            return delegate.keySet().iterator();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int size() {
-                            return delegate.size();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -8019,19 +6279,7 @@ public interface AgentBuilder {
                      * @param redefinitionBatchListener  The batch listener to notify.
                      * @param types                      A map of class loaders to their types to resubmit.
                      */
-                    protected ResubmissionInstallationListener(Instrumentation instrumentation,
-                                                               ResubmissionScheduler resubmissionScheduler,
-                                                               PoolStrategy poolStrategy,
-                                                               LocationStrategy locationStrategy,
-                                                               DescriptionStrategy descriptionStrategy,
-                                                               FallbackStrategy fallbackStrategy,
-                                                               AgentBuilder.Listener listener,
-                                                               CircularityLock circularityLock,
-                                                               RawMatcher matcher,
-                                                               RedefinitionStrategy redefinitionStrategy,
-                                                               BatchAllocator redefinitionBatchAllocator,
-                                                               Listener redefinitionBatchListener,
-                                                               ConcurrentMap<StorageKey, Set<String>> types) {
+                    protected ResubmissionInstallationListener(Instrumentation instrumentation, ResubmissionScheduler resubmissionScheduler, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, AgentBuilder.Listener listener, CircularityLock circularityLock, RawMatcher matcher, RedefinitionStrategy redefinitionStrategy, BatchAllocator redefinitionBatchAllocator, Listener redefinitionBatchListener, ConcurrentMap<StorageKey, Set<String>> types) {
                         this.instrumentation = instrumentation;
                         this.resubmissionScheduler = resubmissionScheduler;
                         this.poolStrategy = poolStrategy;
@@ -8049,68 +6297,16 @@ public interface AgentBuilder {
 
                     @Override
                     public void onInstall(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                        cancelable = resubmissionScheduler.schedule(this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public void onReset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                        ResubmissionScheduler.Cancelable cancelable = this.cancelable;
-                        if (cancelable != null) {
-                            cancelable.cancel();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void run() {
-                        boolean release = circularityLock.acquire();
-                        try {
-                            RedefinitionStrategy.Collector collector = redefinitionStrategy.make(poolStrategy,
-                                    locationStrategy,
-                                    descriptionStrategy,
-                                    fallbackStrategy,
-                                    listener,
-                                    matcher,
-                                    circularityLock);
-                            Iterator<Map.Entry<StorageKey, Set<String>>> entries = types.entrySet().iterator();
-                            while (entries.hasNext()) {
-                                if (Thread.interrupted()) {
-                                    return;
-                                }
-                                Map.Entry<StorageKey, Set<String>> entry = entries.next();
-                                ClassLoader classLoader = entry.getKey().get();
-                                if (classLoader != null || entry.getKey().isBootstrapLoader()) {
-                                    Iterator<String> iterator = entry.getValue().iterator();
-                                    while (iterator.hasNext()) {
-                                        if (Thread.interrupted()) {
-                                            return;
-                                        }
-                                        try {
-                                            Class<?> type = Class.forName(iterator.next(), false, classLoader);
-                                            collector.consider(type, !type.isArray()
-                                                    && !type.isPrimitive()
-                                                    && (DISPATCHER.isModifiableClass(instrumentation, type)
-                                                    || ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtMost(ClassFileVersion.JAVA_V5)));
-                                        } catch (Throwable ignored) {
-                                            /* do nothing */
-                                        } finally {
-                                            iterator.remove();
-                                        }
-                                    }
-                                } else {
-                                    entries.remove();
-                                }
-                            }
-                            collector.apply(instrumentation,
-                                    redefinitionBatchAllocator,
-                                    redefinitionBatchListener,
-                                    BatchAllocator.FIRST_BATCH);
-                        } finally {
-                            if (release) {
-                                circularityLock.release();
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8142,22 +6338,13 @@ public interface AgentBuilder {
 
                     @Override
                     public int hashCode() {
-                        return hashCode;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @SuppressFBWarnings(value = "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", justification = "Cross-comparison is intended.")
                     public boolean equals(@MaybeNull Object other) {
-                        if (this == other) {
-                            return true;
-                        } else if (other instanceof LookupKey) {
-                            return classLoader == ((LookupKey) other).classLoader;
-                        } else if (other instanceof StorageKey) {
-                            StorageKey storageKey = (StorageKey) other;
-                            return hashCode == storageKey.hashCode && classLoader == storageKey.get();
-                        } else {
-                            return false;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8181,34 +6368,19 @@ public interface AgentBuilder {
                         hashCode = System.identityHashCode(classLoader);
                     }
 
-                    /**
-                     * Checks if this reference represents the bootstrap class loader.
-                     *
-                     * @return {@code true} if this entry represents the bootstrap class loader.
-                     */
                     protected boolean isBootstrapLoader() {
-                        return hashCode == 0;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public int hashCode() {
-                        return hashCode;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @SuppressFBWarnings(value = "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", justification = "Cross-comparison is intended.")
                     public boolean equals(@MaybeNull Object other) {
-                        if (this == other) {
-                            return true;
-                        } else if (other instanceof LookupKey) {
-                            LookupKey lookupKey = (LookupKey) other;
-                            return hashCode == lookupKey.hashCode && get() == lookupKey.classLoader;
-                        } else if (other instanceof StorageKey) {
-                            StorageKey storageKey = (StorageKey) other;
-                            return hashCode == storageKey.hashCode && get() == storageKey.get();
-                        } else {
-                            return false;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -8247,31 +6419,16 @@ public interface AgentBuilder {
                     this.resubmissionEnforcer = resubmissionEnforcer;
                 }
 
-                /**
-                 * Returns the listener to apply.
-                 *
-                 * @return The listener to apply.
-                 */
                 protected AgentBuilder.Listener getListener() {
-                    return listener;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the installation listener to apply.
-                 *
-                 * @return The installation listener to apply.
-                 */
                 protected InstallationListener getInstallationListener() {
-                    return installationListener;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the resubmission enforcer to apply.
-                 *
-                 * @return The resubmission enforcer to apply.
-                 */
                 protected ResubmissionEnforcer getResubmissionEnforcer() {
-                    return resubmissionEnforcer;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8302,11 +6459,8 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isEnforced(String typeName, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined) {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8401,13 +6555,7 @@ public interface AgentBuilder {
              * @param fallbackStrategy    The fallback strategy to apply.
              * @param circularityLock     The circularity lock to use.
              */
-            protected Collector(RawMatcher matcher,
-                                PoolStrategy poolStrategy,
-                                LocationStrategy locationStrategy,
-                                DescriptionStrategy descriptionStrategy,
-                                AgentBuilder.Listener listener,
-                                FallbackStrategy fallbackStrategy,
-                                CircularityLock circularityLock) {
+            protected Collector(RawMatcher matcher, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, AgentBuilder.Listener listener, FallbackStrategy fallbackStrategy, CircularityLock circularityLock) {
                 this.matcher = matcher;
                 this.poolStrategy = poolStrategy;
                 this.locationStrategy = locationStrategy;
@@ -8418,52 +6566,8 @@ public interface AgentBuilder {
                 types = new ArrayList<Class<?>>();
             }
 
-            /**
-             * Considers a loaded class for collection.
-             *
-             * @param type       The loaded type being considered.
-             * @param modifiable {@code true} if the considered type is considered modifiable.
-             */
             protected void consider(Class<?> type, boolean modifiable) {
-                JavaModule module = JavaModule.ofType(type);
-                try {
-                    TypePool typePool = poolStrategy.typePool(locationStrategy.classFileLocator(type.getClassLoader(), module), type.getClassLoader());
-                    try {
-                        doConsider(matcher,
-                                listener,
-                                descriptionStrategy.apply(TypeDescription.ForLoadedType.getName(type), type, typePool, circularityLock, type.getClassLoader(), module),
-                                type,
-                                type,
-                                module,
-                                modifiable);
-                    } catch (Throwable throwable) {
-                        if (descriptionStrategy.isLoadedFirst() && fallbackStrategy.isFallback(type, throwable)) {
-                            doConsider(matcher,
-                                    listener,
-                                    typePool.describe(TypeDescription.ForLoadedType.getName(type)).resolve(),
-                                    type,
-                                    null,
-                                    module,
-                                    true);
-                        } else {
-                            throw throwable;
-                        }
-                    }
-                } catch (Throwable throwable) {
-                    try {
-                        try {
-                            listener.onDiscovery(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED);
-                        } finally {
-                            try {
-                                listener.onError(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED, throwable);
-                            } finally {
-                                listener.onComplete(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED);
-                            }
-                        }
-                    } catch (Throwable ignored) {
-                        // Ignore exceptions that are thrown by listeners to mimic the behavior of a transformation.
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -8477,13 +6581,7 @@ public interface AgentBuilder {
              * @param module              The type's Java module or {@code null} if the current VM does not support modules.
              * @param modifiable          {@code true} if the considered type is considered modifiable.
              */
-            private void doConsider(RawMatcher matcher,
-                                    AgentBuilder.Listener listener,
-                                    TypeDescription typeDescription,
-                                    Class<?> type,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull JavaModule module,
-                                    boolean modifiable) {
+            private void doConsider(RawMatcher matcher, AgentBuilder.Listener listener, TypeDescription typeDescription, Class<?> type, @MaybeNull Class<?> classBeingRedefined, @MaybeNull JavaModule module, boolean modifiable) {
                 if (!modifiable || !matcher.matches(typeDescription, type.getClassLoader(), module, classBeingRedefined, type.getProtectionDomain())) {
                     try {
                         try {
@@ -8502,34 +6600,8 @@ public interface AgentBuilder {
                 }
             }
 
-            /**
-             * Applies all types that this collector collected.
-             *
-             * @param instrumentation            The instrumentation instance to apply changes to.
-             * @param redefinitionBatchAllocator The redefinition batch allocator to use.
-             * @param redefinitionListener       The redefinition listener to use.
-             * @param batch                      The next batch's index.
-             * @return The next batch's index after this application.
-             */
-            protected int apply(Instrumentation instrumentation,
-                                BatchAllocator redefinitionBatchAllocator,
-                                Listener redefinitionListener,
-                                int batch) {
-                Map<List<Class<?>>, Throwable> failures = new HashMap<List<Class<?>>, Throwable>();
-                PrependableIterator prependableIterator = new PrependableIterator(redefinitionBatchAllocator.batch(this.types));
-                while (prependableIterator.hasNext()) {
-                    List<Class<?>> types = prependableIterator.next();
-                    redefinitionListener.onBatch(batch, types, this.types);
-                    try {
-                        doApply(instrumentation, types);
-                    } catch (Throwable throwable) {
-                        prependableIterator.prepend(redefinitionListener.onError(batch, types, throwable, this.types));
-                        failures.put(types, throwable);
-                    }
-                    batch += 1;
-                }
-                redefinitionListener.onComplete(batch, types, failures);
-                return batch;
+            protected int apply(Instrumentation instrumentation, BatchAllocator redefinitionBatchAllocator, Listener redefinitionListener, int batch) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -8540,8 +6612,7 @@ public interface AgentBuilder {
              * @throws UnmodifiableClassException If a class is not modifiable.
              * @throws ClassNotFoundException     If a class could not be found.
              */
-            protected abstract void doApply(Instrumentation instrumentation,
-                                            List<Class<?>> types) throws UnmodifiableClassException, ClassNotFoundException;
+            protected abstract void doApply(Instrumentation instrumentation, List<Class<?>> types) throws UnmodifiableClassException, ClassNotFoundException;
 
             /**
              * An iterator that allows prepending of iterables to be applied previous to another iterator.
@@ -8568,46 +6639,20 @@ public interface AgentBuilder {
                     backlog = new ArrayList<Iterator<? extends List<Class<?>>>>();
                 }
 
-                /**
-                 * Prepends an iterable to the backlog.
-                 *
-                 * @param iterable The iterable to prepend.
-                 */
                 public void prepend(Iterable<? extends List<Class<?>>> iterable) {
-                    Iterator<? extends List<Class<?>>> iterator = iterable.iterator();
-                    if (iterator.hasNext()) {
-                        if (current.hasNext()) {
-                            backlog.add(current);
-                        }
-                        current = iterator;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean hasNext() {
-                    return current.hasNext();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<Class<?>> next() {
-                    try {
-                        return current.next();
-                    } finally {
-                        while (!current.hasNext() && !backlog.isEmpty()) {
-                            current = backlog.remove(backlog.size() - 1);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void remove() {
-                    throw new UnsupportedOperationException("remove");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8627,50 +6672,13 @@ public interface AgentBuilder {
                  * @param fallbackStrategy    The fallback strategy to apply.
                  * @param circularityLock     The circularity lock to use.
                  */
-                protected ForRedefinition(RawMatcher matcher,
-                                          PoolStrategy poolStrategy,
-                                          LocationStrategy locationStrategy,
-                                          DescriptionStrategy descriptionStrategy,
-                                          AgentBuilder.Listener listener,
-                                          FallbackStrategy fallbackStrategy,
-                                          CircularityLock circularityLock) {
+                protected ForRedefinition(RawMatcher matcher, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, AgentBuilder.Listener listener, FallbackStrategy fallbackStrategy, CircularityLock circularityLock) {
                     super(matcher, poolStrategy, locationStrategy, descriptionStrategy, listener, fallbackStrategy, circularityLock);
                 }
 
                 @Override
-                protected void doApply(Instrumentation instrumentation,
-                                       List<Class<?>> types) throws UnmodifiableClassException, ClassNotFoundException {
-                    List<ClassDefinition> classDefinitions = new ArrayList<ClassDefinition>(types.size());
-                    for (Class<?> type : types) {
-                        try {
-                            try {
-                                classDefinitions.add(new ClassDefinition(type, locationStrategy.classFileLocator(type.getClassLoader(), JavaModule.ofType(type))
-                                        .locate(TypeDescription.ForLoadedType.getName(type))
-                                        .resolve()));
-                            } catch (Throwable throwable) {
-                                JavaModule module = JavaModule.ofType(type);
-                                try {
-                                    listener.onDiscovery(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED);
-                                } finally {
-                                    try {
-                                        listener.onError(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED, throwable);
-                                    } finally {
-                                        listener.onComplete(TypeDescription.ForLoadedType.getName(type), type.getClassLoader(), module, AgentBuilder.Listener.LOADED);
-                                    }
-                                }
-                            }
-                        } catch (Throwable ignored) {
-                            // Ignore exceptions that are thrown by listeners to mimic the behavior of a transformation.
-                        }
-                    }
-                    if (!classDefinitions.isEmpty()) {
-                        circularityLock.release();
-                        try {
-                            instrumentation.redefineClasses(classDefinitions.toArray(new ClassDefinition[0]));
-                        } finally {
-                            circularityLock.acquire();
-                        }
-                    }
+                protected void doApply(Instrumentation instrumentation, List<Class<?>> types) throws UnmodifiableClassException, ClassNotFoundException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8690,27 +6698,13 @@ public interface AgentBuilder {
                  * @param fallbackStrategy    The fallback strategy to apply.
                  * @param circularityLock     The circularity lock to use.
                  */
-                protected ForRetransformation(RawMatcher matcher,
-                                              PoolStrategy poolStrategy,
-                                              LocationStrategy locationStrategy,
-                                              DescriptionStrategy descriptionStrategy,
-                                              AgentBuilder.Listener listener,
-                                              FallbackStrategy fallbackStrategy,
-                                              CircularityLock circularityLock) {
+                protected ForRetransformation(RawMatcher matcher, PoolStrategy poolStrategy, LocationStrategy locationStrategy, DescriptionStrategy descriptionStrategy, AgentBuilder.Listener listener, FallbackStrategy fallbackStrategy, CircularityLock circularityLock) {
                     super(matcher, poolStrategy, locationStrategy, descriptionStrategy, listener, fallbackStrategy, circularityLock);
                 }
 
                 @Override
-                protected void doApply(Instrumentation instrumentation,
-                                       List<Class<?>> types) throws UnmodifiableClassException {
-                    if (!types.isEmpty()) {
-                        circularityLock.release();
-                        try {
-                            DISPATCHER.retransformClasses(instrumentation, types.toArray(new Class<?>[0]));
-                        } finally {
-                            circularityLock.acquire();
-                        }
-                    }
+                protected void doApply(Instrumentation instrumentation, List<Class<?>> types) throws UnmodifiableClassException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8740,78 +6734,41 @@ public interface AgentBuilder {
          * </ul>
          */
         ENABLED {
+
             @Override
-            protected void apply(ByteBuddy byteBuddy,
-                                 Instrumentation instrumentation,
-                                 ClassFileTransformer classFileTransformer) {
-                if (LambdaFactory.register(classFileTransformer, new LambdaInstanceFactory(byteBuddy))) {
-                    Class<?> lambdaMetaFactory;
-                    try {
-                        lambdaMetaFactory = Class.forName("java.lang.invoke.LambdaMetafactory");
-                    } catch (ClassNotFoundException ignored) {
-                        return;
-                    }
-                    byteBuddy.with(Implementation.Context.Disabled.Factory.INSTANCE)
-                            .redefine(lambdaMetaFactory)
-                            .method(ElementMatchers.<MethodDescription>isPublic().and(named("metafactory")))
-                            .intercept(new Implementation.Simple(LambdaMetafactoryFactory.REGULAR))
-                            .method(ElementMatchers.<MethodDescription>isPublic().and(named("altMetafactory")))
-                            .intercept(new Implementation.Simple(LambdaMetafactoryFactory.ALTERNATIVE))
-                            .make()
-                            .load(lambdaMetaFactory.getClassLoader(), ClassReloadingStrategy.of(instrumentation));
-                }
+            protected void apply(ByteBuddy byteBuddy, Instrumentation instrumentation, ClassFileTransformer classFileTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected boolean isInstrumented(@MaybeNull Class<?> type) {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A strategy that does not instrument the {@code LambdaMetafactory}.
          */
         DISABLED {
+
             @Override
-            protected void apply(ByteBuddy byteBuddy,
-                                 Instrumentation instrumentation,
-                                 ClassFileTransformer classFileTransformer) {
-                /* do nothing */
+            protected void apply(ByteBuddy byteBuddy, Instrumentation instrumentation, ClassFileTransformer classFileTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected boolean isInstrumented(@MaybeNull Class<?> type) {
-                return type == null || !type.getName().contains("/");
-            }
-        };
-
-        /**
-         * Releases the supplied class file transformer when it was built with {@link AgentBuilder#with(LambdaInstrumentationStrategy)} enabled.
-         * Subsequently, the class file transformer is no longer applied when a class that represents a lambda expression is created.
-         *
-         * @param classFileTransformer The class file transformer to release.
-         * @param instrumentation      The instrumentation instance that is used to potentially rollback the instrumentation of the {@code LambdaMetafactory}.
-         */
-        public static void release(ClassFileTransformer classFileTransformer, Instrumentation instrumentation) {
-            if (LambdaFactory.release(classFileTransformer)) {
-                try {
-                    ClassReloadingStrategy.of(instrumentation).reset(Class.forName("java.lang.invoke.LambdaMetafactory"));
-                } catch (Exception exception) {
-                    throw new IllegalStateException("Could not release lambda transformer", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+        ;
 
-        /**
-         * Returns an enabled lambda instrumentation strategy for {@code true}.
-         *
-         * @param enabled If lambda instrumentation should be enabled.
-         * @return {@code true} if the returned strategy should be enabled.
-         */
+        public static void release(ClassFileTransformer classFileTransformer, Instrumentation instrumentation) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public static LambdaInstrumentationStrategy of(boolean enabled) {
-            return enabled
-                    ? ENABLED
-                    : DISABLED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -8823,13 +6780,8 @@ public interface AgentBuilder {
          */
         protected abstract void apply(ByteBuddy byteBuddy, Instrumentation instrumentation, ClassFileTransformer classFileTransformer);
 
-        /**
-         * Indicates if this strategy enables instrumentation of the {@code LambdaMetafactory}.
-         *
-         * @return {@code true} if this strategy is enabled.
-         */
         public boolean isEnabled() {
-            return this == ENABLED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -8920,154 +6872,24 @@ public interface AgentBuilder {
              * Implements the {@code java.lang.invoke.LambdaMetafactory#metafactory} method.
              */
             REGULAR(6, 11) {
+
                 @Override
                 protected void onDispatch(MethodVisitor methodVisitor) {
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 6);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Collections", "emptyList", "()Ljava/util/List;", false);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 7);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Collections", "emptyList", "()Ljava/util/List;", false);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 8);
-                    methodVisitor.visitFrame(Opcodes.F_APPEND, 3, new Object[]{Opcodes.INTEGER, "java/util/List", "java/util/List"}, 0, null);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Implements the {@code java.lang.invoke.LambdaMetafactory#altMetafactory} method.
              */
             ALTERNATIVE(6, 16) {
+
                 @Override
                 protected void onDispatch(MethodVisitor methodVisitor) {
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitInsn(Opcodes.ICONST_3);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/Integer");
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 4);
-                    methodVisitor.visitInsn(Opcodes.ICONST_4);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 5);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 4);
-                    methodVisitor.visitInsn(Opcodes.ICONST_2);
-                    methodVisitor.visitInsn(Opcodes.IAND);
-                    Label first = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.IFEQ, first);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 5);
-                    methodVisitor.visitIincInsn(5, 1);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/Integer");
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 7);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 7);
-                    methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Class");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 6);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 5);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 6);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 7);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/System", "arraycopy", "(Ljava/lang/Object;ILjava/lang/Object;II)V", false);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 5);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 7);
-                    methodVisitor.visitInsn(Opcodes.IADD);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 5);
-                    Label second = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.GOTO, second);
-                    methodVisitor.visitLabel(first);
-                    methodVisitor.visitFrame(Opcodes.F_APPEND, 2, new Object[]{Opcodes.INTEGER, Opcodes.INTEGER}, 0, null);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Class");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 6);
-                    methodVisitor.visitLabel(second);
-                    methodVisitor.visitFrame(Opcodes.F_APPEND, 1, new Object[]{"[Ljava/lang/Class;"}, 0, null);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 4);
-                    methodVisitor.visitInsn(Opcodes.ICONST_2);
-                    methodVisitor.visitInsn(Opcodes.IAND);
-                    Label third = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.IFEQ, third);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 5);
-                    methodVisitor.visitIincInsn(5, 1);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/Integer");
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 8);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 8);
-                    methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/invoke/MethodType");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 7);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 5);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 7);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 8);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/System", "arraycopy", "(Ljava/lang/Object;ILjava/lang/Object;II)V", false);
-                    Label forth = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.GOTO, forth);
-                    methodVisitor.visitLabel(third);
-                    methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/invoke/MethodType");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 7);
-                    methodVisitor.visitLabel(forth);
-                    methodVisitor.visitFrame(Opcodes.F_APPEND, 1, new Object[]{"[Ljava/lang/invoke/MethodType;"}, 0, null);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/invoke/MethodType");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 8);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitInsn(Opcodes.ICONST_1);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/invoke/MethodHandle");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 9);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                    methodVisitor.visitInsn(Opcodes.ICONST_2);
-                    methodVisitor.visitInsn(Opcodes.AALOAD);
-                    methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/invoke/MethodType");
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 10);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 4);
-                    methodVisitor.visitInsn(Opcodes.ICONST_1);
-                    methodVisitor.visitInsn(Opcodes.IAND);
-                    Label fifth = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.IFEQ, fifth);
-                    methodVisitor.visitInsn(Opcodes.ICONST_1);
-                    Label sixth = new Label();
-                    methodVisitor.visitJumpInsn(Opcodes.GOTO, sixth);
-                    methodVisitor.visitLabel(fifth);
-                    methodVisitor.visitFrame(Opcodes.F_APPEND, 3, new Object[]{"java/lang/invoke/MethodType", "java/lang/invoke/MethodHandle", "java/lang/invoke/MethodType"}, 0, null);
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitLabel(sixth);
-                    methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[]{Opcodes.INTEGER});
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 11);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 6);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "asList", "([Ljava/lang/Object;)Ljava/util/List;", false);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 12);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 7);
-                    methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/util/Arrays", "asList", "([Ljava/lang/Object;)Ljava/util/List;", false);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 13);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 8);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 3);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 9);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 4);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 5);
-                    methodVisitor.visitVarInsn(Opcodes.ILOAD, 11);
-                    methodVisitor.visitVarInsn(Opcodes.ISTORE, 6);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 12);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 7);
-                    methodVisitor.visitVarInsn(Opcodes.ALOAD, 13);
-                    methodVisitor.visitVarInsn(Opcodes.ASTORE, 8);
-                    methodVisitor.visitFrame(Opcodes.F_FULL, 9, new Object[]{"java/lang/invoke/MethodHandles$Lookup",
-                            "java/lang/String",
-                            "java/lang/invoke/MethodType",
-                            "java/lang/invoke/MethodType",
-                            "java/lang/invoke/MethodHandle",
-                            "java/lang/invoke/MethodType",
-                            Opcodes.INTEGER,
-                            "java/util/List",
-                            "java/util/List"}, 0, null);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * A loader for the generated lambda class.
@@ -9079,28 +6901,19 @@ public interface AgentBuilder {
              *
              * @return An appropriate loader.
              */
-            @SuppressFBWarnings(value = {"DE_MIGHT_IGNORE", "REC_CATCH_EXCEPTION"}, justification = "Exception should not be rethrown but trigger a fallback.")
+            @SuppressFBWarnings(value = { "DE_MIGHT_IGNORE", "REC_CATCH_EXCEPTION" }, justification = "Exception should not be rethrown but trigger a fallback.")
             private static Loader resolve() {
                 try {
                     Class<?> type = Class.forName("java.lang.invoke.MethodHandles$Lookup", false, null);
-                    type.getMethod("defineHiddenClass",
-                            byte[].class,
-                            boolean.class,
-                            Class.forName("[Ljava.lang.invoke.MethodHandles$Lookup$ClassOption;", false, null));
-                    type.getMethod("defineHiddenClassWithClassData",
-                            byte[].class,
-                            Object.class,
-                            boolean.class,
-                            Class.forName("[Ljava.lang.invoke.MethodHandles$Lookup$ClassOption;", false, null));
+                    type.getMethod("defineHiddenClass", byte[].class, boolean.class, Class.forName("[Ljava.lang.invoke.MethodHandles$Lookup$ClassOption;", false, null));
+                    type.getMethod("defineHiddenClassWithClassData", byte[].class, Object.class, boolean.class, Class.forName("[Ljava.lang.invoke.MethodHandles$Lookup$ClassOption;", false, null));
                     return Loader.UsingMethodHandleLookup.INSTANCE;
                 } catch (Exception ignored) {
                     /* do nothing */
                 }
                 for (Loader.UsingUnsafe loader : Loader.UsingUnsafe.values()) {
                     try {
-                        Class.forName(loader.getType().replace('/', '.'),
-                                false,
-                                null).getMethod("defineAnonymousClass", Class.class, byte[].class, Object[].class);
+                        Class.forName(loader.getType().replace('/', '.'), false, null).getMethod("defineAnonymousClass", Class.class, byte[].class, Object[].class);
                         return loader;
                     } catch (Exception ignored) {
                         /* do nothing */
@@ -9130,131 +6943,8 @@ public interface AgentBuilder {
                 this.localVariableLength = localVariableLength;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-                onDispatch(methodVisitor);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/ClassLoader", "getSystemClassLoader", "()Ljava/lang/ClassLoader;", false);
-                methodVisitor.visitLdcInsn("net.bytebuddy.agent.builder.LambdaFactory");
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/ClassLoader", "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;", false);
-                methodVisitor.visitLdcInsn("make");
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 9);
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Class");
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/Object;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_1);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/String;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_2);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/Object;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_3);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/Object;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_4);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/Object;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_5);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/lang/Object;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 6);
-                methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/Boolean", "TYPE", "Ljava/lang/Class;");
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 7);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/util/List;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 8);
-                methodVisitor.visitLdcInsn(Type.getType("Ljava/util/List;"));
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Class", "getDeclaredMethod", "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;", false);
-                methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 9);
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Object");
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_1);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 1);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_2);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 2);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_3);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 3);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_4);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 4);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitInsn(Opcodes.ICONST_5);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 5);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 6);
-                methodVisitor.visitVarInsn(Opcodes.ILOAD, 6);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Boolean", "valueOf", "(Z)Ljava/lang/Boolean;", false);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 7);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 7);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitIntInsn(Opcodes.BIPUSH, 8);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 8);
-                methodVisitor.visitInsn(Opcodes.AASTORE);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/reflect/Method", "invoke", "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;", false);
-                methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, "[B");
-                methodVisitor.visitVarInsn(Opcodes.ASTORE, 9);
-                LOADER.apply(methodVisitor);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 2);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodType", "parameterCount", "()I", false);
-                Label first = new Label();
-                methodVisitor.visitJumpInsn(Opcodes.IFNE, first);
-                methodVisitor.visitTypeInsn(Opcodes.NEW, "java/lang/invoke/ConstantCallSite");
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 2);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodType", "returnType", "()Ljava/lang/Class;", false);
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Class", "getDeclaredConstructors", "()[Ljava/lang/reflect/Constructor;", false);
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitInsn(Opcodes.AALOAD);
-                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Object");
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/reflect/Constructor", "newInstance", "([Ljava/lang/Object;)Ljava/lang/Object;", false);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/invoke/MethodHandles", "constant", "(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/MethodHandle;", false);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/invoke/ConstantCallSite", "<init>", "(Ljava/lang/invoke/MethodHandle;)V", false);
-                Label second = new Label();
-                methodVisitor.visitJumpInsn(Opcodes.GOTO, second);
-                methodVisitor.visitLabel(first);
-                methodVisitor.visitFrame(Opcodes.F_FULL, 11, new Object[]{"java/lang/invoke/MethodHandles$Lookup", "java/lang/String", "java/lang/invoke/MethodType", "java/lang/invoke/MethodType", "java/lang/invoke/MethodHandle", "java/lang/invoke/MethodType", Opcodes.INTEGER, "java/util/List", "java/util/List", "[B", "java/lang/Class"}, 0, new Object[]{});
-                methodVisitor.visitTypeInsn(Opcodes.NEW, "java/lang/invoke/ConstantCallSite");
-                methodVisitor.visitInsn(Opcodes.DUP);
-                methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/invoke/MethodHandles$Lookup", "IMPL_LOOKUP", "Ljava/lang/invoke/MethodHandles$Lookup;");
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                methodVisitor.visitLdcInsn("get$Lambda");
-                methodVisitor.visitVarInsn(Opcodes.ALOAD, 2);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "findStatic", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/MethodHandle;", false);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/invoke/ConstantCallSite", "<init>", "(Ljava/lang/invoke/MethodHandle;)V", false);
-                methodVisitor.visitLabel(second);
-                methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[]{"java/lang/invoke/CallSite"});
-                methodVisitor.visitInsn(Opcodes.ARETURN);
-                return new Size(Math.max(stackSize, LOADER.getStackSize()), Math.max(localVariableLength, LOADER.getLocalVariableLength()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -9301,25 +6991,16 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(MethodVisitor methodVisitor) {
-                        throw new IllegalStateException("No lambda expression loading strategy available on current VM");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getStackSize() {
-                        throw new IllegalStateException("No lambda expression loading strategy available on current VM");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getLocalVariableLength() {
-                        throw new IllegalStateException("No lambda expression loading strategy available on current VM");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -9353,113 +7034,16 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(MethodVisitor methodVisitor) {
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 4);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "revealDirect", "(Ljava/lang/invoke/MethodHandle;)Ljava/lang/invoke/MethodHandleInfo;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 10);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEINTERFACE, "java/lang/invoke/MethodHandleInfo", "getModifiers", "()I", true);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/reflect/Modifier", "isProtected", "(I)Z", false);
-                        Label first = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, first);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "lookupClass", "()Ljava/lang/Class;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEINTERFACE, "java/lang/invoke/MethodHandleInfo", "getDeclaringClass", "()Ljava/lang/Class;", true);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, "sun/invoke/util/VerifyAccess", "isSamePackage", "(Ljava/lang/Class;Ljava/lang/Class;)Z", false);
-                        Label second = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, second);
-                        methodVisitor.visitLabel(first);
-                        methodVisitor.visitFrame(Opcodes.F_FULL, 11, new Object[]{"java/lang/invoke/MethodHandles$Lookup", "java/lang/String", "java/lang/invoke/MethodType", "java/lang/invoke/MethodType", "java/lang/invoke/MethodHandle", "java/lang/invoke/MethodType", Opcodes.INTEGER, "java/util/List", "java/util/List", "[B", "java/lang/invoke/MethodHandleInfo"}, 0, new Object[]{});
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEINTERFACE, "java/lang/invoke/MethodHandleInfo", "getReferenceKind", "()I", true);
-                        methodVisitor.visitIntInsn(Opcodes.BIPUSH, 7);
-                        Label third = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.IF_ICMPNE, third);
-                        methodVisitor.visitLabel(second);
-                        methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-                        methodVisitor.visitInsn(Opcodes.ICONST_1);
-                        Label forth = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.GOTO, forth);
-                        methodVisitor.visitLabel(third);
-                        methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-                        methodVisitor.visitInsn(Opcodes.ICONST_0);
-                        methodVisitor.visitLabel(forth);
-                        methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[]{Opcodes.INTEGER});
-                        methodVisitor.visitVarInsn(Opcodes.ISTORE, 11);
-                        methodVisitor.visitVarInsn(Opcodes.ILOAD, 11);
-                        Label fifth = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, fifth);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 9);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                        methodVisitor.visitInsn(Opcodes.ICONST_1);
-                        methodVisitor.visitInsn(Opcodes.ICONST_2);
-                        methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/invoke/MethodHandles$Lookup$ClassOption");
-                        methodVisitor.visitInsn(Opcodes.DUP);
-                        methodVisitor.visitInsn(Opcodes.ICONST_0);
-                        methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/invoke/MethodHandles$Lookup$ClassOption", "NESTMATE", "Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;");
-                        methodVisitor.visitInsn(Opcodes.AASTORE);
-                        methodVisitor.visitInsn(Opcodes.DUP);
-                        methodVisitor.visitInsn(Opcodes.ICONST_1);
-                        methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/invoke/MethodHandles$Lookup$ClassOption", "STRONG", "Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;");
-                        methodVisitor.visitInsn(Opcodes.AASTORE);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "defineHiddenClassWithClassData", "([BLjava/lang/Object;Z[Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;)Ljava/lang/invoke/MethodHandles$Lookup;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 12);
-                        Label sixth = new Label();
-                        methodVisitor.visitLabel(sixth);
-                        Label seventh = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.GOTO, seventh);
-                        methodVisitor.visitLabel(fifth);
-                        methodVisitor.visitFrame(Opcodes.F_APPEND, 1, new Object[]{Opcodes.INTEGER}, 0, null);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 9);
-                        methodVisitor.visitInsn(Opcodes.ICONST_1);
-                        methodVisitor.visitInsn(Opcodes.ICONST_2);
-                        methodVisitor.visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/invoke/MethodHandles$Lookup$ClassOption");
-                        methodVisitor.visitInsn(Opcodes.DUP);
-                        methodVisitor.visitInsn(Opcodes.ICONST_0);
-                        methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/invoke/MethodHandles$Lookup$ClassOption", "NESTMATE", "Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;");
-                        methodVisitor.visitInsn(Opcodes.AASTORE);
-                        methodVisitor.visitInsn(Opcodes.DUP);
-                        methodVisitor.visitInsn(Opcodes.ICONST_1);
-                        methodVisitor.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/invoke/MethodHandles$Lookup$ClassOption", "STRONG", "Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;");
-                        methodVisitor.visitInsn(Opcodes.AASTORE);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "defineHiddenClass", "([BZ[Ljava/lang/invoke/MethodHandles$Lookup$ClassOption;)Ljava/lang/invoke/MethodHandles$Lookup;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 12);
-                        methodVisitor.visitLabel(seventh);
-                        methodVisitor.visitFrame(Opcodes.F_APPEND, 1, new Object[]{"java/lang/invoke/MethodHandles$Lookup"}, 0, null);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 12);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "lookupClass", "()Ljava/lang/Class;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 10);
-                        methodVisitor.visitFrame(Opcodes.F_FULL, 10, new Object[]{"java/lang/invoke/MethodHandles$Lookup",
-                                "java/lang/String",
-                                "java/lang/invoke/MethodType",
-                                "java/lang/invoke/MethodType",
-                                "java/lang/invoke/MethodHandle",
-                                "java/lang/invoke/MethodType",
-                                Opcodes.INTEGER,
-                                "java/util/List",
-                                "java/util/List",
-                                "java/lang/Class"}, 0, null);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getStackSize() {
-                        return 8;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getLocalVariableLength() {
-                        return 15;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -9480,7 +7064,6 @@ public interface AgentBuilder {
                      * A loader that uses {@code jdk.internal.misc.Unsafe}.
                      */
                     JDK_INTERNAL_MISC_UNSAFE("jdk/internal/misc/Unsafe"),
-
                     /**
                      * A loader that uses {@code sun.misc.Unsafe}.
                      */
@@ -9500,45 +7083,20 @@ public interface AgentBuilder {
                         this.type = type;
                     }
 
-                    /**
-                     * Returns the internal name of the unsafe type.
-                     *
-                     * @return The internal name of the unsafe type.
-                     */
                     protected String getType() {
-                        return type;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(MethodVisitor methodVisitor) {
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC, type, "getUnsafe", "()L" + type + ";", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 11);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 11);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/invoke/MethodHandles$Lookup", "lookupClass", "()Ljava/lang/Class;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 9);
-                        methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, type, "defineAnonymousClass", "(Ljava/lang/Class;[B[Ljava/lang/Object;)Ljava/lang/Class;", false);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, 10);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 11);
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, 10);
-                        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, type, "ensureClassInitialized", "(Ljava/lang/Class;)V", false);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getStackSize() {
-                        return 4;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getLocalVariableLength() {
-                        return 13;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -9592,101 +7150,8 @@ public interface AgentBuilder {
                 this.byteBuddy = byteBuddy;
             }
 
-            /**
-             * Applies this lambda meta factory.
-             *
-             * @param targetTypeLookup            A lookup context representing the creating class of this lambda expression.
-             * @param lambdaMethodName            The name of the lambda expression's represented method.
-             * @param factoryMethodType           The type of the lambda expression's represented method.
-             * @param lambdaMethodType            The type of the lambda expression's factory method.
-             * @param targetMethodHandle          A handle representing the target of the lambda expression's method.
-             * @param specializedLambdaMethodType A specialization of the type of the lambda expression's represented method.
-             * @param serializable                {@code true} if the lambda expression should be serializable.
-             * @param markerInterfaces            A list of interfaces for the lambda expression to represent.
-             * @param additionalBridges           A list of additional bridge methods to be implemented by the lambda expression.
-             * @param classFileTransformers       A collection of class file transformers to apply when creating the class.
-             * @return A binary representation of the transformed class file.
-             */
-            public byte[] make(Object targetTypeLookup,
-                               String lambdaMethodName,
-                               Object factoryMethodType,
-                               Object lambdaMethodType,
-                               Object targetMethodHandle,
-                               Object specializedLambdaMethodType,
-                               boolean serializable,
-                               List<Class<?>> markerInterfaces,
-                               List<?> additionalBridges,
-                               Collection<? extends ClassFileTransformer> classFileTransformers) {
-                JavaConstant.MethodType factoryMethod = JavaConstant.MethodType.ofLoaded(factoryMethodType);
-                JavaConstant.MethodType lambdaMethod = JavaConstant.MethodType.ofLoaded(lambdaMethodType);
-                JavaConstant.MethodHandle targetMethod = JavaConstant.MethodHandle.ofLoaded(targetMethodHandle, targetTypeLookup);
-                JavaConstant.MethodType specializedLambdaMethod = JavaConstant.MethodType.ofLoaded(specializedLambdaMethodType);
-                Class<?> targetType = JavaConstant.MethodHandle.lookupType(targetTypeLookup);
-                String lambdaClassName = targetType.getName() + LAMBDA_TYPE_INFIX + LAMBDA_NAME_COUNTER.incrementAndGet();
-                DynamicType.Builder<?> builder = byteBuddy
-                        .subclass(factoryMethod.getReturnType(), ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                        .modifiers(TypeManifestation.FINAL, Visibility.PUBLIC)
-                        .implement(markerInterfaces)
-                        .name(lambdaClassName)
-                        .defineConstructor(Visibility.PUBLIC)
-                        .withParameters(factoryMethod.getParameterTypes())
-                        .intercept(ConstructorImplementation.INSTANCE)
-                        .method(named(lambdaMethodName)
-                                .and(takesArguments(lambdaMethod.getParameterTypes()))
-                                .and(returns(lambdaMethod.getReturnType())))
-                        .intercept(new LambdaMethodImplementation(TypeDescription.ForLoadedType.of(targetType), targetMethod, specializedLambdaMethod));
-                int index = 0;
-                for (TypeDescription capturedType : factoryMethod.getParameterTypes()) {
-                    builder = builder.defineField(FIELD_PREFIX + ++index, capturedType, Visibility.PRIVATE, FieldManifestation.FINAL);
-                }
-                if (!factoryMethod.getParameterTypes().isEmpty()) {
-                    builder = builder.defineMethod(LAMBDA_FACTORY, factoryMethod.getReturnType(), Visibility.PRIVATE, Ownership.STATIC)
-                            .withParameters(factoryMethod.getParameterTypes())
-                            .intercept(FactoryImplementation.INSTANCE);
-                }
-                if (serializable) {
-                    if (!markerInterfaces.contains(Serializable.class)) {
-                        builder = builder.implement(Serializable.class);
-                    }
-                    builder = builder.defineMethod("writeReplace", Object.class, Visibility.PRIVATE)
-                            .intercept(new SerializationImplementation(TypeDescription.ForLoadedType.of(targetType),
-                                    factoryMethod.getReturnType(),
-                                    lambdaMethodName,
-                                    lambdaMethod,
-                                    targetMethod,
-                                    JavaConstant.MethodType.ofLoaded(specializedLambdaMethodType)));
-                } else if (factoryMethod.getReturnType().isAssignableTo(Serializable.class)) {
-                    builder = builder.defineMethod("readObject", void.class, Visibility.PRIVATE)
-                            .withParameters(ObjectInputStream.class)
-                            .throwing(NotSerializableException.class)
-                            .intercept(ExceptionMethod.throwing(NotSerializableException.class, "Non-serializable lambda"))
-                            .defineMethod("writeObject", void.class, Visibility.PRIVATE)
-                            .withParameters(ObjectOutputStream.class)
-                            .throwing(NotSerializableException.class)
-                            .intercept(ExceptionMethod.throwing(NotSerializableException.class, "Non-serializable lambda"));
-                }
-                for (Object additionalBridgeType : additionalBridges) {
-                    JavaConstant.MethodType additionalBridge = JavaConstant.MethodType.ofLoaded(additionalBridgeType);
-                    builder = builder.defineMethod(lambdaMethodName, additionalBridge.getReturnType(), MethodManifestation.BRIDGE, Visibility.PUBLIC)
-                            .withParameters(additionalBridge.getParameterTypes())
-                            .intercept(new BridgeMethodImplementation(lambdaMethodName, lambdaMethod));
-                }
-                byte[] classFile = builder.make().getBytes();
-                for (ClassFileTransformer classFileTransformer : classFileTransformers) {
-                    try {
-                        byte[] transformedClassFile = classFileTransformer.transform(targetType.getClassLoader(),
-                                lambdaClassName.replace('.', '/'),
-                                NOT_PREVIOUSLY_DEFINED,
-                                targetType.getProtectionDomain(),
-                                classFile);
-                        classFile = transformedClassFile == null
-                                ? classFile
-                                : transformedClassFile;
-                    } catch (Throwable ignored) {
-                        /* do nothing */
-                    }
-                }
-                return classFile;
+            public byte[] make(Object targetTypeLookup, String lambdaMethodName, Object factoryMethodType, Object lambdaMethodType, Object targetMethodHandle, Object specializedLambdaMethodType, boolean serializable, List<Class<?>> markerInterfaces, List<?> additionalBridges, Collection<? extends ClassFileTransformer> classFileTransformers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -9711,18 +7176,12 @@ public interface AgentBuilder {
                     objectConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget.getInstrumentedType().getDeclaredFields());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -9745,22 +7204,8 @@ public interface AgentBuilder {
                         this.declaredFields = declaredFields;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                        List<StackManipulation> fieldAssignments = new ArrayList<StackManipulation>(declaredFields.size() * 3);
-                        for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                            fieldAssignments.add(MethodVariableAccess.loadThis());
-                            fieldAssignments.add(MethodVariableAccess.load(parameterDescription));
-                            fieldAssignments.add(FieldAccess.forField(declaredFields.get(parameterDescription.getIndex())).write());
-                        }
-                        return new Size(new StackManipulation.Compound(
-                                MethodVariableAccess.loadThis(),
-                                MethodInvocation.invoke(INSTANCE.objectConstructor),
-                                new StackManipulation.Compound(fieldAssignments),
-                                MethodReturn.VOID
-                        ).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -9775,18 +7220,12 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -9809,17 +7248,8 @@ public interface AgentBuilder {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                        return new Size(new StackManipulation.Compound(
-                                TypeCreation.of(instrumentedType),
-                                Duplication.SINGLE,
-                                MethodVariableAccess.allArgumentsOf(instrumentedMethod),
-                                MethodInvocation.invoke(instrumentedType.getDeclaredMethods().filter(isConstructor()).getOnly()),
-                                MethodReturn.REFERENCE
-                        ).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -9852,35 +7282,18 @@ public interface AgentBuilder {
                  * @param targetMethod            The target method of the lambda expression.
                  * @param specializedLambdaMethod The specialized type of the lambda method.
                  */
-                protected LambdaMethodImplementation(TypeDescription targetType,
-                                                     JavaConstant.MethodHandle targetMethod,
-                                                     JavaConstant.MethodType specializedLambdaMethod) {
+                protected LambdaMethodImplementation(TypeDescription targetType, JavaConstant.MethodHandle targetMethod, JavaConstant.MethodType specializedLambdaMethod) {
                     this.targetType = targetType;
                     this.targetMethod = targetMethod;
                     this.specializedLambdaMethod = specializedLambdaMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return Appender.of(targetMethod.getOwnerType()
-                                    .getDeclaredMethods()
-                                    .filter(hasMethodName(targetMethod.getName())
-                                            .and(returns(targetMethod.getReturnType()))
-                                            .and(takesArguments(targetMethod.getParameterTypes())))
-                                    .getOnly(),
-                            specializedLambdaMethod,
-                            implementationTarget.getInstrumentedType().getDeclaredFields(),
-                            targetMethod.getHandleType(),
-                            targetType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -9904,9 +7317,7 @@ public interface AgentBuilder {
                         try {
                             Class<?> type = Class.forName("java.lang.invoke.MethodHandles$Lookup", false, null);
                             type.getMethod("classData", type, String.class, Class.class);
-                            return new Dispatcher.UsingMethodHandle(new MethodDescription.ForLoadedMethod(Class.forName("java.lang.invoke.MethodHandle",
-                                    false,
-                                    null).getMethod("invokeExact", Object[].class)));
+                            return new Dispatcher.UsingMethodHandle(new MethodDescription.ForLoadedMethod(Class.forName("java.lang.invoke.MethodHandle", false, null).getMethod("invokeExact", Object[].class)));
                         } catch (Exception ignored) {
                             return Dispatcher.UsingDirectInvocation.INSTANCE;
                         }
@@ -9940,70 +7351,19 @@ public interface AgentBuilder {
                      * @param declaredFields          The instrumented type's declared fields.
                      * @param dispatcher              The dispatcher to use.
                      */
-                    protected Appender(MethodDescription targetMethod,
-                                       JavaConstant.MethodType specializedLambdaMethod,
-                                       List<FieldDescription.InDefinedShape> declaredFields,
-                                       Dispatcher dispatcher) {
+                    protected Appender(MethodDescription targetMethod, JavaConstant.MethodType specializedLambdaMethod, List<FieldDescription.InDefinedShape> declaredFields, Dispatcher dispatcher) {
                         this.targetMethod = targetMethod;
                         this.specializedLambdaMethod = specializedLambdaMethod;
                         this.declaredFields = declaredFields;
                         this.dispatcher = dispatcher;
                     }
 
-                    /**
-                     * Resolves an appropriate appender for this lambda expression.
-                     *
-                     * @param targetMethod            The target method of the lambda expression.
-                     * @param specializedLambdaMethod The specialized type of the lambda method.
-                     * @param declaredFields          The instrumented type's declared fields.
-                     * @param handleType              The handle type of the lambda expression's method handle.
-                     * @param targetType              The target type that defines the lambda expression.
-                     * @return An appropriate byte code appender.
-                     */
-                    protected static ByteCodeAppender of(MethodDescription targetMethod,
-                                                         JavaConstant.MethodType specializedLambdaMethod,
-                                                         List<FieldDescription.InDefinedShape> declaredFields,
-                                                         JavaConstant.MethodHandle.HandleType handleType,
-                                                         TypeDescription targetType) {
-                        return new Appender(targetMethod,
-                                specializedLambdaMethod,
-                                declaredFields,
-                                handleType == JavaConstant.MethodHandle.HandleType.INVOKE_SPECIAL || !targetMethod.getDeclaringType().asErasure().isVisibleTo(targetType)
-                                        ? LOOKUP_DATA_DISPATCHER
-                                        : Dispatcher.UsingDirectInvocation.INSTANCE);
+                    protected static ByteCodeAppender of(MethodDescription targetMethod, JavaConstant.MethodType specializedLambdaMethod, List<FieldDescription.InDefinedShape> declaredFields, JavaConstant.MethodHandle.HandleType handleType, TypeDescription targetType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                        List<StackManipulation> fieldAccess = new ArrayList<StackManipulation>(declaredFields.size() * 2 + 1);
-                        for (FieldDescription.InDefinedShape fieldDescription : declaredFields) {
-                            fieldAccess.add(MethodVariableAccess.loadThis());
-                            fieldAccess.add(FieldAccess.forField(fieldDescription).read());
-                        }
-                        List<StackManipulation> parameterAccess = new ArrayList<StackManipulation>(instrumentedMethod.getParameters().size() * 2);
-                        for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                            parameterAccess.add(MethodVariableAccess.load(parameterDescription));
-                            parameterAccess.add(Assigner.DEFAULT.assign(parameterDescription.getType(),
-                                    specializedLambdaMethod.getParameterTypes().get(parameterDescription.getIndex()).asGenericType(),
-                                    Assigner.Typing.DYNAMIC));
-                        }
-                        return new Size(new StackManipulation.Compound(
-                                targetMethod.isConstructor()
-                                        ? new StackManipulation.Compound(TypeCreation.of(targetMethod.getDeclaringType().asErasure()), Duplication.SINGLE)
-                                        : StackManipulation.Trivial.INSTANCE,
-                                dispatcher.initialize(),
-                                new StackManipulation.Compound(fieldAccess),
-                                new StackManipulation.Compound(parameterAccess),
-                                dispatcher.invoke(targetMethod),
-                                Assigner.DEFAULT.assign(targetMethod.isConstructor()
-                                                ? targetMethod.getDeclaringType().asGenericType()
-                                                : targetMethod.getReturnType(),
-                                        specializedLambdaMethod.getReturnType().asGenericType(),
-                                        Assigner.Typing.DYNAMIC),
-                                MethodReturn.of(specializedLambdaMethod.getReturnType())
-                        ).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -10036,18 +7396,12 @@ public interface AgentBuilder {
                              */
                             INSTANCE;
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation initialize() {
-                                return StackManipulation.Trivial.INSTANCE;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation invoke(MethodDescription methodDescription) {
-                                return MethodInvocation.invoke(methodDescription);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
 
@@ -10071,32 +7425,16 @@ public interface AgentBuilder {
                                 this.invokeExact = invokeExact;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation initialize() {
-                                return this;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation invoke(MethodDescription methodDescription) {
-                                return MethodInvocation.invoke(invokeExact);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                                methodVisitor.visitLdcInsn(new ConstantDynamic(JavaConstant.Dynamic.DEFAULT_NAME,
-                                        "Ljava/lang/invoke/MethodHandle;",
-                                        new Handle(Opcodes.H_INVOKESTATIC,
-                                                "java/lang/invoke/MethodHandles",
-                                                "classData",
-                                                "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
-                                                false)));
-                                return new Size(1, 1);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -10149,12 +7487,7 @@ public interface AgentBuilder {
                  * @param targetMethod      A handle that references the lambda expressions invocation target.
                  * @param specializedMethod The specialized method type of the lambda expression's functional method.
                  */
-                protected SerializationImplementation(TypeDescription targetType,
-                                                      TypeDescription lambdaType,
-                                                      String lambdaMethodName,
-                                                      JavaConstant.MethodType lambdaMethod,
-                                                      JavaConstant.MethodHandle targetMethod,
-                                                      JavaConstant.MethodType specializedMethod) {
+                protected SerializationImplementation(TypeDescription targetType, TypeDescription lambdaType, String lambdaMethodName, JavaConstant.MethodType lambdaMethod, JavaConstant.MethodHandle targetMethod, JavaConstant.MethodType specializedMethod) {
                     this.targetType = targetType;
                     this.lambdaType = lambdaType;
                     this.lambdaMethodName = lambdaMethodName;
@@ -10163,45 +7496,12 @@ public interface AgentBuilder {
                     this.specializedMethod = specializedMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    TypeDescription serializedLambda;
-                    try {
-                        serializedLambda = TypeDescription.ForLoadedType.of(Class.forName("java.lang.invoke.SerializedLambda"));
-                    } catch (ClassNotFoundException exception) {
-                        throw new IllegalStateException("Cannot find class for lambda serialization", exception);
-                    }
-                    List<StackManipulation> lambdaArguments = new ArrayList<StackManipulation>(implementationTarget.getInstrumentedType().getDeclaredFields().size());
-                    for (FieldDescription.InDefinedShape fieldDescription : implementationTarget.getInstrumentedType().getDeclaredFields()) {
-                        lambdaArguments.add(new StackManipulation.Compound(MethodVariableAccess.loadThis(),
-                                FieldAccess.forField(fieldDescription).read(),
-                                Assigner.DEFAULT.assign(fieldDescription.getType(), TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), Assigner.Typing.STATIC)));
-                    }
-                    return new ByteCodeAppender.Simple(new StackManipulation.Compound(
-                            TypeCreation.of(serializedLambda),
-                            Duplication.SINGLE,
-                            ClassConstant.of(targetType),
-                            new TextConstant(lambdaType.getInternalName()),
-                            new TextConstant(lambdaMethodName),
-                            new TextConstant(lambdaMethod.getDescriptor()),
-                            IntegerConstant.forValue(targetMethod.getHandleType().getIdentifier()),
-                            new TextConstant(targetMethod.getOwnerType().getInternalName()),
-                            new TextConstant(targetMethod.getName()),
-                            new TextConstant(targetMethod.getDescriptor()),
-                            new TextConstant(specializedMethod.getDescriptor()),
-                            ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)).withValues(lambdaArguments),
-                            MethodInvocation.invoke(serializedLambda.getDeclaredMethods().filter(isConstructor()).getOnly()),
-                            MethodReturn.REFERENCE
-                    ));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -10232,20 +7532,12 @@ public interface AgentBuilder {
                     this.lambdaMethod = lambdaMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget.invokeSuper(new MethodDescription.SignatureToken(lambdaMethodName,
-                            lambdaMethod.getReturnType(),
-                            lambdaMethod.getParameterTypes())));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -10268,21 +7560,8 @@ public interface AgentBuilder {
                         this.bridgeTargetInvocation = bridgeTargetInvocation;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                        return new Compound(new Simple(
-                                MethodVariableAccess.allArgumentsOf(instrumentedMethod)
-                                        .asBridgeOf(bridgeTargetInvocation.getMethodDescription())
-                                        .prependThisReference(),
-                                bridgeTargetInvocation,
-                                bridgeTargetInvocation.getMethodDescription().getReturnType().asErasure().isAssignableTo(instrumentedMethod.getReturnType().asErasure())
-                                        ? StackManipulation.Trivial.INSTANCE
-                                        : TypeCasting.to(instrumentedMethod.getReturnType()),
-                                MethodReturn.of(instrumentedMethod.getReturnType())
-
-                        )).apply(methodVisitor, implementationContext, instrumentedMethod);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -10301,24 +7580,26 @@ public interface AgentBuilder {
          * instrumented as a result of the patching.
          */
         GAP {
+
             @Override
             protected Handler toHandler(ResettableClassFileTransformer classFileTransformer) {
-                return new Handler.ForPatchWithGap(classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Allows for a short period where both class file transformer are registered. This might allow
          * for classes to apply both instrumentations. In some rare cases, this might also cause that both
          * instrumentations are permanently applied.
          */
         OVERLAP {
+
             @Override
             protected Handler toHandler(ResettableClassFileTransformer classFileTransformer) {
-                return new Handler.ForPatchWithOverlap(classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Requires a {@link net.bytebuddy.agent.builder.ResettableClassFileTransformer.Substitutable} class file
          * transformer which can exchange the actual class file transformer without any overlaps or changes in order.
@@ -10326,25 +7607,16 @@ public interface AgentBuilder {
          * decorator prior to installation.
          */
         SUBSTITUTE {
+
             @Override
             protected Handler toHandler(ResettableClassFileTransformer classFileTransformer) {
-                if (!(classFileTransformer instanceof ResettableClassFileTransformer.Substitutable)) {
-                    throw new IllegalArgumentException("Original class file transformer is not substitutable: " + classFileTransformer);
-                }
-                return new Handler.ForPatchWithSubstitution((ResettableClassFileTransformer.Substitutable) classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
-        /**
-         * Resolves a default patch mode for a given {@link ResettableClassFileTransformer}.
-         *
-         * @param classFileTransformer The class file transformer to consider.
-         * @return A meaningful default patch mode.
-         */
         protected static PatchMode of(ResettableClassFileTransformer classFileTransformer) {
-            return classFileTransformer instanceof ResettableClassFileTransformer.Substitutable
-                    ? PatchMode.SUBSTITUTE
-                    : PatchMode.OVERLAP;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -10392,25 +7664,16 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBeforeRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean onRegistration(ResettableClassFileTransformer classFileTransformer) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onAfterRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -10434,27 +7697,16 @@ public interface AgentBuilder {
                     this.classFileTransformer = classFileTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBeforeRegistration(Instrumentation instrumentation) {
-                    if (!classFileTransformer.reset(instrumentation, RedefinitionStrategy.DISABLED)) {
-                        throw new IllegalArgumentException("Failed to deregister patched class file transformer: " + classFileTransformer);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean onRegistration(ResettableClassFileTransformer classFileTransformer) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onAfterRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -10478,27 +7730,16 @@ public interface AgentBuilder {
                     this.classFileTransformer = classFileTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBeforeRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean onRegistration(ResettableClassFileTransformer classFileTransformer) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onAfterRegistration(Instrumentation instrumentation) {
-                    if (!classFileTransformer.reset(instrumentation, RedefinitionStrategy.DISABLED)) {
-                        throw new IllegalArgumentException("Failed to deregister patched class file transformer: " + classFileTransformer);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -10522,26 +7763,16 @@ public interface AgentBuilder {
                     this.classFileTransformer = classFileTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onBeforeRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean onRegistration(ResettableClassFileTransformer classFileTransformer) {
-                    this.classFileTransformer.substitute(classFileTransformer);
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onAfterRegistration(Instrumentation instrumentation) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -10732,35 +7963,7 @@ public interface AgentBuilder {
          * @param byteBuddy The Byte Buddy instance to be used.
          */
         public Default(ByteBuddy byteBuddy) {
-            this(byteBuddy,
-                    Listener.NoOp.INSTANCE,
-                    DEFAULT_LOCK,
-                    PoolStrategy.Default.FAST,
-                    TypeStrategy.Default.REBASE,
-                    LocationStrategy.ForClassLoader.STRONG,
-                    ClassFileLocator.NoOp.INSTANCE,
-                    NativeMethodStrategy.Disabled.INSTANCE,
-                    WarmupStrategy.NoOp.INSTANCE,
-                    TransformerDecorator.NoOp.INSTANCE,
-                    new InitializationStrategy.SelfInjection.Split(),
-                    RedefinitionStrategy.DISABLED,
-                    RedefinitionStrategy.DiscoveryStrategy.SinglePass.INSTANCE,
-                    RedefinitionStrategy.BatchAllocator.ForTotal.INSTANCE,
-                    RedefinitionStrategy.Listener.NoOp.INSTANCE,
-                    RedefinitionStrategy.ResubmissionStrategy.Disabled.INSTANCE,
-                    InjectionStrategy.UsingReflection.INSTANCE,
-                    LambdaInstrumentationStrategy.DISABLED,
-                    DescriptionStrategy.Default.HYBRID,
-                    FallbackStrategy.ByThrowableType.ofOptionalTypes(),
-                    ClassFileBufferStrategy.Default.RETAINING,
-                    InstallationListener.NoOp.INSTANCE,
-                    new RawMatcher.Disjunction(
-                            new RawMatcher.ForElementMatchers(any(), isBootstrapClassLoader().or(isExtensionClassLoader())),
-                            new RawMatcher.ForElementMatchers(nameStartsWith("net.bytebuddy.")
-                                    .and(not(ElementMatchers.nameStartsWith(NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE + ".")))
-                                    .or(nameStartsWith("sun.reflect.").or(nameStartsWith("jdk.internal.reflect.")))
-                                    .<TypeDescription>or(isSynthetic()))),
-                    Collections.<Transformation>emptyList());
+            this(byteBuddy, Listener.NoOp.INSTANCE, DEFAULT_LOCK, PoolStrategy.Default.FAST, TypeStrategy.Default.REBASE, LocationStrategy.ForClassLoader.STRONG, ClassFileLocator.NoOp.INSTANCE, NativeMethodStrategy.Disabled.INSTANCE, WarmupStrategy.NoOp.INSTANCE, TransformerDecorator.NoOp.INSTANCE, new InitializationStrategy.SelfInjection.Split(), RedefinitionStrategy.DISABLED, RedefinitionStrategy.DiscoveryStrategy.SinglePass.INSTANCE, RedefinitionStrategy.BatchAllocator.ForTotal.INSTANCE, RedefinitionStrategy.Listener.NoOp.INSTANCE, RedefinitionStrategy.ResubmissionStrategy.Disabled.INSTANCE, InjectionStrategy.UsingReflection.INSTANCE, LambdaInstrumentationStrategy.DISABLED, DescriptionStrategy.Default.HYBRID, FallbackStrategy.ByThrowableType.ofOptionalTypes(), ClassFileBufferStrategy.Default.RETAINING, InstallationListener.NoOp.INSTANCE, new RawMatcher.Disjunction(new RawMatcher.ForElementMatchers(any(), isBootstrapClassLoader().or(isExtensionClassLoader())), new RawMatcher.ForElementMatchers(nameStartsWith("net.bytebuddy.").and(not(ElementMatchers.nameStartsWith(NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE + "."))).or(nameStartsWith("sun.reflect.").or(nameStartsWith("jdk.internal.reflect."))).<TypeDescription>or(isSynthetic()))), Collections.<Transformation>emptyList());
         }
 
         /**
@@ -10792,30 +7995,7 @@ public interface AgentBuilder {
          * @param ignoreMatcher                    Identifies types that should not be instrumented.
          * @param transformations                  The transformations to apply for any non-ignored type.
          */
-        protected Default(ByteBuddy byteBuddy,
-                          Listener listener,
-                          CircularityLock circularityLock,
-                          PoolStrategy poolStrategy,
-                          TypeStrategy typeStrategy,
-                          LocationStrategy locationStrategy,
-                          ClassFileLocator classFileLocator,
-                          NativeMethodStrategy nativeMethodStrategy,
-                          WarmupStrategy warmupStrategy,
-                          TransformerDecorator transformerDecorator,
-                          InitializationStrategy initializationStrategy,
-                          RedefinitionStrategy redefinitionStrategy,
-                          RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                          RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                          RedefinitionStrategy.Listener redefinitionListener,
-                          RedefinitionStrategy.ResubmissionStrategy redefinitionResubmissionStrategy,
-                          InjectionStrategy injectionStrategy,
-                          LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                          DescriptionStrategy descriptionStrategy,
-                          FallbackStrategy fallbackStrategy,
-                          ClassFileBufferStrategy classFileBufferStrategy,
-                          InstallationListener installationListener,
-                          RawMatcher ignoreMatcher,
-                          List<Transformation> transformations) {
+        protected Default(ByteBuddy byteBuddy, Listener listener, CircularityLock circularityLock, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, WarmupStrategy warmupStrategy, TransformerDecorator transformerDecorator, InitializationStrategy initializationStrategy, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionListener, RedefinitionStrategy.ResubmissionStrategy redefinitionResubmissionStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, List<Transformation> transformations) {
             this.byteBuddy = byteBuddy;
             this.listener = listener;
             this.circularityLock = circularityLock;
@@ -10854,826 +8034,180 @@ public interface AgentBuilder {
             return action.run();
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins. As {@link EntryPoint}, {@link EntryPoint.Default#REBASE} is implied.
-         *
-         * @param plugin The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(Plugin... plugin) {
-            return of(Arrays.asList(plugin));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins. As {@link EntryPoint}, {@link EntryPoint.Default#REBASE} is implied.
-         *
-         * @param plugins The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(List<? extends Plugin> plugins) {
-            return of(EntryPoint.Default.REBASE, plugins);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins.
-         *
-         * @param entryPoint The build entry point to use.
-         * @param plugin     The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(EntryPoint entryPoint, Plugin... plugin) {
-            return of(entryPoint, Arrays.asList(plugin));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins.
-         *
-         * @param entryPoint The build entry point to use.
-         * @param plugins    The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(EntryPoint entryPoint, List<? extends Plugin> plugins) {
-            return of(entryPoint, ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5), plugins);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins. As {@link EntryPoint}, {@link EntryPoint.Default#REBASE} is implied.
-         *
-         * @param classFileVersion The class file version to use.
-         * @param plugin           The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(ClassFileVersion classFileVersion, Plugin... plugin) {
-            return of(classFileVersion, Arrays.asList(plugin));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins. As {@link EntryPoint}, {@link EntryPoint.Default#REBASE} is implied.
-         *
-         * @param classFileVersion The class file version to use.
-         * @param plugins          The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(ClassFileVersion classFileVersion, List<? extends Plugin> plugins) {
-            return of(EntryPoint.Default.REBASE, classFileVersion, plugins);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins.
-         *
-         * @param entryPoint       The build entry point to use.
-         * @param classFileVersion The class file version to use.
-         * @param plugin           The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(EntryPoint entryPoint, ClassFileVersion classFileVersion, Plugin... plugin) {
-            return of(entryPoint, classFileVersion, Arrays.asList(plugin));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an {@link AgentBuilder} that realizes the provided build plugins.
-         *
-         * @param entryPoint       The build entry point to use.
-         * @param classFileVersion The class file version to use.
-         * @param plugins          The build plugins to apply as a Java agent.
-         * @return An appropriate agent builder.
-         */
         public static AgentBuilder of(EntryPoint entryPoint, ClassFileVersion classFileVersion, List<? extends Plugin> plugins) {
-            AgentBuilder agentBuilder = new AgentBuilder.Default(entryPoint.byteBuddy(classFileVersion)).with(new TypeStrategy.ForBuildEntryPoint(entryPoint));
-            for (Plugin plugin : plugins) {
-                agentBuilder = agentBuilder.type(plugin).transform(new Transformer.ForBuildPlugin(plugin));
-            }
-            return agentBuilder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(ByteBuddy byteBuddy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(Listener listener) {
-            return new Default(byteBuddy,
-                    new Listener.Compound(this.listener, listener),
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(CircularityLock circularityLock) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(TypeStrategy typeStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(PoolStrategy poolStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(LocationStrategy locationStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(ClassFileLocator classFileLocator) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    new ClassFileLocator.Compound(this.classFileLocator, classFileLocator),
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder enableNativeMethodPrefix(String prefix) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    NativeMethodStrategy.ForPrefix.of(prefix),
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder disableNativeMethodPrefix() {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    NativeMethodStrategy.Disabled.INSTANCE,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder warmUp(Class<?>... type) {
-            return warmUp(Arrays.asList(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder warmUp(Collection<Class<?>> types) {
-            if (types.isEmpty()) {
-                return this;
-            }
-            for (Class<?> type : types) {
-                if (type.isPrimitive() || type.isArray()) {
-                    throw new IllegalArgumentException("Cannot warm up primitive or array type: " + type);
-                }
-            }
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy.with(types),
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(TransformerDecorator transformerDecorator) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    new TransformerDecorator.Compound(this.transformerDecorator, transformerDecorator),
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RedefinitionListenable.WithoutBatchStrategy with(RedefinitionStrategy redefinitionStrategy) {
-            return new Redefining(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    RedefinitionStrategy.DiscoveryStrategy.SinglePass.INSTANCE,
-                    RedefinitionStrategy.BatchAllocator.ForTotal.INSTANCE,
-                    RedefinitionStrategy.Listener.NoOp.INSTANCE,
-                    RedefinitionStrategy.ResubmissionStrategy.Disabled.INSTANCE,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(InitializationStrategy initializationStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(LambdaInstrumentationStrategy lambdaInstrumentationStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(DescriptionStrategy descriptionStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(FallbackStrategy fallbackStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(ClassFileBufferStrategy classFileBufferStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(InstallationListener installationListener) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    new InstallationListener.Compound(this.installationListener, installationListener),
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder with(InjectionStrategy injectionStrategy) {
-            return new Default(byteBuddy,
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    warmupStrategy,
-                    transformerDecorator,
-                    initializationStrategy,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder disableClassFormatChanges() {
-            return new Default(byteBuddy.with(Implementation.Context.Disabled.Factory.INSTANCE),
-                    listener,
-                    circularityLock,
-                    poolStrategy,
-                    typeStrategy == TypeStrategy.Default.DECORATE
-                            ? TypeStrategy.Default.DECORATE
-                            : TypeStrategy.Default.REDEFINE_FROZEN,
-                    locationStrategy,
-                    classFileLocator,
-                    NativeMethodStrategy.Disabled.INSTANCE,
-                    warmupStrategy,
-                    transformerDecorator,
-                    InitializationStrategy.NoOp.INSTANCE,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener,
-                    redefinitionResubmissionStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    transformations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, Class<?>... type) {
-            return JavaModule.isSupported()
-                    ? with(Listener.ModuleReadEdgeCompleting.of(instrumentation, false, type))
-                    : this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, JavaModule... module) {
-            return assureReadEdgeTo(instrumentation, Arrays.asList(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, Collection<? extends JavaModule> modules) {
-            return with(new Listener.ModuleReadEdgeCompleting(instrumentation, false, new HashSet<JavaModule>(modules)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, Class<?>... type) {
-            return JavaModule.isSupported()
-                    ? with(Listener.ModuleReadEdgeCompleting.of(instrumentation, true, type))
-                    : this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, JavaModule... module) {
-            return assureReadEdgeFromAndTo(instrumentation, Arrays.asList(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, Collection<? extends JavaModule> modules) {
-            return with(new Listener.ModuleReadEdgeCompleting(instrumentation, true, new HashSet<JavaModule>(modules)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Identified.Narrowable type(RawMatcher matcher) {
-            return new Transforming(matcher, Collections.<Transformer>emptyList(), false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher) {
-            return type(typeMatcher, any());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-            return type(typeMatcher, classLoaderMatcher, any());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher,
-                                          ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                          ElementMatcher<? super JavaModule> moduleMatcher) {
-            return type(new RawMatcher.ForElementMatchers(typeMatcher, classLoaderMatcher, not(supportsModules()).or(moduleMatcher)));
+        public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher) {
-            return ignore(typeMatcher, any());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-            return ignore(typeMatcher, classLoaderMatcher, any());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher,
-                              ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                              ElementMatcher<? super JavaModule> moduleMatcher) {
-            return ignore(new RawMatcher.ForElementMatchers(typeMatcher, classLoaderMatcher, not(supportsModules()).or(moduleMatcher)));
+        public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Ignored ignore(RawMatcher rawMatcher) {
-            return new Ignoring(rawMatcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer makeRaw() {
-            return makeRaw(listener, InstallationListener.NoOp.INSTANCE, RedefinitionStrategy.ResubmissionEnforcer.Disabled.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -11684,27 +8218,8 @@ public interface AgentBuilder {
          * @param resubmissionEnforcer The resubmission enforcer to use.
          * @return The resettable class file transformer to use.
          */
-        private ResettableClassFileTransformer makeRaw(Listener listener,
-                                                       InstallationListener installationListener,
-                                                       RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer) {
-            return ExecutingTransformer.FACTORY.make(byteBuddy,
-                    listener,
-                    poolStrategy,
-                    typeStrategy,
-                    locationStrategy,
-                    classFileLocator,
-                    nativeMethodStrategy,
-                    initializationStrategy,
-                    injectionStrategy,
-                    lambdaInstrumentationStrategy,
-                    descriptionStrategy,
-                    fallbackStrategy,
-                    classFileBufferStrategy,
-                    installationListener,
-                    ignoreMatcher,
-                    resubmissionEnforcer,
-                    transformations,
-                    circularityLock);
+        private ResettableClassFileTransformer makeRaw(Listener listener, InstallationListener installationListener, RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer) {
+            return ExecutingTransformer.FACTORY.make(byteBuddy, listener, poolStrategy, typeStrategy, locationStrategy, classFileLocator, nativeMethodStrategy, initializationStrategy, injectionStrategy, lambdaInstrumentationStrategy, descriptionStrategy, fallbackStrategy, classFileBufferStrategy, installationListener, ignoreMatcher, resubmissionEnforcer, transformations, circularityLock);
         }
 
         /**
@@ -11728,62 +8243,36 @@ public interface AgentBuilder {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer installOn(Instrumentation instrumentation) {
-            return doInstall(instrumentation, new Transformation.SimpleMatcher(ignoreMatcher, transformations), PatchMode.Handler.NoOp.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer installOnByteBuddyAgent() {
-            return installOn(resolveByteBuddyAgentInstrumentation());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-            return patchOn(instrumentation, classFileTransformer, PatchMode.of(classFileTransformer));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, RawMatcher differentialMatcher) {
-            return patchOn(instrumentation, classFileTransformer, differentialMatcher, PatchMode.of(classFileTransformer));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, PatchMode patchMode) {
-            return patchOn(instrumentation, classFileTransformer, new Transformation.DifferentialMatcher(ignoreMatcher, transformations, classFileTransformer instanceof ResettableClassFileTransformer.Substitutable
-                    ? ((ResettableClassFileTransformer.Substitutable) classFileTransformer).unwrap()
-                    : classFileTransformer), patchMode);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, RawMatcher differentialMatcher, PatchMode patchMode) {
-            return doInstall(instrumentation, differentialMatcher, patchMode.toHandler(classFileTransformer));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOnByteBuddyAgent(ResettableClassFileTransformer classFileTransformer) {
-            return patchOn(resolveByteBuddyAgentInstrumentation(), classFileTransformer);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ResettableClassFileTransformer patchOnByteBuddyAgent(ResettableClassFileTransformer classFileTransformer, PatchMode patchMode) {
-            return patchOn(resolveByteBuddyAgentInstrumentation(), classFileTransformer, patchMode);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -11799,28 +8288,11 @@ public interface AgentBuilder {
                 throw new IllegalStateException("Could not acquire the circularity lock upon installation.");
             }
             try {
-                RedefinitionStrategy.ResubmissionStrategy.Installation installation = redefinitionResubmissionStrategy.apply(instrumentation,
-                        poolStrategy,
-                        locationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        listener,
-                        installationListener,
-                        circularityLock,
-                        new Transformation.SimpleMatcher(ignoreMatcher, transformations),
-                        redefinitionStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener);
-                ResettableClassFileTransformer classFileTransformer = transformerDecorator.decorate(makeRaw(installation.getListener(),
-                        installation.getInstallationListener(),
-                        installation.getResubmissionEnforcer()));
+                RedefinitionStrategy.ResubmissionStrategy.Installation installation = redefinitionResubmissionStrategy.apply(instrumentation, poolStrategy, locationStrategy, descriptionStrategy, fallbackStrategy, listener, installationListener, circularityLock, new Transformation.SimpleMatcher(ignoreMatcher, transformations), redefinitionStrategy, redefinitionBatchAllocator, redefinitionListener);
+                ResettableClassFileTransformer classFileTransformer = transformerDecorator.decorate(makeRaw(installation.getListener(), installation.getInstallationListener(), installation.getResubmissionEnforcer()));
                 installation.getInstallationListener().onBeforeInstall(instrumentation, classFileTransformer);
                 try {
-                    warmupStrategy.apply(classFileTransformer,
-                            locationStrategy,
-                            redefinitionStrategy,
-                            circularityLock,
-                            installation.getInstallationListener());
+                    warmupStrategy.apply(classFileTransformer, locationStrategy, redefinitionStrategy, circularityLock, installation.getInstallationListener());
                     handler.onBeforeRegistration(instrumentation);
                     if (handler.onRegistration(classFileTransformer)) {
                         if (redefinitionStrategy.isRetransforming()) {
@@ -11832,18 +8304,7 @@ public interface AgentBuilder {
                     handler.onAfterRegistration(instrumentation);
                     nativeMethodStrategy.apply(instrumentation, classFileTransformer);
                     lambdaInstrumentationStrategy.apply(byteBuddy, instrumentation, classFileTransformer);
-                    redefinitionStrategy.apply(instrumentation,
-                            poolStrategy,
-                            locationStrategy,
-                            descriptionStrategy,
-                            fallbackStrategy,
-                            redefinitionDiscoveryStrategy,
-                            lambdaInstrumentationStrategy,
-                            installation.getListener(),
-                            redefinitionListener,
-                            matcher,
-                            redefinitionBatchAllocator,
-                            circularityLock);
+                    redefinitionStrategy.apply(instrumentation, poolStrategy, locationStrategy, descriptionStrategy, fallbackStrategy, redefinitionDiscoveryStrategy, lambdaInstrumentationStrategy, installation.getListener(), redefinitionListener, matcher, redefinitionBatchAllocator, circularityLock);
                 } catch (@MaybeNull Throwable throwable) {
                     throwable = installation.getInstallationListener().onError(instrumentation, classFileTransformer, throwable);
                     if (throwable != null) {
@@ -11922,18 +8383,12 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodNameTransformer resolve() {
-                    return MethodNameTransformer.Suffixing.withRandomSuffix();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(Instrumentation instrumentation, ClassFileTransformer classFileTransformer) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -11957,34 +8412,16 @@ public interface AgentBuilder {
                     this.prefix = prefix;
                 }
 
-                /**
-                 * Creates a new native method strategy for prefixing method names.
-                 *
-                 * @param prefix The method name prefix.
-                 * @return An appropriate native method strategy.
-                 */
                 protected static NativeMethodStrategy of(String prefix) {
-                    if (prefix.length() == 0) {
-                        throw new IllegalArgumentException("A method name prefix must not be the empty string");
-                    }
-                    return new ForPrefix(prefix);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodNameTransformer resolve() {
-                    return new MethodNameTransformer.Prefixing(prefix);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(Instrumentation instrumentation, ClassFileTransformer classFileTransformer) {
-                    if (!DISPATCHER.isNativeMethodPrefixSupported(instrumentation)) {
-                        throw new IllegalArgumentException("A prefix for native methods is not supported: " + instrumentation);
-                    }
-                    DISPATCHER.setNativeMethodPrefix(instrumentation, classFileTransformer, prefix);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -12004,11 +8441,7 @@ public interface AgentBuilder {
              * @param circularityLock      The circularity lock to use.
              * @param listener             The listener to notify over warmup events.
              */
-            void apply(ResettableClassFileTransformer classFileTransformer,
-                       LocationStrategy locationStrategy,
-                       RedefinitionStrategy redefinitionStrategy,
-                       CircularityLock circularityLock,
-                       InstallationListener listener);
+            void apply(ResettableClassFileTransformer classFileTransformer, LocationStrategy locationStrategy, RedefinitionStrategy redefinitionStrategy, CircularityLock circularityLock, InstallationListener listener);
 
             /**
              * Adds the provided types to this warmup strategy.
@@ -12028,22 +8461,12 @@ public interface AgentBuilder {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void apply(ResettableClassFileTransformer classFileTransformer,
-                                  LocationStrategy locationStrategy,
-                                  RedefinitionStrategy redefinitionStrategy,
-                                  CircularityLock circularityLock,
-                                  InstallationListener listener) {
-                    /* do nothing */
+                public void apply(ResettableClassFileTransformer classFileTransformer, LocationStrategy locationStrategy, RedefinitionStrategy redefinitionStrategy, CircularityLock circularityLock, InstallationListener listener) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WarmupStrategy with(Collection<Class<?>> types) {
-                    return new Enabled(new LinkedHashSet<Class<?>>(types));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -12072,80 +8495,12 @@ public interface AgentBuilder {
                     this.types = types;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void apply(ResettableClassFileTransformer classFileTransformer,
-                                  LocationStrategy locationStrategy,
-                                  RedefinitionStrategy redefinitionStrategy,
-                                  CircularityLock circularityLock,
-                                  InstallationListener listener) {
-                    listener.onBeforeWarmUp(types, classFileTransformer);
-                    boolean transformed = false;
-                    Map<Class<?>, byte[]> results = new LinkedHashMap<Class<?>, byte[]>();
-                    for (Class<?> type : types) {
-                        try {
-                            JavaModule module = JavaModule.ofType(type);
-                            byte[] binaryRepresentation = locationStrategy.classFileLocator(type.getClassLoader(), module)
-                                    .locate(type.getName())
-                                    .resolve();
-                            circularityLock.release();
-                            try {
-                                byte[] result;
-                                if (module == null) {
-                                    result = classFileTransformer.transform(type.getClassLoader(),
-                                            Type.getInternalName(type),
-                                            NOT_PREVIOUSLY_DEFINED,
-                                            type.getProtectionDomain(),
-                                            binaryRepresentation);
-                                    transformed |= result != null;
-                                    if (redefinitionStrategy.isEnabled()) {
-                                        result = classFileTransformer.transform(type.getClassLoader(),
-                                                Type.getInternalName(type),
-                                                type,
-                                                type.getProtectionDomain(),
-                                                binaryRepresentation);
-                                        transformed |= result != null;
-                                    }
-                                } else {
-                                    result = DISPATCHER.transform(classFileTransformer,
-                                            module.unwrap(),
-                                            type.getClassLoader(),
-                                            Type.getInternalName(type),
-                                            NOT_PREVIOUSLY_DEFINED,
-                                            type.getProtectionDomain(),
-                                            binaryRepresentation);
-                                    transformed |= result != null;
-                                    if (redefinitionStrategy.isEnabled()) {
-                                        result = DISPATCHER.transform(classFileTransformer,
-                                                module.unwrap(),
-                                                type.getClassLoader(),
-                                                Type.getInternalName(type),
-                                                type,
-                                                type.getProtectionDomain(),
-                                                binaryRepresentation);
-                                        transformed |= result != null;
-                                    }
-                                }
-                                results.put(type, result);
-                            } finally {
-                                circularityLock.acquire();
-                            }
-                        } catch (Throwable throwable) {
-                            listener.onWarmUpError(type, classFileTransformer, throwable);
-                            results.put(type, NO_TRANSFORMATION);
-                        }
-                    }
-                    listener.onAfterWarmUp(results, classFileTransformer, transformed);
+                public void apply(ResettableClassFileTransformer classFileTransformer, LocationStrategy locationStrategy, RedefinitionStrategy redefinitionStrategy, CircularityLock circularityLock, InstallationListener listener) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WarmupStrategy with(Collection<Class<?>> types) {
-                    Set<Class<?>> combined = new LinkedHashSet<Class<?>>(this.types);
-                    combined.addAll(types);
-                    return new Enabled(combined);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -12168,13 +8523,7 @@ public interface AgentBuilder {
                      * @throws IllegalClassFormatException If the class file cannot be generated.
                      */
                     @MaybeNull
-                    byte[] transform(ClassFileTransformer target,
-                                     @MaybeNull @JavaDispatcher.Proxied("java.lang.Module") Object module,
-                                     @MaybeNull ClassLoader classLoader,
-                                     String name,
-                                     @MaybeNull Class<?> classBeingRedefined,
-                                     @MaybeNull ProtectionDomain protectionDomain,
-                                     byte[] binaryRepresentation) throws IllegalClassFormatException;
+                    byte[] transform(ClassFileTransformer target, @MaybeNull @JavaDispatcher.Proxied("java.lang.Module") Object module, @MaybeNull ClassLoader classLoader, String name, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException;
                 }
             }
         }
@@ -12219,31 +8568,16 @@ public interface AgentBuilder {
                 this.terminal = terminal;
             }
 
-            /**
-             * Returns the matcher to identify types for transformation.
-             *
-             * @return The matcher to identify types for transformation.
-             */
             protected RawMatcher getMatcher() {
-                return matcher;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a list of transformers to apply.
-             *
-             * @return A list of transformers to apply.
-             */
             protected List<Transformer> getTransformers() {
-                return transformers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns {@code true} if this transformation is terminal.
-             *
-             * @return {@code true} if this transformation is terminal.
-             */
             protected boolean isTerminal() {
-                return terminal;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -12273,23 +8607,8 @@ public interface AgentBuilder {
                     this.transformations = transformations;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public boolean matches(TypeDescription typeDescription,
-                                       @MaybeNull ClassLoader classLoader,
-                                       @MaybeNull JavaModule module,
-                                       @MaybeNull Class<?> classBeingRedefined,
-                                       @MaybeNull ProtectionDomain protectionDomain) {
-                    if (ignoreMatcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                        return false;
-                    }
-                    for (Transformation transformation : transformations) {
-                        if (transformation.getMatcher().matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                            return true;
-                        }
-                    }
-                    return false;
+                public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -12321,36 +8640,14 @@ public interface AgentBuilder {
                  * @param transformations      The transformations to apply on non-ignored types.
                  * @param classFileTransformer The class file transformer representing the differential.
                  */
-                protected DifferentialMatcher(RawMatcher ignoreMatcher,
-                                              List<Transformation> transformations,
-                                              ResettableClassFileTransformer classFileTransformer) {
+                protected DifferentialMatcher(RawMatcher ignoreMatcher, List<Transformation> transformations, ResettableClassFileTransformer classFileTransformer) {
                     this.ignoreMatcher = ignoreMatcher;
                     this.transformations = transformations;
                     this.classFileTransformer = classFileTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public boolean matches(TypeDescription typeDescription,
-                                       @MaybeNull ClassLoader classLoader,
-                                       @MaybeNull JavaModule module,
-                                       @MaybeNull Class<?> classBeingRedefined,
-                                       @MaybeNull ProtectionDomain protectionDomain) {
-                    Iterator<Transformer> iterator = classFileTransformer.iterator(typeDescription, classLoader, module, classBeingRedefined, protectionDomain);
-                    if (ignoreMatcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                        return iterator.hasNext();
-                    }
-                    for (Transformation transformation : transformations) {
-                        if (transformation.getMatcher().matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                            for (Transformer transformer : transformation.getTransformers()) {
-                                if (!iterator.hasNext() || !iterator.next().equals(transformer)) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                    return iterator.hasNext();
+                public boolean matches(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -12408,12 +8705,7 @@ public interface AgentBuilder {
                  * @param protectionDomain    The type's protection domain or {@code null} if not available.
                  * @param transformations     The matched transformations.
                  */
-                protected TransformerIterator(TypeDescription typeDescription,
-                                              @MaybeNull ClassLoader classLoader,
-                                              @MaybeNull JavaModule module,
-                                              @MaybeNull Class<?> classBeingRedefined,
-                                              @MaybeNull ProtectionDomain protectionDomain,
-                                              List<Transformation> transformations) {
+                protected TransformerIterator(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, List<Transformation> transformations) {
                     this.typeDescription = typeDescription;
                     this.classLoader = classLoader;
                     this.module = module;
@@ -12429,34 +8721,16 @@ public interface AgentBuilder {
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean hasNext() {
-                    return transformers.hasNext();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Transformer next() {
-                    try {
-                        return transformers.next();
-                    } finally {
-                        while (!transformers.hasNext() && transformations.hasNext()) {
-                            Transformation transformation = transformations.next();
-                            if (transformation.getMatcher().matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
-                                transformers = transformation.getTransformers().iterator();
-                            }
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void remove() {
-                    throw new UnsupportedOperationException("remove");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -12591,24 +8865,7 @@ public interface AgentBuilder {
              * @param transformations               The transformations to apply on non-ignored types.
              * @param circularityLock               The circularity lock to use.
              */
-            public ExecutingTransformer(ByteBuddy byteBuddy,
-                                        Listener listener,
-                                        PoolStrategy poolStrategy,
-                                        TypeStrategy typeStrategy,
-                                        LocationStrategy locationStrategy,
-                                        ClassFileLocator classFileLocator,
-                                        NativeMethodStrategy nativeMethodStrategy,
-                                        InitializationStrategy initializationStrategy,
-                                        InjectionStrategy injectionStrategy,
-                                        LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                                        DescriptionStrategy descriptionStrategy,
-                                        FallbackStrategy fallbackStrategy,
-                                        ClassFileBufferStrategy classFileBufferStrategy,
-                                        InstallationListener installationListener,
-                                        RawMatcher ignoreMatcher,
-                                        RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer,
-                                        List<Transformation> transformations,
-                                        CircularityLock circularityLock) {
+            public ExecutingTransformer(ByteBuddy byteBuddy, Listener listener, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, InitializationStrategy initializationStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer, List<Transformation> transformations, CircularityLock circularityLock) {
                 this.byteBuddy = byteBuddy;
                 this.typeStrategy = typeStrategy;
                 this.poolStrategy = poolStrategy;
@@ -12654,63 +8911,14 @@ public interface AgentBuilder {
                 return action.run();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalName,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] binaryRepresentation) {
-                if (circularityLock.acquire()) {
-                    try {
-                        return doPrivileged(new LegacyVmDispatcher(classLoader,
-                                internalName,
-                                classBeingRedefined,
-                                protectionDomain,
-                                binaryRepresentation), accessControlContext);
-                    } finally {
-                        circularityLock.release();
-                    }
-                } else {
-                    return NO_TRANSFORMATION;
-                }
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Applies a transformation for a class that was captured by this {@link ClassFileTransformer}. Invoking this method
-             * allows to process module information which is available since Java 9.
-             *
-             * @param rawModule            The instrumented class's Java {@code java.lang.Module}.
-             * @param classLoader          The type's class loader or {@code null} if the type is loaded by the bootstrap loader.
-             * @param internalName         The internal name of the instrumented class.
-             * @param classBeingRedefined  The loaded {@link Class} being redefined or {@code null} if no such class exists.
-             * @param protectionDomain     The instrumented type's protection domain or {@code null} if not available.
-             * @param binaryRepresentation The class file of the instrumented class in its current state.
-             * @return The transformed class file or an empty byte array if this transformer does not apply an instrumentation.
-             */
             @MaybeNull
-            protected byte[] transform(Object rawModule,
-                                       @MaybeNull ClassLoader classLoader,
-                                       @MaybeNull String internalName,
-                                       @MaybeNull Class<?> classBeingRedefined,
-                                       @MaybeNull ProtectionDomain protectionDomain,
-                                       byte[] binaryRepresentation) {
-                if (circularityLock.acquire()) {
-                    try {
-                        return doPrivileged(new Java9CapableVmDispatcher(rawModule,
-                                classLoader,
-                                internalName,
-                                classBeingRedefined,
-                                protectionDomain,
-                                binaryRepresentation), accessControlContext);
-                    } finally {
-                        circularityLock.release();
-                    }
-                } else {
-                    return NO_TRANSFORMATION;
-                }
+            protected byte[] transform(Object rawModule, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -12725,12 +8933,7 @@ public interface AgentBuilder {
              * @return The transformed class file or an empty byte array if this transformer does not apply an instrumentation.
              */
             @MaybeNull
-            private byte[] transform(@MaybeNull JavaModule module,
-                                     @MaybeNull ClassLoader classLoader,
-                                     @MaybeNull String internalName,
-                                     @MaybeNull Class<?> classBeingRedefined,
-                                     @MaybeNull ProtectionDomain protectionDomain,
-                                     byte[] binaryRepresentation) {
+            private byte[] transform(@MaybeNull JavaModule module, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
                 if (internalName == null || !lambdaInstrumentationStrategy.isInstrumented(classBeingRedefined)) {
                     return NO_TRANSFORMATION;
                 }
@@ -12749,11 +8952,7 @@ public interface AgentBuilder {
                 }
                 try {
                     listener.onDiscovery(name, classLoader, module, classBeingRedefined != null);
-                    ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileBufferStrategy.resolve(name,
-                            binaryRepresentation,
-                            classLoader,
-                            module,
-                            protectionDomain), this.classFileLocator, locationStrategy.classFileLocator(classLoader, module));
+                    ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileBufferStrategy.resolve(name, binaryRepresentation, classLoader, module, protectionDomain), this.classFileLocator, locationStrategy.classFileLocator(classLoader, module));
                     TypePool typePool = classFileBufferStrategy.typePool(poolStrategy, classFileLocator, classLoader, name);
                     try {
                         return doTransform(module, classLoader, name, classBeingRedefined, classBeingRedefined != null, protectionDomain, typePool, classFileLocator);
@@ -12786,14 +8985,7 @@ public interface AgentBuilder {
              * @return The transformed class file or an empty byte array if this transformer does not apply an instrumentation.
              */
             @MaybeNull
-            private byte[] doTransform(@MaybeNull JavaModule module,
-                                       @MaybeNull ClassLoader classLoader,
-                                       String name,
-                                       @MaybeNull Class<?> classBeingRedefined,
-                                       boolean loaded,
-                                       @MaybeNull ProtectionDomain protectionDomain,
-                                       TypePool typePool,
-                                       ClassFileLocator classFileLocator) {
+            private byte[] doTransform(@MaybeNull JavaModule module, @MaybeNull ClassLoader classLoader, String name, @MaybeNull Class<?> classBeingRedefined, boolean loaded, @MaybeNull ProtectionDomain protectionDomain, TypePool typePool, ClassFileLocator classFileLocator) {
                 TypeDescription typeDescription = descriptionStrategy.apply(name, classBeingRedefined, typePool, circularityLock, classLoader, module);
                 List<Transformer> transformers = new ArrayList<Transformer>();
                 if (!ignoreMatcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)) {
@@ -12810,13 +9002,7 @@ public interface AgentBuilder {
                     listener.onIgnored(typeDescription, classLoader, module, loaded);
                     return Transformation.NONE;
                 }
-                DynamicType.Builder<?> builder = typeStrategy.builder(typeDescription,
-                        byteBuddy,
-                        classFileLocator,
-                        nativeMethodStrategy.resolve(),
-                        classLoader,
-                        module,
-                        protectionDomain);
+                DynamicType.Builder<?> builder = typeStrategy.builder(typeDescription, byteBuddy, classFileLocator, nativeMethodStrategy.resolve(), classLoader, module, protectionDomain);
                 InitializationStrategy.Dispatcher dispatcher = initializationStrategy.dispatcher();
                 for (Transformer transformer : transformers) {
                     builder = transformer.transform(builder, typeDescription, classLoader, module, protectionDomain);
@@ -12827,50 +9013,15 @@ public interface AgentBuilder {
                 return dynamicType.getBytes();
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Iterator<Transformer> iterator(TypeDescription typeDescription,
-                                                  @MaybeNull ClassLoader classLoader,
-                                                  @MaybeNull JavaModule module,
-                                                  @MaybeNull Class<?> classBeingRedefined,
-                                                  @MaybeNull ProtectionDomain protectionDomain) {
-                return ignoreMatcher.matches(typeDescription, classLoader, module, classBeingRedefined, protectionDomain)
-                        ? Collections.<Transformer>emptySet().iterator()
-                        : new Transformation.TransformerIterator(typeDescription, classLoader, module, classBeingRedefined, protectionDomain, transformations);
+            public Iterator<Transformer> iterator(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public synchronized boolean reset(Instrumentation instrumentation,
-                                              ResettableClassFileTransformer classFileTransformer,
-                                              RedefinitionStrategy redefinitionStrategy,
-                                              RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                                              RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                                              RedefinitionStrategy.Listener redefinitionListener) {
-                if (instrumentation.removeTransformer(classFileTransformer)) {
-                    redefinitionStrategy.apply(instrumentation,
-                            poolStrategy,
-                            locationStrategy,
-                            descriptionStrategy,
-                            fallbackStrategy,
-                            redefinitionDiscoveryStrategy,
-                            lambdaInstrumentationStrategy,
-                            Listener.NoOp.INSTANCE,
-                            redefinitionListener,
-                            new Transformation.SimpleMatcher(ignoreMatcher, transformations),
-                            redefinitionBatchAllocator,
-                            CircularityLock.Inactive.INSTANCE);
-                    installationListener.onReset(instrumentation, classFileTransformer);
-                    return true;
-                } else {
-                    return false;
-                }
+            public synchronized boolean reset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionListener) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /* does not implement hashCode and equals in order to align with identity treatment of the JVM */
-
             /**
              * A factory for creating a {@link ClassFileTransformer} for the current VM.
              */
@@ -12899,24 +9050,7 @@ public interface AgentBuilder {
                  * @param circularityLock               The circularity lock to use.
                  * @return A class file transformer for the current VM that supports the API of the current VM.
                  */
-                ResettableClassFileTransformer make(ByteBuddy byteBuddy,
-                                                    Listener listener,
-                                                    PoolStrategy poolStrategy,
-                                                    TypeStrategy typeStrategy,
-                                                    LocationStrategy locationStrategy,
-                                                    ClassFileLocator classFileLocator,
-                                                    NativeMethodStrategy nativeMethodStrategy,
-                                                    InitializationStrategy initializationStrategy,
-                                                    InjectionStrategy injectionStrategy,
-                                                    LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                                                    DescriptionStrategy descriptionStrategy,
-                                                    FallbackStrategy fallbackStrategy,
-                                                    ClassFileBufferStrategy classFileBufferStrategy,
-                                                    InstallationListener installationListener,
-                                                    RawMatcher ignoreMatcher,
-                                                    RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer,
-                                                    List<Transformation> transformations,
-                                                    CircularityLock circularityLock);
+                ResettableClassFileTransformer make(ByteBuddy byteBuddy, Listener listener, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, InitializationStrategy initializationStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer, List<Transformation> transformations, CircularityLock circularityLock);
 
                 /**
                  * An action to create an implementation of {@link ExecutingTransformer} that support Java 9 modules.
@@ -12928,49 +9062,9 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                     public Factory run() {
-                        try {
-                            return new Factory.ForJava9CapableVm(new ByteBuddy()
-                                    .with(TypeValidation.DISABLED)
-                                    .subclass(ExecutingTransformer.class)
-                                    .name(ExecutingTransformer.class.getName() + "$ByteBuddy$ModuleSupport")
-                                    .method(named("transform").and(takesArgument(0, JavaType.MODULE.load())))
-                                    .intercept(MethodCall.invoke(ExecutingTransformer.class.getDeclaredMethod("transform",
-                                            Object.class,
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)).onSuper().withAllArguments())
-                                    .make()
-                                    .load(ExecutingTransformer.class.getClassLoader(),
-                                            ClassLoadingStrategy.Default.WRAPPER_PERSISTENT.with(ExecutingTransformer.class.getProtectionDomain()))
-                                    .getLoaded()
-                                    .getDeclaredConstructor(ByteBuddy.class,
-                                            Listener.class,
-                                            PoolStrategy.class,
-                                            TypeStrategy.class,
-                                            LocationStrategy.class,
-                                            ClassFileLocator.class,
-                                            NativeMethodStrategy.class,
-                                            InitializationStrategy.class,
-                                            InjectionStrategy.class,
-                                            LambdaInstrumentationStrategy.class,
-                                            DescriptionStrategy.class,
-                                            FallbackStrategy.class,
-                                            ClassFileBufferStrategy.class,
-                                            InstallationListener.class,
-                                            RawMatcher.class,
-                                            RedefinitionStrategy.ResubmissionEnforcer.class,
-                                            List.class,
-                                            CircularityLock.class));
-                        } catch (Exception ignored) {
-                            return Factory.ForLegacyVm.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -12997,53 +9091,8 @@ public interface AgentBuilder {
                         this.executingTransformer = executingTransformer;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ResettableClassFileTransformer make(ByteBuddy byteBuddy,
-                                                               Listener listener,
-                                                               PoolStrategy poolStrategy,
-                                                               TypeStrategy typeStrategy,
-                                                               LocationStrategy locationStrategy,
-                                                               ClassFileLocator classFileLocator,
-                                                               NativeMethodStrategy nativeMethodStrategy,
-                                                               InitializationStrategy initializationStrategy,
-                                                               InjectionStrategy injectionStrategy,
-                                                               LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                                                               DescriptionStrategy descriptionStrategy,
-                                                               FallbackStrategy fallbackStrategy,
-                                                               ClassFileBufferStrategy classFileBufferStrategy,
-                                                               InstallationListener installationListener,
-                                                               RawMatcher ignoreMatcher,
-                                                               RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer,
-                                                               List<Transformation> transformations,
-                                                               CircularityLock circularityLock) {
-                        try {
-                            return executingTransformer.newInstance(byteBuddy,
-                                    listener,
-                                    poolStrategy,
-                                    typeStrategy,
-                                    locationStrategy,
-                                    classFileLocator,
-                                    nativeMethodStrategy,
-                                    initializationStrategy,
-                                    injectionStrategy,
-                                    lambdaInstrumentationStrategy,
-                                    descriptionStrategy,
-                                    fallbackStrategy,
-                                    classFileBufferStrategy,
-                                    installationListener,
-                                    ignoreMatcher,
-                                    resubmissionEnforcer,
-                                    transformations,
-                                    circularityLock);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access " + executingTransformer, exception);
-                        } catch (InstantiationException exception) {
-                            throw new IllegalStateException("Cannot instantiate " + executingTransformer.getDeclaringClass(), exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Cannot invoke " + executingTransformer, exception.getTargetException());
-                        }
+                    public ResettableClassFileTransformer make(ByteBuddy byteBuddy, Listener listener, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, InitializationStrategy initializationStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer, List<Transformation> transformations, CircularityLock circularityLock) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -13057,45 +9106,8 @@ public interface AgentBuilder {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ResettableClassFileTransformer make(ByteBuddy byteBuddy,
-                                                               Listener listener,
-                                                               PoolStrategy poolStrategy,
-                                                               TypeStrategy typeStrategy,
-                                                               LocationStrategy locationStrategy,
-                                                               ClassFileLocator classFileLocator,
-                                                               NativeMethodStrategy nativeMethodStrategy,
-                                                               InitializationStrategy initializationStrategy,
-                                                               InjectionStrategy injectionStrategy,
-                                                               LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                                                               DescriptionStrategy descriptionStrategy,
-                                                               FallbackStrategy fallbackStrategy,
-                                                               ClassFileBufferStrategy classFileBufferStrategy,
-                                                               InstallationListener installationListener,
-                                                               RawMatcher ignoreMatcher,
-                                                               RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer,
-                                                               List<Transformation> transformations,
-                                                               CircularityLock circularityLock) {
-                        return new ExecutingTransformer(byteBuddy,
-                                listener,
-                                poolStrategy,
-                                typeStrategy,
-                                locationStrategy,
-                                classFileLocator,
-                                nativeMethodStrategy,
-                                initializationStrategy,
-                                injectionStrategy,
-                                lambdaInstrumentationStrategy,
-                                descriptionStrategy,
-                                fallbackStrategy,
-                                classFileBufferStrategy,
-                                installationListener,
-                                ignoreMatcher,
-                                resubmissionEnforcer,
-                                transformations,
-                                circularityLock);
+                    public ResettableClassFileTransformer make(ByteBuddy byteBuddy, Listener listener, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, InitializationStrategy initializationStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, RedefinitionStrategy.ResubmissionEnforcer resubmissionEnforcer, List<Transformation> transformations, CircularityLock circularityLock) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -13148,11 +9160,7 @@ public interface AgentBuilder {
                  * @param protectionDomain     The type's protection domain or {@code null} if not available.
                  * @param binaryRepresentation The type's binary representation.
                  */
-                protected LegacyVmDispatcher(@MaybeNull ClassLoader classLoader,
-                                             @MaybeNull String internalName,
-                                             @MaybeNull Class<?> classBeingRedefined,
-                                             @MaybeNull ProtectionDomain protectionDomain,
-                                             byte[] binaryRepresentation) {
+                protected LegacyVmDispatcher(@MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
                     this.classLoader = classLoader;
                     this.internalName = internalName;
                     this.classBeingRedefined = classBeingRedefined;
@@ -13160,17 +9168,9 @@ public interface AgentBuilder {
                     this.binaryRepresentation = binaryRepresentation;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public byte[] run() {
-                    return transform(JavaModule.UNSUPPORTED,
-                            classLoader,
-                            internalName,
-                            classBeingRedefined,
-                            protectionDomain,
-                            binaryRepresentation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -13228,12 +9228,7 @@ public interface AgentBuilder {
                  * @param protectionDomain     The type's protection domain or {@code null} if not available.
                  * @param binaryRepresentation The type's binary representation.
                  */
-                protected Java9CapableVmDispatcher(Object rawModule,
-                                                   @MaybeNull ClassLoader classLoader,
-                                                   @MaybeNull String internalName,
-                                                   @MaybeNull Class<?> classBeingRedefined,
-                                                   @MaybeNull ProtectionDomain protectionDomain,
-                                                   byte[] binaryRepresentation) {
+                protected Java9CapableVmDispatcher(Object rawModule, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
                     this.rawModule = rawModule;
                     this.classLoader = classLoader;
                     this.internalName = internalName;
@@ -13242,17 +9237,9 @@ public interface AgentBuilder {
                     this.binaryRepresentation = binaryRepresentation;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public byte[] run() {
-                    return transform(JavaModule.of(rawModule),
-                            classLoader,
-                            internalName,
-                            classBeingRedefined,
-                            protectionDomain,
-                            binaryRepresentation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -13269,316 +9256,180 @@ public interface AgentBuilder {
              */
             protected abstract AgentBuilder materialize();
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(ByteBuddy byteBuddy) {
-                return materialize().with(byteBuddy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(Listener listener) {
-                return materialize().with(listener);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(CircularityLock circularityLock) {
-                return materialize().with(circularityLock);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(TypeStrategy typeStrategy) {
-                return materialize().with(typeStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(PoolStrategy poolStrategy) {
-                return materialize().with(poolStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(LocationStrategy locationStrategy) {
-                return materialize().with(locationStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(ClassFileLocator classFileLocator) {
-                return materialize().with(classFileLocator);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(InitializationStrategy initializationStrategy) {
-                return materialize().with(initializationStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RedefinitionListenable.WithoutBatchStrategy with(RedefinitionStrategy redefinitionStrategy) {
-                return materialize().with(redefinitionStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(LambdaInstrumentationStrategy lambdaInstrumentationStrategy) {
-                return materialize().with(lambdaInstrumentationStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(DescriptionStrategy descriptionStrategy) {
-                return materialize().with(descriptionStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(FallbackStrategy fallbackStrategy) {
-                return materialize().with(fallbackStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(ClassFileBufferStrategy classFileBufferStrategy) {
-                return materialize().with(classFileBufferStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(InstallationListener installationListener) {
-                return materialize().with(installationListener);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(InjectionStrategy injectionStrategy) {
-                return materialize().with(injectionStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder with(TransformerDecorator transformerDecorator) {
-                return materialize().with(transformerDecorator);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder enableNativeMethodPrefix(String prefix) {
-                return materialize().enableNativeMethodPrefix(prefix);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder disableNativeMethodPrefix() {
-                return materialize().disableNativeMethodPrefix();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder disableClassFormatChanges() {
-                return materialize().disableClassFormatChanges();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder warmUp(Class<?>... type) {
-                return materialize().warmUp(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder warmUp(Collection<Class<?>> types) {
-                return materialize().warmUp(types);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, Class<?>... type) {
-                return materialize().assureReadEdgeTo(instrumentation, type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, JavaModule... module) {
-                return materialize().assureReadEdgeTo(instrumentation, module);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeTo(Instrumentation instrumentation, Collection<? extends JavaModule> modules) {
-                return materialize().assureReadEdgeTo(instrumentation, modules);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, Class<?>... type) {
-                return materialize().assureReadEdgeFromAndTo(instrumentation, type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, JavaModule... module) {
-                return materialize().assureReadEdgeFromAndTo(instrumentation, module);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder assureReadEdgeFromAndTo(Instrumentation instrumentation, Collection<? extends JavaModule> modules) {
-                return materialize().assureReadEdgeFromAndTo(instrumentation, modules);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher) {
-                return materialize().type(typeMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-                return materialize().type(typeMatcher, classLoaderMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher,
-                                              ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                              ElementMatcher<? super JavaModule> moduleMatcher) {
-                return materialize().type(typeMatcher, classLoaderMatcher, moduleMatcher);
+            public Identified.Narrowable type(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Identified.Narrowable type(RawMatcher matcher) {
-                return materialize().type(matcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Ignored ignore(ElementMatcher<? super TypeDescription> ignoredTypes) {
-                return materialize().ignore(ignoredTypes);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Ignored ignore(ElementMatcher<? super TypeDescription> ignoredTypes, ElementMatcher<? super ClassLoader> ignoredClassLoaders) {
-                return materialize().ignore(ignoredTypes, ignoredClassLoaders);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher,
-                                  ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                  ElementMatcher<? super JavaModule> moduleMatcher) {
-                return materialize().ignore(typeMatcher, classLoaderMatcher, moduleMatcher);
+            public Ignored ignore(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Ignored ignore(RawMatcher rawMatcher) {
-                return materialize().ignore(rawMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassFileTransformer makeRaw() {
-                return materialize().makeRaw();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer installOn(Instrumentation instrumentation) {
-                return materialize().installOn(instrumentation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer installOnByteBuddyAgent() {
-                return materialize().installOnByteBuddyAgent();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer) {
-                return materialize().patchOn(instrumentation, classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, RawMatcher differentialMatcher) {
-                return materialize().patchOn(instrumentation, classFileTransformer, differentialMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, PatchMode patchMode) {
-                return materialize().patchOn(instrumentation, classFileTransformer, patchMode);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOn(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, RawMatcher differentialMatcher, PatchMode patchMode) {
-                return materialize().patchOn(instrumentation, classFileTransformer, differentialMatcher, patchMode);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOnByteBuddyAgent(ResettableClassFileTransformer classFileTransformer) {
-                return materialize().patchOnByteBuddyAgent(classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer patchOnByteBuddyAgent(ResettableClassFileTransformer classFileTransformer, PatchMode patchMode) {
-                return materialize().patchOnByteBuddyAgent(classFileTransformer, patchMode);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -13588,50 +9439,28 @@ public interface AgentBuilder {
              */
             protected abstract static class Matchable<S extends AgentBuilder.Matchable<S>> extends Delegator implements AgentBuilder.Matchable<S> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public S and(ElementMatcher<? super TypeDescription> typeMatcher) {
-                    return and(typeMatcher, any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public S and(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-                    return and(typeMatcher, classLoaderMatcher, any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public S and(ElementMatcher<? super TypeDescription> typeMatcher,
-                             ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                             ElementMatcher<? super JavaModule> moduleMatcher) {
-                    return and(new RawMatcher.ForElementMatchers(typeMatcher, classLoaderMatcher, moduleMatcher));
+                public S and(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public S or(ElementMatcher<? super TypeDescription> typeMatcher) {
-                    return or(typeMatcher, any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public S or(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-                    return or(typeMatcher, classLoaderMatcher, any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public S or(ElementMatcher<? super TypeDescription> typeMatcher,
-                            ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                            ElementMatcher<? super JavaModule> moduleMatcher) {
-                    return or(new RawMatcher.ForElementMatchers(typeMatcher, classLoaderMatcher, moduleMatcher));
+                public S or(ElementMatcher<? super TypeDescription> typeMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -13658,44 +9487,15 @@ public interface AgentBuilder {
 
             @Override
             protected AgentBuilder materialize() {
-                return new Default(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener,
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        rawMatcher,
-                        transformations);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Ignored and(RawMatcher rawMatcher) {
-                return new Ignoring(new RawMatcher.Conjunction(this.rawMatcher, rawMatcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Ignored or(RawMatcher rawMatcher) {
-                return new Ignoring(new RawMatcher.Disjunction(this.rawMatcher, rawMatcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -13737,58 +9537,23 @@ public interface AgentBuilder {
 
             @Override
             protected AgentBuilder materialize() {
-                return new Default(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener,
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        ignoreMatcher,
-                        CompoundList.of(transformations, new Transformation(rawMatcher, transformers, terminal)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Identified.Extendable transform(Transformer transformer) {
-                return new Transforming(rawMatcher, CompoundList.of(this.transformers, transformer), terminal);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AgentBuilder asTerminalTransformation() {
-                return new Transforming(rawMatcher, transformers, true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Narrowable and(RawMatcher rawMatcher) {
-                return new Transforming(new RawMatcher.Conjunction(this.rawMatcher, rawMatcher), transformers, terminal);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Narrowable or(RawMatcher rawMatcher) {
-                return new Transforming(new RawMatcher.Disjunction(this.rawMatcher, rawMatcher), transformers, terminal);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -13826,172 +9591,28 @@ public interface AgentBuilder {
              * @param ignoreMatcher                    Identifies types that should not be instrumented.
              * @param transformations                  The transformations to apply on non-ignored types.
              */
-            protected Redefining(ByteBuddy byteBuddy,
-                                 Listener listener,
-                                 CircularityLock circularityLock,
-                                 PoolStrategy poolStrategy,
-                                 TypeStrategy typeStrategy,
-                                 LocationStrategy locationStrategy,
-                                 ClassFileLocator classFileLocator,
-                                 NativeMethodStrategy nativeMethodStrategy,
-                                 WarmupStrategy warmupStrategy,
-                                 TransformerDecorator transformerDecorator,
-                                 InitializationStrategy initializationStrategy,
-                                 RedefinitionStrategy redefinitionStrategy,
-                                 RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                                 RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                                 RedefinitionStrategy.Listener redefinitionListener,
-                                 RedefinitionStrategy.ResubmissionStrategy redefinitionResubmissionStrategy,
-                                 InjectionStrategy injectionStrategy,
-                                 LambdaInstrumentationStrategy lambdaInstrumentationStrategy,
-                                 DescriptionStrategy descriptionStrategy,
-                                 FallbackStrategy fallbackStrategy,
-                                 ClassFileBufferStrategy classFileBufferStrategy,
-                                 InstallationListener installationListener,
-                                 RawMatcher ignoreMatcher,
-                                 List<Transformation> transformations) {
-                super(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener,
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        ignoreMatcher,
-                        transformations);
+            protected Redefining(ByteBuddy byteBuddy, Listener listener, CircularityLock circularityLock, PoolStrategy poolStrategy, TypeStrategy typeStrategy, LocationStrategy locationStrategy, ClassFileLocator classFileLocator, NativeMethodStrategy nativeMethodStrategy, WarmupStrategy warmupStrategy, TransformerDecorator transformerDecorator, InitializationStrategy initializationStrategy, RedefinitionStrategy redefinitionStrategy, RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, RedefinitionStrategy.Listener redefinitionListener, RedefinitionStrategy.ResubmissionStrategy redefinitionResubmissionStrategy, InjectionStrategy injectionStrategy, LambdaInstrumentationStrategy lambdaInstrumentationStrategy, DescriptionStrategy descriptionStrategy, FallbackStrategy fallbackStrategy, ClassFileBufferStrategy classFileBufferStrategy, InstallationListener installationListener, RawMatcher ignoreMatcher, List<Transformation> transformations) {
+                super(byteBuddy, listener, circularityLock, poolStrategy, typeStrategy, locationStrategy, classFileLocator, nativeMethodStrategy, warmupStrategy, transformerDecorator, initializationStrategy, redefinitionStrategy, redefinitionDiscoveryStrategy, redefinitionBatchAllocator, redefinitionListener, redefinitionResubmissionStrategy, injectionStrategy, lambdaInstrumentationStrategy, descriptionStrategy, fallbackStrategy, classFileBufferStrategy, installationListener, ignoreMatcher, transformations);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public WithImplicitDiscoveryStrategy with(RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator) {
-                if (!redefinitionStrategy.isEnabled()) {
-                    throw new IllegalStateException("Cannot set redefinition batch allocator when redefinition is disabled");
-                }
-                return new Redefining(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener,
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        ignoreMatcher,
-                        transformations);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RedefinitionListenable redefineOnly(Class<?>... type) {
-                return with(new RedefinitionStrategy.DiscoveryStrategy.Explicit(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RedefinitionListenable with(RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy) {
-                if (!redefinitionStrategy.isEnabled()) {
-                    throw new IllegalStateException("Cannot set redefinition discovery strategy when redefinition is disabled");
-                }
-                return new Redefining(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener,
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        ignoreMatcher,
-                        transformations);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RedefinitionListenable with(RedefinitionStrategy.Listener redefinitionListener) {
-                if (!redefinitionStrategy.isEnabled()) {
-                    throw new IllegalStateException("Cannot set redefinition listener when redefinition is disabled");
-                }
-                return new Redefining(byteBuddy,
-                        listener,
-                        circularityLock,
-                        poolStrategy,
-                        typeStrategy,
-                        locationStrategy,
-                        classFileLocator,
-                        nativeMethodStrategy,
-                        warmupStrategy,
-                        transformerDecorator,
-                        initializationStrategy,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        new RedefinitionStrategy.Listener.Compound(this.redefinitionListener, redefinitionListener),
-                        redefinitionResubmissionStrategy,
-                        injectionStrategy,
-                        lambdaInstrumentationStrategy,
-                        descriptionStrategy,
-                        fallbackStrategy,
-                        classFileBufferStrategy,
-                        installationListener,
-                        ignoreMatcher,
-                        transformations);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public WithoutResubmissionSpecification withResubmission(RedefinitionStrategy.ResubmissionScheduler resubmissionScheduler) {
-                if (!redefinitionStrategy.isEnabled()) {
-                    throw new IllegalStateException("Cannot enable resubmission when redefinition is disabled");
-                }
-                return new WithResubmission(resubmissionScheduler,
-                        ResubmissionOnErrorMatcher.Trivial.NON_MATCHING,
-                        ResubmissionImmediateMatcher.Trivial.NON_MATCHING);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -14021,9 +9642,7 @@ public interface AgentBuilder {
                  * @param resubmissionOnErrorMatcher   A matcher to determine resubmissions on errors.
                  * @param resubmissionImmediateMatcher A matcher to determine resubmissions without errors.
                  */
-                protected WithResubmission(RedefinitionStrategy.ResubmissionScheduler resubmissionScheduler,
-                                           ResubmissionOnErrorMatcher resubmissionOnErrorMatcher,
-                                           ResubmissionImmediateMatcher resubmissionImmediateMatcher) {
+                protected WithResubmission(RedefinitionStrategy.ResubmissionScheduler resubmissionScheduler, ResubmissionOnErrorMatcher resubmissionOnErrorMatcher, ResubmissionImmediateMatcher resubmissionImmediateMatcher) {
                     this.resubmissionScheduler = resubmissionScheduler;
                     this.resubmissionOnErrorMatcher = resubmissionOnErrorMatcher;
                     this.resubmissionImmediateMatcher = resubmissionImmediateMatcher;
@@ -14031,120 +9650,51 @@ public interface AgentBuilder {
 
                 @Override
                 protected AgentBuilder materialize() {
-                    return new Default(byteBuddy,
-                            listener,
-                            circularityLock,
-                            poolStrategy,
-                            typeStrategy,
-                            locationStrategy,
-                            classFileLocator,
-                            nativeMethodStrategy,
-                            warmupStrategy,
-                            transformerDecorator,
-                            initializationStrategy,
-                            redefinitionStrategy,
-                            redefinitionDiscoveryStrategy,
-                            redefinitionBatchAllocator,
-                            redefinitionListener,
-                            new RedefinitionStrategy.ResubmissionStrategy.Enabled(resubmissionScheduler, resubmissionOnErrorMatcher, resubmissionImmediateMatcher),
-                            injectionStrategy,
-                            lambdaInstrumentationStrategy,
-                            descriptionStrategy,
-                            fallbackStrategy,
-                            classFileBufferStrategy,
-                            installationListener,
-                            ignoreMatcher,
-                            transformations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitOnError() {
-                    return resubmitOnError(ElementMatchers.<Throwable>any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher) {
-                    return resubmitOnError(exceptionMatcher, ElementMatchers.<String>any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                                     ElementMatcher<String> typeNameMatcher) {
-                    return resubmitOnError(exceptionMatcher, typeNameMatcher, ElementMatchers.<ClassLoader>any());
+                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                                     ElementMatcher<String> typeNameMatcher,
-                                                                     ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-                    return resubmitOnError(exceptionMatcher, typeNameMatcher, classLoaderMatcher, ElementMatchers.<JavaModule>any());
+                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher,
-                                                                     ElementMatcher<String> typeNameMatcher,
-                                                                     ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                                                     ElementMatcher<? super JavaModule> moduleMatcher) {
-                    return resubmitOnError(new ResubmissionOnErrorMatcher.ForElementMatchers(exceptionMatcher, typeNameMatcher, classLoaderMatcher, moduleMatcher));
+                public WithResubmissionSpecification resubmitOnError(ElementMatcher<? super Throwable> exceptionMatcher, ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitOnError(ResubmissionOnErrorMatcher matcher) {
-                    return new WithResubmission(resubmissionScheduler,
-                            new ResubmissionOnErrorMatcher.Disjunction(resubmissionOnErrorMatcher, matcher),
-                            resubmissionImmediateMatcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitImmediate() {
-                    return resubmitImmediate(ElementMatchers.<String>any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher) {
-                    return resubmitImmediate(typeNameMatcher, ElementMatchers.<ClassLoader>any());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher,
-                                                                       ElementMatcher<? super ClassLoader> classLoaderMatcher) {
-                    return resubmitImmediate(typeNameMatcher, classLoaderMatcher, ElementMatchers.<JavaModule>any());
+                public WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher,
-                                                                       ElementMatcher<? super ClassLoader> classLoaderMatcher,
-                                                                       ElementMatcher<? super JavaModule> moduleMatcher) {
-                    return resubmitImmediate(new ResubmissionImmediateMatcher.ForElementMatchers(typeNameMatcher, classLoaderMatcher, moduleMatcher));
+                public WithResubmissionSpecification resubmitImmediate(ElementMatcher<String> typeNameMatcher, ElementMatcher<? super ClassLoader> classLoaderMatcher, ElementMatcher<? super JavaModule> moduleMatcher) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public WithResubmissionSpecification resubmitImmediate(ResubmissionImmediateMatcher matcher) {
-                    return new WithResubmission(resubmissionScheduler,
-                            resubmissionOnErrorMatcher,
-                            new ResubmissionImmediateMatcher.Disjunction(resubmissionImmediateMatcher, matcher));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

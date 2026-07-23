@@ -16,7 +16,6 @@
 package net.bytebuddy.implementation.bind.annotation;
 
 import net.bytebuddy.description.method.MethodDescription;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -46,14 +45,8 @@ public @interface IgnoreForBinding {
             throw new UnsupportedOperationException();
         }
 
-        /**
-         * Validates if a method should be ignored for binding.
-         *
-         * @param methodDescription The method to validate.
-         * @return {@code true} if the method should not be considered for binding.
-         */
         public static boolean check(MethodDescription methodDescription) {
-            return methodDescription.getDeclaredAnnotations().isAnnotationPresent(IgnoreForBinding.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

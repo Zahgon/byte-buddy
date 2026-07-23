@@ -25,13 +25,11 @@ import net.bytebuddy.implementation.Implementation;
 import net.bytebuddy.implementation.auxiliary.TypeProxy;
 import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -95,33 +93,12 @@ public @interface Default {
             PROXY_TYPE = annotationProperties.filter(named("proxyType")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Default> getHandledType() {
-            return Default.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Default> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription proxyType = TypeLocator.ForType.of(annotation.getValue(PROXY_TYPE).resolve(TypeDescription.class)).resolve(target.getType());
-            if (!proxyType.isInterface()) {
-                throw new IllegalStateException(target + " uses the @Default annotation on an invalid type");
-            }
-            if (source.isStatic() || !implementationTarget.getInstrumentedType().getInterfaces().asErasures().contains(proxyType)) {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            } else {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(new TypeProxy.ForDefaultMethod(proxyType,
-                        implementationTarget,
-                        annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class)));
-            }
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Default> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,11 +124,8 @@ public @interface Default {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve(TypeDescription.Generic parameterType) {
-                    return parameterType.asErasure();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -175,33 +149,14 @@ public @interface Default {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * Resolves a type locator based upon an annotation value.
-                 *
-                 * @param typeDescription The annotation's value.
-                 * @return The appropriate type locator.
-                 */
                 protected static TypeLocator of(TypeDescription typeDescription) {
-                    if (typeDescription.represents(void.class)) {
-                        return ForParameterType.INSTANCE;
-                    } else if (!typeDescription.isInterface()) {
-                        throw new IllegalStateException("Cannot assign proxy to " + typeDescription);
-                    } else {
-                        return new ForType(typeDescription);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve(TypeDescription.Generic parameterType) {
-                    if (!typeDescription.isAssignableTo(parameterType.asErasure())) {
-                        throw new IllegalStateException("Impossible to assign " + typeDescription + " to parameter of type " + parameterType);
-                    }
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
     }
 }
-

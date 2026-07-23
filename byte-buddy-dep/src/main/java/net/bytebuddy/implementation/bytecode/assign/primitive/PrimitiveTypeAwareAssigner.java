@@ -54,18 +54,7 @@ public class PrimitiveTypeAwareAssigner implements Assigner {
         this.referenceTypeAwareAssigner = referenceTypeAwareAssigner;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-        if (source.isPrimitive() && target.isPrimitive()) {
-            return PrimitiveWideningDelegate.forPrimitive(source).widenTo(target);
-        } else if (source.isPrimitive() /* && !target.isPrimitive() */) {
-            return PrimitiveBoxingDelegate.forPrimitive(source).assignBoxedTo(target, referenceTypeAwareAssigner, typing);
-        } else if (/* !source.isPrimitive() && */ target.isPrimitive()) {
-            return PrimitiveUnboxingDelegate.forReferenceType(source).assignUnboxedTo(target, referenceTypeAwareAssigner, typing);
-        } else /* !source.isPrimitive() && !target.isPrimitive()) */ {
-            return referenceTypeAwareAssigner.assign(source, target, typing);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

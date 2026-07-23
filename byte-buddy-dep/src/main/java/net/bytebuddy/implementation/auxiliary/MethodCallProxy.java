@@ -47,7 +47,6 @@ import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,7 +54,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 
 /**
@@ -149,35 +147,12 @@ public class MethodCallProxy implements AuxiliaryType {
         return FIELD_NAME_PREFIX + index;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getSuffix() {
-        return RandomString.hashOf(specialMethodInvocation.getMethodDescription().hashCode()) + (serializableProxy ? "S" : "0");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public DynamicType make(String auxiliaryTypeName,
-                            ClassFileVersion classFileVersion,
-                            MethodAccessorFactory methodAccessorFactory) {
-        MethodDescription accessorMethod = methodAccessorFactory.registerAccessorFor(specialMethodInvocation, MethodAccessorFactory.AccessType.DEFAULT);
-        LinkedHashMap<String, TypeDescription> parameterFields = extractFields(accessorMethod);
-        DynamicType.Builder<?> builder = new ByteBuddy(classFileVersion)
-                .with(TypeValidation.DISABLED)
-                .with(PrecomputedMethodGraph.INSTANCE)
-                .subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                .name(auxiliaryTypeName)
-                .modifiers(DEFAULT_TYPE_MODIFIER)
-                .implement(Runnable.class, Callable.class).intercept(new MethodCall(accessorMethod, assigner))
-                .implement(serializableProxy ? new Class<?>[]{Serializable.class} : new Class<?>[0])
-                .defineConstructor().withParameters(parameterFields.values())
-                .intercept(ConstructorCall.INSTANCE);
-        for (Map.Entry<String, TypeDescription> field : parameterFields.entrySet()) {
-            builder = builder.defineField(field.getKey(), field.getValue(), Visibility.PRIVATE);
-        }
-        return builder.make();
+    public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,37 +175,16 @@ public class MethodCallProxy implements AuxiliaryType {
          */
         PrecomputedMethodGraph() {
             LinkedHashMap<MethodDescription.SignatureToken, MethodGraph.Node> nodes = new LinkedHashMap<MethodDescription.SignatureToken, MethodGraph.Node>();
-            MethodDescription callMethod = new MethodDescription.Latent(TypeDescription.ForLoadedType.of(Callable.class),
-                    "call",
-                    Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
-                    Collections.<TypeVariableToken>emptyList(),
-                    TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class),
-                    Collections.<ParameterDescription.Token>emptyList(),
-                    Collections.singletonList(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Exception.class)),
-                    Collections.<AnnotationDescription>emptyList(),
-                    AnnotationValue.UNDEFINED,
-                    TypeDescription.Generic.UNDEFINED);
+            MethodDescription callMethod = new MethodDescription.Latent(TypeDescription.ForLoadedType.of(Callable.class), "call", Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, Collections.<TypeVariableToken>emptyList(), TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), Collections.<ParameterDescription.Token>emptyList(), Collections.singletonList(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Exception.class)), Collections.<AnnotationDescription>emptyList(), AnnotationValue.UNDEFINED, TypeDescription.Generic.UNDEFINED);
             nodes.put(callMethod.asSignatureToken(), new MethodGraph.Node.Simple(callMethod));
-            MethodDescription runMethod = new MethodDescription.Latent(TypeDescription.ForLoadedType.of(Runnable.class),
-                    "run",
-                    Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
-                    Collections.<TypeVariableToken>emptyList(),
-                    TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class),
-                    Collections.<ParameterDescription.Token>emptyList(),
-                    Collections.<TypeDescription.Generic>emptyList(),
-                    Collections.<AnnotationDescription>emptyList(),
-                    AnnotationValue.UNDEFINED,
-                    TypeDescription.Generic.UNDEFINED);
+            MethodDescription runMethod = new MethodDescription.Latent(TypeDescription.ForLoadedType.of(Runnable.class), "run", Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, Collections.<TypeVariableToken>emptyList(), TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class), Collections.<ParameterDescription.Token>emptyList(), Collections.<TypeDescription.Generic>emptyList(), Collections.<AnnotationDescription>emptyList(), AnnotationValue.UNDEFINED, TypeDescription.Generic.UNDEFINED);
             nodes.put(runMethod.asSignatureToken(), new MethodGraph.Node.Simple(runMethod));
             MethodGraph methodGraph = new MethodGraph.Simple(nodes);
             this.methodGraph = new MethodGraph.Linked.Delegation(methodGraph, methodGraph, Collections.<TypeDescription, MethodGraph>emptyMap());
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodGraph.Linked compile(TypeDefinition typeDefinition) {
-            return methodGraph;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -241,11 +195,8 @@ public class MethodCallProxy implements AuxiliaryType {
             return methodGraph;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodGraph.Linked compile(TypeDefinition typeDefinition, TypeDescription viewPoint) {
-            return methodGraph;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -279,18 +230,12 @@ public class MethodCallProxy implements AuxiliaryType {
             objectTypeDefaultConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -313,28 +258,8 @@ public class MethodCallProxy implements AuxiliaryType {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                FieldList<?> fieldList = instrumentedType.getDeclaredFields();
-                StackManipulation[] fieldLoading = new StackManipulation[fieldList.size()];
-                int index = 0;
-                for (FieldDescription fieldDescription : fieldList) {
-                    fieldLoading[index] = new StackManipulation.Compound(
-                            MethodVariableAccess.loadThis(),
-                            MethodVariableAccess.load(instrumentedMethod.getParameters().get(index)),
-                            FieldAccess.forField(fieldDescription).write()
-                    );
-                    index++;
-                }
-                StackManipulation.Size stackSize = new StackManipulation.Compound(
-                        MethodVariableAccess.loadThis(),
-                        MethodInvocation.invoke(ConstructorCall.INSTANCE.objectTypeDefaultConstructor),
-                        new StackManipulation.Compound(fieldLoading),
-                        MethodReturn.VOID
-                ).apply(methodVisitor, implementationContext);
-                return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -366,18 +291,12 @@ public class MethodCallProxy implements AuxiliaryType {
             this.assigner = assigner;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -400,24 +319,8 @@ public class MethodCallProxy implements AuxiliaryType {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Size apply(MethodVisitor methodVisitor,
-                              Context implementationContext,
-                              MethodDescription instrumentedMethod) {
-                FieldList<?> fieldList = instrumentedType.getDeclaredFields();
-                List<StackManipulation> fieldLoadings = new ArrayList<StackManipulation>(fieldList.size());
-                for (FieldDescription fieldDescription : fieldList) {
-                    fieldLoadings.add(new StackManipulation.Compound(MethodVariableAccess.loadThis(), FieldAccess.forField(fieldDescription).read()));
-                }
-                StackManipulation.Size stackSize = new StackManipulation.Compound(
-                        new StackManipulation.Compound(fieldLoadings),
-                        MethodInvocation.invoke(accessorMethod),
-                        assigner.assign(accessorMethod.getReturnType(), instrumentedMethod.getReturnType(), Assigner.Typing.DYNAMIC),
-                        MethodReturn.of(instrumentedMethod.getReturnType())
-                ).apply(methodVisitor, implementationContext);
-                return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+            public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -450,24 +353,13 @@ public class MethodCallProxy implements AuxiliaryType {
          *                                call proxy.
          * @param serializable            Determines if the generated proxy should be serializableProxy.
          */
-        public AssignableSignatureCall(Implementation.SpecialMethodInvocation specialMethodInvocation,
-                                       boolean serializable) {
+        public AssignableSignatureCall(Implementation.SpecialMethodInvocation specialMethodInvocation, boolean serializable) {
             this.specialMethodInvocation = specialMethodInvocation;
             this.serializable = serializable;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            TypeDescription auxiliaryType = implementationContext
-                    .register(new MethodCallProxy(specialMethodInvocation, serializable));
-            return new Compound(
-                    TypeCreation.of(auxiliaryType),
-                    Duplication.SINGLE,
-                    MethodVariableAccess.allArgumentsOf(specialMethodInvocation.getMethodDescription()).prependThisReference(),
-                    MethodInvocation.invoke(auxiliaryType.getDeclaredMethods().filter(isConstructor()).getOnly())
-            ).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

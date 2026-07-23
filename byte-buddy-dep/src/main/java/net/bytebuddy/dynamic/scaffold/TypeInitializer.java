@@ -95,21 +95,14 @@ public interface TypeInitializer extends ByteCodeAppender {
              * @param methodPool                   The method pool to use.
              * @param annotationValueFilterFactory The annotation value filter factory to use.
              */
-            public Default(TypeDescription instrumentedType,
-                           TypeWriter.MethodPool methodPool,
-                           AnnotationValueFilter.Factory annotationValueFilterFactory) {
+            public Default(TypeDescription instrumentedType, TypeWriter.MethodPool methodPool, AnnotationValueFilter.Factory annotationValueFilterFactory) {
                 this.instrumentedType = instrumentedType;
                 this.methodPool = methodPool;
                 this.annotationValueFilterFactory = annotationValueFilterFactory;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void apply(ClassVisitor classVisitor, TypeInitializer typeInitializer, Implementation.Context implementationContext) {
-                typeInitializer.wrap(methodPool.target(new MethodDescription.Latent.TypeInitializer(instrumentedType))).apply(classVisitor,
-                        implementationContext,
-                        annotationValueFilterFactory);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -124,32 +117,20 @@ public interface TypeInitializer extends ByteCodeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDefined() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeInitializer expandWith(ByteCodeAppender byteCodeAppenderFactory) {
-            return new TypeInitializer.Simple(byteCodeAppenderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeWriter.MethodPool.Record wrap(TypeWriter.MethodPool.Record record) {
-            return record;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-            return Size.ZERO;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -173,32 +154,20 @@ public interface TypeInitializer extends ByteCodeAppender {
             this.byteCodeAppender = byteCodeAppender;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDefined() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeInitializer expandWith(ByteCodeAppender byteCodeAppender) {
-            return new TypeInitializer.Simple(new Compound(this.byteCodeAppender, byteCodeAppender));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeWriter.MethodPool.Record wrap(TypeWriter.MethodPool.Record record) {
-            return record.prepend(byteCodeAppender);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-            return byteCodeAppender.apply(methodVisitor, implementationContext, instrumentedMethod);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

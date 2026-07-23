@@ -24,7 +24,6 @@ import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.dynamic.scaffold.MethodGraph;
 import net.bytebuddy.implementation.Implementation;
-
 import static net.bytebuddy.matcher.ElementMatchers.hasSignature;
 import static net.bytebuddy.matcher.ElementMatchers.isVisibleTo;
 
@@ -47,21 +46,13 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
      * @param defaultMethodInvocation The default method invocation mode to apply.
      * @param originTypeResolver      A resolver for the origin type.
      */
-    protected SubclassImplementationTarget(TypeDescription instrumentedType,
-                                           MethodGraph.Linked methodGraph,
-                                           DefaultMethodInvocation defaultMethodInvocation,
-                                           OriginTypeResolver originTypeResolver) {
+    protected SubclassImplementationTarget(TypeDescription instrumentedType, MethodGraph.Linked methodGraph, DefaultMethodInvocation defaultMethodInvocation, OriginTypeResolver originTypeResolver) {
         super(instrumentedType, methodGraph, defaultMethodInvocation);
         this.originTypeResolver = originTypeResolver;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Implementation.SpecialMethodInvocation invokeSuper(MethodDescription.SignatureToken token) {
-        return token.getName().equals(MethodDescription.CONSTRUCTOR_INTERNAL_NAME)
-                ? invokeConstructor(token)
-                : invokeMethod(token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,12 +63,8 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
      */
     private Implementation.SpecialMethodInvocation invokeConstructor(MethodDescription.SignatureToken token) {
         TypeDescription.Generic superClass = instrumentedType.getSuperClass();
-        MethodList<?> candidates = superClass == null
-                ? new MethodList.Empty<MethodDescription.InGenericShape>()
-                : superClass.getDeclaredMethods().filter(hasSignature(token).and(isVisibleTo(instrumentedType)));
-        return candidates.size() == 1
-                ? Implementation.SpecialMethodInvocation.Simple.of(candidates.getOnly(), superClass.asErasure())
-                : Implementation.SpecialMethodInvocation.Illegal.INSTANCE;
+        MethodList<?> candidates = superClass == null ? new MethodList.Empty<MethodDescription.InGenericShape>() : superClass.getDeclaredMethods().filter(hasSignature(token).and(isVisibleTo(instrumentedType)));
+        return candidates.size() == 1 ? Implementation.SpecialMethodInvocation.Simple.of(candidates.getOnly(), superClass.asErasure()) : Implementation.SpecialMethodInvocation.Illegal.INSTANCE;
     }
 
     /**
@@ -89,16 +76,11 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming super class for given instance.")
     private Implementation.SpecialMethodInvocation invokeMethod(MethodDescription.SignatureToken token) {
         MethodGraph.Node methodNode = methodGraph.getSuperClassGraph().locate(token);
-        return methodNode.getSort().isUnique()
-                ? Implementation.SpecialMethodInvocation.Simple.of(methodNode.getRepresentative(), instrumentedType.getSuperClass().asErasure())
-                : Implementation.SpecialMethodInvocation.Illegal.INSTANCE;
+        return methodNode.getSort().isUnique() ? Implementation.SpecialMethodInvocation.Simple.of(methodNode.getRepresentative(), instrumentedType.getSuperClass().asErasure()) : Implementation.SpecialMethodInvocation.Illegal.INSTANCE;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public TypeDefinition getOriginType() {
-        return originTypeResolver.identify(instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,22 +93,25 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
          * Identifies the super type of an instrumented type as the origin class.
          */
         SUPER_CLASS {
+
             @Override
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming super class for given instance.")
             protected TypeDefinition identify(TypeDescription typeDescription) {
-                return typeDescription.getSuperClass();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Identifies the instrumented type as its own origin type.
          */
         LEVEL_TYPE {
+
             @Override
             protected TypeDefinition identify(TypeDescription typeDescription) {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Identifies the origin type to a given type description.
@@ -146,7 +131,6 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
          * A factory creating a subclass implementation target with a {@link OriginTypeResolver#SUPER_CLASS}.
          */
         SUPER_CLASS(OriginTypeResolver.SUPER_CLASS),
-
         /**
          * A factory creating a subclass implementation target with a {@link OriginTypeResolver#LEVEL_TYPE}.
          */
@@ -166,11 +150,8 @@ public class SubclassImplementationTarget extends Implementation.Target.Abstract
             this.originTypeResolver = originTypeResolver;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation.Target make(TypeDescription instrumentedType, MethodGraph.Linked methodGraph, ClassFileVersion classFileVersion) {
-            return new SubclassImplementationTarget(instrumentedType, methodGraph, DefaultMethodInvocation.of(classFileVersion), originTypeResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

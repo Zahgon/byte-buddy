@@ -28,13 +28,11 @@ import org.openjdk.jmh.annotations.Mode;
 import org.openjdk.jmh.annotations.OutputTimeUnit;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.State;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.concurrent.TimeUnit;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 
 /**
@@ -78,78 +76,29 @@ public class TrivialClassCreationBenchmark {
         return new URLClassLoader(new URL[urlLength]);
     }
 
-    /**
-     * Returns a non-instrumented class as a baseline.
-     *
-     * @return A reference to {@link Object}.
-     */
     @Benchmark
     public Class<?> baseline() {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs a benchmark for a trivial class creation using Byte Buddy.
-     *
-     * @return The created instance, in order to avoid JIT removal.
-     */
     @Benchmark
     public Class<?> benchmarkByteBuddy() {
-        return new ByteBuddy()
-                .with(TypeValidation.DISABLED)
-                .ignore(any())
-                .subclass(baseClass)
-                .make()
-                .load(newClassLoader(), ClassLoadingStrategy.Default.INJECTION)
-                .getLoaded();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs a benchmark for a trivial class creation using cglib.
-     *
-     * @return The created instance, in order to avoid JIT removal.
-     */
     @Benchmark
     public Class<?> benchmarkCglib() {
-        Enhancer enhancer = new Enhancer();
-        enhancer.setUseCache(false);
-        enhancer.setClassLoader(newClassLoader());
-        enhancer.setSuperclass(baseClass);
-        enhancer.setCallbackType(NoOp.class);
-        return enhancer.createClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs a benchmark for a trivial class creation using javassist proxies.
-     *
-     * @return The created instance, in order to avoid JIT removal.
-     */
     @Benchmark
     public Class<?> benchmarkJavassist() {
-        ProxyFactory proxyFactory = new ProxyFactory() {
-            protected ClassLoader getClassLoader() {
-                return newClassLoader();
-            }
-        };
-        proxyFactory.setUseCache(false);
-        proxyFactory.setUseWriteReplace(false);
-        proxyFactory.setSuperclass(baseClass);
-        proxyFactory.setFilter(new MethodFilter() {
-            public boolean isHandled(Method method) {
-                return false;
-            }
-        });
-        return proxyFactory.createClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs a benchmark for a trivial class creation using the Java Class Library's utilities.
-     *
-     * @return The created instance, in order to avoid JIT removal.
-     */
     @Benchmark
     @SuppressWarnings("deprecation")
     public Class<?> benchmarkJdkProxy() {
-        return Proxy.getProxyClass(newClassLoader(), new Class<?>[urlLength]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

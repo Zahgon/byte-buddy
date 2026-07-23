@@ -41,15 +41,12 @@ public class MethodExceptionTypeMatcher<T extends MethodDescription> extends Ele
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getExceptionTypes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "exceptions(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,7 +19,6 @@ import net.bytebuddy.dynamic.DynamicType;
 import net.bytebuddy.implementation.LoadedTypeInitializer;
 import net.bytebuddy.utility.OpenedClassReader;
 import org.objectweb.asm.ClassVisitor;
-
 import java.util.List;
 
 /**
@@ -42,14 +41,8 @@ public abstract class ContextClassVisitor extends ClassVisitor {
         super(OpenedClassReader.ASM_API, classVisitor);
     }
 
-    /**
-     * Allows this class visitor to result in auxiliary types or an active type initializer.
-     *
-     * @return This instance marked as active.
-     */
     public ContextClassVisitor active() {
-        active = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,9 +61,6 @@ public abstract class ContextClassVisitor extends ClassVisitor {
 
     @Override
     public void visitEnd() {
-        super.visitEnd();
-        if (!active && (!getAuxiliaryTypes().isEmpty() || getLoadedTypeInitializer().isAlive())) {
-            throw new IllegalStateException(this + " is not defined 'active' but defines auxiliary types or an alive type initializer");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

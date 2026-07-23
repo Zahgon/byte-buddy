@@ -26,7 +26,6 @@ public enum MethodStrictness implements ModifierContributor.ForMethod, ModifierC
      * Modifier for a non-strict method. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a method that applies strict floating-point computation.
      */
@@ -46,33 +45,19 @@ public enum MethodStrictness implements ModifierContributor.ForMethod, ModifierC
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_STRICT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this modifier contributor indicates strict floating-point computation.
-     *
-     * @return {@code true} if this modifier contributor indicates strict floating-point computation.
-     */
     public boolean isStrict() {
-        return this == STRICT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

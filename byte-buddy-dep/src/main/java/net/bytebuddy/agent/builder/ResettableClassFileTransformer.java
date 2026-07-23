@@ -28,7 +28,6 @@ import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.utility.JavaModule;
 import net.bytebuddy.utility.JavaType;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.instrument.ClassFileTransformer;
 import java.lang.instrument.IllegalClassFormatException;
 import java.lang.instrument.Instrumentation;
@@ -37,7 +36,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.PrivilegedAction;
 import java.security.ProtectionDomain;
 import java.util.Iterator;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 import static net.bytebuddy.matcher.ElementMatchers.takesArgument;
 import static net.bytebuddy.matcher.ElementMatchers.takesArguments;
@@ -57,11 +55,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @param protectionDomain    The type's protection domain or {@code null} if not available.
      * @return An iterator over the transformers that are applied by this class file transformer if the given type is discovered.
      */
-    Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription,
-                                                @MaybeNull ClassLoader classLoader,
-                                                @MaybeNull JavaModule module,
-                                                @MaybeNull Class<?> classBeingRedefined,
-                                                @MaybeNull ProtectionDomain protectionDomain);
+    Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain);
 
     /**
      * <p>
@@ -109,9 +103,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
     @SuppressWarnings("overloads")
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator);
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator);
 
     /**
      * <p>
@@ -136,9 +128,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
     @SuppressWarnings("overloads")
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy);
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy);
 
     /**
      * <p>
@@ -163,10 +153,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @param redefinitionBatchAllocator    The batch allocator to use.
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                  AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy);
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy);
 
     /**
      * <p>
@@ -192,10 +179,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
     @SuppressWarnings("overloads")
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                  AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
 
     /**
      * <p>
@@ -221,10 +205,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
     @SuppressWarnings("overloads")
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                  AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
 
     /**
      * <p>
@@ -250,12 +231,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @param redefinitionListener          The redefinition listener to apply.
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
-    boolean reset(Instrumentation instrumentation,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                  AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                  AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
-
+    boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
 
     /**
      * <p>
@@ -282,12 +258,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      * @param redefinitionListener          The redefinition listener to apply.
      * @return {@code true} if a reset was applied and this transformer was not previously removed.
      */
-    boolean reset(Instrumentation instrumentation,
-                  ResettableClassFileTransformer classFileTransformer,
-                  AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                  AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                  AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                  AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
+    boolean reset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener);
 
     /**
      * A {@link ResettableClassFileTransformer} which allows for substitution the actual class file transformer without
@@ -315,70 +286,32 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
      */
     abstract class AbstractBase implements ResettableClassFileTransformer {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy) {
-            return reset(instrumentation, redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator.ForTotal.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator) {
-            return reset(instrumentation, redefinitionStrategy, redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener.NoOp.INSTANCE);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy) {
-            return reset(instrumentation, redefinitionStrategy, redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.Listener.NoOp.INSTANCE);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                             AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy) {
-            return reset(instrumentation, redefinitionStrategy, redefinitionDiscoveryStrategy, redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener.NoOp.INSTANCE);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                             AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
-            return reset(instrumentation, redefinitionStrategy, redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator.ForTotal.INSTANCE, redefinitionListener);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                             AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
-            return reset(instrumentation, redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy.SinglePass.INSTANCE, redefinitionBatchAllocator, redefinitionListener);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                             AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                             AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
-            return reset(instrumentation, this, redefinitionStrategy, redefinitionDiscoveryStrategy, redefinitionBatchAllocator, redefinitionListener);
+        public boolean reset(Instrumentation instrumentation, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -415,45 +348,16 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
             return action.run();
         }
 
-        /**
-         * Creates a resettable class file transformer that wraps another transformer and adds a callback to the
-         * beginning and end of each transformation. If the module system is supported on the current JVM, the supplied
-         * module is retained.
-         *
-         * @param classFileTransformer The class file transformer to delegate to.
-         * @param callback             The callback to invoke.
-         * @return A resettable class file transformer that delegates while also invoking the callback.
-         */
         public static ResettableClassFileTransformer of(ResettableClassFileTransformer classFileTransformer, Callback<?> callback) {
-            return WithCallback.DISPATCHER.make(classFileTransformer, callback);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription,
-                                                           @MaybeNull ClassLoader classLoader,
-                                                           @MaybeNull JavaModule module,
-                                                           @MaybeNull Class<?> classBeingRedefined,
-                                                           @MaybeNull ProtectionDomain protectionDomain) {
-            return classFileTransformer.iterator(typeDescription, classLoader, module, classBeingRedefined, protectionDomain);
+        public Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean reset(Instrumentation instrumentation,
-                             ResettableClassFileTransformer classFileTransformer,
-                             AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                             AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                             AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                             AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
-            return this.classFileTransformer.reset(instrumentation,
-                    classFileTransformer,
-                    redefinitionStrategy,
-                    redefinitionDiscoveryStrategy,
-                    redefinitionBatchAllocator,
-                    redefinitionListener);
+        public boolean reset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -481,70 +385,28 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                 this.classFileTransformer = classFileTransformer;
             }
 
-            /**
-             * Creates a new substitutable class file transformer of another class file transformer.
-             *
-             * @param classFileTransformer The class file transformer to wrap.
-             * @return A substitutable version of the supplied class file transformer.
-             */
             public static Substitutable of(ResettableClassFileTransformer classFileTransformer) {
-                return DISPATCHER.make(classFileTransformer);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void substitute(ResettableClassFileTransformer classFileTransformer) {
-                while (classFileTransformer instanceof Substitutable) {
-                    classFileTransformer = ((Substitutable) classFileTransformer).unwrap();
-                }
-                this.classFileTransformer = classFileTransformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ResettableClassFileTransformer unwrap() {
-                return classFileTransformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription,
-                                                               @MaybeNull ClassLoader classLoader,
-                                                               @MaybeNull JavaModule module,
-                                                               @MaybeNull Class<?> classBeingRedefined,
-                                                               @MaybeNull ProtectionDomain protectionDomain) {
-                return classFileTransformer.iterator(typeDescription, classLoader, module, classBeingRedefined, protectionDomain);
+            public Iterator<AgentBuilder.Transformer> iterator(TypeDescription typeDescription, @MaybeNull ClassLoader classLoader, @MaybeNull JavaModule module, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public boolean reset(Instrumentation instrumentation,
-                                 ResettableClassFileTransformer classFileTransformer,
-                                 AgentBuilder.RedefinitionStrategy redefinitionStrategy,
-                                 AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy,
-                                 AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator,
-                                 AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
-                return this.classFileTransformer.reset(instrumentation,
-                        classFileTransformer,
-                        redefinitionStrategy,
-                        redefinitionDiscoveryStrategy,
-                        redefinitionBatchAllocator,
-                        redefinitionListener);
+            public boolean reset(Instrumentation instrumentation, ResettableClassFileTransformer classFileTransformer, AgentBuilder.RedefinitionStrategy redefinitionStrategy, AgentBuilder.RedefinitionStrategy.DiscoveryStrategy redefinitionDiscoveryStrategy, AgentBuilder.RedefinitionStrategy.BatchAllocator redefinitionBatchAllocator, AgentBuilder.RedefinitionStrategy.Listener redefinitionListener) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalName,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] binaryRepresentation) throws IllegalClassFormatException {
-                return classFileTransformer.transform(classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -570,32 +432,9 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                     public Factory run() {
-                        try {
-                            return new ForJava9CapableVm(new ByteBuddy()
-                                    .with(TypeValidation.DISABLED)
-                                    .subclass(WithDelegation.Substitutable.class, ConstructorStrategy.Default.IMITATE_SUPER_CLASS_OPENING)
-                                    .name(WithDelegation.Substitutable.class.getName() + "$ByteBuddy$ModuleSupport")
-                                    .method(named("transform").and(takesArgument(0, JavaType.MODULE.load())))
-                                    .intercept(MethodCall.invoke(ClassFileTransformer.class.getMethod("transform",
-                                            JavaType.MODULE.load(),
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)).onField("classFileTransformer").withAllArguments())
-                                    .make()
-                                    .load(WithDelegation.Substitutable.class.getClassLoader(),
-                                            ClassLoadingStrategy.Default.WRAPPER_PERSISTENT.with(WithDelegation.Substitutable.class.getProtectionDomain()))
-                                    .getLoaded()
-                                    .getConstructor(ResettableClassFileTransformer.class));
-                        } catch (Exception ignored) {
-                            return ForLegacyVm.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -619,19 +458,8 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                         this.substitutable = substitutable;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Substitutable make(ResettableClassFileTransformer classFileTransformer) {
-                        try {
-                            return substitutable.newInstance(classFileTransformer);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access " + substitutable, exception);
-                        } catch (InstantiationException exception) {
-                            throw new IllegalStateException("Cannot instantiate " + substitutable.getDeclaringClass(), exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Cannot invoke " + substitutable, exception.getTargetException());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -645,11 +473,8 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Substitutable make(ResettableClassFileTransformer classFileTransformer) {
-                        return new WithDelegation.Substitutable(classFileTransformer);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -684,71 +509,19 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                 this.callback = callback;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
-            public byte[] transform(@MaybeNull ClassLoader classLoader,
-                                    @MaybeNull String internalName,
-                                    @MaybeNull Class<?> classBeingRedefined,
-                                    @MaybeNull ProtectionDomain protectionDomain,
-                                    byte[] binaryRepresentation) throws IllegalClassFormatException {
-                T value = callback.onBeforeTransform(null, classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                try {
-                    return classFileTransformer.transform(classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                } finally {
-                    callback.onAfterTransform(value, null, classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                }
+            public byte[] transform(@MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * A method to delegate to when the module system is supported on the current JVM.
-             *
-             * @param rawModule            The instrumented class's {@code java.lang.Module}.
-             * @param classLoader          The type's class loader or {@code null} if the type is loaded by the bootstrap loader.
-             * @param internalName         The internal name of the instrumented class.
-             * @param classBeingRedefined  The loaded {@link Class} being redefined or {@code null} if no such class exists.
-             * @param protectionDomain     The instrumented type's protection domain or {@code null} if not available.
-             * @param binaryRepresentation The class file of the instrumented class in its current state.
-             * @return The binary representation of the transformed class file or {@code null} if no transformation should be applied.
-             * @throws IllegalClassFormatException If the class file was found invalid.
-             */
             @MaybeNull
-            protected byte[] transform(Object rawModule,
-                                       @MaybeNull ClassLoader classLoader,
-                                       @MaybeNull String internalName,
-                                       @MaybeNull Class<?> classBeingRedefined,
-                                       @MaybeNull ProtectionDomain protectionDomain,
-                                       byte[] binaryRepresentation) throws IllegalClassFormatException {
-                JavaModule module = JavaModule.of(rawModule);
-                T value = callback.onBeforeTransform(module, classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                try {
-                    return doTransform(rawModule, classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                } finally {
-                    callback.onAfterTransform(value, module, classLoader, internalName, classBeingRedefined, protectionDomain, binaryRepresentation);
-                }
+            protected byte[] transform(Object rawModule, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Callback between the transformation callbacks.
-             *
-             * @param rawModule            The instrumented class's {@code java.lang.Module}.
-             * @param classLoader          The type's class loader or {@code null} if the type is loaded by the bootstrap loader.
-             * @param internalName         The internal name of the instrumented class.
-             * @param classBeingRedefined  The loaded {@link Class} being redefined or {@code null} if no such class exists.
-             * @param protectionDomain     The instrumented type's protection domain or {@code null} if not available.
-             * @param binaryRepresentation The class file of the instrumented class in its current state.
-             * @return The binary representation of the transformed class file or {@code null} if no transformation should be applied.
-             * @throws IllegalClassFormatException If the class file was found invalid.
-             */
             @MaybeNull
-            protected byte[] doTransform(Object rawModule,
-                                         @MaybeNull ClassLoader classLoader,
-                                         @MaybeNull String internalName,
-                                         @MaybeNull Class<?> classBeingRedefined,
-                                         @MaybeNull ProtectionDomain protectionDomain,
-                                         byte[] binaryRepresentation) throws IllegalClassFormatException {
-                throw new UnsupportedOperationException();
+            protected byte[] doTransform(Object rawModule, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -775,50 +548,9 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                     public Factory run() {
-                        try {
-                            return new Factory.ForJava9CapableVm(new ByteBuddy()
-                                    .with(TypeValidation.DISABLED)
-                                    .subclass(WithCallback.class, ConstructorStrategy.Default.IMITATE_SUPER_CLASS_OPENING)
-                                    .name(WithCallback.class.getName() + "$ByteBuddy$ModuleSupport")
-                                    .method(named("transform").and(takesArguments(JavaType.MODULE.load(),
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)))
-                                    .intercept(MethodCall.invoke(WithCallback.class.getDeclaredMethod("transform",
-                                            Object.class,
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)).withAllArguments())
-                                    .method(named("doTransform").and(takesArguments(Object.class,
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)))
-                                    .intercept(MethodCall.invoke(ClassFileTransformer.class.getMethod("transform",
-                                            JavaType.MODULE.load(),
-                                            ClassLoader.class,
-                                            String.class,
-                                            Class.class,
-                                            ProtectionDomain.class,
-                                            byte[].class)).onField("classFileTransformer").withAllArguments().withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC))
-                                    .make()
-                                    .load(WithCallback.class.getClassLoader(),
-                                            ClassLoadingStrategy.Default.WRAPPER_PERSISTENT.with(WithCallback.class.getProtectionDomain()))
-                                    .getLoaded()
-                                    .getConstructor(ResettableClassFileTransformer.class, Callback.class));
-                        } catch (Exception ignored) {
-                            return Factory.ForLegacyVm.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -842,19 +574,8 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                         this.withCallback = withCallback;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ResettableClassFileTransformer make(ResettableClassFileTransformer classFileTransformer, Callback<?> callback) {
-                        try {
-                            return withCallback.newInstance(classFileTransformer, callback);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException("Cannot access " + withCallback, exception);
-                        } catch (InstantiationException exception) {
-                            throw new IllegalStateException("Cannot instantiate " + withCallback.getDeclaringClass(), exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException("Cannot invoke " + withCallback, exception.getTargetException());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -868,13 +589,9 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    @SuppressWarnings({"unchecked", "rawtypes"})
-                    public ResettableClassFileTransformer make(ResettableClassFileTransformer classFileTransformer,
-                                                               Callback<?> callback) {
-                        return new WithCallback(classFileTransformer, callback);
+                    @SuppressWarnings({ "unchecked", "rawtypes" })
+                    public ResettableClassFileTransformer make(ResettableClassFileTransformer classFileTransformer, Callback<?> callback) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -900,12 +617,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
              * @throws IllegalClassFormatException If the class file was found invalid.
              */
             @MaybeNull
-            T onBeforeTransform(@MaybeNull JavaModule module,
-                                @MaybeNull ClassLoader classLoader,
-                                @MaybeNull String internalName,
-                                @MaybeNull Class<?> classBeingRedefined,
-                                @MaybeNull ProtectionDomain protectionDomain,
-                                byte[] binaryRepresentation) throws IllegalClassFormatException;
+            T onBeforeTransform(@MaybeNull JavaModule module, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException;
 
             /**
              * Invoked after the transformation is applied.
@@ -919,13 +631,7 @@ public interface ResettableClassFileTransformer extends ClassFileTransformer {
              * @param binaryRepresentation The class file of the instrumented class in its current state.
              * @throws IllegalClassFormatException If the class file was found invalid.
              */
-            void onAfterTransform(@MaybeNull T value,
-                                  @MaybeNull JavaModule module,
-                                  @MaybeNull ClassLoader classLoader,
-                                  @MaybeNull String internalName,
-                                  @MaybeNull Class<?> classBeingRedefined,
-                                  @MaybeNull ProtectionDomain protectionDomain,
-                                  byte[] binaryRepresentation) throws IllegalClassFormatException;
+            void onAfterTransform(@MaybeNull T value, @MaybeNull JavaModule module, @MaybeNull ClassLoader classLoader, @MaybeNull String internalName, @MaybeNull Class<?> classBeingRedefined, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) throws IllegalClassFormatException;
         }
     }
 }

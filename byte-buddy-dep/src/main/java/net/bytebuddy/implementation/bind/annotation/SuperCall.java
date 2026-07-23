@@ -26,14 +26,12 @@ import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.NullConstant;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.concurrent.Callable;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -113,42 +111,12 @@ public @interface SuperCall {
             NULL_IF_IMPOSSIBLE = methods.filter(named("nullIfImpossible")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<SuperCall> getHandledType() {
-            return SuperCall.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<SuperCall> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription targetType = target.getType().asErasure();
-            if (!targetType.represents(Runnable.class) && !targetType.represents(Callable.class) && !targetType.represents(Object.class)) {
-                throw new IllegalStateException("A super method call proxy can only be assigned to Runnable or Callable types: " + target);
-            } else if (source.isConstructor()) {
-                return annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)
-                        ? new MethodDelegationBinder.ParameterBinding.Anonymous(NullConstant.INSTANCE)
-                        : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            Implementation.SpecialMethodInvocation specialMethodInvocation = (annotation.getValue(FALLBACK_TO_DEFAULT).resolve(Boolean.class)
-                    ? implementationTarget.invokeDominant(source.asSignatureToken())
-                    : implementationTarget.invokeSuper(source.asSignatureToken())).withCheckedCompatibilityTo(source.asTypeToken());
-            StackManipulation stackManipulation;
-            if (specialMethodInvocation.isValid()) {
-                stackManipulation = new MethodCallProxy.AssignableSignatureCall(specialMethodInvocation, annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class));
-            } else if (annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)) {
-                stackManipulation = NullConstant.INSTANCE;
-            } else {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(stackManipulation);
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<SuperCall> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

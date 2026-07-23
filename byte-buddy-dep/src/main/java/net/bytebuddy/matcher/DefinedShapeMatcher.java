@@ -25,8 +25,7 @@ import net.bytebuddy.description.ByteCodeElement;
  * @param <S> The type of the defined shape of the matched entity.
  */
 @HashCodeAndEqualsPlugin.Enhance
-public class DefinedShapeMatcher<T extends ByteCodeElement.TypeDependant<S, ?>, S extends ByteCodeElement.TypeDependant<?, ?>>
-        extends ElementMatcher.Junction.ForNonNullValues<T> {
+public class DefinedShapeMatcher<T extends ByteCodeElement.TypeDependant<S, ?>, S extends ByteCodeElement.TypeDependant<?, ?>> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
     /**
      * The matcher to apply onto the defined shape of the matched entity.
@@ -42,15 +41,12 @@ public class DefinedShapeMatcher<T extends ByteCodeElement.TypeDependant<S, ?>, 
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.asDefined());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isDefinedAs(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

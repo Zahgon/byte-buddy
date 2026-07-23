@@ -25,7 +25,6 @@ import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.dynamic.ClassFileLocator;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.AnnotationTypeMismatchException;
 import java.lang.annotation.IncompleteAnnotationException;
@@ -124,251 +123,207 @@ public interface AnnotationValue<T, S> {
          * A rendering dispatcher for any VM previous to Java 9.
          */
         LEGACY_VM('[', ']', true) {
+
             @Override
             public String toSourceString(char value) {
-                return Character.toString(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(long value) {
-                return Long.toString(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(float value) {
-                return Float.toString(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(double value) {
-                return Double.toString(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(String value) {
-                return value;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(TypeDescription value) {
-                return value.toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A rendering dispatcher for Java 9 onward.
          */
         JAVA_9_CAPABLE_VM('{', '}', true) {
+
             @Override
             public String toSourceString(char value) {
-                StringBuilder stringBuilder = new StringBuilder().append('\'');
-                if (value == '\'') {
-                    stringBuilder.append("\\'");
-                } else {
-                    stringBuilder.append(value);
-                }
-                return stringBuilder.append('\'').toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(long value) {
-                return Math.abs(value) <= Integer.MAX_VALUE
-                        ? String.valueOf(value)
-                        : value + "L";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(float value) {
-                return Math.abs(value) <= Float.MAX_VALUE // Float.isFinite(value)
-                        ? value + "f"
-                        : (Float.isInfinite(value) ? (value < 0.0f ? "-1.0f/0.0f" : "1.0f/0.0f") : "0.0f/0.0f");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(double value) {
-                return Math.abs(value) <= Double.MAX_VALUE // Double.isFinite(value)
-                        ? Double.toString(value)
-                        : (Double.isInfinite(value) ? (value < 0.0d ? "-1.0/0.0" : "1.0/0.0") : "0.0/0.0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(String value) {
-                return "\"" + (value.indexOf('"') == -1
-                        ? value
-                        : value.replace("\"", "\\\"")) + "\"";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(TypeDescription value) {
-                return value.getActualName() + ClassFileLocator.CLASS_FILE_EXTENSION;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A rendering dispatcher for Java 14 onward.
          */
         JAVA_14_CAPABLE_VM('{', '}', true) {
+
             @Override
             public String toSourceString(byte value) {
-                return "(byte)0x" + Integer.toHexString(value & 0xFF);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(char value) {
-                StringBuilder stringBuilder = new StringBuilder().append('\'');
-                if (value == '\'') {
-                    stringBuilder.append("\\'");
-                } else {
-                    stringBuilder.append(value);
-                }
-                return stringBuilder.append('\'').toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(long value) {
-                return value + "L";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(float value) {
-                return Math.abs(value) <= Float.MAX_VALUE // Float.isFinite(value)
-                        ? value + "f"
-                        : (Float.isInfinite(value) ? (value < 0.0f ? "-1.0f/0.0f" : "1.0f/0.0f") : "0.0f/0.0f");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(double value) {
-                return Math.abs(value) <= Double.MAX_VALUE // Double.isFinite(value)
-                        ? Double.toString(value)
-                        : (Double.isInfinite(value) ? (value < 0.0d ? "-1.0/0.0" : "1.0/0.0") : "0.0/0.0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(String value) {
-                return "\"" + (value.indexOf('"') == -1
-                        ? value
-                        : value.replace("\"", "\\\"")) + "\"";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(TypeDescription value) {
-                return value.getActualName() + ClassFileLocator.CLASS_FILE_EXTENSION;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A rendering dispatcher for Java 17 onward.
          */
         JAVA_17_CAPABLE_VM('{', '}', false) {
+
             @Override
             public String toSourceString(byte value) {
-                return "(byte)0x" + Integer.toHexString(value & 0xFF);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(char value) {
-                StringBuilder stringBuilder = new StringBuilder().append('\'');
-                if (value == '\'') {
-                    stringBuilder.append("\\'");
-                } else {
-                    stringBuilder.append(value);
-                }
-                return stringBuilder.append('\'').toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(long value) {
-                return value + "L";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(float value) {
-                return Math.abs(value) <= Float.MAX_VALUE // Float.isFinite(value)
-                        ? value + "f"
-                        : (Float.isInfinite(value) ? (value < 0.0f ? "-1.0f/0.0f" : "1.0f/0.0f") : "0.0f/0.0f");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(double value) {
-                return Math.abs(value) <= Double.MAX_VALUE // Double.isFinite(value)
-                        ? Double.toString(value)
-                        : (Double.isInfinite(value) ? (value < 0.0d ? "-1.0/0.0" : "1.0/0.0") : "0.0/0.0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(String value) {
-                return "\"" + (value.indexOf('"') == -1
-                        ? value
-                        : value.replace("\"", "\\\"")) + "\"";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(TypeDescription value) {
-                return value.getActualName() + ClassFileLocator.CLASS_FILE_EXTENSION;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toTypeErrorString(Class<?> type) {
-                return type.getName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A rendering dispatcher for Java 19 onward.
          */
         JAVA_19_CAPABLE_VM('{', '}', ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isLessThan(ClassFileVersion.JAVA_V17)) {
+
             @Override
             public String toSourceString(byte value) {
-                return "(byte)0x" + Integer.toHexString(value & 0xFF);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(char value) {
-                StringBuilder stringBuilder = new StringBuilder().append('\'');
-                if (value == '\'') {
-                    stringBuilder.append("\\'");
-                } else {
-                    stringBuilder.append(value);
-                }
-                return stringBuilder.append('\'').toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(long value) {
-                return value + "L";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(float value) {
-                return Math.abs(value) <= Float.MAX_VALUE // Float.isFinite(value)
-                        ? value + "f"
-                        : (Float.isInfinite(value) ? (value < 0.0f ? "-1.0f/0.0f" : "1.0f/0.0f") : "0.0f/0.0f");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(double value) {
-                return Math.abs(value) <= Double.MAX_VALUE // Double.isFinite(value)
-                        ? Double.toString(value)
-                        : (Double.isInfinite(value) ? (value < 0.0d ? "-1.0/0.0" : "1.0/0.0") : "0.0/0.0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(String value) {
-                return "\"" + (value.indexOf('"') == -1
-                        ? value
-                        : value.replace("\"", "\\\"")) + "\"";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toSourceString(TypeDescription value) {
-                return value.getCanonicalName() + ClassFileLocator.CLASS_FILE_EXTENSION;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toTypeErrorString(Class<?> type) {
-                return type.getName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * The prefix text for describing a mistyped array property.
@@ -426,34 +381,16 @@ public interface AnnotationValue<T, S> {
             this.componentAsInteger = componentAsInteger;
         }
 
-        /**
-         * Represents the supplied {@code boolean} value as a {@link String}.
-         *
-         * @param value The {@code boolean} value to render.
-         * @return An appropriate {@link String} representation.
-         */
         public String toSourceString(boolean value) {
-            return Boolean.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Represents the supplied {@code boolean} value as a {@link String}.
-         *
-         * @param value The {@code boolean} value to render.
-         * @return An appropriate {@link String} representation.
-         */
         public String toSourceString(byte value) {
-            return Byte.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Represents the supplied {@code short} value as a {@link String}.
-         *
-         * @param value The {@code short} value to render.
-         * @return An appropriate {@link String} representation.
-         */
         public String toSourceString(short value) {
-            return Short.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -464,14 +401,8 @@ public interface AnnotationValue<T, S> {
          */
         public abstract String toSourceString(char value);
 
-        /**
-         * Represents the supplied {@code int} value as a {@link String}.
-         *
-         * @param value The {@code int} value to render.
-         * @return An appropriate {@link String} representation.
-         */
         public String toSourceString(int value) {
-            return Integer.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -514,46 +445,16 @@ public interface AnnotationValue<T, S> {
          */
         public abstract String toSourceString(TypeDescription value);
 
-        /**
-         * Represents the supplied list elements as a {@link String}.
-         *
-         * @param values The elements to render where each element is represented by its {@link Object#toString()} representation.
-         * @return An appropriate {@link String} representation.
-         */
         public String toSourceString(List<?> values) {
-            StringBuilder stringBuilder = new StringBuilder().append(openingBrace);
-            boolean first = true;
-            for (Object value : values) {
-                if (first) {
-                    first = false;
-                } else {
-                    stringBuilder.append(", ");
-                }
-                stringBuilder.append(value);
-            }
-            return stringBuilder.append(closingBrace).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a string for representing an inconsistently typed array of an annotation property.
-         *
-         * @param sort The sort of the inconsistent property.
-         * @return A message to describe the component property.
-         */
         public String toArrayErrorString(Sort sort) {
-            return ARRAY_PREFIX + (componentAsInteger || !sort.isDefined()
-                    ? Integer.toString(sort.getTag())
-                    : Character.toString((char) sort.getTag()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a type to be represented in an error message for a mismatched type.
-         *
-         * @param type The represented type.
-         * @return The name to represent.
-         */
         public String toTypeErrorString(Class<?> type) {
-            return type.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -620,11 +521,8 @@ public interface AnnotationValue<T, S> {
          */
         abstract class AbstractBase<W> implements Loaded<W> {
 
-            /**
-             * {@inheritDoc}
-             */
             public <X> X resolve(Class<? extends X> type) {
-                return type.cast(resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -634,18 +532,12 @@ public interface AnnotationValue<T, S> {
              */
             public abstract static class ForUnresolvedProperty<Z> extends AbstractBase<Z> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public State getState() {
-                    return State.UNRESOLVED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(Object value) {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -661,36 +553,22 @@ public interface AnnotationValue<T, S> {
          * an {@link java.lang.annotation.IncompleteAnnotationException} would be thrown.
          */
         UNDEFINED,
-
         /**
          * An unresolved annotation value describes an annotation property which does not represent a
          * valid value but an exceptional state.
          */
         UNRESOLVED,
-
         /**
          * A resolved annotation value describes an annotation property with an actual value.
          */
         RESOLVED;
 
-        /**
-         * Returns {@code true} if the related annotation value is defined, i.e. either represents
-         * an actual value or an exceptional state.
-         *
-         * @return {@code true} if the related annotation value is defined.
-         */
         public boolean isDefined() {
-            return this != UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns {@code true} if the related annotation value is resolved, i.e. represents an actual
-         * value.
-         *
-         * @return {@code true} if the related annotation value is resolved.
-         */
         public boolean isResolved() {
-            return this == RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -703,67 +581,54 @@ public interface AnnotationValue<T, S> {
          * A {@code boolean}-typed property.
          */
         BOOLEAN('Z'),
-
         /**
          * A {@code byte}-typed property.
          */
         BYTE('B'),
-
         /**
          * A {@code short}-typed property.
          */
         SHORT('S'),
-
         /**
          * A {@code char}-typed property.
          */
         CHARACTER('C'),
-
         /**
          * An {@code int}-typed property.
          */
         INTEGER('I'),
-
         /**
          * A {@code long}-typed property.
          */
         LONG('J'),
-
         /**
          * A {@code float}-typed property.
          */
         FLOAT('F'),
-
         /**
          * A {@code double}-typed property.
          */
         DOUBLE('D'),
-
         /**
          * A {@link String}-typed property.
          */
         STRING('s'),
-
         /**
          * A {@link Class}-typed property.
          */
         TYPE('c'),
-
         /**
          * A {@link Enum}-typed property.
          */
         ENUMERATION('e'),
-
         /**
          * A {@link Annotation}-typed property.
          */
         ANNOTATION('@'),
-
         /**
          * An array-typed property.
          */
         ARRAY('['),
-
         /**
          * A property without a well-defined value.
          */
@@ -783,60 +648,16 @@ public interface AnnotationValue<T, S> {
             this.tag = tag;
         }
 
-        /**
-         * Resolves a sort for the provided type definition.
-         *
-         * @param typeDefinition The type definition to resolve.
-         * @return The resolved sort for the provided type definition.
-         */
         public static Sort of(TypeDefinition typeDefinition) {
-            if (typeDefinition.represents(boolean.class)) {
-                return BOOLEAN;
-            } else if (typeDefinition.represents(byte.class)) {
-                return BYTE;
-            } else if (typeDefinition.represents(short.class)) {
-                return SHORT;
-            } else if (typeDefinition.represents(char.class)) {
-                return CHARACTER;
-            } else if (typeDefinition.represents(int.class)) {
-                return INTEGER;
-            } else if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.represents(String.class)) {
-                return STRING;
-            } else if (typeDefinition.represents(Class.class)) {
-                return TYPE;
-            } else if (typeDefinition.isEnum()) {
-                return ENUMERATION;
-            } else if (typeDefinition.isAnnotation()) {
-                return ANNOTATION;
-            } else if (typeDefinition.isArray()) {
-                return ARRAY;
-            } else {
-                return NONE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the property's tag.
-         *
-         * @return The property's tag.
-         */
         protected int getTag() {
-            return tag;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns {@code true} if the property is defined.
-         *
-         * @return {@code true} if the property is defined.
-         */
         public boolean isDefined() {
-            return this != NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -848,18 +669,12 @@ public interface AnnotationValue<T, S> {
      */
     abstract class AbstractBase<U, V> implements AnnotationValue<U, V> {
 
-        /**
-         * {@inheritDoc}
-         */
         public <W> W resolve(Class<? extends W> type) {
-            return type.cast(resolve());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property) {
-            return filter(property, property.getReturnType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -891,293 +706,116 @@ public interface AnnotationValue<T, S> {
             this.propertyDelegate = propertyDelegate;
         }
 
-        /**
-         * Creates an annotation value for a {@code boolean} value.
-         *
-         * @param value The {@code boolean} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Boolean, Boolean> of(boolean value) {
-            return new ForConstant<Boolean>(value, PropertyDelegate.ForNonArrayType.BOOLEAN);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code byte} value.
-         *
-         * @param value The {@code byte} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Byte, Byte> of(byte value) {
-            return new ForConstant<Byte>(value, PropertyDelegate.ForNonArrayType.BYTE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code short} value.
-         *
-         * @param value The {@code short} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Short, Short> of(short value) {
-            return new ForConstant<Short>(value, PropertyDelegate.ForNonArrayType.SHORT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code char} value.
-         *
-         * @param value The {@code char} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Character, Character> of(char value) {
-            return new ForConstant<Character>(value, PropertyDelegate.ForNonArrayType.CHARACTER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code int} value.
-         *
-         * @param value The {@code int} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Integer, Integer> of(int value) {
-            return new ForConstant<Integer>(value, PropertyDelegate.ForNonArrayType.INTEGER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code long} value.
-         *
-         * @param value The {@code long} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Long, Long> of(long value) {
-            return new ForConstant<Long>(value, PropertyDelegate.ForNonArrayType.LONG);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code float} value.
-         *
-         * @param value The {@code float} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Float, Float> of(float value) {
-            return new ForConstant<Float>(value, PropertyDelegate.ForNonArrayType.FLOAT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code double} value.
-         *
-         * @param value The {@code double} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<Double, Double> of(double value) {
-            return new ForConstant<Double>(value, PropertyDelegate.ForNonArrayType.DOUBLE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@link String} value.
-         *
-         * @param value The {@link String} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<String, String> of(String value) {
-            return new ForConstant<String>(value, PropertyDelegate.ForNonArrayType.STRING);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code boolean[]} value.
-         *
-         * @param value The {@code boolean[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<boolean[], boolean[]> of(boolean... value) {
-            return new ForConstant<boolean[]>(value, PropertyDelegate.ForArrayType.BOOLEAN);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code byte[]} value.
-         *
-         * @param value The {@code byte[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<byte[], byte[]> of(byte... value) {
-            return new ForConstant<byte[]>(value, PropertyDelegate.ForArrayType.BYTE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code short[]} value.
-         *
-         * @param value The {@code short[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<short[], short[]> of(short... value) {
-            return new ForConstant<short[]>(value, PropertyDelegate.ForArrayType.SHORT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code char[]} value.
-         *
-         * @param value The {@code char[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<char[], char[]> of(char... value) {
-            return new ForConstant<char[]>(value, PropertyDelegate.ForArrayType.CHARACTER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code int[]} value.
-         *
-         * @param value The {@code int[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<int[], int[]> of(int... value) {
-            return new ForConstant<int[]>(value, PropertyDelegate.ForArrayType.INTEGER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code long[]} value.
-         *
-         * @param value The {@code long[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<long[], long[]> of(long... value) {
-            return new ForConstant<long[]>(value, PropertyDelegate.ForArrayType.LONG);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code float[]} value.
-         *
-         * @param value The {@code float[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<float[], float[]> of(float... value) {
-            return new ForConstant<float[]>(value, PropertyDelegate.ForArrayType.FLOAT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code double[]} value.
-         *
-         * @param value The {@code double[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<double[], double[]> of(double... value) {
-            return new ForConstant<double[]>(value, PropertyDelegate.ForArrayType.DOUBLE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for a {@code String[]} value.
-         *
-         * @param value The {@code String[]} value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<String[], String[]> of(String... value) {
-            return new ForConstant<String[]>(value, PropertyDelegate.ForArrayType.STRING);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation value for any constant value, i.e any primitive (wrapper) type,
-         * any primitive array type or any {@link String} value or array. If no constant annotation
-         * type is provided, a runtime exception is thrown.
-         *
-         * @param value The value to represent.
-         * @return An appropriate annotation value.
-         */
         public static AnnotationValue<?, ?> of(Object value) {
-            if (value instanceof Boolean) {
-                return of(((Boolean) value).booleanValue());
-            } else if (value instanceof Byte) {
-                return of(((Byte) value).byteValue());
-            } else if (value instanceof Short) {
-                return of(((Short) value).shortValue());
-            } else if (value instanceof Character) {
-                return of(((Character) value).charValue());
-            } else if (value instanceof Integer) {
-                return of(((Integer) value).intValue());
-            } else if (value instanceof Long) {
-                return of(((Long) value).longValue());
-            } else if (value instanceof Float) {
-                return of(((Float) value).floatValue());
-            } else if (value instanceof Double) {
-                return of(((Double) value).doubleValue());
-            } else if (value instanceof String) {
-                return of((String) value);
-            } else if (value instanceof boolean[]) {
-                return of((boolean[]) value);
-            } else if (value instanceof byte[]) {
-                return of((byte[]) value);
-            } else if (value instanceof short[]) {
-                return of((short[]) value);
-            } else if (value instanceof char[]) {
-                return of((char[]) value);
-            } else if (value instanceof int[]) {
-                return of((int[]) value);
-            } else if (value instanceof long[]) {
-                return of((long[]) value);
-            } else if (value instanceof float[]) {
-                return of((float[]) value);
-            } else if (value instanceof double[]) {
-                return of((double[]) value);
-            } else if (value instanceof String[]) {
-                return of((String[]) value);
-            } else {
-                throw new IllegalArgumentException("Not a constant annotation value: " + value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.of(TypeDescription.ForLoadedType.of(value.getClass()).asUnboxed());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, U> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            if (typeDefinition.asErasure().asBoxed().represents(value.getClass())) {
-                return this;
-            } else if (value.getClass().isArray()) {
-                return new ForMismatchedType<U, U>(property, RenderingDispatcher.CURRENT.toArrayErrorString(Sort.of(TypeDescription.ForLoadedType.of(value.getClass().getComponentType()))));
-            } else if (value instanceof Enum<?>) {
-                return new ForMismatchedType<U, U>(property, value.getClass().getName() + '.' + ((Enum<?>) value).name());
-            } else {
-                return new ForMismatchedType<U, U>(property, RenderingDispatcher.CURRENT.toTypeErrorString(value.getClass()) + '[' + value + ']');
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue.Loaded<U> load(@MaybeNull ClassLoader classLoader) {
-            return new Loaded<U>(value, propertyDelegate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            return propertyDelegate.hashCode(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            return this == other || other instanceof AnnotationValue<?, ?> && propertyDelegate.equals(value, ((AnnotationValue<?, ?>) other).resolve());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return propertyDelegate.toString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1228,111 +866,103 @@ public interface AnnotationValue<T, S> {
                  * A property delegate for a {@code boolean} value.
                  */
                 BOOLEAN {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Boolean) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code byte} value.
                  */
                 BYTE {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Byte) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code short} value.
                  */
                 SHORT {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Short) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code char} value.
                  */
                 CHARACTER {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Character) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code int} value.
                  */
                 INTEGER {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Integer) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code long} value.
                  */
                 LONG {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Long) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code float} value.
                  */
                 FLOAT {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Float) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@code double} value.
                  */
                 DOUBLE {
-                    /** {@inheritDoc} */
-                    public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((Double) value);
-                    }
-                },
 
+                    public String toString(Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * A property delegate for a {@link String} value.
                  */
                 STRING {
-                    /** {@inheritDoc} */
+
                     public String toString(Object value) {
-                        return RenderingDispatcher.CURRENT.toSourceString((String) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public <S> S copy(S value) {
-                    return value;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int hashCode(Object value) {
-                    return value.hashCode();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean equals(Object self, Object other) {
-                    return self.equals(other);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1345,233 +975,222 @@ public interface AnnotationValue<T, S> {
                  * A property delegate for a {@code boolean[]} value.
                  */
                 BOOLEAN {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((boolean[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((boolean[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof boolean[] && Arrays.equals((boolean[]) self, (boolean[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.BOOLEAN.toString(Array.getBoolean(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code byte[]} value.
                  */
                 BYTE {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((byte[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((byte[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof byte[] && Arrays.equals((byte[]) self, (byte[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.BYTE.toString(Array.getByte(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code short[]} value.
                  */
                 SHORT {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((short[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((short[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof short[] && Arrays.equals((short[]) self, (short[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.SHORT.toString(Array.getShort(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code char[]} value.
                  */
                 CHARACTER {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((char[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((char[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof char[] && Arrays.equals((char[]) self, (char[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.CHARACTER.toString(Array.getChar(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code int[]} value.
                  */
                 INTEGER {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((int[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((int[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof int[] && Arrays.equals((int[]) self, (int[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.INTEGER.toString(Array.getInt(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code long[]} value.
                  */
                 LONG {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((long[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((long[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof long[] && Arrays.equals((long[]) self, (long[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.LONG.toString(Array.getLong(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code float[]} value.
                  */
                 FLOAT {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((float[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((float[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof float[] && Arrays.equals((float[]) self, (float[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.FLOAT.toString(Array.getFloat(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code double[]} value.
                  */
                 DOUBLE {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((double[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((double[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof double[] && Arrays.equals((double[]) self, (double[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.DOUBLE.toString(Array.getDouble(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A property delegate for a {@code String[]} value.
                  */
                 STRING {
+
                     @Override
                     protected Object doCopy(Object value) {
-                        return ((String[]) value).clone();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public int hashCode(Object value) {
-                        return Arrays.hashCode((String[]) value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /** {@inheritDoc} */
                     public boolean equals(Object self, Object other) {
-                        return other instanceof String[] && Arrays.equals((String[]) self, (String[]) other);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected String toString(Object array, int index) {
-                        return ForNonArrayType.STRING.toString(Array.get(array, index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressWarnings("unchecked")
                 public <S> S copy(S value) {
-                    return (S) doCopy(value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1582,15 +1201,8 @@ public interface AnnotationValue<T, S> {
                  */
                 protected abstract Object doCopy(Object value);
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String toString(Object value) {
-                    List<String> elements = new ArrayList<String>(Array.getLength(value));
-                    for (int index = 0; index < Array.getLength(value); index++) {
-                        elements.add(toString(value, index));
-                    }
-                    return RenderingDispatcher.CURRENT.toSourceString(elements);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1632,47 +1244,32 @@ public interface AnnotationValue<T, S> {
                 this.propertyDelegate = propertyDelegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.RESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public V resolve() {
-                return propertyDelegate.copy(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                return propertyDelegate.equals(this.value, value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                return propertyDelegate.hashCode(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof AnnotationValue.Loaded<?>)) {
-                    return false;
-                }
-                AnnotationValue.Loaded<?> annotationValue = (AnnotationValue.Loaded<?>) other;
-                return annotationValue.getState().isResolved() && propertyDelegate.equals(value, annotationValue.resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return propertyDelegate.toString(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1698,76 +1295,44 @@ public interface AnnotationValue<T, S> {
             this.annotationDescription = annotationDescription;
         }
 
-        /**
-         * Creates an annotation value instance for describing the given annotation type and values.
-         *
-         * @param annotationType   The annotation type.
-         * @param annotationValues The values of the annotation.
-         * @param <V>              The type of the annotation.
-         * @return An annotation value representing the given annotation.
-         */
-        public static <V extends Annotation> AnnotationValue<AnnotationDescription, V> of(TypeDescription annotationType,
-                                                                                          Map<String, ? extends AnnotationValue<?, ?>> annotationValues) {
-            return new ForAnnotationDescription<V>(new AnnotationDescription.Latent(annotationType, annotationValues));
+        public static <V extends Annotation> AnnotationValue<AnnotationDescription, V> of(TypeDescription annotationType, Map<String, ? extends AnnotationValue<?, ?>> annotationValues) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.ANNOTATION;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<AnnotationDescription, U> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return typeDefinition.asErasure().equals(annotationDescription.getAnnotationType()) ? this : new ForMismatchedType<AnnotationDescription, U>(property, property.getReturnType().isArray()
-                    ? RenderingDispatcher.CURRENT.toArrayErrorString(Sort.ANNOTATION)
-                    : annotationDescription.toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationDescription resolve() {
-            return annotationDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public AnnotationValue.Loaded<U> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                return new Loaded<U>(annotationDescription
-                        .prepare((Class<U>) Class.forName(annotationDescription.getAnnotationType().getName(), false, classLoader))
-                        .load());
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<U>(annotationDescription.getAnnotationType().getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return annotationDescription.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            return this == other || other instanceof AnnotationValue<?, ?> && annotationDescription.equals(((AnnotationValue<?, ?>) other).resolve());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return annotationDescription.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1791,46 +1356,31 @@ public interface AnnotationValue<T, S> {
                 this.annotation = annotation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.RESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public V resolve() {
-                return annotation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                return annotation.equals(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                return annotation.hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof AnnotationValue.Loaded<?>)) {
-                    return false;
-                }
-                AnnotationValue.Loaded<?> annotationValue = (AnnotationValue.Loaded<?>) other;
-                return annotationValue.getState().isResolved() && annotation.equals(annotationValue.resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return annotation.toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1856,72 +1406,44 @@ public interface AnnotationValue<T, S> {
             this.enumerationDescription = enumerationDescription;
         }
 
-        /**
-         * Creates a new annotation value for the given enumeration description.
-         *
-         * @param value The value to represent.
-         * @param <V>   The type of the represented enumeration.
-         * @return An annotation value that describes the given enumeration.
-         */
         public static <V extends Enum<V>> AnnotationValue<EnumerationDescription, V> of(EnumerationDescription value) {
-            return new ForEnumerationDescription<V>(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public EnumerationDescription resolve() {
-            return enumerationDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.ENUMERATION;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<EnumerationDescription, U> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return typeDefinition.asErasure().equals(enumerationDescription.getEnumerationType()) ? this : new ForMismatchedType<EnumerationDescription, U>(property, property.getReturnType().isArray()
-                    ? RenderingDispatcher.CURRENT.toArrayErrorString(Sort.ENUMERATION)
-                    : enumerationDescription.getEnumerationType().getName() + '.' + enumerationDescription.getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public AnnotationValue.Loaded<U> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                return new Loaded<U>(enumerationDescription.load((Class<U>) Class.forName(enumerationDescription.getEnumerationType().getName(), false, classLoader)));
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<U>(enumerationDescription.getEnumerationType().getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return enumerationDescription.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            return this == other || other instanceof AnnotationValue<?, ?> && enumerationDescription.equals(((AnnotationValue<?, ?>) other).resolve());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return enumerationDescription.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1945,46 +1467,31 @@ public interface AnnotationValue<T, S> {
                 this.enumeration = enumeration;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.RESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public V resolve() {
-                return enumeration;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                return enumeration.equals(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                return enumeration.hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof AnnotationValue.Loaded<?>)) {
-                    return false;
-                }
-                AnnotationValue.Loaded<?> annotationValue = (AnnotationValue.Loaded<?>) other;
-                return annotationValue.getState().isResolved() && enumeration.equals(annotationValue.resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return enumeration.toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2013,27 +1520,17 @@ public interface AnnotationValue<T, S> {
                     this.type = type;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public State getState() {
-                    return State.UNRESOLVED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Enum<?> resolve() {
-                    throw new IncompatibleClassChangeError("Not an enumeration type: " + type.getName());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean represents(Object value) {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
                 /* hashCode, equals and toString are intentionally not implemented */
             }
         }
@@ -2066,52 +1563,31 @@ public interface AnnotationValue<T, S> {
                 this.value = value;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.UNRESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Sort getSort() {
-                return Sort.NONE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationValue<EnumerationDescription, U> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public EnumerationDescription resolve() {
-                throw new IllegalStateException(typeDescription + " does not declare enumeration constant " + value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressWarnings("unchecked")
             public AnnotationValue.Loaded<U> load(@MaybeNull ClassLoader classLoader) {
-                try {
-                    // Type casting to Object is required for Java 6 compilability.
-                    return (AnnotationValue.Loaded<U>) (Object) new Loaded((Class<Enum<?>>) Class.forName(typeDescription.getName(), false, classLoader), value);
-                } catch (ClassNotFoundException exception) {
-                    return new ForMissingType.Loaded<U>(typeDescription.getName(), exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
             @Override
             public String toString() {
-                return value + " /* Warning: constant not present! */";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2140,18 +1616,14 @@ public interface AnnotationValue<T, S> {
                     this.value = value;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Enum<?> resolve() {
-                    throw new EnumConstantNotPresentException(enumType, value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
                 @Override
                 public String toString() {
-                    return value + " /* Warning: constant not present! */";
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2179,15 +1651,7 @@ public interface AnnotationValue<T, S> {
          */
         static {
             PRIMITIVE_TYPES = new HashMap<TypeDescription, Class<?>>();
-            for (Class<?> type : new Class<?>[]{boolean.class,
-                    byte.class,
-                    short.class,
-                    char.class,
-                    int.class,
-                    long.class,
-                    float.class,
-                    double.class,
-                    void.class}) {
+            for (Class<?> type : new Class<?>[] { boolean.class, byte.class, short.class, char.class, int.class, long.class, float.class, double.class, void.class }) {
                 PRIMITIVE_TYPES.put(TypeDescription.ForLoadedType.of(type), type);
             }
         }
@@ -2206,74 +1670,44 @@ public interface AnnotationValue<T, S> {
             this.typeDescription = typeDescription;
         }
 
-        /**
-         * Creates an annotation value for representing the given type.
-         *
-         * @param typeDescription The type to represent.
-         * @param <V>             The represented type.
-         * @return An annotation value that represents the given type.
-         */
         public static <V extends Class<V>> AnnotationValue<TypeDescription, V> of(TypeDescription typeDescription) {
-            return new ForTypeDescription<V>(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.TYPE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<TypeDescription, U> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return typeDefinition.asErasure().represents(Class.class) ? this : new ForMismatchedType<TypeDescription, U>(property, property.getReturnType().isArray()
-                    ? RenderingDispatcher.CURRENT.toArrayErrorString(Sort.TYPE)
-                    : Class.class.getName() + '[' + typeDescription.getName() + ']');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription resolve() {
-            return typeDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public AnnotationValue.Loaded<U> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                return new Loaded<U>((U) (typeDescription.isPrimitive()
-                        ? PRIMITIVE_TYPES.get(typeDescription)
-                        : Class.forName(typeDescription.getName(), NO_INITIALIZATION, classLoader)));
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<U>(typeDescription.getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return typeDescription.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            return this == other || other instanceof AnnotationValue<?, ?> && typeDescription.equals(((AnnotationValue<?, ?>) other).resolve());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return RenderingDispatcher.CURRENT.toSourceString(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2297,46 +1731,31 @@ public interface AnnotationValue<T, S> {
                 this.type = type;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.RESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public U resolve() {
-                return type;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                return type.equals(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                return type.hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof AnnotationValue.Loaded<?>)) {
-                    return false;
-                }
-                AnnotationValue.Loaded<?> annotationValue = (AnnotationValue.Loaded<?>) other;
-                return annotationValue.getState().isResolved() && type.equals(annotationValue.resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return RenderingDispatcher.CURRENT.toSourceString(TypeDescription.ForLoadedType.of(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2373,174 +1792,62 @@ public interface AnnotationValue<T, S> {
          * @param componentType         A description of the component type when it is loaded.
          * @param values                A list of values of the array elements.
          */
-        public ForDescriptionArray(Class<?> unloadedComponentType,
-                                   TypeDescription componentType,
-                                   List<? extends AnnotationValue<?, ?>> values) {
+        public ForDescriptionArray(Class<?> unloadedComponentType, TypeDescription componentType, List<? extends AnnotationValue<?, ?>> values) {
             this.unloadedComponentType = unloadedComponentType;
             this.componentType = componentType;
             this.values = values;
         }
 
-        /**
-         * Creates a new complex array of enumeration descriptions.
-         *
-         * @param enumerationType        A description of the type of the enumeration.
-         * @param enumerationDescription An array of enumeration descriptions.
-         * @param <W>                    The type of the enumeration.
-         * @return A description of the array of enumeration values.
-         */
-        public static <W extends Enum<W>> AnnotationValue<EnumerationDescription[], W[]> of(TypeDescription enumerationType,
-                                                                                            EnumerationDescription[] enumerationDescription) {
-            List<AnnotationValue<EnumerationDescription, W>> values = new ArrayList<AnnotationValue<EnumerationDescription, W>>(enumerationDescription.length);
-            for (EnumerationDescription value : enumerationDescription) {
-                if (!value.getEnumerationType().equals(enumerationType)) {
-                    throw new IllegalArgumentException(value + " is not of " + enumerationType);
-                }
-                values.add(ForEnumerationDescription.<W>of(value));
-            }
-            return new ForDescriptionArray<EnumerationDescription[], W[]>(EnumerationDescription.class, enumerationType, values);
+        public static <W extends Enum<W>> AnnotationValue<EnumerationDescription[], W[]> of(TypeDescription enumerationType, EnumerationDescription[] enumerationDescription) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new complex array of annotation descriptions.
-         *
-         * @param annotationType        A description of the type of the annotation.
-         * @param annotationDescription An array of annotation descriptions.
-         * @param <W>                   The type of the annotation.
-         * @return A description of the array of enumeration values.
-         */
-        public static <W extends Annotation> AnnotationValue<AnnotationDescription[], W[]> of(TypeDescription annotationType,
-                                                                                              AnnotationDescription[] annotationDescription) {
-            List<AnnotationValue<AnnotationDescription, W>> values = new ArrayList<AnnotationValue<AnnotationDescription, W>>(annotationDescription.length);
-            for (AnnotationDescription value : annotationDescription) {
-                if (!value.getAnnotationType().equals(annotationType)) {
-                    throw new IllegalArgumentException(value + " is not of " + annotationType);
-                }
-                values.add(new ForAnnotationDescription<W>(value));
-            }
-            return new ForDescriptionArray<AnnotationDescription[], W[]>(AnnotationDescription.class, annotationType, values);
+        public static <W extends Annotation> AnnotationValue<AnnotationDescription[], W[]> of(TypeDescription annotationType, AnnotationDescription[] annotationDescription) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new complex array of annotation descriptions.
-         *
-         * @param typeDescription A description of the types contained in the array.
-         * @return A description of the array of enumeration values.
-         */
-        @SuppressWarnings({"unchecked", "rawtypes", "cast"})
+        @SuppressWarnings({ "unchecked", "rawtypes", "cast" })
         public static AnnotationValue<TypeDescription[], Class<?>[]> of(TypeDescription[] typeDescription) {
-            List<AnnotationValue<TypeDescription, Class<?>>> values = new ArrayList<AnnotationValue<TypeDescription, Class<?>>>(typeDescription.length);
-            for (TypeDescription value : typeDescription) {
-                values.add((AnnotationValue) ForTypeDescription.<Class>of(value));
-            }
-            return new ForDescriptionArray<TypeDescription[], Class<?>[]>(TypeDescription.class, TypeDescription.ForLoadedType.of(Class.class), values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.RESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.ARRAY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            if (typeDefinition.isArray() && typeDefinition.getComponentType().asErasure().equals(componentType)) {
-                for (AnnotationValue<?, ?> value : values) {
-                    if (value.getSort() != Sort.of(componentType)) {
-                        return new ForMismatchedType<U, V>(property, RenderingDispatcher.CURRENT.toArrayErrorString(value.getSort()));
-                    }
-                    value = value.filter(property, typeDefinition.getComponentType());
-                    if (value.getState() != State.RESOLVED) {
-                        return (AnnotationValue<U, V>) value;
-                    }
-                }
-                return this;
-            } else {
-                return new ForMismatchedType<U, V>(property, RenderingDispatcher.CURRENT.toArrayErrorString(Sort.of(componentType)));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            @SuppressWarnings("unchecked")
-            U resolved = (U) Array.newInstance(unloadedComponentType, values.size());
-            int index = 0;
-            for (AnnotationValue<?, ?> value : values) {
-                Array.set(resolved, index++, value.resolve());
-            }
-            return resolved;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public AnnotationValue.Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-            List<AnnotationValue.Loaded<?>> values = new ArrayList<AnnotationValue.Loaded<?>>(this.values.size());
-            for (AnnotationValue<?, ?> value : this.values) {
-                values.add(value.load(classLoader));
-            }
-            try {
-                return new Loaded<V>((Class<V>) (componentType.isPrimitive()
-                        ? unloadedComponentType
-                        : Class.forName(componentType.getName(), false, classLoader)), values);
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<V>(componentType.getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = 1;
-            for (AnnotationValue<?, ?> value : values) {
-                result = 31 * result + value.hashCode();
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof AnnotationValue<?, ?>)) {
-                return false;
-            }
-            AnnotationValue<?, ?> annotationValue = (AnnotationValue<?, ?>) other;
-            Object value = annotationValue.resolve();
-            if (!value.getClass().isArray()) {
-                return false;
-            }
-            if (values.size() != Array.getLength(value)) {
-                return false;
-            }
-            Iterator<? extends AnnotationValue<?, ?>> iterator = values.iterator();
-            for (int index = 0; index < values.size(); index++) {
-                AnnotationValue<?, ?> self = iterator.next();
-                if (!self.resolve().equals(Array.get(value, index))) {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return RenderingDispatcher.CURRENT.toSourceString(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2571,89 +1878,32 @@ public interface AnnotationValue<T, S> {
                 this.values = values;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                for (AnnotationValue.Loaded<?> value : values) {
-                    if (!value.getState().isResolved()) {
-                        return State.UNRESOLVED;
-                    }
-                }
-                return State.RESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public W resolve() {
-                @SuppressWarnings("unchecked")
-                W array = (W) Array.newInstance(componentType, values.size());
-                int index = 0;
-                for (AnnotationValue.Loaded<?> annotationValue : values) {
-                    Array.set(array, index++, annotationValue.resolve());
-                }
-                return array;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                if (!value.getClass().isArray()) return false;
-                if (value.getClass().getComponentType() != componentType) return false;
-                if (values.size() != Array.getLength(value)) return false;
-                Iterator<AnnotationValue.Loaded<?>> iterator = values.iterator();
-                for (int index = 0; index < Array.getLength(value); index++) {
-                    AnnotationValue.Loaded<?> self = iterator.next();
-                    if (!self.represents(Array.get(value, index))) {
-                        return false;
-                    }
-                }
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                int result = 1;
-                for (AnnotationValue.Loaded<?> value : values) {
-                    result = 31 * result + value.hashCode();
-                }
-                return result;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof AnnotationValue.Loaded<?>)) {
-                    return false;
-                }
-                AnnotationValue.Loaded<?> annotationValue = (AnnotationValue.Loaded<?>) other;
-                if (!annotationValue.getState().isResolved()) {
-                    return false;
-                }
-                Object value = annotationValue.resolve();
-                if (!value.getClass().isArray()) {
-                    return false;
-                }
-                if (values.size() != Array.getLength(value)) {
-                    return false;
-                }
-                Iterator<AnnotationValue.Loaded<?>> iterator = values.iterator();
-                for (int index = 0; index < Array.getLength(value); index++) {
-                    AnnotationValue.Loaded<?> self = iterator.next();
-                    if (!self.getState().isResolved() || !self.resolve().equals(Array.get(value, index))) {
-                        return false;
-                    }
-                }
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return RenderingDispatcher.CURRENT.toSourceString(values);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2680,46 +1930,30 @@ public interface AnnotationValue<T, S> {
             this.typeName = typeName;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.UNRESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            throw new IllegalStateException("Type not found: " + typeName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue.Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-            return new Loaded<V>(typeName, new ClassNotFoundException(typeName));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
         @Override
         public String toString() {
-            return typeName + ".class /* Warning: type not present! */";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2750,16 +1984,13 @@ public interface AnnotationValue<T, S> {
                 this.exception = exception;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public U resolve() {
-                throw new TypeNotPresentException(typeName, exception);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return typeName + ".class /* Warning: type not present! */";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2793,55 +2024,30 @@ public interface AnnotationValue<T, S> {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.UNRESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return new ForMismatchedType<U, V>(property, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            throw new IllegalStateException(value + " cannot be used as value for " + property);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue.Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                Class<?> type = Class.forName(property.getDeclaringType().getName(), false, classLoader);
-                try {
-                    return new Loaded<V>(type.getMethod(property.getName()), value);
-                } catch (NoSuchMethodException exception) {
-                    return new ForIncompatibleType.Loaded<V>(type);
-                }
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<V>(property.getDeclaringType().getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
         @Override
         public String toString() {
-            return "/* Warning type mismatch! \"" + value + "\" */";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2872,16 +2078,13 @@ public interface AnnotationValue<T, S> {
                 this.value = value;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public W resolve() {
-                throw new AnnotationTypeMismatchException(property, value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "/* Warning type mismatch! \"" + value + "\" */";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2915,51 +2118,28 @@ public interface AnnotationValue<T, S> {
             this.property = property;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public AnnotationValue.Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                Class<? extends Annotation> type = (Class<? extends Annotation>) Class.forName(typeDescription.getName(), false, classLoader);
-                return type.isAnnotation()
-                        ? new Loaded<V>(type, property)
-                        : new ForIncompatibleType.Loaded<V>(type);
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<V>(typeDescription.getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            throw new IllegalStateException(typeDescription + " does not define " + property);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /* does not implement hashCode and equals method to mimic OpenJDK behavior. Does never appear in toString methods. */
-
         /**
          * Describes an annotation value for a property that is not assignable to it.
          *
@@ -2988,27 +2168,17 @@ public interface AnnotationValue<T, S> {
                 this.property = property;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public State getState() {
-                return State.UNDEFINED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public W resolve() {
-                throw new IncompleteAnnotationException(type, property);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean represents(Object value) {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
             /* does not implement hashCode and equals method to mimic OpenJDK behavior. Does never appear in toString methods. */
         }
     }
@@ -3035,50 +2205,30 @@ public interface AnnotationValue<T, S> {
             this.typeDescription = typeDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public State getState() {
-            return State.UNRESOLVED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sort getSort() {
-            return Sort.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public U resolve() {
-            throw new IllegalStateException("Property is defined with an incompatible runtime type: " + typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue.Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-            try {
-                return new Loaded<V>(Class.forName(typeDescription.getName(), false, classLoader));
-            } catch (ClassNotFoundException exception) {
-                return new ForMissingType.Loaded<V>(typeDescription.getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
         @Override
         public String toString() {
-            return "/* Warning type incompatibility! \"" + typeDescription.getName() + "\" */";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -3102,18 +2252,14 @@ public interface AnnotationValue<T, S> {
                 this.type = type;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public W resolve() {
-                throw new IncompatibleClassChangeError(type.toString());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /* does not implement hashCode and equals method to mimic OpenJDK behavior. */
-
             @Override
             public String toString() {
-                return "/* Warning type incompatibility! \"" + type.getName() + "\" */";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

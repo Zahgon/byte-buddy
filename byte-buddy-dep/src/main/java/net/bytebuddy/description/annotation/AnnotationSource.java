@@ -16,7 +16,6 @@
 package net.bytebuddy.description.annotation;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -42,11 +41,8 @@ public interface AnnotationSource {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -79,11 +75,8 @@ public interface AnnotationSource {
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

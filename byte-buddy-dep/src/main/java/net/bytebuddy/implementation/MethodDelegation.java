@@ -39,13 +39,11 @@ import net.bytebuddy.utility.CompoundList;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.fieldType;
 import static net.bytebuddy.matcher.ElementMatchers.isArray;
@@ -236,16 +234,8 @@ public class MethodDelegation implements Implementation.Composable {
      * @param ambiguityResolver      The ambiguity resolver to use by this method delegator.
      * @param bindingResolver        The binding resolver being used to select the relevant method binding.
      */
-    protected MethodDelegation(ImplementationDelegate implementationDelegate,
-                               List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                               MethodDelegationBinder.AmbiguityResolver ambiguityResolver,
-                               MethodDelegationBinder.BindingResolver bindingResolver) {
-        this(implementationDelegate,
-                parameterBinders,
-                ambiguityResolver,
-                MethodDelegationBinder.TerminationHandler.Default.RETURNING,
-                bindingResolver,
-                Assigner.DEFAULT);
+    protected MethodDelegation(ImplementationDelegate implementationDelegate, List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, MethodDelegationBinder.AmbiguityResolver ambiguityResolver, MethodDelegationBinder.BindingResolver bindingResolver) {
+        this(implementationDelegate, parameterBinders, ambiguityResolver, MethodDelegationBinder.TerminationHandler.Default.RETURNING, bindingResolver, Assigner.DEFAULT);
     }
 
     /**
@@ -258,12 +248,7 @@ public class MethodDelegation implements Implementation.Composable {
      * @param bindingResolver        The binding resolver being used to select the relevant method binding.
      * @param assigner               The assigner to be supplied by this method delegator.
      */
-    private MethodDelegation(ImplementationDelegate implementationDelegate,
-                             List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                             MethodDelegationBinder.AmbiguityResolver ambiguityResolver,
-                             TargetMethodAnnotationDrivenBinder.TerminationHandler terminationHandler,
-                             MethodDelegationBinder.BindingResolver bindingResolver,
-                             Assigner assigner) {
+    private MethodDelegation(ImplementationDelegate implementationDelegate, List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, MethodDelegationBinder.AmbiguityResolver ambiguityResolver, TargetMethodAnnotationDrivenBinder.TerminationHandler terminationHandler, MethodDelegationBinder.BindingResolver bindingResolver, Assigner assigner) {
         this.implementationDelegate = implementationDelegate;
         this.parameterBinders = parameterBinders;
         this.terminationHandler = terminationHandler;
@@ -272,417 +257,120 @@ public class MethodDelegation implements Implementation.Composable {
         this.assigner = assigner;
     }
 
-    /**
-     * Delegates any intercepted method to invoke a {@code static} method that is declared by the supplied type. To be considered
-     * a valid delegation target, the target method must be visible and accessible to the instrumented type. This is the case if
-     * the target type is either public or in the same package as the instrumented type and if the target method is either public
-     * or non-private and in the same package as the instrumented type. Private methods can only be used as a delegation target if
-     * the interception is targeting the instrumented type.
-     *
-     * @param type The target type for the delegation.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Class<?> type) {
-        return withDefaultConfiguration().to(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a {@code static} method that is declared by the supplied type. To be considered
-     * a valid delegation target, the target method must be visible and accessible to the instrumented type. This is the case if
-     * the target type is either public or in the same package as the instrumented type and if the target method is either public
-     * or non-private and in the same package as the instrumented type. Private methods can only be used as a delegation target if
-     * the interception is targeting the instrumented type.
-     *
-     * @param typeDescription The target type for the delegation.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(TypeDescription typeDescription) {
-        return withDefaultConfiguration().to(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target The target instance for the delegation.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target) {
-        return withDefaultConfiguration().to(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target    The target instance for the delegation.
-     * @param fieldName The name of the field that is holding the {@code target} instance.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, String fieldName) {
-        return withDefaultConfiguration().to(target, fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param fieldName           The name of the field that is holding the {@code target} instance.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, fieldName, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target The target instance for the delegation.
-     * @param type   The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, Type type) {
-        return withDefaultConfiguration().to(target, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param type                The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, Type type, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, type, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target    The target instance for the delegation.
-     * @param type      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param fieldName The name of the field that is holding the {@code target} instance.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, Type type, String fieldName) {
-        return withDefaultConfiguration().to(target, type, fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param type                The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param fieldName           The name of the field that is holding the {@code target} instance.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, Type type, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, type, fieldName, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target         The target instance for the delegation.
-     * @param typeDefinition The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, TypeDefinition typeDefinition) {
-        return withDefaultConfiguration().to(target, typeDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param typeDefinition      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, TypeDefinition typeDefinition, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, typeDefinition, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target         The target instance for the delegation.
-     * @param typeDefinition The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param fieldName      The name of the field that is holding the {@code target} instance.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, TypeDefinition typeDefinition, String fieldName) {
-        return withDefaultConfiguration().to(target, typeDefinition, fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-     * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param target              The target instance for the delegation.
-     * @param typeDefinition      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-     * @param fieldName           The name of the field that is holding the {@code target} instance.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method delegation that redirects method calls to a static method of the supplied type.
-     */
     public static MethodDelegation to(Object target, TypeDefinition typeDefinition, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().to(target, typeDefinition, fieldName, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a constructor of the supplied type. To be considered a valid delegation target,
-     * a constructor must be visible and accessible to the instrumented type. This is the case if the constructor's declaring type is
-     * either public or in the same package as the instrumented type and if the constructor is either public or non-private and in
-     * the same package as the instrumented type. Private constructors can only be used as a delegation target if the delegation is
-     * targeting the instrumented type.
-     *
-     * @param type The type to construct.
-     * @return A delegation that redirects method calls to a constructor of the supplied type.
-     */
     public static MethodDelegation toConstructor(Class<?> type) {
-        return withDefaultConfiguration().toConstructor(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a constructor of the supplied type. To be considered a valid delegation target,
-     * a constructor must be visible and accessible to the instrumented type. This is the case if the constructor's declaring type is
-     * either public or in the same package as the instrumented type and if the constructor is either public or non-private and in
-     * the same package as the instrumented type. Private constructors can only be used as a delegation target if the delegation is
-     * targeting the instrumented type.
-     *
-     * @param typeDescription The type to construct.
-     * @return A delegation that redirects method calls to a constructor of the supplied type.
-     */
     public static MethodDelegation toConstructor(TypeDescription typeDescription) {
-        return withDefaultConfiguration().toConstructor(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-     * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-     * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name The field's name.
-     * @return A delegation that redirects invocations to a method of the specified field's instance.
-     */
     public static MethodDelegation toField(String name) {
-        return withDefaultConfiguration().toField(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-     * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-     * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name                The field's name.
-     * @param fieldLocatorFactory The field locator factory to use.
-     * @return A delegation that redirects invocations to a method of the specified field's instance.
-     */
     public static MethodDelegation toField(String name, FieldLocator.Factory fieldLocatorFactory) {
-        return withDefaultConfiguration().toField(name, fieldLocatorFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-     * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-     * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name                The field's name.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A delegation that redirects invocations to a method of the specified field's instance.
-     */
     public static MethodDelegation toField(String name, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().toField(name, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-     * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-     * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-     * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-     * a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name                The field's name.
-     * @param fieldLocatorFactory The field locator factory to use.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A delegation that redirects invocations to a method of the specified field's instance.
-     */
     public static MethodDelegation toField(String name, FieldLocator.Factory fieldLocatorFactory, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().toField(name, fieldLocatorFactory, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a method on an instance that is returned by a parameterless method of the
-     * given name. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if
-     * the method is either public or non-private and in the same package as the instrumented type. Private methods can only
-     * be used as a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name The name of the method that returns the delegation target.
-     * @return A delegation that redirects invocations to the return value of a method that is declared by the instrumented type.
-     */
     public static MethodDelegation toMethodReturnOf(String name) {
-        return withDefaultConfiguration().toMethodReturnOf(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Delegates any intercepted method to invoke a method on an instance that is returned by a parameterless method of the
-     * given name. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-     * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if
-     * the method is either public or non-private and in the same package as the instrumented type. Private methods can only
-     * be used as a delegation target if the delegation is targeting the instrumented type.
-     *
-     * @param name                The name of the method that returns the delegation target.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A delegation that redirects invocations to the return value of a method that is declared by the instrumented type.
-     */
     public static MethodDelegation toMethodReturnOf(String name, MethodGraph.Compiler methodGraphCompiler) {
-        return withDefaultConfiguration().toMethodReturnOf(name, methodGraphCompiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a configuration builder for a method delegation that is pre-configured with the ambiguity resolvers defined by
-     * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver#DEFAULT} and the parameter binders
-     * defined by {@link net.bytebuddy.implementation.bind.annotation.TargetMethodAnnotationDrivenBinder.ParameterBinder#DEFAULTS}.
-     *
-     * @return A method delegation configuration with pre-configuration.
-     */
     public static WithCustomProperties withDefaultConfiguration() {
-        return new WithCustomProperties(MethodDelegationBinder.AmbiguityResolver.DEFAULT, TargetMethodAnnotationDrivenBinder.ParameterBinder.DEFAULTS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a configuration builder for a method delegation that does not apply any pre-configured
-     * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver}s or
-     * {@link net.bytebuddy.implementation.bind.annotation.TargetMethodAnnotationDrivenBinder.ParameterBinder}s.
-     *
-     * @return A method delegation configuration without any pre-configuration.
-     */
     public static WithCustomProperties withEmptyConfiguration() {
-        return new WithCustomProperties(MethodDelegationBinder.AmbiguityResolver.NoOp.INSTANCE, Collections.<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>>emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies an assigner to the method delegation that is used for assigning method return and parameter types.
-     *
-     * @param assigner The assigner to apply.
-     * @return A method delegation implementation that makes use of the given designer.
-     */
     public Implementation.Composable withAssigner(Assigner assigner) {
-        return new MethodDelegation(implementationDelegate,
-                parameterBinders,
-                ambiguityResolver,
-                terminationHandler,
-                bindingResolver,
-                assigner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Implementation andThen(Implementation implementation) {
-        return new Compound(new MethodDelegation(implementationDelegate,
-                parameterBinders,
-                ambiguityResolver,
-                MethodDelegationBinder.TerminationHandler.Default.DROPPING,
-                bindingResolver,
-                assigner), implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Composable andThen(Composable implementation) {
-        return new Compound.Composable(new MethodDelegation(implementationDelegate,
-                parameterBinders,
-                ambiguityResolver,
-                MethodDelegationBinder.TerminationHandler.Default.DROPPING,
-                bindingResolver,
-                assigner), implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return implementationDelegate.prepare(instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        ImplementationDelegate.Compiled compiled = implementationDelegate.compile(implementationTarget.getInstrumentedType());
-        return new Appender(implementationTarget,
-                new MethodDelegationBinder.Processor(compiled.getRecords(), ambiguityResolver, bindingResolver),
-                terminationHandler,
-                assigner,
-                compiled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -750,25 +438,16 @@ public class MethodDelegation implements Implementation.Composable {
                     this.records = records;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation prepare(MethodDescription instrumentedMethod) {
-                    return StackManipulation.Trivial.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDelegationBinder.MethodInvoker invoke() {
-                    return MethodDelegationBinder.MethodInvoker.Simple.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<MethodDelegationBinder.Record> getRecords() {
-                    return records;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -799,30 +478,16 @@ public class MethodDelegation implements Implementation.Composable {
                     this.records = records;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation prepare(MethodDescription instrumentedMethod) {
-                    if (instrumentedMethod.isStatic() && !fieldDescription.isStatic()) {
-                        throw new IllegalStateException("Cannot read " + fieldDescription + " from " + instrumentedMethod);
-                    }
-                    return new StackManipulation.Compound(fieldDescription.isStatic()
-                            ? StackManipulation.Trivial.INSTANCE
-                            : MethodVariableAccess.loadThis(), FieldAccess.forField(fieldDescription).read());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDelegationBinder.MethodInvoker invoke() {
-                    return new MethodDelegationBinder.MethodInvoker.Virtual(fieldDescription.getType().asErasure());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<MethodDelegationBinder.Record> getRecords() {
-                    return records;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -853,30 +518,16 @@ public class MethodDelegation implements Implementation.Composable {
                     this.records = records;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation prepare(MethodDescription instrumentedMethod) {
-                    if (instrumentedMethod.isStatic() && !methodDescription.isStatic()) {
-                        throw new IllegalStateException("Cannot invoke " + methodDescription + " from " + instrumentedMethod);
-                    }
-                    return new StackManipulation.Compound(methodDescription.isStatic()
-                            ? StackManipulation.Trivial.INSTANCE
-                            : MethodVariableAccess.loadThis(), MethodInvocation.invoke(methodDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDelegationBinder.MethodInvoker invoke() {
-                    return new MethodDelegationBinder.MethodInvoker.Virtual(methodDescription.getReturnType().asErasure());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<MethodDelegationBinder.Record> getRecords() {
-                    return records;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -907,25 +558,16 @@ public class MethodDelegation implements Implementation.Composable {
                     this.records = records;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation prepare(MethodDescription instrumentedMethod) {
-                    return new StackManipulation.Compound(TypeCreation.of(typeDescription), Duplication.SINGLE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDelegationBinder.MethodInvoker invoke() {
-                    return MethodDelegationBinder.MethodInvoker.Simple.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<MethodDelegationBinder.Record> getRecords() {
-                    return records;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -950,33 +592,16 @@ public class MethodDelegation implements Implementation.Composable {
                 this.records = records;
             }
 
-            /**
-             * Precompiles a static method delegation for a given list of methods.
-             *
-             * @param methods                The methods to consider.
-             * @param methodDelegationBinder The method delegation binder to use.
-             * @return An appropriate implementation delegate.
-             */
             protected static ImplementationDelegate of(MethodList<?> methods, MethodDelegationBinder methodDelegationBinder) {
-                List<MethodDelegationBinder.Record> records = new ArrayList<MethodDelegationBinder.Record>(methods.size());
-                for (MethodDescription methodDescription : methods) {
-                    records.add(methodDelegationBinder.compile(methodDescription));
-                }
-                return new ForStaticMethod(records);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ImplementationDelegate.Compiled compile(TypeDescription instrumentedType) {
-                return new Compiled.ForStaticCall(records);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1014,35 +639,15 @@ public class MethodDelegation implements Implementation.Composable {
              * @param parameterBinders    The parameter binders to use.
              * @param matcher             The matcher to use for filtering methods.
              */
-            protected ForField(String fieldName,
-                               MethodGraph.Compiler methodGraphCompiler,
-                               List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                               ElementMatcher<? super MethodDescription> matcher) {
+            protected ForField(String fieldName, MethodGraph.Compiler methodGraphCompiler, List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, ElementMatcher<? super MethodDescription> matcher) {
                 this.fieldName = fieldName;
                 this.methodGraphCompiler = methodGraphCompiler;
                 this.parameterBinders = parameterBinders;
                 this.matcher = matcher;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(TypeDescription instrumentedType) {
-                FieldDescription fieldDescription = resolve(instrumentedType);
-                if (!fieldDescription.getType().asErasure().isVisibleTo(instrumentedType)) {
-                    throw new IllegalStateException(fieldDescription + " is not visible to " + instrumentedType);
-                } else {
-                    MethodList<?> candidates = methodGraphCompiler.compile(fieldDescription.getType(), instrumentedType)
-                            .listNodes()
-                            .asMethodList()
-                            .filter(matcher);
-                    List<MethodDelegationBinder.Record> records = new ArrayList<MethodDelegationBinder.Record>(candidates.size());
-                    MethodDelegationBinder methodDelegationBinder = TargetMethodAnnotationDrivenBinder.of(parameterBinders);
-                    for (MethodDescription candidate : candidates) {
-                        records.add(methodDelegationBinder.compile(candidate));
-                    }
-                    return new Compiled.ForField(fieldDescription, records);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1079,35 +684,19 @@ public class MethodDelegation implements Implementation.Composable {
                  * @param target              The target instance.
                  * @param fieldType           The field's type.
                  */
-                protected WithInstance(String fieldName,
-                                       MethodGraph.Compiler methodGraphCompiler,
-                                       List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                                       ElementMatcher<? super MethodDescription> matcher,
-                                       Object target,
-                                       TypeDescription.Generic fieldType) {
+                protected WithInstance(String fieldName, MethodGraph.Compiler methodGraphCompiler, List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, ElementMatcher<? super MethodDescription> matcher, Object target, TypeDescription.Generic fieldType) {
                     super(fieldName, methodGraphCompiler, parameterBinders, matcher);
                     this.target = target;
                     this.fieldType = fieldType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType.withAuxiliaryField(new FieldDescription.Token(fieldName,
-                            Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_VOLATILE | Opcodes.ACC_SYNTHETIC,
-                            fieldType), target);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected FieldDescription resolve(TypeDescription instrumentedType) {
-                    if (!fieldType.asErasure().isVisibleTo(instrumentedType)) {
-                        throw new IllegalStateException(fieldType + " is not visible to " + instrumentedType);
-                    } else {
-                        return instrumentedType.getDeclaredFields()
-                                .filter(named(fieldName).and(fieldType(fieldType.asErasure())))
-                                .getOnly();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1131,30 +720,18 @@ public class MethodDelegation implements Implementation.Composable {
                  * @param matcher             The matcher to use for filtering methods.
                  * @param fieldLocatorFactory The field locator factory to use for locating the field to delegate to.
                  */
-                protected WithLookup(String fieldName,
-                                     MethodGraph.Compiler methodGraphCompiler,
-                                     List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                                     ElementMatcher<? super MethodDescription> matcher,
-                                     FieldLocator.Factory fieldLocatorFactory) {
+                protected WithLookup(String fieldName, MethodGraph.Compiler methodGraphCompiler, List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, ElementMatcher<? super MethodDescription> matcher, FieldLocator.Factory fieldLocatorFactory) {
                     super(fieldName, methodGraphCompiler, parameterBinders, matcher);
                     this.fieldLocatorFactory = fieldLocatorFactory;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected FieldDescription resolve(TypeDescription instrumentedType) {
-                    FieldLocator.Resolution resolution = fieldLocatorFactory.make(instrumentedType).locate(fieldName);
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Could not locate " + fieldName + " on " + instrumentedType);
-                    } else {
-                        return resolution.getField();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1193,47 +770,19 @@ public class MethodDelegation implements Implementation.Composable {
              * @param parameterBinders    The parameter binders to use.
              * @param matcher             The matcher to use for filtering methods.
              */
-            protected ForMethodReturn(String name,
-                                      MethodGraph.Compiler methodGraphCompiler,
-                                      List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                                      ElementMatcher<? super MethodDescription> matcher) {
+            protected ForMethodReturn(String name, MethodGraph.Compiler methodGraphCompiler, List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, ElementMatcher<? super MethodDescription> matcher) {
                 this.name = name;
                 this.methodGraphCompiler = methodGraphCompiler;
                 this.parameterBinders = parameterBinders;
                 this.matcher = matcher;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(TypeDescription instrumentedType) {
-                MethodList<?> targets = new MethodList.Explicit<MethodDescription>(CompoundList.<MethodDescription>of(
-                        instrumentedType.getDeclaredMethods().filter(isStatic().or(isPrivate())),
-                        methodGraphCompiler.compile((TypeDefinition) instrumentedType).listNodes().asMethodList())
-                ).filter(named(name).and(takesArguments(0)).and(not(returns(isPrimitive().or(isArray())))));
-                if (targets.size() != 1) {
-                    throw new IllegalStateException(instrumentedType + " does not define method without arguments with name " + name + ": " + targets);
-                } else if (!targets.getOnly().getReturnType().asErasure().isVisibleTo(instrumentedType)) {
-                    throw new IllegalStateException(targets.getOnly() + " is not visible to " + instrumentedType);
-                } else {
-                    MethodList<?> candidates = methodGraphCompiler.compile(targets.getOnly().getReturnType(), instrumentedType)
-                            .listNodes()
-                            .asMethodList()
-                            .filter(matcher);
-                    List<MethodDelegationBinder.Record> records = new ArrayList<MethodDelegationBinder.Record>(candidates.size());
-                    MethodDelegationBinder methodDelegationBinder = TargetMethodAnnotationDrivenBinder.of(parameterBinders);
-                    for (MethodDescription candidate : candidates) {
-                        records.add(methodDelegationBinder.compile(candidate));
-                    }
-                    return new Compiled.ForMethodReturn(targets.get(0), records);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1264,36 +813,16 @@ public class MethodDelegation implements Implementation.Composable {
                 this.records = records;
             }
 
-            /**
-             * Creates an implementation delegate for constructing a new instance.
-             *
-             * @param typeDescription        The type being constructed.
-             * @param methods                The constructors to consider.
-             * @param methodDelegationBinder The method delegation binder to use.
-             * @return An appropriate implementation delegate.
-             */
-            protected static ImplementationDelegate of(TypeDescription typeDescription,
-                                                       MethodList<?> methods,
-                                                       MethodDelegationBinder methodDelegationBinder) {
-                List<MethodDelegationBinder.Record> records = new ArrayList<MethodDelegationBinder.Record>(methods.size());
-                for (MethodDescription methodDescription : methods) {
-                    records.add(methodDelegationBinder.compile(methodDescription));
-                }
-                return new ForConstruction(typeDescription, records);
+            protected static ImplementationDelegate of(TypeDescription typeDescription, MethodList<?> methods, MethodDelegationBinder methodDelegationBinder) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(TypeDescription instrumentedType) {
-                return new Compiled.ForConstruction(typeDescription, records);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1338,11 +867,7 @@ public class MethodDelegation implements Implementation.Composable {
          * @param assigner             The assigner to use.
          * @param compiled             The compiled implementation delegate.
          */
-        protected Appender(Target implementationTarget,
-                           MethodDelegationBinder.Record processor,
-                           MethodDelegationBinder.TerminationHandler terminationHandler,
-                           Assigner assigner,
-                           ImplementationDelegate.Compiled compiled) {
+        protected Appender(Target implementationTarget, MethodDelegationBinder.Record processor, MethodDelegationBinder.TerminationHandler terminationHandler, Assigner assigner, ImplementationDelegate.Compiled compiled) {
             this.implementationTarget = implementationTarget;
             this.processor = processor;
             this.terminationHandler = terminationHandler;
@@ -1350,15 +875,8 @@ public class MethodDelegation implements Implementation.Composable {
             this.compiled = compiled;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            StackManipulation.Size stackSize = new StackManipulation.Compound(
-                    compiled.prepare(instrumentedMethod),
-                    processor.bind(implementationTarget, instrumentedMethod, terminationHandler, compiled.invoke(), assigner)
-            ).apply(methodVisitor, implementationContext);
-            return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1394,8 +912,7 @@ public class MethodDelegation implements Implementation.Composable {
          * @param ambiguityResolver The ambiguity resolver to use.
          * @param parameterBinders  The parameter binders to use.
          */
-        protected WithCustomProperties(MethodDelegationBinder.AmbiguityResolver ambiguityResolver,
-                                       List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders) {
+        protected WithCustomProperties(MethodDelegationBinder.AmbiguityResolver ambiguityResolver, List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders) {
             this(ambiguityResolver, parameterBinders, MethodDelegationBinder.BindingResolver.Default.INSTANCE, any());
         }
 
@@ -1407,446 +924,124 @@ public class MethodDelegation implements Implementation.Composable {
          * @param bindingResolver   The binding resolver being used to select the relevant method binding.
          * @param matcher           The matcher to use for filtering relevant methods.
          */
-        private WithCustomProperties(MethodDelegationBinder.AmbiguityResolver ambiguityResolver,
-                                     List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders,
-                                     MethodDelegationBinder.BindingResolver bindingResolver,
-                                     ElementMatcher<? super MethodDescription> matcher) {
+        private WithCustomProperties(MethodDelegationBinder.AmbiguityResolver ambiguityResolver, List<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders, MethodDelegationBinder.BindingResolver bindingResolver, ElementMatcher<? super MethodDescription> matcher) {
             this.ambiguityResolver = ambiguityResolver;
             this.parameterBinders = parameterBinders;
             this.bindingResolver = bindingResolver;
             this.matcher = matcher;
         }
 
-        /**
-         * Configures this method delegation to use the supplied ambiguity resolvers when deciding which out of two ore
-         * more legal delegation targets should be considered.
-         *
-         * @param ambiguityResolver The ambiguity resolvers to use in their application order.
-         * @return A new delegation configuration which also applies the supplied ambiguity resolvers.
-         */
         public WithCustomProperties withResolvers(MethodDelegationBinder.AmbiguityResolver... ambiguityResolver) {
-            return withResolvers(Arrays.asList(ambiguityResolver));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures this method delegation to use the supplied ambiguity resolvers when deciding which out of two ore
-         * more legal delegation targets should be considered.
-         *
-         * @param ambiguityResolvers The ambiguity resolvers to use in their application order.
-         * @return A new delegation configuration which also applies the supplied ambiguity resolvers.
-         */
         public WithCustomProperties withResolvers(List<? extends MethodDelegationBinder.AmbiguityResolver> ambiguityResolvers) {
-            return new WithCustomProperties(new MethodDelegationBinder.AmbiguityResolver.Compound(CompoundList.of(this.ambiguityResolver,
-                    ambiguityResolvers)), parameterBinders, bindingResolver, matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures this method delegation to use the supplied parameter binders when deciding what value to assign to
-         * a parameter of a delegation target.
-         *
-         * @param parameterBinder The parameter binders to use.
-         * @return A new delegation configuration which also applies the supplied parameter binders.
-         */
         public WithCustomProperties withBinders(TargetMethodAnnotationDrivenBinder.ParameterBinder<?>... parameterBinder) {
-            return withBinders(Arrays.asList(parameterBinder));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures this method delegation to use the supplied parameter binders when deciding what value to assign to
-         * a parameter of a delegation target.
-         *
-         * @param parameterBinders The parameter binders to use.
-         * @return A new delegation configuration which also applies the supplied parameter binders.
-         */
         public WithCustomProperties withBinders(List<? extends TargetMethodAnnotationDrivenBinder.ParameterBinder<?>> parameterBinders) {
-            return new WithCustomProperties(ambiguityResolver, CompoundList.of(this.parameterBinders, parameterBinders), bindingResolver, matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures a custom binding resolver which is responsible for choosing a method binding among multiple candidates. Configuring
-         * a resolver overrides any previous configuration.
-         *
-         * @param bindingResolver The binding resolver being used to select the relevant method binding.
-         * @return A new delegation configuration which applies the supplied binding resolver.
-         */
         public WithCustomProperties withBindingResolver(MethodDelegationBinder.BindingResolver bindingResolver) {
-            return new WithCustomProperties(ambiguityResolver, parameterBinders, bindingResolver, matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures this method delegation to only consider methods or constructors as a delegation target if they match the supplied matcher.
-         *
-         * @param matcher The matcher any delegation target needs to match in order to be considered a for delegation.
-         * @return A new delegation configuration which only considers methods for delegation if they match the supplied matcher.
-         */
         @SuppressWarnings("unchecked")
         public WithCustomProperties filter(ElementMatcher<? super MethodDescription> matcher) {
-            return new WithCustomProperties(ambiguityResolver,
-                    parameterBinders,
-                    bindingResolver,
-                    new ElementMatcher.Junction.Conjunction<MethodDescription>(this.matcher, matcher));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a {@code static} method that is declared by the supplied type. To be considered
-         * a valid delegation target, the target method must be visible and accessible to the instrumented type. This is the case if
-         * the target type is either public or in the same package as the instrumented type and if the target method is either public
-         * or non-private and in the same package as the instrumented type. Private methods can only be used as a delegation target if
-         * the interception is targeting the instrumented type.
-         *
-         * @param type The target type for the delegation.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Class<?> type) {
-            return to(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a {@code static} method that is declared by the supplied type. To be considered
-         * a valid delegation target, the target method must be visible and accessible to the instrumented type. This is the case if
-         * the target type is either public or in the same package as the instrumented type and if the target method is either public
-         * or non-private and in the same package as the instrumented type. Private methods can only be used as a delegation target if
-         * the delegation is targeting the instrumented type.
-         *
-         * @param typeDescription The target type for the delegation.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(TypeDescription typeDescription) {
-            if (typeDescription.isArray()) {
-                throw new IllegalArgumentException("Cannot delegate to array " + typeDescription);
-            } else if (typeDescription.isPrimitive()) {
-                throw new IllegalArgumentException("Cannot delegate to primitive " + typeDescription);
-            }
-            return new MethodDelegation(ImplementationDelegate.ForStaticMethod.of(typeDescription.getDeclaredMethods().filter(isStatic().and(matcher)),
-                    TargetMethodAnnotationDrivenBinder.of(parameterBinders)), parameterBinders, ambiguityResolver, bindingResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target The target instance for the delegation.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target) {
-            return to(target, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, MethodGraph.Compiler methodGraphCompiler) {
-            return to(target, target.getClass(), methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target    The target instance for the delegation.
-         * @param fieldName The name of the field that is holding the {@code target} instance.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, String fieldName) {
-            return to(target, fieldName, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param fieldName           The name of the field that is holding the {@code target} instance.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-            return to(target, target.getClass(), fieldName, methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target The target instance for the delegation.
-         * @param type   The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, Type type) {
-            return to(target, type, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param type                The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, Type type, MethodGraph.Compiler methodGraphCompiler) {
-            return to(target,
-                    type,
-                    ImplementationDelegate.FIELD_NAME_PREFIX + "$" + RandomString.hashOf(target),
-                    methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target    The target instance for the delegation.
-         * @param type      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param fieldName The name of the field that is holding the {@code target} instance.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, Type type, String fieldName) {
-            return to(target, type, fieldName, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param type                The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param fieldName           The name of the field that is holding the {@code target} instance.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, Type type, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-            return to(target, TypeDefinition.Sort.describe(type), fieldName, methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target         The target instance for the delegation.
-         * @param typeDefinition The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, TypeDefinition typeDefinition) {
-            return to(target, typeDefinition, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param typeDefinition      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, TypeDefinition typeDefinition, MethodGraph.Compiler methodGraphCompiler) {
-            return to(target,
-                    typeDefinition,
-                    ImplementationDelegate.FIELD_NAME_PREFIX + "$" + RandomString.hashOf(target),
-                    methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target         The target instance for the delegation.
-         * @param typeDefinition The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param fieldName      The name of the field that is holding the {@code target} instance.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, TypeDefinition typeDefinition, String fieldName) {
-            return to(target, typeDefinition, fieldName, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method that is declared by the supplied type's instance or any
-         * of its super types. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param target              The target instance for the delegation.
-         * @param typeDefinition      The most specific type of which {@code target} should be considered. Must be a super type of the target's actual type.
-         * @param fieldName           The name of the field that is holding the {@code target} instance.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A method delegation that redirects method calls to a static method of the supplied type.
-         */
         public MethodDelegation to(Object target, TypeDefinition typeDefinition, String fieldName, MethodGraph.Compiler methodGraphCompiler) {
-            if (!typeDefinition.asErasure().isInstance(target)) {
-                throw new IllegalArgumentException(target + " is not an instance of " + typeDefinition);
-            }
-            return new MethodDelegation(new ImplementationDelegate.ForField.WithInstance(fieldName,
-                    methodGraphCompiler,
-                    parameterBinders,
-                    matcher,
-                    target,
-                    typeDefinition.asGenericType()), parameterBinders, ambiguityResolver, bindingResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a constructor of the supplied type. To be considered a valid delegation target,
-         * a constructor must be visible and accessible to the instrumented type. This is the case if the constructor's declaring type is
-         * either public or in the same package as the instrumented type and if the constructor is either public or non-private and in
-         * the same package as the instrumented type. Private constructors can only be used as a delegation target if the delegation is
-         * targeting the instrumented type.
-         *
-         * @param type The type to construct.
-         * @return A delegation that redirects method calls to a constructor of the supplied type.
-         */
         public MethodDelegation toConstructor(Class<?> type) {
-            return toConstructor(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a constructor of the supplied type. To be considered a valid delegation target,
-         * a constructor must be visible and accessible to the instrumented type. This is the case if the constructor's declaring type is
-         * either public or in the same package as the instrumented type and if the constructor is either public or non-private and in
-         * the same package as the instrumented type. Private constructors can only be used as a delegation target if the delegation is
-         * targeting the instrumented type.
-         *
-         * @param typeDescription The type to construct.
-         * @return A delegation that redirects method calls to a constructor of the supplied type.
-         */
         public MethodDelegation toConstructor(TypeDescription typeDescription) {
-            return new MethodDelegation(ImplementationDelegate.ForConstruction.of(typeDescription,
-                    typeDescription.getDeclaredMethods().filter(isConstructor().and(matcher)),
-                    TargetMethodAnnotationDrivenBinder.of(parameterBinders)), parameterBinders, ambiguityResolver, bindingResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-         * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-         * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name The field's name.
-         * @return A delegation that redirects invocations to a method of the specified field's instance.
-         */
         public MethodDelegation toField(String name) {
-            return toField(name, FieldLocator.ForClassHierarchy.Factory.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-         * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-         * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name                The field's name.
-         * @param fieldLocatorFactory The field locator factory to use.
-         * @return A delegation that redirects invocations to a method of the specified field's instance.
-         */
         public MethodDelegation toField(String name, FieldLocator.Factory fieldLocatorFactory) {
-            return toField(name, fieldLocatorFactory, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-         * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-         * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name                The field's name.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A delegation that redirects invocations to a method of the specified field's instance.
-         */
         public MethodDelegation toField(String name, MethodGraph.Compiler methodGraphCompiler) {
-            return toField(name, FieldLocator.ForClassHierarchy.Factory.INSTANCE, methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a non-{@code static} method on the instance of the supplied field. To be
-         * considered a valid delegation target, a method must be visible and accessible to the instrumented type. This is the
-         * case if the method's declaring type is either public or in the same package as the instrumented type and if the method
-         * is either public or non-private and in the same package as the instrumented type. Private methods can only be used as
-         * a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name                The field's name.
-         * @param fieldLocatorFactory The field locator factory to use.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A delegation that redirects invocations to a method of the specified field's instance.
-         */
         public MethodDelegation toField(String name, FieldLocator.Factory fieldLocatorFactory, MethodGraph.Compiler methodGraphCompiler) {
-            return new MethodDelegation(new ImplementationDelegate.ForField.WithLookup(name,
-                    methodGraphCompiler,
-                    parameterBinders,
-                    matcher,
-                    fieldLocatorFactory), parameterBinders, ambiguityResolver, bindingResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a method on an instance that is returned by a parameterless method of the
-         * given name. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if
-         * the method is either public or non-private and in the same package as the instrumented type. Private methods can only
-         * be used as a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name The name of the method that returns the delegation target.
-         * @return A delegation that redirects invocations to the return value of a method that is declared by the instrumented type.
-         */
         public MethodDelegation toMethodReturnOf(String name) {
-            return toMethodReturnOf(name, MethodGraph.Compiler.DEFAULT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Delegates any intercepted method to invoke a method on an instance that is returned by a parameterless method of the
-         * given name. To be considered a valid delegation target, a method must be visible and accessible to the instrumented type.
-         * This is the case if the method's declaring type is either public or in the same package as the instrumented type and if
-         * the method is either public or non-private and in the same package as the instrumented type. Private methods can only
-         * be used as a delegation target if the delegation is targeting the instrumented type.
-         *
-         * @param name                The name of the method that returns the delegation target.
-         * @param methodGraphCompiler The method graph compiler to use.
-         * @return A delegation that redirects invocations to the return value of a method that is declared by the instrumented type.
-         */
         public MethodDelegation toMethodReturnOf(String name, MethodGraph.Compiler methodGraphCompiler) {
-            return new MethodDelegation(new ImplementationDelegate.ForMethodReturn(name,
-                    methodGraphCompiler,
-                    parameterBinders,
-                    matcher), parameterBinders, ambiguityResolver, bindingResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

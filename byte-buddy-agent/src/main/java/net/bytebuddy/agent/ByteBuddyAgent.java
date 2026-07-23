@@ -18,7 +18,6 @@ package net.bytebuddy.agent;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.agent.utility.nullability.AlwaysNull;
 import net.bytebuddy.agent.utility.nullability.MaybeNull;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
@@ -175,9 +174,7 @@ public class ByteBuddyAgent {
     @SuppressWarnings("unchecked")
     private static <T> T doPrivileged(PrivilegedAction<T> action) {
         try {
-            return (T) Class.forName("java.security.AccessController")
-                    .getMethod("doPrivileged", PrivilegedAction.class)
-                    .invoke(null, action);
+            return (T) Class.forName("java.security.AccessController").getMethod("doPrivileged", PrivilegedAction.class).invoke(null, action);
         } catch (ClassNotFoundException ignored) {
             return action.run();
         } catch (InvocationTargetException exception) {
@@ -189,411 +186,88 @@ public class ByteBuddyAgent {
         }
     }
 
-    /**
-     * <p>
-     * Looks up the {@link java.lang.instrument.Instrumentation} instance of an installed Byte Buddy agent. Note that
-     * this method implies reflective lookup and reflective invocation such that the returned value should be cached
-     * rather than calling this method several times.
-     * </p>
-     * <p>
-     * <b>Note</b>: This method throws an {@link java.lang.IllegalStateException} If the Byte Buddy agent is not
-     * properly installed.
-     * </p>
-     *
-     * @return The {@link java.lang.instrument.Instrumentation} instance which is provided by an installed
-     * Byte Buddy agent.
-     */
     public static Instrumentation getInstrumentation() {
-        Instrumentation instrumentation = doGetInstrumentation();
-        if (instrumentation == null) {
-            throw new IllegalStateException("The Byte Buddy agent is not initialized or unavailable");
-        } else {
-            return instrumentation;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar  The agent jar file.
-     * @param processId The target process id.
-     */
     public static void attach(File agentJar, String processId) {
-        attach(agentJar, processId, WITHOUT_ARGUMENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar  The agent jar file.
-     * @param processId The target process id.
-     * @param argument  The argument to provide to the agent.
-     */
     public static void attach(File agentJar, String processId, @MaybeNull String argument) {
-        attach(agentJar, processId, argument, AttachmentProvider.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar           The agent jar file.
-     * @param processId          The target process id.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attach(File agentJar, String processId, AttachmentProvider attachmentProvider) {
-        attach(agentJar, processId, WITHOUT_ARGUMENT, attachmentProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar           The agent jar file.
-     * @param processId          The target process id.
-     * @param argument           The argument to provide to the agent.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attach(File agentJar, String processId, @MaybeNull String argument, AttachmentProvider attachmentProvider) {
-        install(attachmentProvider, processId, argument, new AgentProvider.ForExistingAgent(agentJar), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar        The agent jar file.
-     * @param processProvider A provider of the target process id.
-     */
     public static void attach(File agentJar, ProcessProvider processProvider) {
-        attach(agentJar, processProvider, WITHOUT_ARGUMENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar        The agent jar file.
-     * @param processProvider A provider of the target process id.
-     * @param argument        The argument to provide to the agent.
-     */
     public static void attach(File agentJar, ProcessProvider processProvider, @MaybeNull String argument) {
-        attach(agentJar, processProvider, argument, AttachmentProvider.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar           The agent jar file.
-     * @param processProvider    A provider of the target process id.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attach(File agentJar, ProcessProvider processProvider, AttachmentProvider attachmentProvider) {
-        attach(agentJar, processProvider, WITHOUT_ARGUMENT, attachmentProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent Jar on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentJar           The agent jar file.
-     * @param processProvider    A provider of the target process id.
-     * @param argument           The argument to provide to the agent.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attach(File agentJar, ProcessProvider processProvider, @MaybeNull String argument, AttachmentProvider attachmentProvider) {
-        install(attachmentProvider, processProvider.resolve(), argument, new AgentProvider.ForExistingAgent(agentJar), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary The agent jar file.
-     * @param processId    The target process id.
-     */
     public static void attachNative(File agentLibrary, String processId) {
-        attachNative(agentLibrary, processId, WITHOUT_ARGUMENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary The agent library.
-     * @param processId    The target process id.
-     * @param argument     The argument to provide to the agent.
-     */
     public static void attachNative(File agentLibrary, String processId, @MaybeNull String argument) {
-        attachNative(agentLibrary, processId, argument, AttachmentProvider.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary       The agent library.
-     * @param processId          The target process id.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attachNative(File agentLibrary, String processId, AttachmentProvider attachmentProvider) {
-        attachNative(agentLibrary, processId, WITHOUT_ARGUMENT, attachmentProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary       The agent library.
-     * @param processId          The target process id.
-     * @param argument           The argument to provide to the agent.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attachNative(File agentLibrary, String processId, @MaybeNull String argument, AttachmentProvider attachmentProvider) {
-        install(attachmentProvider, processId, argument, new AgentProvider.ForExistingAgent(agentLibrary), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary    The agent library.
-     * @param processProvider A provider of the target process id.
-     */
     public static void attachNative(File agentLibrary, ProcessProvider processProvider) {
-        attachNative(agentLibrary, processProvider, WITHOUT_ARGUMENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. The default attachment provider
-     * is used for applying the attachment. This operation blocks until the attachment is complete. If the current VM does not supply
-     * any known form of attachment to a remote VM, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary    The agent library.
-     * @param processProvider A provider of the target process id.
-     * @param argument        The argument to provide to the agent.
-     */
     public static void attachNative(File agentLibrary, ProcessProvider processProvider, @MaybeNull String argument) {
-        attachNative(agentLibrary, processProvider, argument, AttachmentProvider.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete. The agent is not provided an argument.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary       The agent library.
-     * @param processProvider    A provider of the target process id.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attachNative(File agentLibrary, ProcessProvider processProvider, AttachmentProvider attachmentProvider) {
-        attachNative(agentLibrary, processProvider, WITHOUT_ARGUMENT, attachmentProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Attaches the given agent library on the target process which must be a virtual machine process. This operation blocks until the
-     * attachment is complete.
-     * </p>
-     * <p>
-     * <b>Important</b>: It is only possible to attach to processes that are executed by the same operating system user.
-     * </p>
-     *
-     * @param agentLibrary       The agent library.
-     * @param processProvider    A provider of the target process id.
-     * @param argument           The argument to provide to the agent.
-     * @param attachmentProvider The attachment provider to use.
-     */
     public static void attachNative(File agentLibrary, ProcessProvider processProvider, @MaybeNull String argument, AttachmentProvider attachmentProvider) {
-        install(attachmentProvider, processProvider.resolve(), argument, new AgentProvider.ForExistingAgent(agentLibrary), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Installs an agent on the currently running Java virtual machine. Unfortunately, this does
-     * not always work. The runtime installation of a Java agent is supported for:
-     * </p>
-     * <ul>
-     * <li><b>JVM version 9+</b>: For Java VM of at least version 9, the attachment API was moved
-     * into a module and the runtime installation is possible if the {@code jdk.attach} module is
-     * available to Byte Buddy which is typically only available for VMs shipped with a JDK.</li>
-     * <li><b>OpenJDK / Oracle JDK / IBM J9 versions 8-</b>: The installation for HotSpot is only
-     * possible when bundled with a JDK and requires a {@code tools.jar} bundled with the VM which
-     * is typically only available for JDK-versions of the JVM.</li>
-     * <li>When running Linux and including the optional <i>junixsocket-native-common</i> depedency,
-     * Byte Buddy emulates a Unix socket connection to attach to the target VM.</li>
-     * </ul>
-     * <p>
-     * If an agent cannot be installed, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: This is a rather computation-heavy operation. Therefore, this operation is
-     * not repeated after an agent was successfully installed for the first time. Instead, the previous
-     * instrumentation instance is returned. However, invoking this method requires synchronization
-     * such that subsequently to an installation, {@link ByteBuddyAgent#getInstrumentation()} should
-     * be invoked instead.
-     * </p>
-     *
-     * @return An instrumentation instance representing the currently running JVM.
-     */
     public static Instrumentation install() {
-        return install(AttachmentProvider.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Installs an agent on the currently running Java virtual machine using the supplied
-     * attachment provider.
-     * </p>
-     * <p>
-     * If an agent cannot be installed, an {@link IllegalStateException} is thrown.
-     * </p>
-     * <p>
-     * <b>Important</b>: This is a rather computation-heavy operation. Therefore, this operation is
-     * not repeated after an agent was successfully installed for the first time. Instead, the previous
-     * instrumentation instance is returned. However, invoking this method requires synchronization
-     * such that subsequently to an installation, {@link ByteBuddyAgent#getInstrumentation()} should
-     * be invoked instead.
-     * </p>
-     *
-     * @param attachmentProvider The attachment provider to use for the installation.
-     * @return An instrumentation instance representing the currently running JVM.
-     */
     public static Instrumentation install(AttachmentProvider attachmentProvider) {
-        return install(attachmentProvider, ProcessProvider.ForCurrentVm.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * <p>
-     * Installs an agent on the Java virtual machine resolved by the process provider. Unfortunately, this does
-     * not always work. The runtime installation of a Java agent is supported for:
-     * </p>
-     * <ul>
-     * <li><b>JVM version 9+</b>: For Java VM of at least version 9, the attachment API was moved
-     * into a module and the runtime installation is possible if the {@code jdk.attach} module is
-     * available to Byte Buddy which is typically only available for VMs shipped with a JDK.</li>
-     * <li><b>OpenJDK / Oracle JDK / IBM J9 versions 8-</b>: The installation for HotSpot is only
-     * possible when bundled with a JDK and requires a {@code tools.jar} bundled with the VM which
-     * is typically only available for JDK-versions of the JVM.</li>
-     * <li>When running Linux and including the optional <i>junixsocket-native-common</i> depedency,
-     * Byte Buddy emulates a Unix socket connection to attach to the target VM.</li>
-     * </ul>
-     * <p>
-     * If an agent cannot be installed, an {@link IllegalStateException} is thrown.
-     * </p>
-     *
-     * @param processProvider The provider for the current JVM's process id.
-     * @return An instrumentation instance representing the currently running JVM.
-     */
     public static Instrumentation install(ProcessProvider processProvider) {
-        return install(AttachmentProvider.DEFAULT, processProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Installs an agent on the currently running Java virtual machine using the supplied
-     * attachment provider and process provider.
-     * </p>
-     * <p>
-     * If an agent cannot be installed, an {@link IllegalStateException} is thrown.
-     * </p>
-     *
-     * @param attachmentProvider The attachment provider to use for the installation.
-     * @param processProvider    The provider for the current JVM's process id.
-     * @return An instrumentation instance representing the currently running JVM.
-     */
     public static synchronized Instrumentation install(AttachmentProvider attachmentProvider, ProcessProvider processProvider) {
-        Instrumentation instrumentation = doGetInstrumentation();
-        if (instrumentation != null) {
-            return instrumentation;
-        }
-        install(attachmentProvider, processProvider.resolve(), WITHOUT_ARGUMENT, AgentProvider.ForByteBuddyAgent.INSTANCE, false);
-        return getInstrumentation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -635,11 +309,7 @@ public class ByteBuddyAgent {
      * @throws Exception If an exception occurs during the attachment or the external process fails the attachment.
      */
     @SuppressFBWarnings(value = "OS_OPEN_STREAM_EXCEPTION_PATH", justification = "Outer stream holds file handle and is closed")
-    private static void installExternal(AttachmentProvider.Accessor.ExternalAttachment externalAttachment,
-                                        String processId,
-                                        File agent,
-                                        boolean isNative,
-                                        @MaybeNull String argument) throws Exception {
+    private static void installExternal(AttachmentProvider.Accessor.ExternalAttachment externalAttachment, String processId, File agent, boolean isNative, @MaybeNull String argument) throws Exception {
         File selfResolvedJar = trySelfResolve(), attachmentJar = null;
         try {
             if (selfResolvedJar == null) {
@@ -667,30 +337,15 @@ public class ByteBuddyAgent {
                     inputStream.close();
                 }
             }
-            StringBuilder classPath = new StringBuilder().append((selfResolvedJar == null
-                    ? attachmentJar
-                    : selfResolvedJar).getCanonicalPath());
+            StringBuilder classPath = new StringBuilder().append((selfResolvedJar == null ? attachmentJar : selfResolvedJar).getCanonicalPath());
             for (File jar : externalAttachment.getClassPath()) {
                 classPath.append(File.pathSeparatorChar).append(jar.getCanonicalPath());
             }
-            List<String> commands = Arrays.asList(
-                    System.getProperty(JAVA_HOME) + File.separatorChar + "bin" + File.separatorChar
-                        + (System.getProperty(OS_NAME, "").toLowerCase(Locale.US).contains("windows") ? "java.exe" : "java"),
-                    "-D" + Attacher.DUMP_PROPERTY + AGENT_ARGUMENT_SEPARATOR + System.getProperty(Attacher.DUMP_PROPERTY, ""),
-                    CLASS_PATH_ARGUMENT,
-                    classPath.toString(),
-                    Attacher.class.getName(),
-                    externalAttachment.getVirtualMachineType(),
-                    processId,
-                    agent.getAbsolutePath(),
-                    Boolean.toString(isNative),
-                    argument == null ? "" : (AGENT_ARGUMENT_SEPARATOR + argument));
+            List<String> commands = Arrays.asList(System.getProperty(JAVA_HOME) + File.separatorChar + "bin" + File.separatorChar + (System.getProperty(OS_NAME, "").toLowerCase(Locale.US).contains("windows") ? "java.exe" : "java"), "-D" + Attacher.DUMP_PROPERTY + AGENT_ARGUMENT_SEPARATOR + System.getProperty(Attacher.DUMP_PROPERTY, ""), CLASS_PATH_ARGUMENT, classPath.toString(), Attacher.class.getName(), externalAttachment.getVirtualMachineType(), processId, agent.getAbsolutePath(), Boolean.toString(isNative), argument == null ? "" : (AGENT_ARGUMENT_SEPARATOR + argument));
             String dump = System.getProperty(Attacher.DUMP_PROPERTY);
             if (dump != null && dump.length() > 0) {
                 try {
-                    BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
-                            new FileOutputStream(dump, true),
-                            "UTF-8"));
+                    BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(dump, true), "UTF-8"));
                     try {
                         for (String command : commands) {
                             writer.write(command);
@@ -707,9 +362,7 @@ public class ByteBuddyAgent {
                 }
             }
             if (new ProcessBuilder(commands).start().waitFor() != 0) {
-                throw new IllegalStateException("Could not self-attach to current VM using external process - set a property "
-                        + Attacher.DUMP_PROPERTY
-                        + " to dump the process output to a file at the specified location");
+                throw new IllegalStateException("Could not self-attach to current VM using external process - set a property " + Attacher.DUMP_PROPERTY + " to dump the process output to a file at the specified location");
             }
         } finally {
             if (attachmentJar != null) {
@@ -797,9 +450,7 @@ public class ByteBuddyAgent {
             } catch (ClassNotFoundException ignored) {
                 /* empty */
             }
-            return (Instrumentation) Class.forName(name, true, ClassLoader.getSystemClassLoader())
-                    .getMethod("getInstrumentation")
-                    .invoke(null);
+            return (Instrumentation) Class.forName(name, true, ClassLoader.getSystemClassLoader()).getMethod("getInstrumentation").invoke(null);
         } catch (Exception ignored) {
             return null;
         }
@@ -814,13 +465,7 @@ public class ByteBuddyAgent {
         /**
          * The default attachment provider to be used.
          */
-        AttachmentProvider DEFAULT = new Compound(ForModularizedVm.INSTANCE,
-                ForJ9Vm.INSTANCE,
-                ForStandardToolsJarVm.JVM_ROOT,
-                ForStandardToolsJarVm.JDK_ROOT,
-                ForStandardToolsJarVm.MACINTOSH,
-                ForUserDefinedToolsJar.INSTANCE,
-                ForEmulatedAttachment.INSTANCE);
+        AttachmentProvider DEFAULT = new Compound(ForModularizedVm.INSTANCE, ForJ9Vm.INSTANCE, ForStandardToolsJarVm.JVM_ROOT, ForStandardToolsJarVm.JDK_ROOT, ForStandardToolsJarVm.MACINTOSH, ForUserDefinedToolsJar.INSTANCE, ForEmulatedAttachment.INSTANCE);
 
         /**
          * Attempts the creation of an accessor for a specific JVM's attachment API.
@@ -882,32 +527,20 @@ public class ByteBuddyAgent {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isExternalAttachmentRequired() {
-                    throw new IllegalStateException("Cannot read the virtual machine type for an unavailable accessor");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> getVirtualMachineType() {
-                    throw new IllegalStateException("Cannot read the virtual machine type for an unavailable accessor");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ExternalAttachment getExternalAttachment() {
-                    throw new IllegalStateException("Cannot read the virtual machine type for an unavailable accessor");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -937,22 +570,12 @@ public class ByteBuddyAgent {
                     this.classPath = classPath;
                 }
 
-                /**
-                 * Returns the fully-qualified binary name of the virtual machine type.
-                 *
-                 * @return The fully-qualified binary name of the virtual machine type.
-                 */
                 public String getVirtualMachineType() {
-                    return virtualMachineType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the class path elements required for loading the supplied virtual machine type.
-                 *
-                 * @return The class path elements required for loading the supplied virtual machine type.
-                 */
                 public List<File> getClassPath() {
-                    return classPath;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -975,61 +598,20 @@ public class ByteBuddyAgent {
                     this.virtualMachineType = virtualMachineType;
                 }
 
-                /**
-                 * <p>
-                 * Creates an accessor by reading the process id from the JMX runtime bean and by attempting
-                 * to load the {@code com.sun.tools.attach.VirtualMachine} class from the provided class loader.
-                 * </p>
-                 * <p>
-                 * This accessor is supposed to work on any implementation of the OpenJDK or Oracle JDK.
-                 * </p>
-                 *
-                 * @param classLoader A class loader that is capable of loading the virtual machine type.
-                 * @param classPath   The class path required to load the virtual machine class.
-                 * @return An appropriate accessor.
-                 */
                 public static Accessor of(@MaybeNull ClassLoader classLoader, File... classPath) {
-                    try {
-                        return new Simple.WithExternalAttachment(Class.forName(VIRTUAL_MACHINE_TYPE_NAME,
-                                false,
-                                classLoader), Arrays.asList(classPath));
-                    } catch (ClassNotFoundException ignored) {
-                        return Unavailable.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * <p>
-                 * Creates an accessor by reading the process id from the JMX runtime bean and by attempting
-                 * to load the {@code com.ibm.tools.attach.VirtualMachine} class from the provided class loader.
-                 * </p>
-                 * <p>
-                 * This accessor is supposed to work on any implementation of IBM's J9.
-                 * </p>
-                 *
-                 * @return An appropriate accessor.
-                 */
                 public static Accessor ofJ9() {
-                    try {
-                        return new Simple.WithExternalAttachment(ClassLoader.getSystemClassLoader().loadClass(VIRTUAL_MACHINE_TYPE_NAME_J9),
-                                Collections.<File>emptyList());
-                    } catch (ClassNotFoundException ignored) {
-                        return Unavailable.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> getVirtualMachineType() {
-                    return virtualMachineType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1053,18 +635,12 @@ public class ByteBuddyAgent {
                         this.classPath = classPath;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isExternalAttachmentRequired() {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExternalAttachment getExternalAttachment() {
-                        return new ExternalAttachment(virtualMachineType.getName(), classPath);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1082,18 +658,12 @@ public class ByteBuddyAgent {
                         super(virtualMachineType);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isExternalAttachmentRequired() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExternalAttachment getExternalAttachment() {
-                        throw new IllegalStateException("Cannot apply external attachment");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1110,11 +680,8 @@ public class ByteBuddyAgent {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Accessor attempt() {
-                return Accessor.Simple.of(ClassLoader.getSystemClassLoader());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1129,11 +696,8 @@ public class ByteBuddyAgent {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Accessor attempt() {
-                return Accessor.Simple.ofJ9();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1147,14 +711,12 @@ public class ByteBuddyAgent {
              * An attachment provider that locates the <i>tools.jar</i> from a Java home directory.
              */
             JVM_ROOT("../lib/tools.jar"),
-
             /**
              * An attachment provider that locates the <i>tools.jar</i> from a Java installation directory.
              * In practice, several virtual machines do not return the JRE's location for the
              * <i>java.home</i> property against the property's specification.
              */
             JDK_ROOT("lib/tools.jar"),
-
             /**
              * An attachment provider that locates the <i>tools.jar</i> as it is set for several JVM
              * installations on Apple Macintosh computers.
@@ -1180,19 +742,9 @@ public class ByteBuddyAgent {
                 this.toolsJarPath = toolsJarPath;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
             public Accessor attempt() {
-                File toolsJar = new File(System.getProperty(JAVA_HOME_PROPERTY), toolsJarPath);
-                try {
-                    return toolsJar.isFile() && toolsJar.canRead()
-                            ? Accessor.Simple.of(new URLClassLoader(new URL[]{toolsJar.toURI().toURL()}, BOOTSTRAP_CLASS_LOADER), toolsJar)
-                            : Accessor.Unavailable.INSTANCE;
-                } catch (MalformedURLException exception) {
-                    throw new IllegalStateException("Could not represent " + toolsJar + " as URL");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1211,22 +763,9 @@ public class ByteBuddyAgent {
              */
             public static final String PROPERTY = "net.bytebuddy.agent.toolsjar";
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
             public Accessor attempt() {
-                String location = System.getProperty(PROPERTY);
-                if (location == null) {
-                    return Accessor.Unavailable.INSTANCE;
-                } else {
-                    File toolsJar = new File(location);
-                    try {
-                        return Accessor.Simple.of(new URLClassLoader(new URL[]{toolsJar.toURI().toURL()}, BOOTSTRAP_CLASS_LOADER), toolsJar);
-                    } catch (MalformedURLException exception) {
-                        throw new IllegalStateException("Could not represent " + toolsJar + " as URL");
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1240,15 +779,8 @@ public class ByteBuddyAgent {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Accessor attempt() {
-                try {
-                    return new Accessor.Simple.WithDirectAttachment(doPrivileged(VirtualMachine.Resolver.INSTANCE));
-                } catch (Throwable ignored) {
-                    return Accessor.Unavailable.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1289,17 +821,8 @@ public class ByteBuddyAgent {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Accessor attempt() {
-                for (AttachmentProvider attachmentProvider : attachmentProviders) {
-                    Accessor accessor = attachmentProvider.attempt();
-                    if (accessor.isAvailable()) {
-                        return accessor;
-                    }
-                }
-                return Accessor.Unavailable.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1338,11 +861,8 @@ public class ByteBuddyAgent {
                 dispatcher = ForJava9CapableVm.make();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String resolve() {
-                return dispatcher.resolve();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1357,24 +877,9 @@ public class ByteBuddyAgent {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                 public String resolve() {
-                    String runtimeName;
-                    try {
-                        Method method = Class.forName("java.lang.management.ManagementFactory").getMethod("getRuntimeMXBean");
-                        runtimeName = (String) method.getReturnType().getMethod("getName").invoke(method.invoke(null));
-                    } catch (Exception exception) {
-                        throw new IllegalStateException("Failed to access VM name via management factory", exception);
-                    }
-                    int processIdIndex = runtimeName.indexOf('@');
-                    if (processIdIndex == -1) {
-                        throw new IllegalStateException("Cannot extract process id from runtime management bean");
-                    } else {
-                        return runtimeName.substring(0, processIdIndex);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1404,33 +909,13 @@ public class ByteBuddyAgent {
                     this.pid = pid;
                 }
 
-                /**
-                 * Attempts to create a dispatcher for a Java 9 VM and falls back to a legacy dispatcher
-                 * if this is not possible.
-                 *
-                 * @return A dispatcher for the current VM.
-                 */
                 @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                 public static ProcessProvider make() {
-                    try {
-                        return new ForJava9CapableVm(Class.forName("java.lang.ProcessHandle").getMethod("current"),
-                                Class.forName("java.lang.ProcessHandle").getMethod("pid"));
-                    } catch (Exception ignored) {
-                        return ForLegacyVm.INSTANCE;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve() {
-                    try {
-                        return pid.invoke(current.invoke(null)).toString();
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException("Cannot access Java 9 process API", exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException("Error when accessing Java 9 process API", exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1516,10 +1001,7 @@ public class ByteBuddyAgent {
                 if (attributes == null) {
                     return null;
                 }
-                if (installer.getName().equals(attributes.getValue(AGENT_CLASS_PROPERTY))
-                        && Boolean.parseBoolean(attributes.getValue(CAN_REDEFINE_CLASSES_PROPERTY))
-                        && Boolean.parseBoolean(attributes.getValue(CAN_RETRANSFORM_CLASSES_PROPERTY))
-                        && Boolean.parseBoolean(attributes.getValue(CAN_SET_NATIVE_METHOD_PREFIX))) {
+                if (installer.getName().equals(attributes.getValue(AGENT_CLASS_PROPERTY)) && Boolean.parseBoolean(attributes.getValue(CAN_REDEFINE_CLASSES_PROPERTY)) && Boolean.parseBoolean(attributes.getValue(CAN_RETRANSFORM_CLASSES_PROPERTY)) && Boolean.parseBoolean(attributes.getValue(CAN_SET_NATIVE_METHOD_PREFIX))) {
                     return agentJar;
                 } else {
                     return null;
@@ -1540,7 +1022,8 @@ public class ByteBuddyAgent {
                 }
                 try {
                     File agentJar = File.createTempFile(AGENT_FILE_NAME, JAR_FILE_EXTENSION);
-                    agentJar.deleteOnExit(); // Agent jar is required until VM shutdown due to lazy class loading.
+                    // Agent jar is required until VM shutdown due to lazy class loading.
+                    agentJar.deleteOnExit();
                     Manifest manifest = new Manifest();
                     manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, MANIFEST_VERSION_VALUE);
                     manifest.getMainAttributes().put(new Attributes.Name(AGENT_CLASS_PROPERTY), Installer.class.getName());
@@ -1567,32 +1050,9 @@ public class ByteBuddyAgent {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
             public File resolve() throws IOException {
-                try {
-                    if (!Installer.class.getName().equals(Installer.NAME)) {
-                        try {
-                            File resolved = trySelfResolve(Class.forName(Installer.NAME,
-                                    false,
-                                    ClassLoader.getSystemClassLoader()));
-                            if (resolved != null) {
-                                return resolved;
-                            }
-                        } catch (ClassNotFoundException ignored) {
-                            /* do nothing */
-                        }
-                    }
-                    File resolved = trySelfResolve(Installer.class);
-                    if (resolved != null) {
-                        return resolved;
-                    }
-                } catch (Exception ignored) {
-                    /* do nothing */
-                }
-                return createJarFile();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1615,11 +1075,8 @@ public class ByteBuddyAgent {
                 this.agent = agent;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public File resolve() {
-                return agent;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1652,21 +1109,9 @@ public class ByteBuddyAgent {
              */
             private static final String JDK_ALLOW_SELF_ATTACH = "jdk.attach.allowAttachSelf";
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
             public AttachmentTypeEvaluator run() {
-                try {
-                    if (Boolean.getBoolean(JDK_ALLOW_SELF_ATTACH)) {
-                        return Disabled.INSTANCE;
-                    } else {
-                        return new ForJava9CapableVm(Class.forName("java.lang.ProcessHandle").getMethod("current"),
-                                Class.forName("java.lang.ProcessHandle").getMethod("pid"));
-                    }
-                } catch (Exception ignored) {
-                    return Disabled.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1680,11 +1125,8 @@ public class ByteBuddyAgent {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean requiresExternalAttachment(String processId) {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1714,17 +1156,8 @@ public class ByteBuddyAgent {
                 this.pid = pid;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean requiresExternalAttachment(String processId) {
-                try {
-                    return pid.invoke(current.invoke(null)).toString().equals(processId);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException("Cannot access Java 9 process API", exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException("Error when accessing Java 9 process API", exception.getTargetException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

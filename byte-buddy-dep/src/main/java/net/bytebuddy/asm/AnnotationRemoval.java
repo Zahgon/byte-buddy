@@ -33,10 +33,8 @@ import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isMethod;
@@ -104,11 +102,7 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
      * @param parameters        Indices the method parameter index from which annotations should be removed,
      *                          or a negative value to indicate different treatment.
      */
-    protected AnnotationRemoval(boolean type,
-                                ElementMatcher<? super FieldDescription.InDefinedShape.InDefinedShape> fieldMatcher,
-                                ElementMatcher<? super MethodDescription> methodMatcher,
-                                ElementMatcher<? super AnnotationDescription> annotationMatcher,
-                                int parameters) {
+    protected AnnotationRemoval(boolean type, ElementMatcher<? super FieldDescription.InDefinedShape.InDefinedShape> fieldMatcher, ElementMatcher<? super MethodDescription> methodMatcher, ElementMatcher<? super AnnotationDescription> annotationMatcher, int parameters) {
         this.type = type;
         this.fieldMatcher = fieldMatcher;
         this.methodMatcher = methodMatcher;
@@ -116,192 +110,68 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
         this.parameters = parameters;
     }
 
-    /**
-     * Creates a visitor that removes all annotations that match the specified matcher from the instrumented type.
-     *
-     * @param matcher The matcher to indicate what annotations to remove.
-     * @return A visitor that removes the specified annotations.
-     */
     public static AnnotationRemoval strip(ElementMatcher<? super AnnotationDescription> matcher) {
-        return new AnnotationRemoval(true, any(), any(), matcher, METHOD_ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that only removes annotations from the type.
-     *
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onType() {
-        return new AnnotationRemoval(true, none(), none(), annotationMatcher, METHOD_NONE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that only removes annotations from fields that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what fields annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onFields(ElementMatcher<? super FieldDescription> matcher) {
-        return new AnnotationRemoval(false, matcher, none(), annotationMatcher, METHOD_NONE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from methods that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onMethods(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokables(isMethod().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from methods and their parameters that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onMethodsAndParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokablesAndParameters(isMethod().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from method parameters where the method matches the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onMethodParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokableParameters(isMethod().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from the method parameters with the given index
-     * where the method matches the specified matcher.
-     *
-     * @param matcher   A matcher that indicates from what methods annotations should be removed.
-     * @param parameter The index of the parameter of which to remove annotations.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onMethodParameter(ElementMatcher<? super MethodDescription> matcher, int parameter) {
-        return onInvokableParameter(isMethod().and(matcher), parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructors that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onConstructors(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokables(isConstructor().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructors and their parameters that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onConstructorsAndParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokablesAndParameters(isConstructor().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructor parameters where the constructor matches the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onConstructorParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return onInvokableParameters(isConstructor().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from the constructor parameters with the given index
-     * where the constructor matches the specified matcher.
-     *
-     * @param matcher   A matcher that indicates from what constructors annotations should be removed.
-     * @param parameter The index of the parameter of which to remove annotations.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onConstructorParameter(ElementMatcher<? super MethodDescription> matcher, int parameter) {
-        return onInvokableParameter(isConstructor().and(matcher), parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructors or methods that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors or methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onInvokables(ElementMatcher<? super MethodDescription> matcher) {
-        return new AnnotationRemoval(false, none(), matcher, annotationMatcher, METHOD_ONLY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructors or methods and their parameters
-     * that match the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors or methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onInvokablesAndParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return new AnnotationRemoval(false, none(), matcher, annotationMatcher, METHOD_ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from constructor or method parameters where the
-     * constructor or method matches the specified matcher.
-     *
-     * @param matcher A matcher that indicates from what constructors or methods annotations should be removed.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onInvokableParameters(ElementMatcher<? super MethodDescription> matcher) {
-        return new AnnotationRemoval(false, none(), matcher, annotationMatcher, METHOD_PARAMETERS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a visitor that removes annotations from the constructor or method parameters with the given index
-     * where the constructor or method matches the specified matcher.
-     *
-     * @param matcher   A matcher that indicates from what constructors or methods annotations should be removed.
-     * @param parameter The index of the parameter of which to remove annotations.
-     * @return An appropriate visitor for annotation removal.
-     */
     public AsmVisitorWrapper onInvokableParameter(ElementMatcher<? super MethodDescription> matcher, int parameter) {
-        if (parameter < 0) {
-            throw new IllegalArgumentException("Parameter index cannot be negative: " + parameter);
-        }
-        return new AnnotationRemoval(false, none(), matcher, annotationMatcher, parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ClassVisitor wrap(TypeDescription instrumentedType,
-                             ClassVisitor classVisitor,
-                             Implementation.Context implementationContext,
-                             TypePool typePool,
-                             FieldList<FieldDescription.InDefinedShape> fields,
-                             MethodList<?> methods,
-                             int writerFlags,
-                             int readerFlags) {
-        Map<String, AnnotationDescription> mappedAnnotations = new HashMap<String, AnnotationDescription>();
-        if (type) {
-            for (AnnotationDescription annotation : instrumentedType.getDeclaredAnnotations()) {
-                mappedAnnotations.put(annotation.getAnnotationType().getDescriptor(), annotation);
-            }
-        }
-        Map<String, FieldDescription.InDefinedShape> mappedFields = new HashMap<String, FieldDescription.InDefinedShape>();
-        for (FieldDescription.InDefinedShape fieldDescription : fields) {
-            mappedFields.put(fieldDescription.getInternalName() + fieldDescription.getDescriptor(), fieldDescription);
-        }
-        Map<String, MethodDescription> mappedMethods = new HashMap<String, MethodDescription>();
-        for (MethodDescription methodDescription : CompoundList.<MethodDescription>of(methods, new MethodDescription.Latent.TypeInitializer(instrumentedType))) {
-            mappedMethods.put(methodDescription.getInternalName() + methodDescription.getDescriptor(), methodDescription);
-        }
-        return new AnnotationRemovingClassVisitor(classVisitor, fieldMatcher, methodMatcher, annotationMatcher, parameters, mappedFields, mappedMethods, mappedAnnotations);
+    public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,14 +228,7 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
          * @param methods           A map of internal method names and descriptors to consider for removal.
          * @param annotations       A map of annotation type descriptors names and descriptors to consider for removal.
          */
-        private AnnotationRemovingClassVisitor(ClassVisitor classVisitor,
-                                               ElementMatcher<? super FieldDescription.InDefinedShape> fieldMatcher,
-                                               ElementMatcher<? super MethodDescription> methodMatcher,
-                                               ElementMatcher<? super AnnotationDescription> annotationMatcher,
-                                               int parameters,
-                                               Map<String, FieldDescription.InDefinedShape> fields,
-                                               Map<String, MethodDescription> methods,
-                                               Map<String, AnnotationDescription> annotations) {
+        private AnnotationRemovingClassVisitor(ClassVisitor classVisitor, ElementMatcher<? super FieldDescription.InDefinedShape> fieldMatcher, ElementMatcher<? super MethodDescription> methodMatcher, ElementMatcher<? super AnnotationDescription> annotationMatcher, int parameters, Map<String, FieldDescription.InDefinedShape> fields, Map<String, MethodDescription> methods, Map<String, AnnotationDescription> annotations) {
             super(OpenedClassReader.ASM_API, classVisitor);
             this.fieldMatcher = fieldMatcher;
             this.methodMatcher = methodMatcher;
@@ -379,62 +242,19 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
         @Override
         @MaybeNull
         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-            AnnotationDescription annotation = annotations.get(descriptor);
-            return annotation != null && annotationMatcher.matches(annotation)
-                    ? null
-                    : super.visitAnnotation(descriptor, visible);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public FieldVisitor visitField(int modifiers, String internalName, String descriptor, String signature, Object value) {
-            FieldVisitor fieldVisitor = super.visitField(modifiers, internalName, descriptor, signature, value);
-            if (fieldVisitor == null) {
-                return null;
-            }
-            FieldDescription.InDefinedShape fieldDescription = fields.get(internalName + descriptor);
-            if (fieldDescription != null && fieldMatcher.matches(fieldDescription)) {
-                Map<String, AnnotationDescription> mappedAnnotations = new HashMap<String, AnnotationDescription>();
-                for (AnnotationDescription annotation : fieldDescription.getDeclaredAnnotations()) {
-                    mappedAnnotations.put(annotation.getAnnotationType().getDescriptor(), annotation);
-                }
-                return new AnnotationRemovingFieldVisitor(fieldVisitor, annotationMatcher, mappedAnnotations);
-            } else {
-                return fieldVisitor;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, String signature, String[] exception) {
-            MethodVisitor methodVisitor = super.visitMethod(modifiers, internalName, descriptor, signature, exception);
-            if (methodVisitor == null) {
-                return null;
-            }
-            MethodDescription methodDescription = methods.get(internalName + descriptor);
-            if (methodDescription != null && methodMatcher.matches(methodDescription)) {
-                Map<Integer, Map<String, AnnotationDescription>> mappedParameterAnnotations = new HashMap<Integer, Map<String, AnnotationDescription>>();
-                if (parameters >= 0 || parameters == METHOD_PARAMETERS || parameters == METHOD_ALL) {
-                    for (ParameterDescription parameter : methodDescription.getParameters()) {
-                        Map<String, AnnotationDescription> mappedAnnotations = new HashMap<String, AnnotationDescription>();
-                        if (parameter.getIndex() == parameters || parameters < 0) {
-                            for (AnnotationDescription annotation : parameter.getDeclaredAnnotations()) {
-                                mappedAnnotations.put(annotation.getAnnotationType().getDescriptor(), annotation);
-                            }
-                        }
-                        mappedParameterAnnotations.put(parameter.getIndex(), mappedAnnotations);
-                    }
-                }
-                Map<String, AnnotationDescription> mappedAnnotations = new HashMap<String, AnnotationDescription>();
-                if (parameters == METHOD_ONLY || parameters == METHOD_ALL) {
-                    for (AnnotationDescription annotation : methodDescription.getDeclaredAnnotations()) {
-                        mappedAnnotations.put(annotation.getAnnotationType().getDescriptor(), annotation);
-                    }
-                }
-                return new AnnotationRemovingMethodVisitor(methodVisitor, annotationMatcher, mappedParameterAnnotations, mappedAnnotations);
-            } else {
-                return methodVisitor;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -460,9 +280,7 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
          * @param annotationMatcher AMatches annotations that should be removed.
          * @param annotations       A map of annotation type descriptors names and descriptors to consider for removal.
          */
-        private AnnotationRemovingFieldVisitor(FieldVisitor fieldVisitor,
-                                               ElementMatcher<? super AnnotationDescription> annotationMatcher,
-                                               Map<String, AnnotationDescription> annotations) {
+        private AnnotationRemovingFieldVisitor(FieldVisitor fieldVisitor, ElementMatcher<? super AnnotationDescription> annotationMatcher, Map<String, AnnotationDescription> annotations) {
             super(OpenedClassReader.ASM_API, fieldVisitor);
             this.annotationMatcher = annotationMatcher;
             this.annotations = annotations;
@@ -471,10 +289,7 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
         @Override
         @MaybeNull
         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-            AnnotationDescription annotation = annotations.get(descriptor);
-            return annotation != null && annotationMatcher.matches(annotation)
-                    ? null
-                    : super.visitAnnotation(descriptor, visible);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -508,10 +323,7 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
          *                             descriptors to consider for removal.
          * @param annotations          A map of annotation type descriptors names and descriptors to consider for removal.
          */
-        private AnnotationRemovingMethodVisitor(MethodVisitor methodVisitor,
-                                                ElementMatcher<? super AnnotationDescription> annotationMatcher,
-                                                Map<Integer, Map<String, AnnotationDescription>> parameterAnnotations,
-                                                Map<String, AnnotationDescription> annotations) {
+        private AnnotationRemovingMethodVisitor(MethodVisitor methodVisitor, ElementMatcher<? super AnnotationDescription> annotationMatcher, Map<Integer, Map<String, AnnotationDescription>> parameterAnnotations, Map<String, AnnotationDescription> annotations) {
             super(OpenedClassReader.ASM_API, methodVisitor);
             this.annotationMatcher = annotationMatcher;
             this.parameterAnnotations = parameterAnnotations;
@@ -521,24 +333,13 @@ public class AnnotationRemoval extends AsmVisitorWrapper.AbstractBase {
         @Override
         @MaybeNull
         public AnnotationVisitor visitParameterAnnotation(int parameter, String descriptor, boolean visible) {
-            Map<String, AnnotationDescription> annotations = parameterAnnotations.get(parameter);
-            if (annotations != null) {
-                AnnotationDescription annotation = annotations.get(descriptor);
-                return annotation != null && annotationMatcher.matches(annotation)
-                        ? null
-                        : super.visitParameterAnnotation(parameter, descriptor, visible);
-            } else {
-                return super.visitParameterAnnotation(parameter, descriptor, visible);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-            AnnotationDescription annotation = annotations.get(descriptor);
-            return annotation != null && annotationMatcher.matches(annotation)
-                    ? null
-                    : super.visitAnnotation(descriptor, visible);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

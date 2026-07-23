@@ -42,31 +42,19 @@ public class ModuleVersionPlugin implements Plugin, Plugin.Factory {
         this.version = version;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        return builder.adjustModule().version(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull TypeDescription target) {
-        return target != null && target.isModuleType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

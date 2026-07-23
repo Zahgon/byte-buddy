@@ -42,15 +42,12 @@ public class MethodParametersMatcher<T extends MethodDescription> extends Elemen
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getParameters());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasParameter(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

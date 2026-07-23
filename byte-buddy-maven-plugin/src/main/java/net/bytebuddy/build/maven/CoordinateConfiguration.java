@@ -48,64 +48,23 @@ public class CoordinateConfiguration {
     @MaybeNull
     protected String packaging;
 
-    /**
-     * Returns the group id to use.
-     *
-     * @param groupId The current project's group id.
-     * @return The group id to use.
-     */
     protected String getGroupId(String groupId) {
-        return this.groupId == null || this.groupId.length() == 0
-                ? groupId
-                : this.groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the artifact id to use.
-     *
-     * @param artifactId The current project's artifact id.
-     * @return The artifact id to use.
-     */
     protected String getArtifactId(String artifactId) {
-        return this.artifactId == null || this.artifactId.length() == 0
-                ? artifactId
-                : this.artifactId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the version to use.
-     *
-     * @param version The current project's version.
-     * @return The version to use.
-     */
     protected String getVersion(String version) {
-        return this.version == null || this.version.length() == 0
-                ? version
-                : this.version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the version to use.
-     *
-     * @param packaging The current project's packaging.
-     * @return The packaging to use.
-     */
     protected String getPackaging(String packaging) {
-        return this.packaging == null || this.packaging.length() == 0
-                ? packaging
-                : this.packaging;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves this transformation to a Maven coordinate.
-     *
-     * @param groupId    The current project's build id.
-     * @param artifactId The current project's artifact id.
-     * @param version    The current project's version.
-     * @param packaging  The current project's packaging
-     * @return The resolved Maven coordinate.
-     */
     protected MavenCoordinate asCoordinate(String groupId, String artifactId, String version, String packaging) {
-        return new MavenCoordinate(getGroupId(groupId), getArtifactId(artifactId), getVersion(version), getPackaging(packaging));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -41,44 +41,23 @@ public enum StubMethod implements Implementation.Composable, ByteCodeAppender {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Implementation andThen(Implementation implementation) {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Composable andThen(Composable implementation) {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public Size apply(MethodVisitor methodVisitor,
-                      Context implementationContext,
-                      MethodDescription instrumentedMethod) {
-        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                DefaultValue.of(instrumentedMethod.getReturnType()),
-                MethodReturn.of(instrumentedMethod.getReturnType())
-        ).apply(methodVisitor, implementationContext);
-        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+    public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

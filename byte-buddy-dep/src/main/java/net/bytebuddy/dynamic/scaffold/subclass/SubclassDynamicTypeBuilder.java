@@ -39,10 +39,8 @@ import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.pool.TypePool;
 import net.bytebuddy.utility.AsmClassReader;
 import net.bytebuddy.utility.AsmClassWriter;
-
 import java.util.Collections;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
 import static net.bytebuddy.matcher.ElementMatchers.isFinal;
 import static net.bytebuddy.matcher.ElementMatchers.isVirtual;
@@ -79,38 +77,8 @@ public class SubclassDynamicTypeBuilder<T> extends DynamicType.Builder.AbstractB
      * @param ignoredMethods               A matcher for identifying methods that should be excluded from instrumentation.
      * @param constructorStrategy          The constructor strategy to apply onto the instrumented type.
      */
-    public SubclassDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType,
-                                      ClassFileVersion classFileVersion,
-                                      AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                      AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                      AnnotationRetention annotationRetention,
-                                      Implementation.Context.Factory implementationContextFactory,
-                                      MethodGraph.Compiler methodGraphCompiler,
-                                      TypeValidation typeValidation,
-                                      VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                      AsmClassReader.Factory classReaderFactory,
-                                      AsmClassWriter.Factory classWriterFactory,
-                                      LatentMatcher<? super MethodDescription> ignoredMethods,
-                                      ConstructorStrategy constructorStrategy) {
-        this(instrumentedType,
-                new FieldRegistry.Default(),
-                new MethodRegistry.Default(),
-                new RecordComponentRegistry.Default(),
-                TypeAttributeAppender.ForInstrumentedType.INSTANCE,
-                AsmVisitorWrapper.NoOp.INSTANCE,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                Collections.<DynamicType>emptyList(),
-                constructorStrategy);
+    public SubclassDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, ConstructorStrategy constructorStrategy) {
+        this(instrumentedType, new FieldRegistry.Default(), new MethodRegistry.Default(), new RecordComponentRegistry.Default(), TypeAttributeAppender.ForInstrumentedType.INSTANCE, AsmVisitorWrapper.NoOp.INSTANCE, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, visibilityBridgeStrategy, classReaderFactory, classWriterFactory, ignoredMethods, Collections.<DynamicType>emptyList(), constructorStrategy);
     }
 
     /**
@@ -136,120 +104,22 @@ public class SubclassDynamicTypeBuilder<T> extends DynamicType.Builder.AbstractB
      * @param constructorStrategy          The constructor strategy to apply onto the instrumented type.
      * @param auxiliaryTypes               A list of explicitly required auxiliary types.
      */
-    protected SubclassDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType,
-                                         FieldRegistry fieldRegistry,
-                                         MethodRegistry methodRegistry,
-                                         RecordComponentRegistry recordComponentRegistry,
-                                         TypeAttributeAppender typeAttributeAppender,
-                                         AsmVisitorWrapper asmVisitorWrapper,
-                                         ClassFileVersion classFileVersion,
-                                         AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                         AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                         AnnotationRetention annotationRetention,
-                                         Implementation.Context.Factory implementationContextFactory,
-                                         MethodGraph.Compiler methodGraphCompiler,
-                                         TypeValidation typeValidation,
-                                         VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                         AsmClassReader.Factory classReaderFactory,
-                                         AsmClassWriter.Factory classWriterFactory,
-                                         LatentMatcher<? super MethodDescription> ignoredMethods,
-                                         List<? extends DynamicType> auxiliaryTypes,
-                                         ConstructorStrategy constructorStrategy) {
-        super(instrumentedType,
-                fieldRegistry,
-                methodRegistry,
-                recordComponentRegistry,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes);
+    protected SubclassDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes, ConstructorStrategy constructorStrategy) {
+        super(instrumentedType, fieldRegistry, methodRegistry, recordComponentRegistry, typeAttributeAppender, asmVisitorWrapper, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, visibilityBridgeStrategy, classReaderFactory, classWriterFactory, ignoredMethods, auxiliaryTypes);
         this.constructorStrategy = constructorStrategy;
     }
 
     @Override
-    protected DynamicType.Builder<T> materialize(InstrumentedType.WithFlexibleName instrumentedType,
-                                                 FieldRegistry fieldRegistry,
-                                                 MethodRegistry methodRegistry,
-                                                 RecordComponentRegistry recordComponentRegistry,
-                                                 TypeAttributeAppender typeAttributeAppender,
-                                                 AsmVisitorWrapper asmVisitorWrapper,
-                                                 ClassFileVersion classFileVersion,
-                                                 AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                 AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                 AnnotationRetention annotationRetention,
-                                                 Implementation.Context.Factory implementationContextFactory,
-                                                 MethodGraph.Compiler methodGraphCompiler,
-                                                 TypeValidation typeValidation,
-                                                 VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                                 AsmClassReader.Factory classReaderFactory,
-                                                 AsmClassWriter.Factory classWriterFactory,
-                                                 LatentMatcher<? super MethodDescription> ignoredMethods,
-                                                 List<? extends DynamicType> auxiliaryTypes) {
-        return new SubclassDynamicTypeBuilder<T>(instrumentedType,
-                fieldRegistry,
-                methodRegistry,
-                recordComponentRegistry,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes,
-                constructorStrategy);
+    protected DynamicType.Builder<T> materialize(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter() {
-        return toTypeWriter(TypePool.ClassLoading.ofSystemLoader()); // Mimics the default behavior of ASM for least surprise.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter(TypePool typePool) {
-        MethodRegistry.Compiled methodRegistry = constructorStrategy
-                .inject(instrumentedType, this.methodRegistry)
-                .prepare(applyConstructorStrategy(instrumentedType),
-                        methodGraphCompiler,
-                        typeValidation,
-                        visibilityBridgeStrategy,
-                        new InstrumentableMatcher(ignoredMethods))
-                .compile(SubclassImplementationTarget.Factory.SUPER_CLASS, classFileVersion);
-        return TypeWriter.Default.<T>forCreation(methodRegistry,
-                auxiliaryTypes,
-                fieldRegistry.compile(methodRegistry.getInstrumentedType()),
-                recordComponentRegistry.compile(methodRegistry.getInstrumentedType()),
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                annotationValueFilterFactory,
-                annotationRetention,
-                auxiliaryTypeNamingStrategy,
-                implementationContextFactory,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                TypePool.Explicit.wrap(instrumentedType, auxiliaryTypes, typePool));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,15 +157,8 @@ public class SubclassDynamicTypeBuilder<T> extends DynamicType.Builder.AbstractB
             this.ignoredMethods = ignoredMethods;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super MethodDescription> resolve(TypeDescription typeDescription) {
-            // Casting is required by JDK 6.
-            return (ElementMatcher<? super MethodDescription>) isVirtual().and(not(isFinal()))
-                    .and(isVisibleTo(typeDescription))
-                    .and(not(ignoredMethods.resolve(typeDescription)))
-                    .or(isDeclaredBy(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

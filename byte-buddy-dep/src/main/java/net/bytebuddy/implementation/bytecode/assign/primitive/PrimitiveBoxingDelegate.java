@@ -33,37 +33,30 @@ public enum PrimitiveBoxingDelegate {
      * The boxing delegate for {@code boolean} values.
      */
     BOOLEAN(Boolean.class, StackSize.ZERO, "valueOf", "(Z)Ljava/lang/Boolean;"),
-
     /**
      * The boxing delegate for {@code byte} values.
      */
     BYTE(Byte.class, StackSize.ZERO, "valueOf", "(B)Ljava/lang/Byte;"),
-
     /**
      * The boxing delegate for {@code short} values.
      */
     SHORT(Short.class, StackSize.ZERO, "valueOf", "(S)Ljava/lang/Short;"),
-
     /**
      * The boxing delegate for {@code char} values.
      */
     CHARACTER(Character.class, StackSize.ZERO, "valueOf", "(C)Ljava/lang/Character;"),
-
     /**
      * The boxing delegate for {@code int} values.
      */
     INTEGER(Integer.class, StackSize.ZERO, "valueOf", "(I)Ljava/lang/Integer;"),
-
     /**
      * The boxing delegate for {@code long} values.
      */
     LONG(Long.class, StackSize.SINGLE, "valueOf", "(J)Ljava/lang/Long;"),
-
     /**
      * The boxing delegate for {@code float} values.
      */
     FLOAT(Float.class, StackSize.ZERO, "valueOf", "(F)Ljava/lang/Float;"),
-
     /**
      * The boxing delegate for {@code double} values.
      */
@@ -97,55 +90,19 @@ public enum PrimitiveBoxingDelegate {
      * @param boxingMethodName       The name of the method for boxing a primitive value as its wrapper type.
      * @param boxingMethodDescriptor The descriptor of the method for boxing a primitive value as its wrapper type.
      */
-    PrimitiveBoxingDelegate(Class<?> wrapperType,
-                            StackSize sizeDifference,
-                            String boxingMethodName,
-                            String boxingMethodDescriptor) {
+    PrimitiveBoxingDelegate(Class<?> wrapperType, StackSize sizeDifference, String boxingMethodName, String boxingMethodDescriptor) {
         this.wrapperType = TypeDescription.ForLoadedType.of(wrapperType);
         this.size = sizeDifference.toDecreasingSize();
         this.boxingMethodName = boxingMethodName;
         this.boxingMethodDescriptor = boxingMethodDescriptor;
     }
 
-    /**
-     * Locates a boxing delegate for a given primitive type.
-     *
-     * @param typeDefinition A non-void primitive type.
-     * @return A delegate capable of boxing the given primitive type.
-     */
     public static PrimitiveBoxingDelegate forPrimitive(TypeDefinition typeDefinition) {
-        if (typeDefinition.represents(boolean.class)) {
-            return BOOLEAN;
-        } else if (typeDefinition.represents(byte.class)) {
-            return BYTE;
-        } else if (typeDefinition.represents(short.class)) {
-            return SHORT;
-        } else if (typeDefinition.represents(char.class)) {
-            return CHARACTER;
-        } else if (typeDefinition.represents(int.class)) {
-            return INTEGER;
-        } else if (typeDefinition.represents(long.class)) {
-            return LONG;
-        } else if (typeDefinition.represents(float.class)) {
-            return FLOAT;
-        } else if (typeDefinition.represents(double.class)) {
-            return DOUBLE;
-        } else {
-            throw new IllegalArgumentException("Not a non-void, primitive type: " + typeDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack manipulation that boxes the represented primitive type and applies a chained assignment
-     * to the result of this boxing operation.
-     *
-     * @param target          The type that is target of the assignment operation.
-     * @param chainedAssigner The assigner that is to be used to perform the chained assignment.
-     * @param typing          Determines if an assignment to an incompatible type should be enforced by a casting.
-     * @return A stack manipulation that represents the described assignment operation.
-     */
     public StackManipulation assignBoxedTo(TypeDescription.Generic target, Assigner chainedAssigner, Assigner.Typing typing) {
-        return new BoxingStackManipulation(chainedAssigner.assign(wrapperType.asGenericType(), target, typing));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,23 +125,12 @@ public enum PrimitiveBoxingDelegate {
             this.stackManipulation = stackManipulation;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return stackManipulation.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC,
-                    wrapperType.getInternalName(),
-                    boxingMethodName,
-                    boxingMethodDescriptor,
-                    false);
-            return size.aggregate(stackManipulation.apply(methodVisitor, implementationContext));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

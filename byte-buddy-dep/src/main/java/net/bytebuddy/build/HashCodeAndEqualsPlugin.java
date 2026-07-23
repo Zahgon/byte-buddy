@@ -33,14 +33,12 @@ import net.bytebuddy.matcher.ElementMatchers;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Comparator;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 import static net.bytebuddy.matcher.ElementMatchers.isEquals;
 import static net.bytebuddy.matcher.ElementMatchers.isHashCode;
@@ -129,98 +127,33 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
         this.annotationType = annotationType;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull TypeDescription target) {
-        return target != null && target.getDeclaredAnnotations().isAnnotationPresent(Enhance.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Annotation presence is required by matcher.")
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        AnnotationDescription.Loadable<Enhance> enhance = typeDescription.getDeclaredAnnotations().ofType(Enhance.class);
-        if (typeDescription.getDeclaredMethods().filter(isHashCode()).isEmpty()) {
-            builder = builder.method(isHashCode()).intercept(enhance.getValue(ENHANCE_INVOKE_SUPER).load(Enhance.class.getClassLoader()).resolve(Enhance.InvokeSuper.class)
-                    .hashCodeMethod(typeDescription,
-                            enhance.getValue(ENHANCE_USE_TYPE_HASH_CONSTANT).resolve(Boolean.class),
-                            enhance.getValue(ENHANCE_PERMIT_SUBCLASS_EQUALITY).resolve(Boolean.class))
-                    .withIgnoredFields(enhance.getValue(ENHANCE_INCLUDE_SYNTHETIC_FIELDS).resolve(Boolean.class)
-                            ? ElementMatchers.<FieldDescription>none()
-                            : ElementMatchers.<FieldDescription>isSynthetic())
-                    .withIgnoredFields(new ValueMatcher(ValueHandling.Sort.IGNORE))
-                    .withNonNullableFields(nonNullable(new ValueMatcher(ValueHandling.Sort.REVERSE_NULLABILITY)))
-                    .withIdentityFields(isAnnotatedWith(Identity.class)));
-        }
-        if (typeDescription.getDeclaredMethods().filter(isEquals()).isEmpty()) {
-            EqualsMethod equalsMethod = enhance.getValue(ENHANCE_INVOKE_SUPER).load(Enhance.class.getClassLoader()).resolve(Enhance.InvokeSuper.class)
-                    .equalsMethod(typeDescription)
-                    .withIgnoredFields(enhance.getValue(ENHANCE_INCLUDE_SYNTHETIC_FIELDS).resolve(Boolean.class)
-                            ? ElementMatchers.<FieldDescription>none()
-                            : ElementMatchers.<FieldDescription>isSynthetic())
-                    .withIgnoredFields(new ValueMatcher(ValueHandling.Sort.IGNORE))
-                    .withNonNullableFields(nonNullable(new ValueMatcher(ValueHandling.Sort.REVERSE_NULLABILITY)))
-                    .withIdentityFields(isAnnotatedWith(Identity.class))
-                    .withFieldOrder(AnnotationOrderComparator.INSTANCE);
-            if (enhance.getValue(ENHANCE_SIMPLE_COMPARISON_FIRST).resolve(Boolean.class)) {
-                equalsMethod = equalsMethod
-                        .withPrimitiveTypedFieldsFirst()
-                        .withEnumerationTypedFieldsFirst()
-                        .withPrimitiveWrapperTypedFieldsFirst()
-                        .withStringTypedFieldsFirst();
-            }
-            builder = builder.method(isEquals()).intercept(enhance.getValue(ENHANCE_PERMIT_SUBCLASS_EQUALITY).resolve(Boolean.class)
-                    ? equalsMethod.withSubclassEquality()
-                    : equalsMethod).attribute(this);
-        }
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves the matcher to identify non-nullable fields.
-     *
-     * @param matcher The matcher that identifies fields that are either nullable or non-nullable.
-     * @return The actual matcher to identify non-nullable fields.
-     */
     protected ElementMatcher<FieldDescription> nonNullable(ElementMatcher<FieldDescription> matcher) {
-        return matcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodAttributeAppender make(TypeDescription typeDescription) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-        if (annotationType != null) {
-            AnnotationVisitor annotationVisitor = methodVisitor.visitParameterAnnotation(0,
-                    "L" + annotationType.replace('.', '/') + ";",
-                    true);
-            if (annotationVisitor != null) {
-                annotationVisitor.visitEnd();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,11 +180,8 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
             super(annotationType);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected ElementMatcher<FieldDescription> nonNullable(ElementMatcher<FieldDescription> matcher) {
-            return not(matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -311,93 +241,66 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
              * Only invokes the super method's hash code and equality methods if any super class that is not {@link Object} explicitly defines such a method.
              */
             IF_DECLARED {
+
                 @Override
                 protected HashCodeMethod hashCodeMethod(TypeDescription instrumentedType, boolean typeHash, boolean subclassEquality) {
-                    TypeDefinition typeDefinition = instrumentedType.getSuperClass();
-                    while (typeDefinition != null && !typeDefinition.represents(Object.class)) {
-                        if (typeDefinition.asErasure().getDeclaredAnnotations().isAnnotationPresent(Enhance.class)) {
-                            return HashCodeMethod.usingSuperClassOffset();
-                        }
-                        MethodList<?> hashCode = typeDefinition.getDeclaredMethods().filter(isHashCode());
-                        if (!hashCode.isEmpty()) {
-                            return hashCode.getOnly().isAbstract()
-                                    ? (typeHash ? HashCodeMethod.usingTypeHashOffset(!subclassEquality) : HashCodeMethod.usingDefaultOffset())
-                                    : HashCodeMethod.usingSuperClassOffset();
-                        }
-                        typeDefinition = typeDefinition.getSuperClass();
-                    }
-                    return typeHash ? HashCodeMethod.usingTypeHashOffset(!subclassEquality) : HashCodeMethod.usingDefaultOffset();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected EqualsMethod equalsMethod(TypeDescription instrumentedType) {
-                    TypeDefinition typeDefinition = instrumentedType.getSuperClass();
-                    while (typeDefinition != null && !typeDefinition.represents(Object.class)) {
-                        if (typeDefinition.asErasure().getDeclaredAnnotations().isAnnotationPresent(Enhance.class)) {
-                            return EqualsMethod.requiringSuperClassEquality();
-                        }
-                        MethodList<?> hashCode = typeDefinition.getDeclaredMethods().filter(isHashCode());
-                        if (!hashCode.isEmpty()) {
-                            return hashCode.getOnly().isAbstract()
-                                    ? EqualsMethod.isolated()
-                                    : EqualsMethod.requiringSuperClassEquality();
-                        }
-                        typeDefinition = typeDefinition.getSuperClass();
-                    }
-                    return EqualsMethod.isolated();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Only invokes the super method's hash code and equality methods if the super class is also annotated with {@link Enhance}.
              */
             IF_ANNOTATED {
+
                 @Override
                 protected HashCodeMethod hashCodeMethod(TypeDescription instrumentedType, boolean typeHash, boolean subclassEquality) {
-                    TypeDefinition superClass = instrumentedType.getSuperClass();
-                    return superClass != null && superClass.asErasure().getDeclaredAnnotations().isAnnotationPresent(Enhance.class)
-                            ? HashCodeMethod.usingSuperClassOffset()
-                            : (typeHash ? HashCodeMethod.usingTypeHashOffset(!subclassEquality) : HashCodeMethod.usingDefaultOffset());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected EqualsMethod equalsMethod(TypeDescription instrumentedType) {
-                    TypeDefinition superClass = instrumentedType.getSuperClass();
-                    return superClass != null && superClass.asErasure().getDeclaredAnnotations().isAnnotationPresent(Enhance.class)
-                            ? EqualsMethod.requiringSuperClassEquality()
-                            : EqualsMethod.isolated();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Always invokes the super class's hash code and equality methods.
              */
             ALWAYS {
+
                 @Override
                 protected HashCodeMethod hashCodeMethod(TypeDescription instrumentedType, boolean typeHash, boolean subclassEquality) {
-                    return HashCodeMethod.usingSuperClassOffset();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected EqualsMethod equalsMethod(TypeDescription instrumentedType) {
-                    return EqualsMethod.requiringSuperClassEquality();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Never invokes the super class's hash code and equality methods.
              */
             NEVER {
+
                 @Override
                 protected HashCodeMethod hashCodeMethod(TypeDescription instrumentedType, boolean typeHash, boolean subclassEquality) {
-                    return typeHash ? HashCodeMethod.usingTypeHashOffset(!subclassEquality) : HashCodeMethod.usingDefaultOffset();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected EqualsMethod equalsMethod(TypeDescription instrumentedType) {
-                    return EqualsMethod.isolated();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Resolves the hash code method to use.
@@ -443,7 +346,6 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
              * Excludes the field from hash code and equality methods.
              */
             IGNORE,
-
             /**
              * Reverses the nullability of the field, i.e. assumes this field to be non-null or {@code null} if {@link WithNonNullableFields} is used.
              */
@@ -483,7 +385,6 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
     @Target(ElementType.FIELD)
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Identity {
-        /* empty */
     }
 
     /**
@@ -496,21 +397,8 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public int compare(FieldDescription.InDefinedShape left, FieldDescription.InDefinedShape right) {
-            AnnotationDescription.Loadable<Sorted> leftAnnotation = left.getDeclaredAnnotations().ofType(Sorted.class);
-            AnnotationDescription.Loadable<Sorted> rightAnnotation = right.getDeclaredAnnotations().ofType(Sorted.class);
-            int leftValue = leftAnnotation == null ? Sorted.DEFAULT : leftAnnotation.getValue(SORTED_VALUE).resolve(Integer.class);
-            int rightValue = rightAnnotation == null ? Sorted.DEFAULT : rightAnnotation.getValue(SORTED_VALUE).resolve(Integer.class);
-            if (leftValue > rightValue) {
-                return -1;
-            } else if (leftValue < rightValue) {
-                return 1;
-            } else {
-                return 0;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -534,12 +422,8 @@ public class HashCodeAndEqualsPlugin implements Plugin, Plugin.Factory, MethodAt
             this.sort = sort;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected boolean doMatch(FieldDescription target) {
-            AnnotationDescription.Loadable<ValueHandling> annotation = target.getDeclaredAnnotations().ofType(ValueHandling.class);
-            return annotation != null && annotation.getValue(VALUE_HANDLING_VALUE).load(ValueHandling.class.getClassLoader()).resolve(ValueHandling.Sort.class) == sort;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

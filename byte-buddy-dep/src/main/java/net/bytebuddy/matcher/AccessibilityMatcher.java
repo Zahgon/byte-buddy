@@ -41,15 +41,12 @@ public class AccessibilityMatcher<T extends ByteCodeElement> extends ElementMatc
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isAccessibleTo(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isAccessibleTo(" + typeDescription + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

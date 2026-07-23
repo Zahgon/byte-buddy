@@ -31,7 +31,6 @@ import net.bytebuddy.implementation.bytecode.constant.DefaultValue;
 import net.bytebuddy.utility.ConstantValue;
 import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,30 +60,12 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
         this.delegationProcessor = delegationProcessor;
     }
 
-    /**
-     * Creates a new method delegation binder that binds method based on annotations found on the target method.
-     *
-     * @param parameterBinders A list of parameter binder delegates. Each such delegate is responsible for creating a
-     *                         {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.ParameterBinding}
-     *                         for a specific annotation.
-     * @return An appropriate method delegation binder.
-     */
     public static MethodDelegationBinder of(List<? extends ParameterBinder<?>> parameterBinders) {
-        return new TargetMethodAnnotationDrivenBinder(DelegationProcessor.of(parameterBinders));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodDelegationBinder.Record compile(MethodDescription candidate) {
-        if (IgnoreForBinding.Verifier.check(candidate)) {
-            return MethodDelegationBinder.Record.Illegal.INSTANCE;
-        }
-        List<DelegationProcessor.Handler> handlers = new ArrayList<DelegationProcessor.Handler>(candidate.getParameters().size());
-        for (ParameterDescription parameterDescription : candidate.getParameters()) {
-            handlers.add(delegationProcessor.prepare(parameterDescription));
-        }
-        return new Record(candidate, handlers, RuntimeType.Verifier.check(candidate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,34 +102,13 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
             this.typing = typing;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodBinding bind(Implementation.Target implementationTarget,
-                                  MethodDescription source,
-                                  MethodDelegationBinder.TerminationHandler terminationHandler,
-                                  MethodInvoker methodInvoker,
-                                  Assigner assigner) {
-            if (!candidate.isAccessibleTo(implementationTarget.getInstrumentedType())) {
-                return MethodBinding.Illegal.INSTANCE;
-            }
-            StackManipulation methodTermination = terminationHandler.resolve(assigner, typing, source, candidate);
-            if (!methodTermination.isValid()) {
-                return MethodBinding.Illegal.INSTANCE;
-            }
-            MethodBinding.Builder methodDelegationBindingBuilder = new MethodBinding.Builder(methodInvoker, candidate);
-            for (DelegationProcessor.Handler handler : handlers) {
-                ParameterBinding<?> parameterBinding = handler.bind(source, implementationTarget, assigner);
-                if (!parameterBinding.isValid() || !methodDelegationBindingBuilder.append(parameterBinding)) {
-                    return MethodBinding.Illegal.INSTANCE;
-                }
-            }
-            return methodDelegationBindingBuilder.build(methodTermination);
+        public MethodBinding bind(Implementation.Target implementationTarget, MethodDescription source, MethodDelegationBinder.TerminationHandler terminationHandler, MethodInvoker methodInvoker, Assigner assigner) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return candidate.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -164,28 +124,7 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
         /**
          * The default parameter binders to be used.
          */
-        List<ParameterBinder<?>> DEFAULTS = Collections.unmodifiableList(Arrays.<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>>asList(
-                Argument.Binder.INSTANCE,
-                AllArguments.Binder.INSTANCE,
-                Origin.Binder.INSTANCE,
-                This.Binder.INSTANCE,
-                Super.Binder.INSTANCE,
-                Default.Binder.INSTANCE,
-                SuperCall.Binder.INSTANCE,
-                SuperCallHandle.Binder.INSTANCE,
-                DefaultCall.Binder.INSTANCE,
-                DefaultCallHandle.Binder.INSTANCE,
-                SuperMethod.Binder.INSTANCE,
-                SuperMethodHandle.Binder.INSTANCE,
-                Handle.Binder.INSTANCE,
-                DynamicConstant.Binder.INSTANCE,
-                DefaultMethod.Binder.INSTANCE,
-                DefaultMethodHandle.Binder.INSTANCE,
-                FieldValue.Binder.INSTANCE,
-                FieldGetterHandle.Binder.INSTANCE,
-                FieldSetterHandle.Binder.INSTANCE,
-                StubValue.Binder.INSTANCE,
-                Empty.Binder.INSTANCE));
+        List<ParameterBinder<?>> DEFAULTS = Collections.unmodifiableList(Arrays.<TargetMethodAnnotationDrivenBinder.ParameterBinder<?>>asList(Argument.Binder.INSTANCE, AllArguments.Binder.INSTANCE, Origin.Binder.INSTANCE, This.Binder.INSTANCE, Super.Binder.INSTANCE, Default.Binder.INSTANCE, SuperCall.Binder.INSTANCE, SuperCallHandle.Binder.INSTANCE, DefaultCall.Binder.INSTANCE, DefaultCallHandle.Binder.INSTANCE, SuperMethod.Binder.INSTANCE, SuperMethodHandle.Binder.INSTANCE, Handle.Binder.INSTANCE, DynamicConstant.Binder.INSTANCE, DefaultMethod.Binder.INSTANCE, DefaultMethodHandle.Binder.INSTANCE, FieldValue.Binder.INSTANCE, FieldGetterHandle.Binder.INSTANCE, FieldSetterHandle.Binder.INSTANCE, StubValue.Binder.INSTANCE, Empty.Binder.INSTANCE));
 
         /**
          * The annotation type that is handled by this parameter binder.
@@ -206,12 +145,7 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
          * @param typing               The typing to apply.
          * @return A parameter binding for the requested target method parameter.
          */
-        ParameterBinding<?> bind(AnnotationDescription.Loadable<T> annotation,
-                                 MethodDescription source,
-                                 ParameterDescription target,
-                                 Implementation.Target implementationTarget,
-                                 Assigner assigner,
-                                 Assigner.Typing typing);
+        ParameterBinding<?> bind(AnnotationDescription.Loadable<T> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing);
 
         /**
          * <p>
@@ -232,24 +166,8 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
          */
         abstract class ForFixedValue<S extends Annotation> implements ParameterBinder<S> {
 
-            /**
-             * {@inheritDoc}
-             */
-            public ParameterBinding<?> bind(AnnotationDescription.Loadable<S> annotation,
-                                            MethodDescription source,
-                                            ParameterDescription target,
-                                            Implementation.Target implementationTarget,
-                                            Assigner assigner,
-                                            Assigner.Typing typing) {
-                Object value = bind(annotation, source, target);
-                if (value == null) {
-                    return new ParameterBinding.Anonymous(DefaultValue.of(target.getType()));
-                } else {
-                    ConstantValue constant = ConstantValue.Simple.wrap(value);
-                    return new ParameterBinding.Anonymous(new StackManipulation.Compound(
-                            constant.toStackManipulation(),
-                            assigner.assign(constant.getTypeDescription().asGenericType(), target.getType(), typing)));
-                }
+            public ParameterBinding<?> bind(AnnotationDescription.Loadable<S> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -302,29 +220,18 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
                     this.value = value;
                 }
 
-                /**
-                 * Creates a binder for binding a fixed value to a given annotation.
-                 *
-                 * @param type  The type of the annotation that is bound by this binder.
-                 * @param value The value that is assigned to any annotated parameter.
-                 * @param <V>   The bound annotation's type.
-                 * @return A parameter binder that binds the given annotation to the supplied value.
-                 */
                 public static <V extends Annotation> ParameterBinder<V> of(Class<V> type, @MaybeNull Object value) {
-                    return new OfConstant<V>(type, value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<U> getHandledType() {
-                    return type;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @MaybeNull
                 @Override
                 protected Object bind(AnnotationDescription.Loadable<U> annotation, MethodDescription source, ParameterDescription target) {
-                    return value;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -341,31 +248,8 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
              */
             protected static final String BEAN_PROPERTY = "";
 
-            /**
-             * {@inheritDoc}
-             */
-            public ParameterBinding<?> bind(AnnotationDescription.Loadable<S> annotation,
-                                            MethodDescription source,
-                                            ParameterDescription target,
-                                            Implementation.Target implementationTarget,
-                                            Assigner assigner,
-                                            Assigner.Typing typing) {
-                if (!declaringType(annotation).represents(void.class)) {
-                    if (declaringType(annotation).isPrimitive() || declaringType(annotation).isArray()) {
-                        throw new IllegalStateException("A primitive type or array type cannot declare a field: " + source);
-                    } else if (!implementationTarget.getInstrumentedType().isAssignableTo(declaringType(annotation))) {
-                        return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-                    }
-                }
-                FieldLocator fieldLocator = declaringType(annotation).represents(void.class)
-                        ? new FieldLocator.ForClassHierarchy(implementationTarget.getInstrumentedType())
-                        : new FieldLocator.ForExactType(declaringType(annotation), implementationTarget.getInstrumentedType());
-                FieldLocator.Resolution resolution = fieldName(annotation).equals(BEAN_PROPERTY)
-                        ? FieldLocator.Resolution.Simple.ofBeanAccessor(fieldLocator, source)
-                        : fieldLocator.locate(fieldName(annotation));
-                return resolution.isResolved() && !(source.isStatic() && !resolution.getField().isStatic())
-                        ? bind(resolution.getField(), annotation, source, target, implementationTarget, assigner)
-                        : ParameterBinding.Illegal.INSTANCE;
+            public ParameterBinding<?> bind(AnnotationDescription.Loadable<S> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -396,12 +280,7 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
              * @param assigner             An assigner that can be used for applying the binding.
              * @return A parameter binding for the requested target method parameter.
              */
-            protected abstract ParameterBinding<?> bind(FieldDescription fieldDescription,
-                                                        AnnotationDescription.Loadable<S> annotation,
-                                                        MethodDescription source,
-                                                        ParameterDescription target,
-                                                        Implementation.Target implementationTarget,
-                                                        Assigner assigner);
+            protected abstract ParameterBinding<?> bind(FieldDescription fieldDescription, AnnotationDescription.Loadable<S> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner);
         }
     }
 
@@ -429,43 +308,12 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
             this.parameterBinders = parameterBinders;
         }
 
-        /**
-         * Creates a new delegation processor.
-         *
-         * @param parameterBinders A list of parameter binder delegates. Each such delegate is responsible for creating
-         *                         a {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.ParameterBinding}
-         *                         for a specific annotation.
-         * @return A corresponding delegation processor.
-         */
         protected static DelegationProcessor of(List<? extends ParameterBinder<?>> parameterBinders) {
-            Map<TypeDescription, ParameterBinder<?>> parameterBinderMap = new HashMap<TypeDescription, ParameterBinder<?>>();
-            for (ParameterBinder<?> parameterBinder : parameterBinders) {
-                if (parameterBinderMap.put(TypeDescription.ForLoadedType.of(parameterBinder.getHandledType()), parameterBinder) != null) {
-                    throw new IllegalArgumentException("Attempt to bind two handlers to " + parameterBinder.getHandledType());
-                }
-            }
-            return new DelegationProcessor(parameterBinderMap);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Locates a handler which is responsible for processing the given parameter. If no explicit handler can
-         * be located, a fallback handler is provided.
-         *
-         * @param target The target parameter being handled.
-         * @return A handler for processing the parameter with the given annotations.
-         */
         protected Handler prepare(ParameterDescription target) {
-            Assigner.Typing typing = RuntimeType.Verifier.check(target);
-            Handler handler = new Handler.Unbound(target, typing);
-            for (AnnotationDescription annotation : target.getDeclaredAnnotations()) {
-                ParameterBinder<?> parameterBinder = parameterBinders.get(annotation.getAnnotationType());
-                if (parameterBinder != null && handler.isBound()) {
-                    throw new IllegalStateException("Ambiguous binding for parameter annotated with two handled annotation types");
-                } else if (parameterBinder != null /* && !handler.isBound() */) {
-                    handler = Handler.Bound.of(target, parameterBinder, annotation, typing);
-                }
-            }
-            return handler;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -518,23 +366,12 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isBound() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterBinding<?> bind(MethodDescription source, Implementation.Target implementationTarget, Assigner assigner) {
-                    return Argument.Binder.INSTANCE.bind(AnnotationDescription.ForLoadedAnnotation.<Argument>of(new DefaultArgument(target.getIndex())),
-                            source,
-                            target,
-                            implementationTarget,
-                            assigner,
-                            typing);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -566,42 +403,31 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
                         this.parameterIndex = parameterIndex;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int value() {
-                        return parameterIndex;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public BindingMechanic bindingMechanic() {
-                        return BindingMechanic.UNIQUE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<Argument> annotationType() {
-                        return Argument.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public int hashCode() {
-                        return ((127 * BINDING_MECHANIC.hashCode()) ^ BindingMechanic.UNIQUE.hashCode()) + ((127 * VALUE.hashCode()) ^ parameterIndex);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public boolean equals(@MaybeNull Object other) {
-                        return this == other || other instanceof Argument && parameterIndex == ((Argument) other).value();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public String toString() {
-                        return "@" + Argument.class.getName()
-                                + "(bindingMechanic=" + BindingMechanic.UNIQUE
-                                + ", value=" + parameterIndex + ")";
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -643,53 +469,24 @@ public class TargetMethodAnnotationDrivenBinder implements MethodDelegationBinde
                  * @param annotation      The annotation value that lead to the binding of this handler.
                  * @param typing          The typing to apply.
                  */
-                protected Bound(ParameterDescription target,
-                                ParameterBinder<T> parameterBinder,
-                                AnnotationDescription.Loadable<T> annotation,
-                                Assigner.Typing typing) {
+                protected Bound(ParameterDescription target, ParameterBinder<T> parameterBinder, AnnotationDescription.Loadable<T> annotation, Assigner.Typing typing) {
                     this.target = target;
                     this.parameterBinder = parameterBinder;
                     this.annotation = annotation;
                     this.typing = typing;
                 }
 
-                /**
-                 * Creates a handler for a given annotation.
-                 *
-                 * @param target          The target parameter being handled.
-                 * @param parameterBinder The parameter binder that should process an annotation.
-                 * @param annotation      An annotation instance that can be understood by this parameter binder.
-                 * @param typing          The typing to apply.
-                 * @return A handler for processing the given annotation.
-                 */
                 @SuppressWarnings("unchecked")
-                protected static Handler of(ParameterDescription target,
-                                            ParameterBinder<?> parameterBinder,
-                                            AnnotationDescription annotation,
-                                            Assigner.Typing typing) {
-                    return new Bound<Annotation>(target,
-                            (ParameterBinder<Annotation>) parameterBinder,
-                            (AnnotationDescription.Loadable<Annotation>) annotation.prepare(parameterBinder.getHandledType()),
-                            typing);
+                protected static Handler of(ParameterDescription target, ParameterBinder<?> parameterBinder, AnnotationDescription annotation, Assigner.Typing typing) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isBound() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterBinding<?> bind(MethodDescription source, Implementation.Target implementationTarget, Assigner assigner) {
-                    return parameterBinder.bind(annotation,
-                            source,
-                            target,
-                            implementationTarget,
-                            assigner,
-                            typing);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

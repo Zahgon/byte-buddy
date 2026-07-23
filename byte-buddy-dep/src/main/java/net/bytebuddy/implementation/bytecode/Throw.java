@@ -29,18 +29,11 @@ public enum Throw implements StackManipulation {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(Opcodes.ATHROW);
-        return StackSize.SINGLE.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

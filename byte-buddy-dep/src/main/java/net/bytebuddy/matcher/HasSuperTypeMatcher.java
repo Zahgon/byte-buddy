@@ -19,7 +19,6 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.QueueFactory;
-
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
@@ -46,34 +45,12 @@ public class HasSuperTypeMatcher<T extends TypeDescription> extends ElementMatch
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        Set<TypeDescription> previous = new HashSet<TypeDescription>();
-        for (TypeDefinition typeDefinition : target) {
-            if (!previous.add(typeDefinition.asErasure())) { // Main type can be an interface.
-                return false; // Avoids a life-lock when encountering a recursive type-definition.
-            } else if (matcher.matches(typeDefinition.asGenericType())) {
-                return true;
-            }
-            Queue<TypeDefinition> interfaceTypes = QueueFactory.<TypeDefinition>make(typeDefinition.getInterfaces());
-            while (!interfaceTypes.isEmpty()) {
-                TypeDefinition interfaceType = interfaceTypes.remove();
-                if (previous.add(interfaceType.asErasure())) {
-                    if (matcher.matches(interfaceType.asGenericType())) {
-                        return true;
-                    } else {
-                        interfaceTypes.addAll(interfaceType.getInterfaces());
-                    }
-                }
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasSuperType(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

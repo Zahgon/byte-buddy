@@ -36,7 +36,6 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -48,7 +47,6 @@ import java.security.PrivilegedExceptionAction;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.declaresMethod;
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -89,84 +87,18 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
      */
     static {
         SIGNATURES = new HashMap<MethodDescription.SignatureToken, MethodDescription.SignatureToken>();
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(),
-                TypeDescription.ForLoadedType.of(Permission[].class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(),
-                TypeDescription.ForLoadedType.of(Permission[].class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivileged",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(),
-                TypeDescription.ForLoadedType.of(Permission[].class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner",
-                TypeDescription.ForLoadedType.of(Object.class),
-                TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class),
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(),
-                TypeDescription.ForLoadedType.of(Permission[].class)));
-        SIGNATURES.put(new MethodDescription.SignatureToken("getContext",
-                TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("getContext",
-                JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
-        SIGNATURES.put(new MethodDescription.SignatureToken("checkPermission",
-                TypeDescription.ForLoadedType.of(void.class),
-                TypeDescription.ForLoadedType.of(Permission.class)), new MethodDescription.SignatureToken("checkPermission",
-                TypeDescription.ForLoadedType.of(void.class),
-                TypeDescription.ForLoadedType.of(Permission.class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(), TypeDescription.ForLoadedType.of(Permission[].class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(), TypeDescription.ForLoadedType.of(Permission[].class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivileged", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(), TypeDescription.ForLoadedType.of(Permission[].class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(Permission[].class)), new MethodDescription.SignatureToken("doPrivilegedWithCombiner", TypeDescription.ForLoadedType.of(Object.class), TypeDescription.ForLoadedType.of(PrivilegedExceptionAction.class), JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub(), TypeDescription.ForLoadedType.of(Permission[].class)));
+        SIGNATURES.put(new MethodDescription.SignatureToken("getContext", TypeDescription.ForLoadedType.of(Object.class)), new MethodDescription.SignatureToken("getContext", JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub()));
+        SIGNATURES.put(new MethodDescription.SignatureToken("checkPermission", TypeDescription.ForLoadedType.of(void.class), TypeDescription.ForLoadedType.of(Permission.class)), new MethodDescription.SignatureToken("checkPermission", TypeDescription.ForLoadedType.of(void.class), TypeDescription.ForLoadedType.of(Permission.class)));
     }
 
     /**
@@ -197,35 +129,17 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
         this.property = property;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "SBSC_USE_STRINGBUFFER_CONCATENATION", justification = "Collision is unlikely and buffer overhead not justified.")
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        String name = NAME;
-        while (!typeDescription.getDeclaredFields().filter(named(name)).isEmpty()) {
-            name += "$";
-        }
-        return builder
-                .defineField(name, boolean.class, Visibility.PRIVATE, Ownership.STATIC, FieldManifestation.FINAL)
-                .visit(new AsmVisitorWrapper.ForDeclaredMethods().method(isAnnotatedWith(Enhance.class), new AccessControlWrapper(name)))
-                .initializer(property == null
-                        ? new Initializer.WithoutProperty(typeDescription, name)
-                        : new Initializer.WithProperty(typeDescription, name, property));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,48 +170,8 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
             this.name = name;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-            Label start = new Label(), end = new Label(), classNotFound = new Label(), securityException = new Label(), complete = new Label();
-            methodVisitor.visitTryCatchBlock(start, end, classNotFound, Type.getInternalName(ClassNotFoundException.class));
-            methodVisitor.visitTryCatchBlock(start, end, securityException, Type.getInternalName(SecurityException.class));
-            methodVisitor.visitLabel(start);
-            methodVisitor.visitLdcInsn(ACCESS_CONTROLLER);
-            methodVisitor.visitInsn(Opcodes.ICONST_0);
-            methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-            methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC,
-                    Type.getInternalName(Class.class),
-                    "forName",
-                    Type.getMethodDescriptor(Type.getType(Class.class),
-                            Type.getType(String.class),
-                            Type.getType(boolean.class),
-                            Type.getType(ClassLoader.class)),
-                    false);
-            methodVisitor.visitInsn(Opcodes.POP);
-            int size = onAccessController(methodVisitor);
-            methodVisitor.visitFieldInsn(Opcodes.PUTSTATIC, instrumentedType.getInternalName(), name, Type.getDescriptor(boolean.class));
-            methodVisitor.visitLabel(end);
-            methodVisitor.visitJumpInsn(Opcodes.GOTO, complete);
-            methodVisitor.visitLabel(classNotFound);
-            implementationContext.getFrameGeneration().same1(methodVisitor,
-                    TypeDescription.ForLoadedType.of(ClassNotFoundException.class),
-                    Collections.<TypeDefinition>emptyList());
-            methodVisitor.visitInsn(Opcodes.POP);
-            methodVisitor.visitInsn(Opcodes.ICONST_0);
-            methodVisitor.visitFieldInsn(Opcodes.PUTSTATIC, instrumentedType.getInternalName(), name, Type.getDescriptor(boolean.class));
-            methodVisitor.visitJumpInsn(Opcodes.GOTO, complete);
-            methodVisitor.visitLabel(securityException);
-            implementationContext.getFrameGeneration().same1(methodVisitor,
-                    TypeDescription.ForLoadedType.of(SecurityException.class),
-                    Collections.<TypeDefinition>emptyList());
-            methodVisitor.visitInsn(Opcodes.POP);
-            methodVisitor.visitInsn(Opcodes.ICONST_1);
-            methodVisitor.visitFieldInsn(Opcodes.PUTSTATIC, instrumentedType.getInternalName(), name, Type.getDescriptor(boolean.class));
-            methodVisitor.visitLabel(complete);
-            implementationContext.getFrameGeneration().same(methodVisitor, Collections.<TypeDefinition>emptyList());
-            return new Size(Math.max(3, size), 0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -333,19 +207,7 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
 
             @Override
             protected int onAccessController(MethodVisitor methodVisitor) {
-                methodVisitor.visitLdcInsn(property);
-                methodVisitor.visitLdcInsn("true");
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC,
-                        Type.getInternalName(System.class),
-                        "getProperty",
-                        Type.getMethodDescriptor(Type.getType(String.class), Type.getType(String.class), Type.getType(String.class)),
-                        false);
-                methodVisitor.visitMethodInsn(Opcodes.INVOKESTATIC,
-                        Type.getInternalName(Boolean.class),
-                        "parseBoolean",
-                        Type.getMethodDescriptor(Type.getType(boolean.class), Type.getType(String.class)),
-                        false);
-                return 2;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -367,8 +229,7 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
 
             @Override
             protected int onAccessController(MethodVisitor methodVisitor) {
-                methodVisitor.visitInsn(Opcodes.ICONST_1);
-                return 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -393,28 +254,8 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
             this.name = name;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodVisitor wrap(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  MethodVisitor methodVisitor,
-                                  Implementation.Context implementationContext,
-                                  TypePool typePool,
-                                  int writerFlags,
-                                  int readerFlags) {
-            MethodDescription.SignatureToken token = SIGNATURES.get(instrumentedMethod.asDefined().asSignatureToken());
-            if (token == null) {
-                throw new IllegalStateException(instrumentedMethod + " does not have a method with a matching signature in " + ACCESS_CONTROLLER);
-            } else if (instrumentedMethod.isPublic() || instrumentedMethod.isProtected()) {
-                throw new IllegalStateException(instrumentedMethod + " is either public or protected what is not permitted to avoid context leaks");
-            }
-            return new PrefixingMethodVisitor(methodVisitor,
-                    instrumentedType,
-                    token,
-                    name,
-                    instrumentedMethod.isStatic() ? 0 : 1,
-                    implementationContext.getFrameGeneration());
+        public MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -457,12 +298,7 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
              * @param offset           The base offset of the instrumented method.
              * @param frameGeneration  Indicates the frame generation mode to apply.
              */
-            protected PrefixingMethodVisitor(MethodVisitor methodVisitor,
-                                             TypeDescription instrumentedType,
-                                             MethodDescription.SignatureToken token,
-                                             String name,
-                                             int offset,
-                                             Implementation.Context.FrameGeneration frameGeneration) {
+            protected PrefixingMethodVisitor(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodDescription.SignatureToken token, String name, int offset, Implementation.Context.FrameGeneration frameGeneration) {
                 super(OpenedClassReader.ASM_API, methodVisitor);
                 this.instrumentedType = instrumentedType;
                 this.token = token;
@@ -473,32 +309,12 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
 
             @Override
             public void visitCode() {
-                mv.visitCode();
-                mv.visitFieldInsn(Opcodes.GETSTATIC, instrumentedType.getInternalName(), name, Type.getDescriptor(boolean.class));
-                Label label = new Label();
-                mv.visitJumpInsn(Opcodes.IFEQ, label);
-                int offset = this.offset;
-                for (TypeDescription typeDescription : token.getParameterTypes()) {
-                    mv.visitVarInsn(Type.getType(typeDescription.getDescriptor()).getOpcode(Opcodes.ILOAD), offset);
-                    if (typeDescription.equals(JavaType.ACCESS_CONTROL_CONTEXT.getTypeStub())) {
-                        mv.visitTypeInsn(Opcodes.CHECKCAST, typeDescription.getInternalName());
-                    }
-                    offset += typeDescription.getStackSize().getSize();
-                }
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                        ACCESS_CONTROLLER.replace('.', '/'),
-                        token.getName(),
-                        token.getDescriptor(),
-                        false);
-                mv.visitInsn(Type.getType(token.getReturnType().getDescriptor()).getOpcode(Opcodes.IRETURN));
-                mv.visitLabel(label);
-                frameGeneration.same(mv, token.getParameterTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitMaxs(int stackSize, int localVariableLength) {
-                mv.visitMaxs(Math.max(Math.max(StackSize.of(token.getParameterTypes()),
-                        token.getReturnType().getStackSize().getSize()), stackSize), localVariableLength);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -512,6 +328,5 @@ public class AccessControllerPlugin extends Plugin.ForElementMatcher implements 
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Enhance {
-        /* empty */
     }
 }

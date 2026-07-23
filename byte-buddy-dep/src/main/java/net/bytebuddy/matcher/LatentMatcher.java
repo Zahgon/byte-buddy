@@ -21,10 +21,8 @@ import net.bytebuddy.description.field.FieldDescription;
 import net.bytebuddy.description.method.MethodDescription;
 import net.bytebuddy.description.type.RecordComponentDescription;
 import net.bytebuddy.description.type.TypeDescription;
-
 import java.util.Arrays;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
 import static net.bytebuddy.matcher.ElementMatchers.none;
@@ -54,7 +52,6 @@ public interface LatentMatcher<T> {
          * Matches any method declared by the resolved type.
          */
         DECLARED(false),
-
         /**
          * Matches any method not declared by the resolved type.
          */
@@ -74,15 +71,9 @@ public interface LatentMatcher<T> {
             this.inverted = inverted;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public ElementMatcher<? super MethodDescription> resolve(TypeDescription typeDescription) {
-            // Casting is required by some Java 6 compilers.
-            return (ElementMatcher<? super MethodDescription>) (inverted
-                    ? not(isDeclaredBy(typeDescription))
-                    : isDeclaredBy(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -108,11 +99,8 @@ public interface LatentMatcher<T> {
             this.matcher = matcher;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super S> resolve(TypeDescription typeDescription) {
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -136,11 +124,8 @@ public interface LatentMatcher<T> {
             this.token = token;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super FieldDescription> resolve(TypeDescription typeDescription) {
-            return new ResolvedMatcher(token.asSignatureToken(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,11 +148,8 @@ public interface LatentMatcher<T> {
                 this.signatureToken = signatureToken;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             protected boolean doMatch(FieldDescription target) {
-                return target.asSignatureToken().equals(signatureToken);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -192,11 +174,8 @@ public interface LatentMatcher<T> {
             this.token = token;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super MethodDescription> resolve(TypeDescription typeDescription) {
-            return new ResolvedMatcher(token.asSignatureToken(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,11 +198,8 @@ public interface LatentMatcher<T> {
                 this.signatureToken = signatureToken;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean doMatch(MethodDescription target) {
-                return target.asSignatureToken().equals(signatureToken);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -248,11 +224,8 @@ public interface LatentMatcher<T> {
             this.token = token;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super RecordComponentDescription> resolve(TypeDescription typeDescription) {
-            return ElementMatchers.<RecordComponentDescription>named(token.getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -275,7 +248,8 @@ public interface LatentMatcher<T> {
          * @param matcher The matchers this conjunction represents.
          */
         @SafeVarargsPlugin.Enhance
-        @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+        // In absence of @SafeVarargs
+        @SuppressWarnings("unchecked")
         public Conjunction(LatentMatcher<? super S>... matcher) {
             this(Arrays.asList(matcher));
         }
@@ -289,15 +263,8 @@ public interface LatentMatcher<T> {
             this.matchers = matchers;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super S> resolve(TypeDescription typeDescription) {
-            ElementMatcher.Junction<S> matcher = any();
-            for (LatentMatcher<? super S> latentMatcher : matchers) {
-                matcher = matcher.and(latentMatcher.resolve(typeDescription));
-            }
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -320,7 +287,8 @@ public interface LatentMatcher<T> {
          * @param matcher The matchers this disjunction represents.
          */
         @SafeVarargsPlugin.Enhance
-        @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+        // In absence of @SafeVarargs
+        @SuppressWarnings("unchecked")
         public Disjunction(LatentMatcher<? super S>... matcher) {
             this(Arrays.asList(matcher));
         }
@@ -334,15 +302,8 @@ public interface LatentMatcher<T> {
             this.matchers = matchers;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ElementMatcher<? super S> resolve(TypeDescription typeDescription) {
-            ElementMatcher.Junction<S> matcher = none();
-            for (LatentMatcher<? super S> latentMatcher : matchers) {
-                matcher = matcher.or(latentMatcher.resolve(typeDescription));
-            }
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

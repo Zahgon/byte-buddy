@@ -36,12 +36,7 @@ public class PluginArgument {
     @MaybeNull
     public String value;
 
-    /**
-     * Resolves this plugin argument to an argument resolver.
-     *
-     * @return An argument resolver that represents this plugin argument.
-     */
     public Plugin.Factory.UsingReflection.ArgumentResolver toArgumentResolver() {
-        return new Plugin.Factory.UsingReflection.ArgumentResolver.ForIndex.WithDynamicType(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

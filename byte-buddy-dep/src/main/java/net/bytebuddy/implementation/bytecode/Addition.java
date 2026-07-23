@@ -28,17 +28,14 @@ public enum Addition implements StackManipulation {
      * Adds two integers or integer-compatible values.
      */
     INTEGER(Opcodes.IADD, StackSize.SINGLE),
-
     /**
      * Adds two longs.
      */
     LONG(Opcodes.LADD, StackSize.DOUBLE),
-
     /**
      * Adds two floats.
      */
     FLOAT(Opcodes.FADD, StackSize.SINGLE),
-
     /**
      * Adds two doubles.
      */
@@ -65,18 +62,11 @@ public enum Addition implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

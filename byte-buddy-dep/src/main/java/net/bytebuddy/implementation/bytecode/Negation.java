@@ -28,17 +28,14 @@ public enum Negation implements StackManipulation {
      * Negates an integer or an integer-compatible value.
      */
     INTEGER(Opcodes.INEG),
-
     /**
      * Negates a long.
      */
     LONG(Opcodes.LNEG),
-
     /**
      * Negates a float.
      */
     FLOAT(Opcodes.FNEG),
-
     /**
      * Negates a double.
      */
@@ -58,18 +55,11 @@ public enum Negation implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return StackManipulation.Size.ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

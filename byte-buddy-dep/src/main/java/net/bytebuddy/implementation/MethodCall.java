@@ -52,7 +52,6 @@ import net.bytebuddy.utility.RandomString;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -63,7 +62,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Callable;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isVisibleTo;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -122,13 +120,7 @@ public class MethodCall implements Implementation.Composable {
      * @param assigner           The assigner to use.
      * @param typing             Indicates if dynamic type castings should be attempted for incompatible assignments.
      */
-    protected MethodCall(MethodLocator.Factory methodLocator,
-                         TargetHandler.Factory targetHandler,
-                         List<ArgumentLoader.Factory> argumentLoaders,
-                         MethodInvoker.Factory methodInvoker,
-                         TerminationHandler.Factory terminationHandler,
-                         Assigner assigner,
-                         Assigner.Typing typing) {
+    protected MethodCall(MethodLocator.Factory methodLocator, TargetHandler.Factory targetHandler, List<ArgumentLoader.Factory> argumentLoaders, MethodInvoker.Factory methodInvoker, TerminationHandler.Factory terminationHandler, Assigner assigner, Assigner.Typing typing) {
         this.methodLocator = methodLocator;
         this.targetHandler = targetHandler;
         this.argumentLoaders = argumentLoaders;
@@ -138,572 +130,170 @@ public class MethodCall implements Implementation.Composable {
         this.typing = typing;
     }
 
-    /**
-     * Invokes the given method. Without further specification, the method is invoked without any arguments on
-     * the instance of the instrumented class or statically, if the given method is {@code static}.
-     *
-     * @param method The method to invoke.
-     * @return A method call implementation that invokes the given method without providing any arguments.
-     */
     public static WithoutSpecifiedTarget invoke(Method method) {
-        return invoke(new MethodDescription.ForLoadedMethod(method));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Invokes the given constructor on the instance of the instrumented type.
-     * </p>
-     * <p>
-     * <b>Important</b>: A constructor invocation can only be applied within another constructor to invoke the super constructor or an auxiliary
-     * constructor. To construct a new instance, use {@link MethodCall#construct(Constructor)}.
-     * </p>
-     *
-     * @param constructor The constructor to invoke.
-     * @return A method call implementation that invokes the given constructor without providing any arguments.
-     */
     public static WithoutSpecifiedTarget invoke(Constructor<?> constructor) {
-        return invoke(new MethodDescription.ForLoadedConstructor(constructor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Invokes the given method. If the method description describes a constructor, it is automatically invoked as
-     * a special method invocation on the instance of the instrumented type. The same is true for {@code private}
-     * methods. Finally, {@code static} methods are invoked statically.
-     * </p>
-     * <p>
-     * <b>Important</b>: A constructor invocation can only be applied within another constructor to invoke the super constructor or an auxiliary
-     * constructor. To construct a new instance, use {@link MethodCall#construct(MethodDescription)}.
-     * </p>
-     *
-     * @param methodDescription The method to invoke.
-     * @return A method call implementation that invokes the given method without providing any arguments.
-     */
     public static WithoutSpecifiedTarget invoke(MethodDescription methodDescription) {
-        return invoke(new MethodLocator.ForExplicitMethod(methodDescription));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes a unique virtual method or constructor of the instrumented type that is matched by the specified matcher.
-     *
-     * @param matcher The matcher to identify the method to invoke.
-     * @return A method call for the uniquely identified method.
-     */
     @SuppressWarnings("overloads")
     public static WithoutSpecifiedTarget invoke(ElementMatcher<? super MethodDescription> matcher) {
-        return invoke(matcher, MethodGraph.Compiler.DEFAULT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes a unique virtual method or constructor of the instrumented type that is matched by the specified matcher.
-     *
-     * @param matcher             The matcher to identify the method to invoke.
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A method call for the uniquely identified method.
-     */
     public static WithoutSpecifiedTarget invoke(ElementMatcher<? super MethodDescription> matcher, MethodGraph.Compiler methodGraphCompiler) {
-        return invoke(new MethodLocator.ForElementMatcher.Factory(matcher, methodGraphCompiler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes a method using the provided method locator.
-     *
-     * @param methodLocator The method locator to apply for locating the method to invoke given the instrumented
-     *                      method.
-     * @return A method call implementation that uses the provided method locator for resolving the method
-     * to be invoked.
-     */
     @SuppressWarnings("overloads")
     public static WithoutSpecifiedTarget invoke(MethodLocator.Factory methodLocator) {
-        return new WithoutSpecifiedTarget(methodLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the instrumented method recursively. Invoking this method on the same instance causes a {@link StackOverflowError} due to
-     * infinite recursion.
-     *
-     * @return A method call that invokes the method being instrumented.
-     */
     public static WithoutSpecifiedTarget invokeSelf() {
-        return new WithoutSpecifiedTarget(MethodLocator.ForInstrumentedMethod.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the instrumented method as a super method call on the instance itself. This is a shortcut for {@code invokeSelf().onSuper()}.
-     *
-     * @return A method call that invokes the method being instrumented as a super method call.
-     */
     public static MethodCall invokeSuper() {
-        return invokeSelf().onSuper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements a method by invoking the provided {@link Callable}. The return value of the provided object is casted to the implemented method's
-     * return type, if necessary.
-     *
-     * @param callable The callable to invoke when a method is intercepted.
-     * @return A composable method implementation that invokes the given callable.
-     */
     public static Composable call(Callable<?> callable) {
-        try {
-            return invoke(Callable.class.getMethod("call")).on(callable, Callable.class).withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
-        } catch (NoSuchMethodException exception) {
-            throw new IllegalStateException("Could not locate Callable::call method", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements a method by invoking the provided {@link Runnable}. If the instrumented method returns a value, {@code null} is returned.
-     *
-     * @param runnable The runnable to invoke when a method is intercepted.
-     * @return A composable method implementation that invokes the given runnable.
-     */
     public static Composable run(Runnable runnable) {
-        try {
-            return invoke(Runnable.class.getMethod("run")).on(runnable, Runnable.class).withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
-        } catch (NoSuchMethodException exception) {
-            throw new IllegalStateException("Could not locate Runnable::run method", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the given constructor in order to create an instance.
-     *
-     * @param constructor The constructor to invoke.
-     * @return A method call that invokes the given constructor without providing any arguments.
-     */
     public static MethodCall construct(Constructor<?> constructor) {
-        return construct(new MethodDescription.ForLoadedConstructor(constructor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the given constructor in order to create an instance.
-     *
-     * @param methodDescription A description of the constructor to invoke.
-     * @return A method call that invokes the given constructor without providing any arguments.
-     */
     public static MethodCall construct(MethodDescription methodDescription) {
-        if (!methodDescription.isConstructor()) {
-            throw new IllegalArgumentException("Not a constructor: " + methodDescription);
-        }
-        return new MethodCall(new MethodLocator.ForExplicitMethod(methodDescription),
-                TargetHandler.ForConstructingInvocation.Factory.INSTANCE,
-                Collections.<ArgumentLoader.Factory>emptyList(),
-                MethodInvoker.ForContextualInvocation.Factory.INSTANCE,
-                TerminationHandler.Simple.RETURNING,
-                Assigner.DEFAULT,
-                Assigner.Typing.STATIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a number of arguments to be handed to the method that is being invoked by this implementation. Any
-     * wrapper type instances for primitive values, instances of {@link java.lang.String}, method handles, types,
-     * method types as well as instances of {@link TypeDescription} or {@link JavaConstant} or {@code null} are loaded
-     * directly onto the operand stack. This might corrupt referential identity for these values. Any other values
-     * are stored within a {@code static} field that is added to the instrumented type.
-     *
-     * @param argument The arguments to provide to the method that is being called in their order.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall with(Object... argument) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(argument.length);
-        for (Object anArgument : argument) {
-            argumentLoaders.add(ArgumentLoader.ForStackManipulation.of(anArgument));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the given types to be provided as arguments to the invoked method where the represented types
-     * are stored in the generated class's constant pool.
-     *
-     * @param typeDescription The type descriptions to provide as arguments.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall with(TypeDescription... typeDescription) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(typeDescription.length);
-        for (TypeDescription aTypeDescription : typeDescription) {
-            argumentLoaders.add(new ArgumentLoader.ForStackManipulation(ClassConstant.of(aTypeDescription), Class.class));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the given enumeration values to be provided as arguments to the invoked method where the values
-     * are read from the enumeration class on demand.
-     *
-     * @param enumerationDescription The enumeration descriptions to provide as arguments.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall with(EnumerationDescription... enumerationDescription) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(enumerationDescription.length);
-        for (EnumerationDescription anEnumerationDescription : enumerationDescription) {
-            argumentLoaders.add(new ArgumentLoader.ForStackManipulation(FieldAccess.forEnumeration(anEnumerationDescription), anEnumerationDescription.getEnumerationType()));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the given Java instances to be provided as arguments to the invoked method where the given
-     * instances are stored in the generated class's constant pool.
-     *
-     * @param constant The constants to provide as arguments.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall with(ConstantValue... constant) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(constant.length);
-        for (ConstantValue aConstant : constant) {
-            argumentLoaders.add(new ArgumentLoader.ForStackManipulation(aConstant.toStackManipulation(), aConstant.getTypeDescription()));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the given Java instances to be provided as arguments to the invoked method where the given
-     * instances are stored in the generated class's constant pool.
-     *
-     * @param constant The constants to provide as arguments.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall with(JavaConstant... constant) {
-        return with((ConstantValue[]) constant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a number of arguments to be handed to the method that is being invoked by this implementation. Any
-     * value is stored within a field in order to preserve referential identity. As an exception, the {@code null}
-     * value is not stored within a field.
-     *
-     * @param argument The arguments to provide to the method that is being called in their order.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall withReference(Object... argument) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(argument.length);
-        for (Object anArgument : argument) {
-            argumentLoaders.add(anArgument == null
-                    ? ArgumentLoader.ForNullConstant.INSTANCE
-                    : new ArgumentLoader.ForInstance.Factory(anArgument));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a number of arguments of the instrumented method by their parameter indices to be handed
-     * to the invoked method as an argument.
-     *
-     * @param index The parameter indices of the instrumented method to be handed to the invoked method as an
-     *              argument in their order. The indices are zero-based.
-     * @return A method call that hands the provided arguments to the invoked method.
-     */
     public MethodCall withArgument(int... index) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(index.length);
-        for (int anIndex : index) {
-            if (anIndex < 0) {
-                throw new IllegalArgumentException("Negative index: " + anIndex);
-            }
-            argumentLoaders.add(new ArgumentLoader.ForMethodParameter.Factory(anIndex));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds all arguments of the instrumented method as arguments to the invoked method to this method call.
-     *
-     * @return A method call that hands all arguments of the instrumented method to the invoked method.
-     */
     public MethodCall withAllArguments() {
-        return with(ArgumentLoader.ForMethodParameter.OfInstrumentedMethod.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an array containing all arguments of the instrumented method to this method call.
-     *
-     * @return A method call that adds an array containing all arguments of the instrumented method to the invoked method.
-     */
     public MethodCall withArgumentArray() {
-        return with(ArgumentLoader.ForMethodParameterArray.ForInstrumentedMethod.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a method call where the parameter with {@code index} is expected to be an array and where each element of the array
-     * is expected to represent an argument for the method being invoked.
-     * </p>
-     * <p>
-     * <b>Note</b>: This is typically used in combination with dynamic type assignments which is activated via
-     * {@link MethodCall#withAssigner(Assigner, Assigner.Typing)} using a {@link Assigner.Typing#DYNAMIC}.
-     * </p>
-     *
-     * @param index The index of the parameter.
-     * @return A method call that loads {@code size} elements from the array handed to the instrumented method as argument {@code index}.
-     */
     public MethodCall withArgumentArrayElements(int index) {
-        if (index < 0) {
-            throw new IllegalArgumentException("A parameter index cannot be negative: " + index);
-        }
-        return with(new ArgumentLoader.ForMethodParameterArrayElement.OfInvokedMethod(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a method call where the parameter with {@code index} is expected to be an array and where {@code size} elements are loaded
-     * from the array as arguments for the invoked method.
-     * </p>
-     * <p>
-     * <b>Note</b>: This is typically used in combination with dynamic type assignments which is activated via
-     * {@link MethodCall#withAssigner(Assigner, Assigner.Typing)} using a {@link Assigner.Typing#DYNAMIC}.
-     * </p>
-     *
-     * @param index The index of the parameter.
-     * @param size  The amount of elements to load from the array.
-     * @return A method call that loads {@code size} elements from the array handed to the instrumented method as argument {@code index}.
-     */
     public MethodCall withArgumentArrayElements(int index, int size) {
-        return withArgumentArrayElements(index, 0, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a method call where the parameter with {@code index} is expected to be an array and where {@code size} elements are loaded
-     * from the array as arguments for the invoked method. The first element is loaded from index {@code start}.
-     * </p>
-     * <p>
-     * <b>Note</b>: This is typically used in combination with dynamic type assignments which is activated via
-     * {@link MethodCall#withAssigner(Assigner, Assigner.Typing)} using a {@link Assigner.Typing#DYNAMIC}.
-     * </p>
-     *
-     * @param index The index of the parameter.
-     * @param start The first array index to consider.
-     * @param size  The amount of elements to load from the array with increasing index from {@code start}.
-     * @return A method call that loads {@code size} elements from the array handed to the instrumented method as argument {@code index}.
-     */
     public MethodCall withArgumentArrayElements(int index, int start, int size) {
-        if (index < 0) {
-            throw new IllegalArgumentException("A parameter index cannot be negative: " + index);
-        } else if (start < 0) {
-            throw new IllegalArgumentException("An array index cannot be negative: " + start);
-        } else if (size == 0) {
-            return this;
-        } else if (size < 0) {
-            throw new IllegalArgumentException("Size cannot be negative: " + size);
-        }
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(size);
-        for (int position = 0; position < size; position++) {
-            argumentLoaders.add(new ArgumentLoader.ForMethodParameterArrayElement.OfParameter(index, start + position));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Assigns the {@code this} reference to the next parameter.
-     *
-     * @return This method call where the next parameter is a assigned a reference to the {@code this} reference
-     * of the instance of the intercepted method.
-     */
     public MethodCall withThis() {
-        return with(ArgumentLoader.ForThisReference.Factory.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Assigns the {@link java.lang.Class} value of the instrumented type.
-     *
-     * @return This method call where the next parameter is a assigned a reference to the {@link java.lang.Class}
-     * value of the instrumented type.
-     */
     public MethodCall withOwnType() {
-        return with(ArgumentLoader.ForInstrumentedType.Factory.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a method call which fetches a value from a list of existing fields.
-     *
-     * @param name The names of the fields.
-     * @return A method call which assigns the next parameters to the values of the given fields.
-     */
     public MethodCall withField(String... name) {
-        return withField(FieldLocator.ForClassHierarchy.Factory.INSTANCE, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a method call which fetches a value from a list of existing fields.
-     *
-     * @param fieldLocatorFactory The field locator factory to use.
-     * @param name                The names of the fields.
-     * @return A method call which assigns the next parameters to the values of the given fields.
-     */
     public MethodCall withField(FieldLocator.Factory fieldLocatorFactory, String... name) {
-        List<ArgumentLoader.Factory> argumentLoaders = new ArrayList<ArgumentLoader.Factory>(name.length);
-        for (String aName : name) {
-            argumentLoaders.add(new ArgumentLoader.ForField.Factory(aName, fieldLocatorFactory));
-        }
-        return with(argumentLoaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a method call which fetches a value from a method call.
-     *
-     * @param methodCall The method call to use.
-     * @return A method call which assigns the parameter to the result of the given method call.
-     */
     public MethodCall withMethodCall(MethodCall methodCall) {
-        return with(new ArgumentLoader.ForMethodCall.Factory(methodCall));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a stack manipulation as an assignment to the next parameter.
-     *
-     * @param stackManipulation The stack manipulation loading the value.
-     * @param type              The type of the argument being loaded.
-     * @return A method call that adds the stack manipulation as the next argument to the invoked method.
-     */
     public MethodCall with(StackManipulation stackManipulation, Type type) {
-        return with(stackManipulation, TypeDefinition.Sort.describe(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a stack manipulation as an assignment to the next parameter.
-     *
-     * @param stackManipulation The stack manipulation loading the value.
-     * @param typeDefinition    The type of the argument being loaded.
-     * @return A method call that adds the stack manipulation as the next argument to the invoked method.
-     */
     public MethodCall with(StackManipulation stackManipulation, TypeDefinition typeDefinition) {
-        return with(new ArgumentLoader.ForStackManipulation(stackManipulation, typeDefinition));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a method call that resolves arguments by the supplied argument loader factories.
-     *
-     * @param argumentLoader The argument loaders to apply to the subsequent arguments of the
-     * @return A method call that adds the arguments of the supplied argument loaders to the invoked method.
-     */
     public MethodCall with(ArgumentLoader.Factory... argumentLoader) {
-        return with(Arrays.asList(argumentLoader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a method call that resolves arguments by the supplied argument loader factories.
-     *
-     * @param argumentLoaders The argument loaders to apply to the subsequent arguments of the
-     * @return A method call that adds the arguments of the supplied argument loaders to the invoked method.
-     */
     public MethodCall with(List<? extends ArgumentLoader.Factory> argumentLoaders) {
-        return new MethodCall(methodLocator,
-                targetHandler,
-                CompoundList.of(this.argumentLoaders, argumentLoaders),
-                methodInvoker,
-                terminationHandler,
-                assigner,
-                typing);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the result of the method call as a value of the specified field. If the instrumented method does not
-     * return {@code void}, this instrumentation must be chained with another instrumentation.
-     *
-     * @param field The field to set.
-     * @return A new instance of this method call that sets the resulting value as the specified field's value.
-     */
     public FieldSetting setsField(Field field) {
-        return setsField(new FieldDescription.ForLoadedField(field));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the result of the method call as a value of the specified field. If the instrumented method does not
-     * return {@code void}, this instrumentation must be chained with another instrumentation.
-     *
-     * @param fieldDescription The field to set.
-     * @return A new instance of this method call that sets the resulting value as the specified field's value.
-     */
     public FieldSetting setsField(FieldDescription fieldDescription) {
-        return new FieldSetting(new MethodCall(methodLocator,
-                targetHandler,
-                argumentLoaders,
-                methodInvoker,
-                new TerminationHandler.FieldSetting.Explicit(fieldDescription),
-                assigner,
-                typing));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the result of the method call as a value of the specified field. If the instrumented method does not
-     * return {@code void}, this instrumentation must be chained with another instrumentation.
-     *
-     * @param matcher A matcher that locates a field in the instrumented type's hierarchy.
-     * @return A new instance of this method call that sets the resulting value as the specified field's value.
-     */
     public FieldSetting setsField(ElementMatcher<? super FieldDescription> matcher) {
-        return new FieldSetting(new MethodCall(methodLocator,
-                targetHandler,
-                argumentLoaders,
-                methodInvoker,
-                new TerminationHandler.FieldSetting.Implicit(matcher),
-                assigner,
-                typing));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines an assigner to be used for assigning values to the parameters of the invoked method. This assigner
-     * is also used for assigning the invoked method's return value to the return type of the instrumented method,
-     * if this method is not chained with
-     * {@link net.bytebuddy.implementation.MethodCall#andThen(Implementation)} such
-     * that a return value of this method call is discarded.
-     *
-     * @param assigner The assigner to use.
-     * @param typing   Indicates if dynamic type castings should be attempted for incompatible assignments.
-     * @return This method call using the provided assigner.
-     */
     public Composable withAssigner(Assigner assigner, Assigner.Typing typing) {
-        return new MethodCall(methodLocator,
-                targetHandler,
-                argumentLoaders,
-                methodInvoker,
-                terminationHandler,
-                assigner,
-                typing);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Implementation andThen(Implementation implementation) {
-        return new Implementation.Compound(new MethodCall(methodLocator,
-                targetHandler,
-                argumentLoaders,
-                methodInvoker,
-                TerminationHandler.Simple.DROPPING,
-                assigner,
-                typing), implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Composable andThen(Composable implementation) {
-        return new Implementation.Compound.Composable(new MethodCall(methodLocator,
-                targetHandler,
-                argumentLoaders,
-                methodInvoker,
-                TerminationHandler.Simple.DROPPING,
-                assigner,
-                typing), implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        for (InstrumentedType.Prepareable prepareable : argumentLoaders) {
-            instrumentedType = prepareable.prepare(instrumentedType);
-        }
-        return targetHandler.prepare(instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return new Appender(implementationTarget, terminationHandler.make(implementationTarget.getInstrumentedType()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -745,18 +335,12 @@ public class MethodCall implements Implementation.Composable {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodLocator make(TypeDescription instrumentedType) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription resolve(TypeDescription targetType, MethodDescription instrumentedMethod) {
-                return instrumentedMethod;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -780,18 +364,12 @@ public class MethodCall implements Implementation.Composable {
                 this.methodDescription = methodDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodLocator make(TypeDescription instrumentedType) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription resolve(TypeDescription targetType, MethodDescription instrumentedMethod) {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -829,24 +407,8 @@ public class MethodCall implements Implementation.Composable {
                 this.methodGraphCompiler = methodGraphCompiler;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription resolve(TypeDescription targetType, MethodDescription instrumentedMethod) {
-                TypeDescription.Generic superClass = instrumentedType.getSuperClass();
-                List<MethodDescription> candidates = CompoundList.<MethodDescription>of(
-                        superClass == null
-                                ? Collections.<MethodDescription>emptyList()
-                                : superClass.getDeclaredMethods().filter(isConstructor().and(matcher)),
-                        instrumentedType.getDeclaredMethods().filter(not(ElementMatchers.isVirtual()).and(matcher)),
-                        methodGraphCompiler.compile((TypeDefinition) targetType, instrumentedType).listNodes().asMethodList().filter(matcher));
-                if (candidates.size() == 1) {
-                    return candidates.get(0);
-                } else {
-                    throw new IllegalStateException(instrumentedType + " does not define exactly one virtual method or constructor for " + matcher
-                            + " but contained " + candidates.size()
-                            + " candidates: " + candidates);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -876,11 +438,8 @@ public class MethodCall implements Implementation.Composable {
                     this.methodGraphCompiler = methodGraphCompiler;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodLocator make(TypeDescription instrumentedType) {
-                    return new ForElementMatcher(instrumentedType, matcher, methodGraphCompiler);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -941,38 +500,22 @@ public class MethodCall implements Implementation.Composable {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ArgumentProvider make(Implementation.Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                return Collections.<ArgumentLoader>singletonList(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                if (target.getType().isPrimitive()) {
-                    throw new IllegalStateException("Cannot assign null to " + target);
-                }
-                return NullConstant.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
-
 
         /**
          * An argument loader that assigns the {@code this} reference to a parameter.
@@ -994,27 +537,12 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                if (instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException(instrumentedMethod + " is static and cannot supply an invoker instance");
-                }
-                return Collections.<ArgumentLoader>singletonList(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        MethodVariableAccess.loadThis(),
-                        assigner.assign(instrumentedType.asGenericType(), target.getType(), typing));
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + instrumentedType + " to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1027,18 +555,12 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return new ForThisReference(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1063,24 +585,12 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                return Collections.<ArgumentLoader>singletonList(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        ClassConstant.of(instrumentedType),
-                        assigner.assign(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Class.class), target.getType(), typing));
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign Class value to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1093,18 +603,12 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return new ForInstrumentedType(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1136,18 +640,8 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedMethod = instrumentedMethod;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                ParameterDescription parameterDescription = instrumentedMethod.getParameters().get(index);
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        MethodVariableAccess.load(parameterDescription),
-                        assigner.assign(parameterDescription.getType(), target.getType(), typing));
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + parameterDescription + " to " + target + " for " + instrumentedMethod);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1160,29 +654,16 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    List<ArgumentLoader> argumentLoaders = new ArrayList<ArgumentLoader>(instrumentedMethod.getParameters().size());
-                    for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                        argumentLoaders.add(new ForMethodParameter(parameterDescription.getIndex(), instrumentedMethod));
-                    }
-                    return argumentLoaders;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1206,29 +687,16 @@ public class MethodCall implements Implementation.Composable {
                     this.index = index;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    if (index >= instrumentedMethod.getParameters().size()) {
-                        throw new IllegalStateException(instrumentedMethod + " does not have a parameter with index " + index +
-                                ", " + instrumentedMethod.getParameters().size() + " defined");
-                    }
-                    return Collections.<ArgumentLoader>singletonList(new ForMethodParameter(index, instrumentedMethod));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1253,32 +721,9 @@ public class MethodCall implements Implementation.Composable {
                 this.parameters = parameters;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                TypeDescription.Generic componentType;
-                if (target.getType().represents(Object.class)) {
-                    componentType = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
-                } else if (target.getType().isArray()) {
-                    componentType = target.getType().getComponentType();
-                } else {
-                    throw new IllegalStateException("Cannot set method parameter array for non-array type: " + target);
-                }
-                List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(parameters.size());
-                for (ParameterDescription parameter : parameters) {
-                    StackManipulation stackManipulation = new StackManipulation.Compound(
-                            MethodVariableAccess.load(parameter),
-                            assigner.assign(parameter.getType(), componentType, typing)
-                    );
-                    if (stackManipulation.isValid()) {
-                        stackManipulations.add(stackManipulation);
-                    } else {
-                        throw new IllegalStateException("Cannot assign " + parameter + " to " + componentType);
-                    }
-                }
-                return new StackManipulation.Compound(ArrayFactory.forType(componentType).withValues(stackManipulations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1291,25 +736,16 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    return Collections.<ArgumentLoader>singletonList(new ForMethodParameterArray(instrumentedMethod.getParameters()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1341,21 +777,9 @@ public class MethodCall implements Implementation.Composable {
                 this.index = index;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        MethodVariableAccess.load(parameterDescription),
-                        IntegerConstant.forValue(index),
-                        ArrayAccess.of(parameterDescription.getType().getComponentType()).load(),
-                        assigner.assign(parameterDescription.getType().getComponentType(), target.getType(), typing)
-                );
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + parameterDescription.getType().getComponentType() + " to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1385,32 +809,16 @@ public class MethodCall implements Implementation.Composable {
                     this.arrayIndex = arrayIndex;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    if (instrumentedMethod.getParameters().size() <= index) {
-                        throw new IllegalStateException(instrumentedMethod + " does not declare a parameter with index " + index +
-                                ", " + instrumentedMethod.getParameters().size() + " defined");
-                    } else if (!instrumentedMethod.getParameters().get(index).getType().isArray()) {
-                        throw new IllegalStateException("Cannot access an item from non-array parameter " + instrumentedMethod.getParameters().get(index) +
-                                " at index " + index);
-                    }
-                    return Collections.<ArgumentLoader>singletonList(new ForMethodParameterArrayElement(instrumentedMethod.getParameters().get(index), arrayIndex));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1434,36 +842,16 @@ public class MethodCall implements Implementation.Composable {
                     this.index = index;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    if (instrumentedMethod.getParameters().size() <= index) {
-                        throw new IllegalStateException(instrumentedMethod + " does not declare a parameter with index " + index +
-                                ", " + instrumentedMethod.getParameters().size() + " defined");
-                    } else if (!instrumentedMethod.getParameters().get(index).getType().isArray()) {
-                        throw new IllegalStateException("Cannot access an item from non-array parameter " + instrumentedMethod.getParameters().get(index) +
-                                " at index " + index);
-                    }
-                    List<ArgumentLoader> argumentLoaders = new ArrayList<ArgumentLoader>(invokedMethod.getParameters().size());
-                    for (int index = 0; index < invokedMethod.getParameters().size(); index++) {
-                        argumentLoaders.add(new ForMethodParameterArrayElement(instrumentedMethod.getParameters().get(this.index), index));
-                    }
-                    return argumentLoaders;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1488,24 +876,12 @@ public class MethodCall implements Implementation.Composable {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                return Collections.<ArgumentLoader>singletonList(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        FieldAccess.forField(fieldDescription).read(),
-                        assigner.assign(fieldDescription.getType(), target.getType(), typing));
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + fieldDescription.getType() + " to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1540,20 +916,12 @@ public class MethodCall implements Implementation.Composable {
                     name = FIELD_PREFIX + "$" + RandomString.hashOf(value);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType.withAuxiliaryField(new FieldDescription.Token(name,
-                            Opcodes.ACC_SYNTHETIC | Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
-                            TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(value.getClass())), value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return new ForInstance(implementationTarget.getInstrumentedType().getDeclaredFields().filter(named(name)).getOnly());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1585,24 +953,8 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedMethod = instrumentedMethod;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot access non-static " + fieldDescription + " from " + instrumentedMethod);
-                }
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        fieldDescription.isStatic()
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        FieldAccess.forField(fieldDescription).read(),
-                        assigner.assign(fieldDescription.getType(), target.getType(), typing)
-                );
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + fieldDescription + " to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1625,11 +977,8 @@ public class MethodCall implements Implementation.Composable {
                     this.fieldDescription = fieldDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    return Collections.<ArgumentLoader>singletonList(new ForField(fieldDescription, instrumentedMethod));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1660,22 +1009,12 @@ public class MethodCall implements Implementation.Composable {
                     this.fieldLocatorFactory = fieldLocatorFactory;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentLoader.ArgumentProvider make(Implementation.Target implementationTarget) {
-                    FieldLocator.Resolution resolution = fieldLocatorFactory.make(implementationTarget.getInstrumentedType()).locate(name);
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Could not locate field '" + name + "' on " + implementationTarget.getInstrumentedType());
-                    }
-                    return new ArgumentProvider(resolution.getField());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1721,20 +1060,8 @@ public class MethodCall implements Implementation.Composable {
                 this.targetHandler = targetHandler;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        appender.toStackManipulation(instrumentedMethod, methodDescription, targetHandler),
-                        assigner.assign(methodDescription.isConstructor()
-                                ? methodDescription.getDeclaringType().asGenericType()
-                                : methodDescription.getReturnType(), target.getType(), typing)
-                );
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign return type of " + methodDescription + " to " + target);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1757,15 +1084,8 @@ public class MethodCall implements Implementation.Composable {
                     this.appender = appender;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                    TargetHandler.Resolved targetHandler = appender.targetHandler.resolve(instrumentedMethod);
-                    return Collections.<ArgumentLoader>singletonList(new ForMethodCall(appender,
-                            appender.toInvokedMethod(instrumentedMethod, targetHandler),
-                            instrumentedMethod,
-                            targetHandler));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1789,18 +1109,12 @@ public class MethodCall implements Implementation.Composable {
                     this.methodCall = methodCall;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return methodCall.prepare(instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ArgumentLoader.ArgumentProvider make(Implementation.Target implementationTarget) {
-                    return new ArgumentProvider(methodCall.new Appender(implementationTarget, TerminationHandler.Simple.IGNORING));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1842,54 +1156,24 @@ public class MethodCall implements Implementation.Composable {
                 this.typeDefinition = typeDefinition;
             }
 
-            /**
-             * Creates an argument loader that loads the supplied value as a constant. If the value cannot be represented
-             * in the constant pool, a field is created to store the value.
-             *
-             * @param value The value to load as an argument or {@code null}.
-             * @return An appropriate argument loader.
-             */
             public static ArgumentLoader.Factory of(@MaybeNull Object value) {
-                if (value == null) {
-                    return ForNullConstant.INSTANCE;
-                } else {
-                    ConstantValue constant = ConstantValue.Simple.wrapOrNull(value);
-                    return constant == null
-                            ? new ForInstance.Factory(value)
-                            : new ForStackManipulation(constant.toStackManipulation(), constant.getTypeDescription());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ArgumentProvider make(Implementation.Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<ArgumentLoader> resolve(MethodDescription instrumentedMethod, MethodDescription invokedMethod) {
-                return Collections.<ArgumentLoader>singletonList(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(ParameterDescription target, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation assignment = assigner.assign(typeDefinition.asGenericType(), target.getType(), typing);
-                if (!assignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + target + " to " + typeDefinition);
-                }
-                return new StackManipulation.Compound(stackManipulation, assignment);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1972,39 +1256,24 @@ public class MethodCall implements Implementation.Composable {
                 this.stackManipulation = stackManipulation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TargetHandler make(Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolved resolve(MethodDescription instrumentedMethod) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2029,13 +1298,9 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TargetHandler.Resolved resolve(MethodDescription instrumentedMethod) {
-                return new Resolved(instrumentedType, instrumentedMethod);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
 
             /**
              * A resolved target handler for a static or self-declared invocation.
@@ -2059,40 +1324,18 @@ public class MethodCall implements Implementation.Composable {
                  * @param instrumentedType   The instrumented type.
                  * @param instrumentedMethod The instrumented method.
                  */
-                protected Resolved(TypeDescription instrumentedType,
-                                   MethodDescription instrumentedMethod) {
+                protected Resolved(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
                     this.instrumentedType = instrumentedType;
                     this.instrumentedMethod = instrumentedMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getTypeDescription() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                 public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                    if (instrumentedMethod.isStatic() && !invokedMethod.isStatic() && !invokedMethod.isConstructor()) {
-                        throw new IllegalStateException("Cannot invoke " + invokedMethod + " from " + instrumentedMethod);
-                    } else if (invokedMethod.isConstructor() && (!instrumentedMethod.isConstructor()
-                            || !instrumentedType.equals(invokedMethod.getDeclaringType().asErasure())
-                            && (instrumentedType.getSuperClass() == null
-                            || !instrumentedType.getSuperClass().asErasure().equals(invokedMethod.getDeclaringType().asErasure())))) {
-                        throw new IllegalStateException("Cannot invoke " + invokedMethod + " from " + instrumentedMethod + " in " + instrumentedType);
-                    }
-                    return new StackManipulation.Compound(
-                            invokedMethod.isStatic()
-                                    ? StackManipulation.Trivial.INSTANCE
-                                    : MethodVariableAccess.loadThis(),
-                            invokedMethod.isConstructor()
-                                    ? Duplication.SINGLE
-                                    : StackManipulation.Trivial.INSTANCE
-                    );
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2106,18 +1349,12 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TargetHandler make(Implementation.Target implementationTarget) {
-                    return new ForSelfOrStaticInvocation(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2142,25 +1379,16 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolved resolve(MethodDescription instrumentedMethod) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                return new StackManipulation.Compound(TypeCreation.of(invokedMethod.getDeclaringType().asErasure()), Duplication.SINGLE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2173,18 +1401,12 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TargetHandler make(Implementation.Target implementationTarget) {
-                    return new ForConstructingInvocation(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2209,32 +1431,16 @@ public class MethodCall implements Implementation.Composable {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolved resolve(MethodDescription instrumentedMethod) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                return fieldDescription.getType().asErasure();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = assigner.assign(fieldDescription.getType(), invokedMethod.getDeclaringType().asGenericType(), typing);
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + fieldDescription);
-                }
-                return new StackManipulation.Compound(
-                        FieldAccess.forField(fieldDescription).read(),
-                        stackManipulation
-                );
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2276,20 +1482,12 @@ public class MethodCall implements Implementation.Composable {
                     name = FIELD_PREFIX + "$" + RandomString.hashOf(target);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType.withAuxiliaryField(new FieldDescription.Token(name,
-                            Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_VOLATILE | Opcodes.ACC_SYNTHETIC,
-                            fieldType), target);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TargetHandler make(Implementation.Target implementationTarget) {
-                    return new ForValue(implementationTarget.getInstrumentedType().getDeclaredFields().filter(named(name)).getOnly());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2314,37 +1512,16 @@ public class MethodCall implements Implementation.Composable {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolved resolve(MethodDescription instrumentedMethod) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                return fieldDescription.getType().asErasure();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                if (!invokedMethod.isMethod()
-                        || !invokedMethod.isVirtual()
-                        || !invokedMethod.isVisibleTo(fieldDescription.getType().asErasure())) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + fieldDescription);
-                }
-                StackManipulation stackManipulation = assigner.assign(fieldDescription.getType(), invokedMethod.getDeclaringType().asGenericType(), typing);
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + fieldDescription);
-                }
-                return new StackManipulation.Compound(invokedMethod.isStatic() || fieldDescription.isStatic()
-                        ? StackManipulation.Trivial.INSTANCE
-                        : MethodVariableAccess.loadThis(),
-                        FieldAccess.forField(fieldDescription).read(), stackManipulation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2387,15 +1564,8 @@ public class MethodCall implements Implementation.Composable {
                         this.fieldLocatorFactory = fieldLocatorFactory;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDescription resolve(TypeDescription instrumentedType) {
-                        FieldLocator.Resolution resolution = fieldLocatorFactory.make(instrumentedType).locate(name);
-                        if (!resolution.isResolved()) {
-                            throw new IllegalStateException("Could not locate field name " + name + " on " + instrumentedType);
-                        }
-                        return resolution.getField();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2419,11 +1589,8 @@ public class MethodCall implements Implementation.Composable {
                         this.fieldDescription = fieldDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDescription resolve(TypeDescription instrumentedType) {
-                        return fieldDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2448,23 +1615,13 @@ public class MethodCall implements Implementation.Composable {
                     this.location = location;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                 public TargetHandler make(Implementation.Target implementationTarget) {
-                    FieldDescription fieldDescription = location.resolve(implementationTarget.getInstrumentedType());
-                    if (!fieldDescription.isStatic() && !implementationTarget.getInstrumentedType().isAssignableTo(fieldDescription.getDeclaringType().asErasure())) {
-                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + implementationTarget.getInstrumentedType());
-                    }
-                    return new ForField(fieldDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2489,28 +1646,16 @@ public class MethodCall implements Implementation.Composable {
                 this.index = index;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TargetHandler make(Implementation.Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TargetHandler.Resolved resolve(MethodDescription instrumentedMethod) {
-                if (index >= instrumentedMethod.getParameters().size()) {
-                    throw new IllegalArgumentException(instrumentedMethod + " does not have a parameter with index " + index);
-                }
-                return new Resolved(instrumentedMethod.getParameters().get(index));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2533,22 +1678,12 @@ public class MethodCall implements Implementation.Composable {
                     this.parameterDescription = parameterDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getTypeDescription() {
-                    return parameterDescription.getType().asErasure();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                    StackManipulation stackManipulation = assigner.assign(parameterDescription.getType(), invokedMethod.getDeclaringType().asGenericType(), typing);
-                    if (!stackManipulation.isValid()) {
-                        throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + parameterDescription.getType());
-                    }
-                    return new StackManipulation.Compound(MethodVariableAccess.load(parameterDescription), stackManipulation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2573,13 +1708,8 @@ public class MethodCall implements Implementation.Composable {
                 this.appender = appender;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TargetHandler.Resolved resolve(MethodDescription instrumentedMethod) {
-                TargetHandler.Resolved targetHandler = appender.targetHandler.resolve(instrumentedMethod);
-                return new Resolved(appender, appender.toInvokedMethod(instrumentedMethod, targetHandler), instrumentedMethod,
-                        targetHandler);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2623,30 +1753,12 @@ public class MethodCall implements Implementation.Composable {
                     this.targetHandler = targetHandler;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getTypeDescription() {
-                    return methodDescription.isConstructor()
-                            ? methodDescription.getDeclaringType().asErasure()
-                            : methodDescription.getReturnType().asErasure();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation toStackManipulation(MethodDescription invokedMethod, Assigner assigner, Assigner.Typing typing) {
-                    StackManipulation stackManipulation = assigner.assign(methodDescription.isConstructor()
-                            ? methodDescription.getDeclaringType().asGenericType()
-                            : methodDescription.getReturnType(), invokedMethod.getDeclaringType().asGenericType(), typing);
-                    if (!stackManipulation.isValid()) {
-                        throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + (methodDescription.isConstructor()
-                                ? methodDescription.getDeclaringType()
-                                : methodDescription.getReturnType()));
-                    }
-                    return new StackManipulation.Compound(appender.toStackManipulation(instrumentedMethod,
-                            methodDescription,
-                            targetHandler), stackManipulation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2670,18 +1782,12 @@ public class MethodCall implements Implementation.Composable {
                     this.methodCall = methodCall;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return methodCall.prepare(instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TargetHandler make(Implementation.Target implementationTarget) {
-                    return new ForMethodCall(methodCall.new Appender(implementationTarget, TerminationHandler.Simple.IGNORING));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2737,16 +1843,8 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Implementation.Target implementationTarget) {
-                if (invokedMethod.isVirtual() && !invokedMethod.isInvokableOn(instrumentedType)) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + instrumentedType);
-                }
-                return invokedMethod.isVirtual()
-                        ? MethodInvocation.invoke(invokedMethod).virtual(instrumentedType)
-                        : MethodInvocation.invoke(invokedMethod);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2759,11 +1857,8 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodInvoker make(TypeDescription instrumentedType) {
-                    return new ForContextualInvocation(instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2788,14 +1883,8 @@ public class MethodCall implements Implementation.Composable {
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Implementation.Target implementationTarget) {
-                if (!invokedMethod.isInvokableOn(typeDescription)) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + typeDescription);
-                }
-                return MethodInvocation.invoke(invokedMethod).virtual(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2808,21 +1897,12 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodInvoker make(TypeDescription instrumentedType) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation toStackManipulation(MethodDescription invokedMethod, Implementation.Target implementationTarget) {
-                    if (!invokedMethod.isAccessibleTo(implementationTarget.getInstrumentedType()) || !invokedMethod.isVirtual()) {
-                        throw new IllegalStateException("Cannot invoke " + invokedMethod + " virtually");
-                    }
-                    return MethodInvocation.invoke(invokedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2846,14 +1926,8 @@ public class MethodCall implements Implementation.Composable {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodInvoker make(TypeDescription instrumentedType) {
-                    if (!typeDescription.asErasure().isAccessibleTo(instrumentedType)) {
-                        throw new IllegalStateException(typeDescription + " is not accessible to " + instrumentedType);
-                    }
-                    return new ForVirtualInvocation(typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2878,20 +1952,8 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Implementation.Target implementationTarget) {
-                if (!invokedMethod.isInvokableOn(implementationTarget.getOriginType().asErasure())) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " as super method of " + instrumentedType);
-                }
-                StackManipulation stackManipulation = implementationTarget
-                        .invokeDominant(invokedMethod.asSignatureToken())
-                        .withCheckedCompatibilityTo(invokedMethod.asTypeToken());
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " as a super method");
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2904,14 +1966,8 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodInvoker make(TypeDescription instrumentedType) {
-                    if (instrumentedType.getSuperClass() == null) {
-                        throw new IllegalStateException("Cannot invoke super method for " + instrumentedType);
-                    }
-                    return new ForSuperMethodInvocation(instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2936,20 +1992,8 @@ public class MethodCall implements Implementation.Composable {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, Implementation.Target implementationTarget) {
-                if (!invokedMethod.isInvokableOn(instrumentedType)) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " as default method of " + instrumentedType);
-                }
-                StackManipulation stackManipulation = implementationTarget
-                        .invokeDefault(invokedMethod.asSignatureToken(), invokedMethod.getDeclaringType().asErasure())
-                        .withCheckedCompatibilityTo(invokedMethod.asTypeToken());
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot invoke " + invokedMethod + " on " + instrumentedType);
-                }
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2962,11 +2006,8 @@ public class MethodCall implements Implementation.Composable {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodInvoker make(TypeDescription instrumentedType) {
-                    return new ForDefaultMethodInvocation(instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3019,61 +2060,41 @@ public class MethodCall implements Implementation.Composable {
              * A termination handler that returns the invoked method's return value.
              */
             RETURNING {
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
-                    StackManipulation stackManipulation = assigner.assign(invokedMethod.isConstructor()
-                            ? invokedMethod.getDeclaringType().asGenericType()
-                            : invokedMethod.getReturnType(), instrumentedMethod.getReturnType(), typing);
-                    if (!stackManipulation.isValid()) {
-                        throw new IllegalStateException("Cannot return " + invokedMethod.getReturnType() + " from " + instrumentedMethod);
-                    }
-                    return new StackManipulation.Compound(stackManipulation, MethodReturn.of(instrumentedMethod.getReturnType()));
-                }
-            },
 
+                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A termination handler that drops the invoked method's return value.
              */
             DROPPING {
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
-                    return Removal.of(invokedMethod.isConstructor()
-                            ? invokedMethod.getDeclaringType()
-                            : invokedMethod.getReturnType());
-                }
-            },
 
+                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A termination handler that does not apply any change.
              */
             IGNORING {
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
-                    return StackManipulation.Trivial.INSTANCE;
-                }
-            };
 
-            /**
-             * {@inheritDoc}
-             */
+                public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ;
+
             public TerminationHandler make(TypeDescription instrumentedType) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation prepare() {
-                return StackManipulation.Trivial.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
-
 
         /**
          * A termination handler that sets a field.
@@ -3095,26 +2116,12 @@ public class MethodCall implements Implementation.Composable {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation prepare() {
-                return fieldDescription.isStatic()
-                        ? StackManipulation.Trivial.INSTANCE
-                        : MethodVariableAccess.loadThis();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation toStackManipulation(MethodDescription invokedMethod, MethodDescription instrumentedMethod, Assigner assigner, Assigner.Typing typing) {
-                StackManipulation stackManipulation = assigner.assign(invokedMethod.isConstructor()
-                        ? invokedMethod.getDeclaringType().asGenericType()
-                        : invokedMethod.getReturnType(), fieldDescription.getType(), typing);
-                if (!stackManipulation.isValid()) {
-                    throw new IllegalStateException("Cannot assign result of " + invokedMethod + " to " + fieldDescription);
-                }
-                return new StackManipulation.Compound(stackManipulation, FieldAccess.forField(fieldDescription).write());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3137,17 +2144,9 @@ public class MethodCall implements Implementation.Composable {
                     this.fieldDescription = fieldDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                 public TerminationHandler make(TypeDescription instrumentedType) {
-                    if (!fieldDescription.isStatic() && !instrumentedType.isAssignableTo(fieldDescription.getDeclaringType().asErasure())) {
-                        throw new IllegalStateException("Cannot set " + fieldDescription + " from " + instrumentedType);
-                    } else if (!fieldDescription.isVisibleTo(instrumentedType)) {
-                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                    }
-                    return new FieldSetting(fieldDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3171,21 +2170,8 @@ public class MethodCall implements Implementation.Composable {
                     this.matcher = matcher;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TerminationHandler make(TypeDescription instrumentedType) {
-                    TypeDefinition current = instrumentedType;
-                    do {
-                        FieldList<?> candidates = current.getDeclaredFields().filter(isVisibleTo(instrumentedType).and(matcher));
-                        if (candidates.size() == 1) {
-                            return new FieldSetting(candidates.getOnly());
-                        } else if (candidates.size() == 2) {
-                            throw new IllegalStateException(matcher + " is ambiguous and resolved: " + candidates);
-                        }
-                        current = current.getSuperClass();
-                    } while (current != null);
-                    throw new IllegalStateException(matcher + " does not locate any accessible fields for " + instrumentedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3206,191 +2192,56 @@ public class MethodCall implements Implementation.Composable {
          * @param methodLocator The method locator to use.
          */
         protected WithoutSpecifiedTarget(MethodLocator.Factory methodLocator) {
-            super(methodLocator,
-                    TargetHandler.ForSelfOrStaticInvocation.Factory.INSTANCE,
-                    Collections.<ArgumentLoader.Factory>emptyList(),
-                    MethodInvoker.ForContextualInvocation.Factory.INSTANCE,
-                    TerminationHandler.Simple.RETURNING,
-                    Assigner.DEFAULT,
-                    Assigner.Typing.STATIC);
+            super(methodLocator, TargetHandler.ForSelfOrStaticInvocation.Factory.INSTANCE, Collections.<ArgumentLoader.Factory>emptyList(), MethodInvoker.ForContextualInvocation.Factory.INSTANCE, TerminationHandler.Simple.RETURNING, Assigner.DEFAULT, Assigner.Typing.STATIC);
         }
 
-        /**
-         * Invokes the specified method on the given instance.
-         *
-         * @param target The object on which the method is to be invoked upon.
-         * @return A method call that invokes the provided method on the given object.
-         */
         @SuppressWarnings("unchecked")
         public MethodCall on(Object target) {
-            return on(target, (Class) target.getClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the specified method on the given instance.
-         *
-         * @param target The object on which the method is to be invoked upon.
-         * @param type   The object's type.
-         * @param <T>    The type of the object.
-         * @return A method call that invokes the provided method on the given object.
-         */
         public <T> MethodCall on(T target, Class<? super T> type) {
-            return new MethodCall(methodLocator,
-                    new TargetHandler.ForValue.Factory(target, TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(type)),
-                    argumentLoaders,
-                    new MethodInvoker.ForVirtualInvocation.Factory(TypeDescription.ForLoadedType.of(type)),
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the specified method on an instance that is loaded by the provided stack manipulation.
-         *
-         * @param stackManipulation The stack manipulation that loads the instance that the method is invoked upon.
-         * @param type              The type of the loaded instance.
-         * @return A method call that invokes the provided method on the value of the provided stack manipulation.
-         */
         public MethodCall on(StackManipulation stackManipulation, Class<?> type) {
-            return on(stackManipulation, TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the specified method on an instance that is loaded by the provided stack manipulation.
-         *
-         * @param stackManipulation The stack manipulation that loads the instance that the method is invoked upon.
-         * @param typeDescription   The type of the loaded instance.
-         * @return A method call that invokes the provided method on the value of the provided stack manipulation.
-         */
         public MethodCall on(StackManipulation stackManipulation, TypeDescription typeDescription) {
-            return new MethodCall(methodLocator,
-                    new TargetHandler.Simple(typeDescription, stackManipulation),
-                    argumentLoaders,
-                    new MethodInvoker.ForVirtualInvocation.Factory(typeDescription),
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the specified method on the instrumented method's argument of the given index.
-         *
-         * @param index The index of the method's argument on which the specified method should be invoked.
-         * @return A method call that invokes the provided method on the given method argument.
-         */
         public MethodCall onArgument(int index) {
-            if (index < 0) {
-                throw new IllegalArgumentException("An argument index cannot be negative: " + index);
-            }
-            return new MethodCall(methodLocator,
-                    new TargetHandler.ForMethodParameter(index),
-                    argumentLoaders,
-                    MethodInvoker.ForVirtualInvocation.WithImplicitType.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes a method on the object stored in the specified field.
-         *
-         * @param name The name of the field.
-         * @return A method call that invokes the given method on an instance that is read from a field.
-         */
         public MethodCall onField(String name) {
-            return onField(name, FieldLocator.ForClassHierarchy.Factory.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes a method on the object stored in the specified field.
-         *
-         * @param name                The name of the field.
-         * @param fieldLocatorFactory The field locator factory to use for locating the field.
-         * @return A method call that invokes the given method on an instance that is read from a field.
-         */
         public MethodCall onField(String name, FieldLocator.Factory fieldLocatorFactory) {
-            return new MethodCall(methodLocator,
-                    new TargetHandler.ForField.Factory(new TargetHandler.ForField.Location.ForImplicitField(name, fieldLocatorFactory)),
-                    argumentLoaders,
-                    MethodInvoker.ForVirtualInvocation.WithImplicitType.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes a method on the object stored in the specified field.
-         *
-         * @param field The field on which to invoke the method upon.
-         * @return A method call that invokes the given method on an instance that is read from a field.
-         */
         public MethodCall onField(Field field) {
-            return onField(new FieldDescription.ForLoadedField(field));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes a method on the object stored in the specified field.
-         *
-         * @param fieldDescription The field on which to invoke the method upon.
-         * @return A method call that invokes the given method on an instance that is read from a field.
-         */
         public MethodCall onField(FieldDescription fieldDescription) {
-            return new MethodCall(methodLocator,
-                    new TargetHandler.ForField.Factory(new TargetHandler.ForField.Location.ForExplicitField(fieldDescription)),
-                    argumentLoaders,
-                    MethodInvoker.ForVirtualInvocation.WithImplicitType.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes a method on the method call's return value.
-         *
-         * @param methodCall The method call that return's value is to be used in this method call
-         * @return A method call that invokes the given method on an instance that is returned from a method call.
-         */
         public MethodCall onMethodCall(MethodCall methodCall) {
-            return new MethodCall(methodLocator,
-                    new TargetHandler.ForMethodCall.Factory(methodCall),
-                    argumentLoaders,
-                    MethodInvoker.ForVirtualInvocation.WithImplicitType.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the given method by a super method invocation on the instance of the instrumented type.
-         * Note that the super method is resolved depending on the type of implementation when this method is called.
-         * In case that a subclass is created, the super type is invoked. If a type is rebased, the rebased method
-         * is invoked if such a method exists.
-         *
-         * @return A method call where the given method is invoked as a super method invocation.
-         */
         public MethodCall onSuper() {
-            return new MethodCall(methodLocator,
-                    TargetHandler.ForSelfOrStaticInvocation.Factory.INSTANCE,
-                    argumentLoaders,
-                    MethodInvoker.ForSuperMethodInvocation.Factory.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Invokes the given method by a Java 8 default method invocation on the instance of the instrumented type.
-         *
-         * @return A method call where the given method is invoked as a super method invocation.
-         */
         public MethodCall onDefault() {
-            return new MethodCall(methodLocator,
-                    TargetHandler.ForSelfOrStaticInvocation.Factory.INSTANCE,
-                    argumentLoaders,
-                    MethodInvoker.ForDefaultMethodInvocation.Factory.INSTANCE,
-                    terminationHandler,
-                    assigner,
-                    typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -3414,44 +2265,24 @@ public class MethodCall implements Implementation.Composable {
             this.methodCall = methodCall;
         }
 
-        /**
-         * Defines an assigner to be used for assigning values to the parameters of the invoked method. This assigner
-         * is also used for assigning the invoked method's return value to the field being set.
-         *
-         * @param assigner The assigner to use.
-         * @param typing   Indicates if dynamic type castings should be attempted for incompatible assignments.
-         * @return This field-setting method call using the provided assigner.
-         */
         public Composable withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new FieldSetting((MethodCall) methodCall.withAssigner(assigner, typing));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return methodCall.prepare(instrumentedType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new ByteCodeAppender.Compound(methodCall.appender(implementationTarget), Appender.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation andThen(Implementation implementation) {
-            return new Compound(methodCall, implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable andThen(Composable implementation) {
-            return new Compound.Composable(methodCall, implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -3464,14 +2295,8 @@ public class MethodCall implements Implementation.Composable {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                    throw new IllegalStateException("Instrumented method " + instrumentedMethod + " does not return void for field setting method call");
-                }
-                return new Size(MethodReturn.VOID.apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -3530,55 +2355,16 @@ public class MethodCall implements Implementation.Composable {
             this.terminationHandler = terminationHandler;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            TargetHandler.Resolved targetHandler = this.targetHandler.resolve(instrumentedMethod);
-            return new Size(new StackManipulation.Compound(terminationHandler.prepare(), toStackManipulation(instrumentedMethod,
-                    toInvokedMethod(instrumentedMethod, targetHandler),
-                    targetHandler)).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves this appender to the method being invoked.
-         *
-         * @param instrumentedMethod The instrumented method.
-         * @param targetHandler      The resolved target handler to base the stack manipulation upon.
-         * @return The invoked method.
-         */
         protected MethodDescription toInvokedMethod(MethodDescription instrumentedMethod, TargetHandler.Resolved targetHandler) {
-            return methodLocator.resolve(targetHandler.getTypeDescription(), instrumentedMethod);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves this appender to a stack manipulation.
-         *
-         * @param instrumentedMethod The instrumented method.
-         * @param invokedMethod      The invoked method.
-         * @param targetHandler      The resolved target handler to base the stack manipulation upon.
-         * @return A stack manipulation that represents this method call.
-         */
         protected StackManipulation toStackManipulation(MethodDescription instrumentedMethod, MethodDescription invokedMethod, TargetHandler.Resolved targetHandler) {
-            List<ArgumentLoader> argumentLoaders = new ArrayList<ArgumentLoader>();
-            for (ArgumentLoader.ArgumentProvider argumentProvider : argumentProviders) {
-                argumentLoaders.addAll(argumentProvider.resolve(instrumentedMethod, invokedMethod));
-            }
-            ParameterList<?> parameters = invokedMethod.getParameters();
-            if (parameters.size() != argumentLoaders.size()) {
-                throw new IllegalStateException(invokedMethod + " does not accept " + argumentLoaders.size() + " arguments");
-            }
-            Iterator<? extends ParameterDescription> parameterIterator = parameters.iterator();
-            List<StackManipulation> argumentInstructions = new ArrayList<StackManipulation>(argumentLoaders.size());
-            for (ArgumentLoader argumentLoader : argumentLoaders) {
-                argumentInstructions.add(argumentLoader.toStackManipulation(parameterIterator.next(), assigner, typing));
-            }
-            return new StackManipulation.Compound(
-                    targetHandler.toStackManipulation(invokedMethod, assigner, typing),
-                    new StackManipulation.Compound(argumentInstructions),
-                    methodInvoker.toStackManipulation(invokedMethod, implementationTarget),
-                    terminationHandler.toStackManipulation(invokedMethod, instrumentedMethod, assigner, typing)
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

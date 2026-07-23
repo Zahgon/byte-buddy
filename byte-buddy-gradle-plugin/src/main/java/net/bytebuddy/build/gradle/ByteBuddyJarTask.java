@@ -25,7 +25,6 @@ import org.gradle.api.tasks.OutputFile;
 import org.gradle.api.tasks.PathSensitive;
 import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskAction;
-
 import javax.inject.Inject;
 import java.io.File;
 import java.io.IOException;
@@ -65,117 +64,69 @@ public class ByteBuddyJarTask extends AbstractByteBuddyTask {
         new ByteBuddyJarTaskExtension(null).configure(this);
     }
 
-    /**
-     * Returns the task's source jar.
-     *
-     * @return The task's source jar.
-     */
     @InputFile
     @PathSensitive(PathSensitivity.RELATIVE)
     public File getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the task's source jar.
-     *
-     * @param source The task's source jar.
-     */
     public void setSource(File source) {
-        this.source = source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the task's target jar.
-     *
-     * @return The task's target jar.
-     */
     @OutputFile
     public File getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the task's target jar.
-     *
-     * @param target The task's target jar.
-     */
     public void setTarget(File target) {
-        this.target = target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the class path to supply to the plugin engine.
-     *
-     * @return The class path to supply to the plugin engine.
-     */
     @InputFiles
     @Classpath
     public Iterable<File> getClassPath() {
-        return classPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the class path to supply to the plugin engine.
-     *
-     * @param classPath The class path to supply to the plugin engine.
-     */
     public void setClassPath(Iterable<File> classPath) {
-        this.classPath = classPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @return The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     @MaybeNull
     @InputFiles
     @Optional
     public Iterable<File> getDiscoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @param discoverySet The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     public void setDiscoverySet(@MaybeNull Iterable<File> discoverySet) {
-        this.discoverySet = discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected File source() {
-        return getSource();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected File target() {
-        return getTarget();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterable<File> classPath() {
-        return getClassPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @MaybeNull
     protected Iterable<File> discoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies this task.
-     *
-     * @throws IOException If an I/O exception is thrown.
-     */
     @TaskAction
     public void apply() throws IOException {
-        if (!getSource().equals(getTarget()) && deleteRecursively(getTarget())) {
-            getLogger().debug("Deleted target jar {}", getTarget());
-        }
-        doApply(new Plugin.Engine.Source.ForJarFile(getSource()), new Plugin.Engine.Target.ForJarFile(getTarget()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

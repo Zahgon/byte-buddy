@@ -41,15 +41,12 @@ public class MethodReturnTypeMatcher<T extends MethodDescription> extends Elemen
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getReturnType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "returns(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

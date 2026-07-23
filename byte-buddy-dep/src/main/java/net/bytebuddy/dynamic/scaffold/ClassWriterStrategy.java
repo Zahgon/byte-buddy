@@ -61,27 +61,25 @@ public interface ClassWriterStrategy {
          * A class writer strategy that retains the original class's constant pool if applicable.
          */
         CONSTANT_POOL_RETAINING {
-            /** {@inheritDoc} */
-            public ClassWriter resolve(int flags, TypePool typePool, ClassReader classReader) {
-                return new FrameComputingClassWriter(classReader, flags, typePool);
-            }
-        },
 
+            public ClassWriter resolve(int flags, TypePool typePool, ClassReader classReader) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A class writer strategy that discards the original class's constant pool if applicable.
          */
         CONSTANT_POOL_DISCARDING {
-            /** {@inheritDoc} */
-            public ClassWriter resolve(int flags, TypePool typePool, ClassReader classReader) {
-                return resolve(flags, typePool);
-            }
-        };
 
-        /**
-         * {@inheritDoc}
-         */
+            public ClassWriter resolve(int flags, TypePool typePool, ClassReader classReader) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ;
+
         public ClassWriter resolve(int flags, TypePool typePool) {
-            return new FrameComputingClassWriter(flags, typePool);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -105,35 +103,20 @@ public interface ClassWriterStrategy {
             this.classWriterStrategy = classWriterStrategy;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AsmClassWriter make(int flags) {
-            return make(flags, TypePool.Empty.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AsmClassWriter make(int flags, AsmClassReader classReader) {
-            return make(flags, classReader, TypePool.Empty.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AsmClassWriter make(int flags, TypePool typePool) {
-            return new AsmClassWriter.ForAsm(classWriterStrategy.resolve(flags, typePool));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AsmClassWriter make(int flags, AsmClassReader classReader, TypePool typePool) {
-            ClassReader unwrapped = classReader.unwrap(ClassReader.class);
-            return new AsmClassWriter.ForAsm(unwrapped == null
-                    ? classWriterStrategy.resolve(flags, typePool)
-                    : classWriterStrategy.resolve(flags, typePool, unwrapped));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

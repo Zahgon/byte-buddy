@@ -25,7 +25,6 @@ import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.tasks.SourceSet;
 import org.gradle.api.tasks.SourceSetContainer;
 import org.gradle.api.tasks.compile.AbstractCompile;
-
 import java.lang.reflect.Method;
 
 /**
@@ -44,33 +43,17 @@ public class ByteBuddyPlugin implements Plugin<Project> {
     static {
         Dispatcher<?, ?> dispatcher;
         try {
-            Class.forName("org.gradle.work.InputChanges"); // Make sure that at least Gradle 6 is available.
-            dispatcher = new Dispatcher.ForApi6CapableGradle(
-                    SourceDirectorySet.class.getMethod("getDestinationDirectory"),
-                    AbstractCompile.class.getMethod("getDestinationDirectory"));
+            // Make sure that at least Gradle 6 is available.
+            Class.forName("org.gradle.work.InputChanges");
+            dispatcher = new Dispatcher.ForApi6CapableGradle(SourceDirectorySet.class.getMethod("getDestinationDirectory"), AbstractCompile.class.getMethod("getDestinationDirectory"));
         } catch (Throwable ignored) {
             dispatcher = Dispatcher.ForLegacyGradle.INSTANCE;
         }
         DISPATCHER = dispatcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void apply(Project project) {
-        if (project.getExtensions().findByName("android") != null) {
-            project.getLogger().debug("Applying Byte Buddy Android plugin");
-            try {
-                @SuppressWarnings("unchecked")
-                Class<? extends Plugin<Project>> plugin = (Class<? extends Plugin<Project>>) Class.forName("net.bytebuddy.build.gradle.android.ByteBuddyAndroidPlugin");
-                project.getPlugins().apply(plugin);
-            } catch (ClassNotFoundException exception) {
-                project.getLogger().error("Failed to load Byte Buddy Android plugin", exception);
-            }
-        } else {
-            project.getLogger().debug("Applying Byte Buddy plugin (legacy mode: {})", DISPATCHER instanceof Dispatcher.ForLegacyGradle);
-            project.getPlugins().withType(JavaPlugin.class, new JavaPluginConfigurationAction(project));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,31 +75,8 @@ public class ByteBuddyPlugin implements Plugin<Project> {
             this.project = project;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(JavaPlugin plugin) {
-            project.getLogger().debug("Java plugin was discovered for modification: {}", plugin);
-            JavaConventionConfiguration configuration = JavaConventionConfiguration.of(project);
-            if (configuration == null) {
-                project.getLogger().warn("Skipping implicit Byte Buddy task configuration since Java plugin did not register Java plugin convention or extension");
-            } else {
-                for (SourceSet sourceSet : configuration.getSourceSets()) {
-                    String name = sourceSet.getName().equals(SourceSet.MAIN_SOURCE_SET_NAME)
-                            ? "byteBuddy"
-                            : (sourceSet.getName() + "ByteBuddy");
-                    AbstractByteBuddyTaskExtension<?> extension = ObjectFactory.newInstance(project,
-                            DISPATCHER.getExtensionType(),
-                            project);
-                    if (extension == null) {
-                        extension = DISPATCHER.toExtension(project);
-                    }
-                    extension.resolve(configuration.getTargetCompatibility());
-                    extension.discoverySet(project.getConfigurations().maybeCreate(name));
-                    project.getExtensions().add(name, extension);
-                    project.afterEvaluate(DISPATCHER.toAction(name, sourceSet));
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -162,25 +122,16 @@ public class ByteBuddyPlugin implements Plugin<Project> {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<ByteBuddySimpleTaskExtension> getExtensionType() {
-                return ByteBuddySimpleTaskExtension.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteBuddySimpleTaskExtension toExtension(Project project) {
-                return new ByteBuddySimpleTaskExtension(project);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteBuddySimpleTaskConfiguration toAction(String name, SourceSet sourceSet) {
-                return new ByteBuddySimpleTaskConfiguration(name, sourceSet);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -210,25 +161,16 @@ public class ByteBuddyPlugin implements Plugin<Project> {
                 this.getDestinationDirectoryTarget = getDestinationDirectoryTarget;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<ByteBuddyTaskExtension> getExtensionType() {
-                return ByteBuddyTaskExtension.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteBuddyTaskExtension toExtension(Project project) {
-                return new ByteBuddyTaskExtension(project);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteBuddyTaskConfiguration toAction(String name, SourceSet sourceSet) {
-                return new ByteBuddyTaskConfiguration(name, sourceSet, getDestinationDirectorySource, getDestinationDirectoryTarget);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -363,65 +305,17 @@ public class ByteBuddyPlugin implements Plugin<Project> {
             this.targetCompatibility = targetCompatibility;
         }
 
-        /**
-         * Resolves a convention configuration of the current project.
-         *
-         * @param project The current Gradle project.
-         * @return The resolved convention configuration or {@code null} if not configured.
-         */
         @MaybeNull
         protected static ByteBuddyPlugin.JavaConventionConfiguration of(Project project) {
-            if (JAVA_PLUGIN_EXTENSION != null
-                    && GET_EXTENSIONS != null
-                    && FIND_BY_TYPE != null
-                    && GET_SOURCE_SETS_EXTENSION != null
-                    && GET_TARGET_COMPATIBILITY_EXTENSION != null) {
-                try {
-                    Object extension = FIND_BY_TYPE.invoke(GET_EXTENSIONS.invoke(project), JAVA_PLUGIN_EXTENSION);
-                    if (extension != null) {
-                        return new JavaConventionConfiguration(
-                                (SourceSetContainer) GET_SOURCE_SETS_EXTENSION.invoke(extension),
-                                (JavaVersion) GET_TARGET_COMPATIBILITY_EXTENSION.invoke(extension));
-                    }
-                } catch (Throwable ignored) {
-                    /* do nothing */
-                }
-            }
-            if (JAVA_PLUGIN_CONVENTION != null
-                    && GET_CONVENTION != null
-                    && FIND_PLUGIN != null
-                    && GET_SOURCE_SETS_CONVENTION != null
-                    && GET_TARGET_COMPATIBILITY_CONVENTION != null) {
-                try {
-                    Object convention = FIND_PLUGIN.invoke(GET_CONVENTION.invoke(project), JAVA_PLUGIN_CONVENTION);
-                    if (convention != null) {
-                        return new JavaConventionConfiguration(
-                                (SourceSetContainer) GET_SOURCE_SETS_CONVENTION.invoke(convention),
-                                (JavaVersion) GET_TARGET_COMPATIBILITY_CONVENTION.invoke(convention));
-                    }
-                } catch (Throwable ignored) {
-                    /* do nothing */
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the resolved source set container.
-         *
-         * @return The resolved source set container.
-         */
         protected SourceSetContainer getSourceSets() {
-            return sourceSets;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the target Java version.
-         *
-         * @return The target Java version.
-         */
         protected JavaVersion getTargetCompatibility() {
-            return targetCompatibility;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

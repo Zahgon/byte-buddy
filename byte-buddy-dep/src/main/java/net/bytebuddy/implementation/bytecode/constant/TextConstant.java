@@ -41,11 +41,7 @@ public class TextConstant extends StackManipulation.AbstractBase {
         this.text = text;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitLdcInsn(text);
-        return StackSize.SINGLE.toIncreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

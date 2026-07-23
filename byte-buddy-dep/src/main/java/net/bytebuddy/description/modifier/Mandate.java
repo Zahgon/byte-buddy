@@ -26,7 +26,6 @@ public enum Mandate implements ModifierContributor.ForField, ModifierContributor
      * Modifier for a non-mandated member. (The default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a mandated member.
      */
@@ -46,33 +45,19 @@ public enum Mandate implements ModifierContributor.ForField, ModifierContributor
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_MANDATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this state is mandated.
-     *
-     * @return {@code true} if this state is mandated.
-     */
     public boolean isMandated() {
-        return this == MANDATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

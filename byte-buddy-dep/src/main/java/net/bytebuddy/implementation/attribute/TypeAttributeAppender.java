@@ -21,7 +21,6 @@ import net.bytebuddy.description.annotation.AnnotationList;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.description.type.TypeList;
 import org.objectweb.asm.ClassVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -50,11 +49,8 @@ public interface TypeAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -70,28 +66,8 @@ public interface TypeAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender annotationAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnType(classVisitor));
-            annotationAppender = AnnotationAppender.ForTypeAnnotations.ofTypeVariable(annotationAppender,
-                    annotationValueFilter,
-                    AnnotationAppender.ForTypeAnnotations.VARIABLE_ON_TYPE,
-                    instrumentedType.getTypeVariables());
-            TypeDescription.Generic superClass = instrumentedType.getSuperClass();
-            if (superClass != null) {
-                annotationAppender = superClass.accept(AnnotationAppender.ForTypeAnnotations.ofSuperClass(annotationAppender, annotationValueFilter));
-            }
-            int interfaceIndex = 0;
-            for (TypeDescription.Generic interfaceType : instrumentedType.getInterfaces()) {
-                annotationAppender = interfaceType.accept(AnnotationAppender.ForTypeAnnotations.ofInterfaceType(annotationAppender,
-                        annotationValueFilter,
-                        interfaceIndex++));
-            }
-            for (AnnotationDescription annotation : instrumentedType.getDeclaredAnnotations()) {
-                annotationAppender = annotationAppender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -138,27 +114,8 @@ public interface TypeAttributeAppender {
                 this.interfaceTypeIndex = interfaceTypeIndex;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-                AnnotationAppender annotationAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnType(classVisitor));
-                AnnotationAppender.ForTypeAnnotations.ofTypeVariable(annotationAppender,
-                        annotationValueFilter,
-                        AnnotationAppender.ForTypeAnnotations.VARIABLE_ON_TYPE,
-                        typeVariableIndex,
-                        instrumentedType.getTypeVariables());
-                TypeList.Generic interfaceTypes = instrumentedType.getInterfaces();
-                int interfaceTypeIndex = this.interfaceTypeIndex;
-                for (TypeDescription.Generic interfaceType : interfaceTypes.subList(this.interfaceTypeIndex, interfaceTypes.size())) {
-                    annotationAppender = interfaceType.accept(AnnotationAppender.ForTypeAnnotations.ofInterfaceType(annotationAppender,
-                            annotationValueFilter,
-                            interfaceTypeIndex++));
-                }
-                AnnotationList declaredAnnotations = instrumentedType.getDeclaredAnnotations();
-                for (AnnotationDescription annotationDescription : declaredAnnotations.subList(annotationIndex, declaredAnnotations.size())) {
-                    annotationAppender = annotationAppender.append(annotationDescription, annotationValueFilter);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -184,14 +141,8 @@ public interface TypeAttributeAppender {
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender appender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnType(classVisitor));
-            for (AnnotationDescription annotation : annotations) {
-                appender = appender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -231,13 +182,8 @@ public interface TypeAttributeAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-            for (TypeAttributeAppender typeAttributeAppender : typeAttributeAppenders) {
-                typeAttributeAppender.apply(classVisitor, instrumentedType, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

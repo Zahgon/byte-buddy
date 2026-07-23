@@ -26,15 +26,12 @@ import net.bytebuddy.description.type.TypeDefinition;
 @HashCodeAndEqualsPlugin.Enhance
 public class ArrayTypeMatcher<T extends TypeDefinition> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isArray()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

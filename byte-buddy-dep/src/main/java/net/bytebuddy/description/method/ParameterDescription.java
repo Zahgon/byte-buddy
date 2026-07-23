@@ -33,7 +33,6 @@ import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
@@ -47,11 +46,7 @@ import java.util.List;
 /**
  * Description of the parameter of a Java method or constructor.
  */
-public interface ParameterDescription extends AnnotationSource,
-        NamedElement.WithRuntimeName,
-        NamedElement.WithOptionalName,
-        ModifierReviewable.ForParameterDescription,
-        ByteCodeElement.TypeDependant<ParameterDescription.InDefinedShape, ParameterDescription.Token> {
+public interface ParameterDescription extends AnnotationSource, NamedElement.WithRuntimeName, NamedElement.WithOptionalName, ModifierReviewable.ForParameterDescription, ByteCodeElement.TypeDependant<ParameterDescription.InDefinedShape, ParameterDescription.Token> {
 
     /**
      * The prefix for names of an unnamed parameter.
@@ -120,11 +115,8 @@ public interface ParameterDescription extends AnnotationSource,
          */
         abstract class AbstractBase extends ParameterDescription.AbstractBase implements InDefinedShape {
 
-            /**
-             * {@inheritDoc}
-             */
             public InDefinedShape asDefined() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -134,92 +126,45 @@ public interface ParameterDescription extends AnnotationSource,
      */
     abstract class AbstractBase extends ModifierReviewable.AbstractBase implements ParameterDescription {
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return NAME_PREFIX.concat(String.valueOf(getIndex()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return isNamed()
-                    ? getName()
-                    : EMPTY_NAME;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return EMPTY_MASK;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("offset")
         public int getOffset() {
-            TypeList parameterType = getDeclaringMethod().getParameters().asTypeList().asErasures();
-            int offset = getDeclaringMethod().isStatic()
-                    ? StackSize.ZERO.getSize()
-                    : StackSize.SINGLE.getSize();
-            for (int i = 0; i < getIndex(); i++) {
-                offset += parameterType.get(i).getStackSize().getSize();
-            }
-            return offset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Token asToken(ElementMatcher<? super TypeDescription> matcher) {
-            return new Token(getType().accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)),
-                    getDeclaredAnnotations(),
-                    isNamed()
-                            ? getName()
-                            : Token.NO_NAME,
-                    hasModifiers()
-                            ? (Integer) getModifiers()
-                            : Token.NO_MODIFIERS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            return getDeclaringMethod().hashCode() ^ getIndex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof ParameterDescription)) {
-                return false;
-            }
-            ParameterDescription parameterDescription = (ParameterDescription) other;
-            return getDeclaringMethod().equals(parameterDescription.getDeclaringMethod()) && getIndex() == parameterDescription.getIndex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder stringBuilder = new StringBuilder(Modifier.toString(getModifiers()));
-            if (getModifiers() != EMPTY_MASK) {
-                stringBuilder.append(' ');
-            }
-            stringBuilder.append(isVarArgs()
-                    ? getType().asErasure().getName().replaceFirst("\\[]$", "...")
-                    : getType().asErasure().getName());
-            return stringBuilder.append(' ').append(getName()).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -282,62 +227,24 @@ public interface ParameterDescription extends AnnotationSource,
             return action.run();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            try {
-                return PARAMETER.getName(ParameterList.ForLoadedExecutable.EXECUTABLE.getParameters(executable)[index]);
-            } catch (RuntimeException exception) {
-                if (exception.getClass().getName().equals(MALFORMED_PARAMETERS_EXCEPTION)) {
-                    return super.getName();
-                }
-                throw exception;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNamed() {
-            try {
-                return PARAMETER.isNamePresent(ParameterList.ForLoadedExecutable.EXECUTABLE.getParameters(executable)[index]);
-            } catch (RuntimeException exception) {
-                if (exception.getClass().getName().equals(MALFORMED_PARAMETERS_EXCEPTION)) {
-                    return false;
-                }
-                throw exception;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            try {
-                return PARAMETER.getModifiers(ParameterList.ForLoadedExecutable.EXECUTABLE.getParameters(executable)[index]);
-            } catch (RuntimeException exception) {
-                if (exception.getClass().getName().equals(MALFORMED_PARAMETERS_EXCEPTION)) {
-                    return super.getModifiers();
-                }
-                throw exception;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasModifiers() {
-            // Rational: If a parameter is not named despite the information being attached,
-            // it is synthetic, i.e. it has non-default modifiers.
-            return isNamed() || getModifiers() != EMPTY_MASK;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -372,11 +279,8 @@ public interface ParameterDescription extends AnnotationSource,
                     this.constructor = constructor;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Annotation[][] getParameterAnnotations() {
-                    return constructor.getParameterAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -400,11 +304,8 @@ public interface ParameterDescription extends AnnotationSource,
                     this.method = method;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Annotation[][] getParameterAnnotations() {
-                    return method.getParameterAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -456,31 +357,19 @@ public interface ParameterDescription extends AnnotationSource,
                 super(method, index, parameterAnnotationSource);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs.")
             public MethodDescription.InDefinedShape getDeclaringMethod() {
-                return new MethodDescription.ForLoadedMethod(executable);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs.")
             public TypeDescription.Generic getType() {
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(executable.getParameterTypes()[index]);
-                }
-                return new TypeDescription.Generic.LazyProjection.OfMethodParameter(executable, index, executable.getParameterTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs.")
             public AnnotationList getDeclaredAnnotations() {
-                return new AnnotationList.ForLoadedAnnotations(parameterAnnotationSource.getParameterAnnotations()[index]);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -500,39 +389,19 @@ public interface ParameterDescription extends AnnotationSource,
                 super(constructor, index, parameterAnnotationSource);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs.")
             public MethodDescription.InDefinedShape getDeclaringMethod() {
-                return new MethodDescription.ForLoadedConstructor(executable);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs.")
             public TypeDescription.Generic getType() {
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(executable.getParameterTypes()[index]);
-                }
-                return new TypeDescription.Generic.LazyProjection.OfConstructorParameter(executable, index, executable.getParameterTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "BC_UNCONFIRMED_CAST", justification = "The implicit field type casting is not understood by Findbugs")
             public AnnotationList getDeclaredAnnotations() {
-                Annotation[][] annotation = parameterAnnotationSource.getParameterAnnotations();
-                MethodDescription.InDefinedShape declaringMethod = getDeclaringMethod();
-                if (annotation.length != declaringMethod.getParameters().size() && declaringMethod.getDeclaringType().isInnerClass()) {
-                    return index == 0
-                            ? new AnnotationList.Empty()
-                            : new AnnotationList.ForLoadedAnnotations(annotation[index - 1]);
-                } else {
-                    return new AnnotationList.ForLoadedAnnotations(annotation[index]);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -577,49 +446,28 @@ public interface ParameterDescription extends AnnotationSource,
                 this.parameterAnnotationSource = parameterAnnotationSource;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getType() {
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(parameterType[index]);
-                }
-                return new TypeDescription.Generic.LazyProjection.OfMethodParameter(method, index, parameterType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getDeclaringMethod() {
-                return new MethodDescription.ForLoadedMethod(method);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getIndex() {
-                return index;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isNamed() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean hasModifiers() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return new AnnotationList.ForLoadedAnnotations(parameterAnnotationSource.getParameterAnnotations()[index]);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -664,57 +512,28 @@ public interface ParameterDescription extends AnnotationSource,
                 this.parameterAnnotationSource = parameterAnnotationSource;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getType() {
-                if (TypeDescription.AbstractBase.RAW_TYPES) {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(parameterType[index]);
-                }
-                return new TypeDescription.Generic.LazyProjection.OfConstructorParameter(constructor, index, parameterType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getDeclaringMethod() {
-                return new MethodDescription.ForLoadedConstructor(constructor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getIndex() {
-                return index;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isNamed() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean hasModifiers() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                MethodDescription.InDefinedShape declaringMethod = getDeclaringMethod();
-                Annotation[][] parameterAnnotation = parameterAnnotationSource.getParameterAnnotations();
-                if (parameterAnnotation.length != declaringMethod.getParameters().size() && declaringMethod.getDeclaringType().isInnerClass()) {
-                    return index == 0
-                            ? new AnnotationList.Empty()
-                            : new AnnotationList.ForLoadedAnnotations(parameterAnnotation[index - 1]);
-                } else {
-                    return new AnnotationList.ForLoadedAnnotations(parameterAnnotation[index]);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -770,13 +589,7 @@ public interface ParameterDescription extends AnnotationSource,
          * @param offset          The parameter's offset in the local method variables array.
          */
         public Latent(MethodDescription.InDefinedShape declaringMethod, Token token, int index, int offset) {
-            this(declaringMethod,
-                    token.getType(),
-                    token.getAnnotations(),
-                    token.getName(),
-                    token.getModifiers(),
-                    index,
-                    offset);
+            this(declaringMethod, token.getType(), token.getAnnotations(), token.getName(), token.getModifiers(), index, offset);
         }
 
         /**
@@ -787,17 +600,8 @@ public interface ParameterDescription extends AnnotationSource,
          * @param index           The index of the parameter.
          * @param offset          The offset of the parameter.
          */
-        public Latent(MethodDescription.InDefinedShape declaringMethod,
-                      TypeDescription.Generic parameterType,
-                      int index,
-                      int offset) {
-            this(declaringMethod,
-                    parameterType,
-                    Collections.<AnnotationDescription>emptyList(),
-                    Token.NO_NAME,
-                    Token.NO_MODIFIERS,
-                    index,
-                    offset);
+        public Latent(MethodDescription.InDefinedShape declaringMethod, TypeDescription.Generic parameterType, int index, int offset) {
+            this(declaringMethod, parameterType, Collections.<AnnotationDescription>emptyList(), Token.NO_NAME, Token.NO_MODIFIERS, index, offset);
         }
 
         /**
@@ -811,13 +615,7 @@ public interface ParameterDescription extends AnnotationSource,
          * @param index               The index of the parameter.
          * @param offset              The parameter's offset in the local method variables array.
          */
-        public Latent(MethodDescription.InDefinedShape declaringMethod,
-                      TypeDescription.Generic parameterType,
-                      List<? extends AnnotationDescription> declaredAnnotations,
-                      @MaybeNull String name,
-                      @MaybeNull Integer modifiers,
-                      int index,
-                      int offset) {
+        public Latent(MethodDescription.InDefinedShape declaringMethod, TypeDescription.Generic parameterType, List<? extends AnnotationDescription> declaredAnnotations, @MaybeNull String name, @MaybeNull Integer modifiers, int index, int offset) {
             this.declaringMethod = declaringMethod;
             this.parameterType = parameterType;
             this.declaredAnnotations = declaredAnnotations;
@@ -827,71 +625,40 @@ public interface ParameterDescription extends AnnotationSource,
             this.offset = offset;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getType() {
-            return parameterType.accept(TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(this));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape getDeclaringMethod() {
-            return declaringMethod;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getOffset() {
-            return offset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNamed() {
-            return name != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasModifiers() {
-            return modifiers != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return name == null
-                    ? super.getName()
-                    : name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return modifiers == null
-                    ? super.getModifiers()
-                    : modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Explicit(declaredAnnotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -927,82 +694,50 @@ public interface ParameterDescription extends AnnotationSource,
          * @param parameterDescription The represented parameter.
          * @param visitor              A visitor that is applied to the parameter type.
          */
-        public TypeSubstituting(MethodDescription.InGenericShape declaringMethod,
-                                ParameterDescription parameterDescription,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(MethodDescription.InGenericShape declaringMethod, ParameterDescription parameterDescription, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringMethod = declaringMethod;
             this.parameterDescription = parameterDescription;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getType() {
-            return parameterDescription.getType().accept(visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InGenericShape getDeclaringMethod() {
-            return declaringMethod;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getIndex() {
-            return parameterDescription.getIndex();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNamed() {
-            return parameterDescription.isNamed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasModifiers() {
-            return parameterDescription.hasModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getOffset() {
-            return parameterDescription.getOffset();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return parameterDescription.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return parameterDescription.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return parameterDescription.getDeclaredAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InDefinedShape asDefined() {
-            return parameterDescription.asDefined();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1084,96 +819,49 @@ public interface ParameterDescription extends AnnotationSource,
          * @param name        The name of the parameter or {@code null} if no explicit name is defined.
          * @param modifiers   The modifiers of the parameter or {@code null} if no explicit modifiers is defined.
          */
-        public Token(TypeDescription.Generic type,
-                     List<? extends AnnotationDescription> annotations,
-                     @MaybeNull String name,
-                     @MaybeNull Integer modifiers) {
+        public Token(TypeDescription.Generic type, List<? extends AnnotationDescription> annotations, @MaybeNull String name, @MaybeNull Integer modifiers) {
             this.type = type;
             this.annotations = annotations;
             this.name = name;
             this.modifiers = modifiers;
         }
 
-        /**
-         * Returns the type of the represented method parameter.
-         *
-         * @return The type of the represented method parameter.
-         */
         public TypeDescription.Generic getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the annotations of the represented method parameter.
-         *
-         * @return The annotations of the represented method parameter.
-         */
         public AnnotationList getAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the name of the represented method parameter.
-         *
-         * @return The name of the parameter or {@code null} if no explicit name is defined.
-         */
         @MaybeNull
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the modifiers of the represented method parameter.
-         *
-         * @return The modifiers of the parameter or {@code null} if no explicit modifiers is defined.
-         */
         @MaybeNull
         public Integer getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Token accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-            return new Token(type.accept(visitor),
-                    annotations,
-                    name,
-                    modifiers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = type.hashCode();
-            result = 31 * result + annotations.hashCode();
-            result = 31 * result + (name != null ? name.hashCode() : 0);
-            result = 31 * result + (modifiers != null ? modifiers.hashCode() : 0);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof Token)) {
-                return false;
-            }
-            Token token = (Token) other;
-            return type.equals(token.type)
-                    && annotations.equals(token.annotations)
-                    && (name != null ? name.equals(token.name) : token.name == null)
-                    && (modifiers != null ? modifiers.equals(token.modifiers) : token.modifiers == null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "ParameterDescription.Token{" +
-                    "type=" + type +
-                    ", annotations=" + annotations +
-                    ", name='" + name + '\'' +
-                    ", modifiers=" + modifiers +
-                    '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1195,18 +883,12 @@ public interface ParameterDescription extends AnnotationSource,
                 this.typeDescriptions = typeDescriptions;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Token get(int index) {
-                return new Token(typeDescriptions.get(index).asGenericType());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return typeDescriptions.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -36,7 +36,6 @@ import com.sun.jna.win32.W32APIOptions;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.agent.utility.nullability.MaybeNull;
 import net.bytebuddy.agent.utility.nullability.UnknownNull;
-
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -178,19 +177,8 @@ public interface VirtualMachine {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<? extends VirtualMachine> run() {
-            try {
-                Class.forName("com.sun.jna.Platform");
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalStateException("Optional JNA dependency is not available", exception);
-            }
-            return System.getProperty("java.vm.name", "").toUpperCase(Locale.US).contains("J9")
-                    ? ForOpenJ9.class
-                    : ForHotSpot.class;
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -199,25 +187,16 @@ public interface VirtualMachine {
      */
     abstract class AbstractBase implements VirtualMachine {
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgent(String jarFile) throws IOException {
-            loadAgent(jarFile, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentPath(String path) throws IOException {
-            loadAgentPath(path, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentLibrary(String library) throws IOException {
-            loadAgentLibrary(library, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -260,33 +239,12 @@ public interface VirtualMachine {
             this.connection = connection;
         }
 
-        /**
-         * Attaches to the supplied process id using the default JNA implementation.
-         *
-         * @param processId The process id.
-         * @return A suitable virtual machine implementation.
-         * @throws IOException If an IO exception occurs during establishing the connection.
-         */
         public static VirtualMachine attach(String processId) throws IOException {
-            if (Platform.isWindows()) {
-                return attach(processId, new Connection.ForJnaWindowsNamedPipe.Factory());
-            } else if (Platform.isSolaris()) {
-                return attach(processId, new Connection.ForJnaSolarisDoor.Factory(15, 100, TimeUnit.MILLISECONDS));
-            } else {
-                return attach(processId, Connection.ForJnaPosixSocket.Factory.withDefaultTemporaryFolder(15, 100, TimeUnit.MILLISECONDS));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attaches to the supplied process id using the supplied connection factory.
-         *
-         * @param processId         The process id.
-         * @param connectionFactory The connection factory to use.
-         * @return A suitable virtual machine implementation.
-         * @throws IOException If an IO exception occurs during establishing the connection.
-         */
         public static VirtualMachine attach(String processId, Connection.Factory connectionFactory) throws IOException {
-            return new ForHotSpot(connectionFactory.connect(processId));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -307,7 +265,7 @@ public interface VirtualMachine {
                     outputStream.write(buffer[0]);
                 }
             }
-            switch (Integer.parseInt(outputStream.toString("UTF-8"))) {
+            switch(Integer.parseInt(outputStream.toString("UTF-8"))) {
                 case 0:
                     return;
                 case 101:
@@ -322,18 +280,12 @@ public interface VirtualMachine {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Properties getSystemProperties() throws IOException {
-            return getProperties("properties");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Properties getAgentProperties() throws IOException {
-            return getProperties("agentProperties");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -361,94 +313,32 @@ public interface VirtualMachine {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgent(String jarFile, @MaybeNull String argument) throws IOException {
-            load(jarFile, false, argument);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentPath(String path, @MaybeNull String argument) throws IOException {
-            load(path, true, argument);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentLibrary(String library, @MaybeNull String argument) throws IOException {
-            load(library, false, argument);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Loads an agent by the given command.
-         *
-         * @param file     The Java agent or library to be loaded.
-         * @param absolute {@code true} if the agent location is absolute.
-         * @param argument The argument to the agent or {@code null} if no argument is given.
-         * @throws IOException If an I/O exception occurs.
-         */
         protected void load(String file, boolean absolute, @MaybeNull String argument) throws IOException {
-            Connection.Response response = connection.execute(PROTOCOL_VERSION, LOAD_COMMAND, INSTRUMENT_COMMAND, Boolean.toString(absolute), (argument == null
-                    ? file
-                    : file + ARGUMENT_DELIMITER + argument));
-            try {
-                checkHeader(response);
-            } finally {
-                response.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void startManagementAgent(Properties properties) throws IOException {
-            StringBuilder stringBuilder = new StringBuilder("ManagementAgent.start ");
-            boolean first = true;
-            for (Map.Entry<Object, Object> entry : properties.entrySet()) {
-                if (!(entry.getKey() instanceof String) || !((String) entry.getKey()).startsWith("com.sun.management.")) {
-                    throw new IllegalArgumentException("Illegal property name: " + entry.getKey());
-                } else if (first) {
-                    first = false;
-                } else {
-                    stringBuilder.append(' ');
-                }
-                stringBuilder.append(((String) entry.getKey()).substring("com.sun.management.".length())).append('=');
-                String value = entry.getValue().toString();
-                if (value.contains(" ")) {
-                    stringBuilder.append('\'').append(value).append('\'');
-                } else {
-                    stringBuilder.append(value);
-                }
-            }
-            Connection.Response response = connection.execute(PROTOCOL_VERSION, "jcmd", stringBuilder.toString(), null, null);
-            try {
-                checkHeader(response);
-            } finally {
-                response.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String startLocalManagementAgent() throws IOException {
-            Connection.Response response = connection.execute(PROTOCOL_VERSION, "jcmd", "ManagementAgent.start_local", null, null);
-            try {
-                checkHeader(response);
-                return getAgentProperties().getProperty("com.sun.management.jmxremote.localConnectorAddress");
-            } finally {
-                response.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void detach() throws IOException {
-            connection.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -545,49 +435,9 @@ public interface VirtualMachine {
                         this.timeUnit = timeUnit;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "DMI_HARDCODED_ABSOLUTE_FILENAME", justification = "File name convention is specified.")
                     public Connection connect(String processId) throws IOException {
-                        File socket = new File(temporaryDirectory, SOCKET_FILE_PREFIX + processId);
-                        if (!socket.exists()) {
-                            String target = ATTACH_FILE_PREFIX + processId, path = "/proc/" + processId + "/cwd/" + target;
-                            File attachFile = new File(path);
-                            try {
-                                if (!attachFile.createNewFile() && !attachFile.isFile()) {
-                                    throw new IllegalStateException("Could not create attach file: " + attachFile);
-                                }
-                            } catch (IOException ignored) {
-                                attachFile = new File(temporaryDirectory, target);
-                                if (!attachFile.createNewFile() && !attachFile.isFile()) {
-                                    throw new IllegalStateException("Could not create attach file: " + attachFile);
-                                }
-                            }
-                            try {  // Keep canonical file for cleanup in case target process ends and /proc/<pid>/cwd link disappears
-                                attachFile = attachFile.getCanonicalFile();
-                            } catch (IOException ignored) {
-                                /* do nothing */
-                            }
-                            try {
-                                kill(processId, 3);
-                                int attempts = this.attempts;
-                                while (!socket.exists() && attempts-- > 0) {
-                                    timeUnit.sleep(pause);
-                                }
-                                if (!socket.exists()) {
-                                    throw new IllegalStateException("Target VM did not respond: " + processId);
-                                }
-                            } catch (InterruptedException exception) {
-                                Thread.currentThread().interrupt();
-                                throw new IllegalStateException(exception);
-                            } finally {
-                                if (!attachFile.delete()) {
-                                    attachFile.deleteOnExit();
-                                }
-                            }
-                        }
-                        return doConnect(socket);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -619,33 +469,10 @@ public interface VirtualMachine {
                 /**
                  * A blank line argument.
                  */
-                private static final byte[] BLANK = new byte[]{0};
+                private static final byte[] BLANK = new byte[] { 0 };
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Connection.Response execute(String protocol, String... argument) throws IOException {
-                    T connection = connect();
-                    try {
-                        write(connection, protocol.getBytes("UTF-8"));
-                        write(connection, BLANK);
-                        for (String anArgument : argument) {
-                            if (anArgument != null) {
-                                write(connection, anArgument.getBytes("UTF-8"));
-                            }
-                            write(connection, BLANK);
-                        }
-                        return new Response(connection);
-                    } catch (Throwable throwable) {
-                        close(connection);
-                        if (throwable instanceof RuntimeException) {
-                            throw (RuntimeException) throwable;
-                        } else if (throwable instanceof IOException) {
-                            throw (IOException) throwable;
-                        } else {
-                            throw new IllegalStateException(throwable);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -667,18 +494,12 @@ public interface VirtualMachine {
                         this.connection = connection;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int read(byte[] buffer) throws IOException {
-                        return OnPersistentByteChannel.this.read(connection, buffer);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() throws IOException {
-                        OnPersistentByteChannel.this.close(connection);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -746,43 +567,26 @@ public interface VirtualMachine {
 
                 @Override
                 protected Integer connect() {
-                    int handle = library.socket(1, 1, 0);
-                    try {
-                        PosixLibrary.SocketAddress address = new PosixLibrary.SocketAddress();
-                        try {
-                            address.setPath(socket.getAbsolutePath());
-                            library.connect(handle, address, address.size());
-                            return handle;
-                        } finally {
-                            address = null;
-                        }
-                    } catch (RuntimeException exception) {
-                        library.close(handle);
-                        throw exception;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected int read(Integer handle, byte[] buffer) {
-                    int read = library.read(handle, ByteBuffer.wrap(buffer), buffer.length);
-                    return read == 0 ? -1 : read;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void write(Integer handle, byte[] buffer) {
-                    library.write(handle, ByteBuffer.wrap(buffer), buffer.length);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void close(Integer handle) {
-                    library.close(handle);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -870,23 +674,13 @@ public interface VirtualMachine {
                          */
                         public byte[] path = new byte[100];
 
-                        /**
-                         * Sets the socket path.
-                         *
-                         * @param path The socket path.
-                         */
                         protected void setPath(String path) {
-                            try {
-                                System.arraycopy(path.getBytes("UTF-8"), 0, this.path, 0, path.length());
-                                System.arraycopy(new byte[]{0}, 0, this.path, path.length(), 1);
-                            } catch (UnsupportedEncodingException exception) {
-                                throw new IllegalStateException(exception);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected List<String> getFieldOrder() {
-                            return Arrays.asList("family", "path");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -915,45 +709,19 @@ public interface VirtualMachine {
                         library = Native.loadLibrary("c", PosixLibrary.class);
                     }
 
-                    /**
-                     * Creates a connection factory for a POSIX socket using JNA while locating the default temporary directory used on the
-                     * current platform.
-                     *
-                     * @param attempts The maximum amount of attempts for checking the establishment of a socket connection.
-                     * @param pause    The pause between two checks for an established socket connection.
-                     * @param timeUnit The time unit of the pause time.
-                     * @return An appropriate connection factory.
-                     */
                     @SuppressWarnings("deprecation")
                     public static Connection.Factory withDefaultTemporaryFolder(int attempts, long pause, TimeUnit timeUnit) {
-                        String temporaryDirectory;
-                        if (Platform.isMac()) {
-                            MacLibrary library = Native.loadLibrary("c", MacLibrary.class);
-                            Memory memory = new Memory(4096);
-                            try {
-                                long length = library.confstr(MacLibrary.CS_DARWIN_USER_TEMP_DIR, memory, memory.size());
-                                if (length == 0 || length > 4096) {
-                                    temporaryDirectory = "/tmp";
-                                } else {
-                                    temporaryDirectory = memory.getString(0);
-                                }
-                            } finally {
-                                memory = null;
-                            }
-                        } else {
-                            temporaryDirectory = "/tmp";
-                        }
-                        return new Factory(temporaryDirectory, attempts, pause, timeUnit);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void kill(String processId, int signal) {
-                        library.kill(Integer.parseInt(processId), signal);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public Connection doConnect(File socket) {
-                        return new Connection.ForJnaPosixSocket(library, socket);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -1022,10 +790,7 @@ public interface VirtualMachine {
                  * @param process       The handle of the target VM's process.
                  * @param code          A pointer to the code that was injected into the target process.
                  */
-                protected ForJnaWindowsNamedPipe(WindowsLibrary library,
-                                                 WindowsAttachLibrary attachLibrary,
-                                                 WinNT.HANDLE process,
-                                                 WinDef.LPVOID code) {
+                protected ForJnaWindowsNamedPipe(WindowsLibrary library, WindowsAttachLibrary attachLibrary, WinNT.HANDLE process, WinDef.LPVOID code) {
                     this.library = library;
                     this.attachLibrary = attachLibrary;
                     this.process = process;
@@ -1033,82 +798,8 @@ public interface VirtualMachine {
                     random = new SecureRandom();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Response execute(String protocol, String... argument) {
-                    if (!"1".equals(protocol)) {
-                        throw new IllegalArgumentException("Unknown protocol version: " + protocol);
-                    } else if (argument.length > 4) {
-                        throw new IllegalArgumentException("Cannot supply more then four arguments to Windows attach mechanism: " + Arrays.asList(argument));
-                    }
-                    String name = "\\\\.\\pipe\\javatool" + Math.abs(random.nextInt() + 1);
-
-                    WinBase.SECURITY_ATTRIBUTES sa = createSecurityAttributesToAllowMediumIntegrity();
-
-                    WinNT.HANDLE pipe = Kernel32.INSTANCE.CreateNamedPipe(name,
-                            WinBase.PIPE_ACCESS_INBOUND,
-                            WinBase.PIPE_TYPE_BYTE | WinBase.PIPE_READMODE_BYTE | WinBase.PIPE_WAIT,
-                            1,
-                            4096,
-                            8192,
-                            WinBase.NMPWAIT_USE_DEFAULT_WAIT,
-                            sa);
-                    if (pipe == null) {
-                        throw new Win32Exception(Native.getLastError());
-                    }
-                    try {
-                        WinDef.LPVOID data = attachLibrary.allocate_remote_argument(process,
-                                name,
-                                argument.length < 1 ? null : argument[0],
-                                argument.length < 2 ? null : argument[1],
-                                argument.length < 3 ? null : argument[2],
-                                argument.length < 4 ? null : argument[3]);
-                        if (data == null) {
-                            throw new Win32Exception(Native.getLastError());
-                        }
-                        try {
-                            WinNT.HANDLE thread = library.CreateRemoteThread(process, null, 0, code.getPointer(), data.getPointer(), null, null);
-                            if (thread == null) {
-                                throw new Win32Exception(Native.getLastError());
-                            }
-                            try {
-                                int result = Kernel32.INSTANCE.WaitForSingleObject(thread, WinBase.INFINITE);
-                                if (result != 0) {
-                                    throw new Win32Exception(result);
-                                }
-                                IntByReference exitCode = new IntByReference();
-                                if (!library.GetExitCodeThread(thread, exitCode)) {
-                                    throw new Win32Exception(Native.getLastError());
-                                } else if (exitCode.getValue() != 0) {
-                                    throw new IllegalStateException("Target VM could not dispatch command successfully: " + exitCode.getValue());
-                                }
-                                if (!Kernel32.INSTANCE.ConnectNamedPipe(pipe, null)) {
-                                    int code = Native.getLastError();
-                                    if (code != WinError.ERROR_PIPE_CONNECTED) {
-                                        throw new Win32Exception(code);
-                                    }
-                                }
-                                return new NamedPipeResponse(pipe);
-                            } finally {
-                                if (!Kernel32.INSTANCE.CloseHandle(thread)) {
-                                    throw new Win32Exception(Native.getLastError());
-                                }
-                            }
-                        } finally {
-                            if (!library.VirtualFreeEx(process, data.getPointer(), 0, MEM_RELEASE)) {
-                                throw new Win32Exception(Native.getLastError());
-                            }
-                        }
-                    } catch (Throwable throwable) {
-                        if (!Kernel32.INSTANCE.CloseHandle(pipe)) {
-                            throw new Win32Exception(Native.getLastError());
-                        } else if (throwable instanceof RuntimeException) {
-                            throw (RuntimeException) throwable;
-                        } else {
-                            throw new IllegalStateException(throwable);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1134,7 +825,6 @@ public interface VirtualMachine {
                     if (!Advapi32.INSTANCE.CreateWellKnownSid(WinNT.WELL_KNOWN_SID_TYPE.WinBuiltinAdministratorsSid, null, pSidAdmin, new IntByReference(WinNT.SECURITY_MAX_SID_SIZE))) {
                         throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
                     }
-
                     // Prepare ACL
                     int cbAcl = Native.getNativeSize(WinNT.ACL.class, null);
                     cbAcl += Native.getNativeSize(WinNT.ACCESS_ALLOWED_ACE.class, null) * 3;
@@ -1168,19 +858,8 @@ public interface VirtualMachine {
                     return sa;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    try {
-                        if (!library.VirtualFreeEx(process, code.getPointer(), 0, MEM_RELEASE)) {
-                            throw new Win32Exception(Native.getLastError());
-                        }
-                    } finally {
-                        if (!Kernel32.INSTANCE.CloseHandle(process)) {
-                            throw new Win32Exception(Native.getLastError());
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1198,7 +877,7 @@ public interface VirtualMachine {
                      * @param protect        The memory protection.
                      * @return A pointer to the allocated memory.
                      */
-                    @SuppressWarnings({"unused", "checkstyle:methodname"})
+                    @SuppressWarnings({ "unused", "checkstyle:methodname" })
                     Pointer VirtualAllocEx(WinNT.HANDLE process, Pointer address, int size, int allocationType, int protect);
 
                     /**
@@ -1229,13 +908,7 @@ public interface VirtualMachine {
                      */
                     @MaybeNull
                     @SuppressWarnings("checkstyle:methodname")
-                    WinNT.HANDLE CreateRemoteThread(WinNT.HANDLE process,
-                                                    @MaybeNull WinBase.SECURITY_ATTRIBUTES securityAttributes,
-                                                    int stackSize,
-                                                    Pointer code,
-                                                    Pointer argument,
-                                                    @MaybeNull WinDef.DWORD creationFlags,
-                                                    @MaybeNull Pointer threadId);
+                    WinNT.HANDLE CreateRemoteThread(WinNT.HANDLE process, @MaybeNull WinBase.SECURITY_ATTRIBUTES securityAttributes, int stackSize, Pointer code, Pointer argument, @MaybeNull WinDef.DWORD creationFlags, @MaybeNull Pointer threadId);
 
                     /**
                      * Receives the exit code of a given thread.
@@ -1276,12 +949,7 @@ public interface VirtualMachine {
                      */
                     @MaybeNull
                     @SuppressWarnings("checkstyle:methodname")
-                    WinDef.LPVOID allocate_remote_argument(WinNT.HANDLE process,
-                                                           String pipe,
-                                                           @MaybeNull String argument0,
-                                                           @MaybeNull String argument1,
-                                                           @MaybeNull String argument2,
-                                                           @MaybeNull String argument3);
+                    WinDef.LPVOID allocate_remote_argument(WinNT.HANDLE process, String pipe, @MaybeNull String argument0, @MaybeNull String argument1, @MaybeNull String argument2, @MaybeNull String argument3);
                 }
 
                 /**
@@ -1303,35 +971,12 @@ public interface VirtualMachine {
                         this.pipe = pipe;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int read(byte[] buffer) {
-                        IntByReference read = new IntByReference();
-                        if (!Kernel32.INSTANCE.ReadFile(pipe, buffer, buffer.length, read, null)) {
-                            int code = Native.getLastError();
-                            if (code == WinError.ERROR_BROKEN_PIPE) {
-                                return -1;
-                            } else {
-                                throw new Win32Exception(code);
-                            }
-                        }
-                        return read.getValue();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() {
-                        try {
-                            if (!Kernel32.INSTANCE.DisconnectNamedPipe(pipe)) {
-                                throw new Win32Exception(Native.getLastError());
-                            }
-                        } finally {
-                            if (!Kernel32.INSTANCE.CloseHandle(pipe)) {
-                                throw new Win32Exception(Native.getLastError());
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1365,29 +1010,8 @@ public interface VirtualMachine {
                         attachLibrary = Native.loadLibrary(System.getProperty(LIBRARY_NAME, "attach_hotspot_windows"), WindowsAttachLibrary.class);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Connection connect(String processId) {
-                        WinNT.HANDLE process = Kernel32.INSTANCE.OpenProcess(WinNT.PROCESS_ALL_ACCESS, false, Integer.parseInt(processId));
-                        if (process == null) {
-                            throw new Win32Exception(Native.getLastError());
-                        }
-                        try {
-                            WinDef.LPVOID code = attachLibrary.allocate_remote_code(process);
-                            if (code == null) {
-                                throw new Win32Exception(Native.getLastError());
-                            }
-                            return new ForJnaWindowsNamedPipe(library, attachLibrary, process, code);
-                        } catch (Throwable throwable) {
-                            if (!Kernel32.INSTANCE.CloseHandle(process)) {
-                                throw new Win32Exception(Native.getLastError());
-                            } else if (throwable instanceof RuntimeException) {
-                                throw (RuntimeException) throwable;
-                            } else {
-                                throw new IllegalStateException(throwable);
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1418,61 +1042,13 @@ public interface VirtualMachine {
                     this.socket = socket;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                @SuppressFBWarnings(value = {"UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD", "URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD"}, justification = "This pattern is required for use of JNA.")
+                @SuppressFBWarnings(value = { "UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD", "URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD" }, justification = "This pattern is required for use of JNA.")
                 public Connection.Response execute(String protocol, String... argument) throws IOException {
-                    int handle = library.open(socket.getAbsolutePath(), 2);
-                    try {
-                        SolarisLibrary.DoorArgument door = new SolarisLibrary.DoorArgument();
-                        try {
-                            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                            outputStream.write(protocol.getBytes("UTF-8"));
-                            outputStream.write(0);
-                            for (String anArgument : argument) {
-                                if (anArgument != null) {
-                                    outputStream.write(anArgument.getBytes("UTF-8"));
-                                }
-                                outputStream.write(0);
-                            }
-                            door.dataSize = outputStream.size();
-                            Memory dataPointer = new Memory(outputStream.size());
-                            try {
-                                dataPointer.write(0, outputStream.toByteArray(), 0, outputStream.size());
-                                door.dataPointer = dataPointer;
-                                Memory result = new Memory(128);
-                                try {
-                                    door.resultPointer = result;
-                                    door.resultSize = (int) result.size();
-                                    if (library.door_call(handle, door) != 0) {
-                                        throw new IllegalStateException("Door call to target VM failed");
-                                    } else if (door.resultSize < 4 || door.resultPointer.getInt(0) != 0) {
-                                        throw new IllegalStateException("Target VM could not execute door call");
-                                    } else if (door.descriptorCount != 1 || door.descriptorPointer == null) {
-                                        throw new IllegalStateException("Did not receive communication descriptor from target VM");
-                                    } else {
-                                        return new Response(library, door.descriptorPointer.getInt(4));
-                                    }
-                                } finally {
-                                    result = null;
-                                }
-                            } finally {
-                                dataPointer = null;
-                            }
-                        } finally {
-                            door = null;
-                        }
-                    } finally {
-                        library.close(handle);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void close() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1571,7 +1147,7 @@ public interface VirtualMachine {
 
                         @Override
                         protected List<String> getFieldOrder() {
-                            return Arrays.asList("dataPointer", "dataSize", "descriptorPointer", "descriptorCount", "resultPointer", "resultSize");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -1602,19 +1178,12 @@ public interface VirtualMachine {
                         this.handle = handle;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int read(byte[] buffer) {
-                        int read = library.read(handle, ByteBuffer.wrap(buffer), buffer.length);
-                        return read == 0 ? -1 : read;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() {
-                        library.close(handle);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1641,18 +1210,12 @@ public interface VirtualMachine {
                         library = Native.loadLibrary("c", SolarisLibrary.class);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     protected void kill(String processId, int signal) {
-                        library.kill(Integer.parseInt(processId), signal);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     protected Connection doConnect(File socket) {
-                        return new ForJnaSolarisDoor(library, socket);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1688,319 +1251,44 @@ public interface VirtualMachine {
             this.socket = socket;
         }
 
-        /**
-         * Attaches to the supplied process id using the default JNA implementation. This method will not consider
-         * attaching to VMs owned by different users than the current user.
-         *
-         * @param processId The process id.
-         * @return A suitable virtual machine implementation.
-         * @throws IOException If an IO exception occurs during establishing the connection.
-         */
         public static VirtualMachine attach(String processId) throws IOException {
-            return attach(processId, 5000, Platform.isWindows()
-                    ? new Dispatcher.ForJnaWindowsEnvironment()
-                    : new Dispatcher.ForJnaPosixEnvironment(15, 100, TimeUnit.MILLISECONDS));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attaches to the supplied process id.
-         *
-         * @param processId  The process id.
-         * @param timeout    The timeout for establishing the socket connection.
-         * @param dispatcher The connector to use to communicate with the target VM.
-         * @return A suitable virtual machine implementation.
-         * @throws IOException If an IO exception occurs during establishing the connection.
-         */
         public static VirtualMachine attach(String processId, int timeout, Dispatcher dispatcher) throws IOException {
-            String temporary = System.getProperty(IBM_TEMPORARY_FOLDER);
-            File directory = temporary == null
-                    ? new File(dispatcher.getTemporaryFolder(processId), ".com_ibm_tools_attach")
-                    : new File(temporary);
-            long userId = dispatcher.userId();
-            File attachLockFile = new File(directory, "_attachlock");
-            boolean attachLockCreated = attachLockFile.createNewFile();
-            RandomAccessFile attachLock = new RandomAccessFile(attachLockFile, "rw");
-            try {
-                if (attachLockCreated || userId == 0 || dispatcher.getOwnerIdOf(attachLockFile) == userId) {
-                    dispatcher.setPermissions(attachLockFile, 0666);
-                }
-                FileLock attachLockLock = attachLock.getChannel().lock();
-                try {
-                    List<Properties> virtualMachines;
-                    File masterFile = new File(directory, "_master");
-                    boolean masterCreated = masterFile.createNewFile();
-                    RandomAccessFile master = new RandomAccessFile(masterFile, "rw");
-                    try {
-                        if (masterCreated || userId == 0 || dispatcher.getOwnerIdOf(masterFile) == userId) {
-                            dispatcher.setPermissions(masterFile, 0666);
-                        }
-                        FileLock masterLock = master.getChannel().lock();
-                        try {
-                            File[] vmFolder = directory.listFiles();
-                            if (vmFolder == null) {
-                                throw new IllegalStateException("No descriptor files found in " + directory);
-                            }
-                            virtualMachines = new ArrayList<Properties>();
-                            for (File aVmFolder : vmFolder) {
-                                if (aVmFolder.isDirectory() && (userId == 0L || dispatcher.getOwnerIdOf(aVmFolder) == userId)) {
-                                    File attachInfo = new File(aVmFolder, "attachInfo");
-                                    if (attachInfo.isFile()) {
-                                        Properties virtualMachine = new Properties();
-                                        FileInputStream inputStream = new FileInputStream(attachInfo);
-                                        try {
-                                            virtualMachine.load(inputStream);
-                                        } finally {
-                                            inputStream.close();
-                                        }
-                                        int targetProcessId = Integer.parseInt(virtualMachine.getProperty("processId"));
-                                        long targetUserId;
-                                        try {
-                                            targetUserId = Long.parseLong(virtualMachine.getProperty("userUid"));
-                                        } catch (NumberFormatException ignored) {
-                                            targetUserId = 0L;
-                                        }
-                                        if (userId != 0L && targetUserId == 0L) {
-                                            targetUserId = dispatcher.getOwnerIdOf(attachInfo);
-                                        }
-                                        if (targetProcessId == 0L || dispatcher.isExistingProcess(targetProcessId)) {
-                                            virtualMachines.add(virtualMachine);
-                                        } else if (userId == 0L || targetUserId == userId) {
-                                            File[] vmFile = aVmFolder.listFiles();
-                                            if (vmFile != null) {
-                                                for (File aVmFile : vmFile) {
-                                                    if (!aVmFile.delete()) {
-                                                        aVmFile.deleteOnExit();
-                                                    }
-                                                }
-                                            }
-                                            if (!aVmFolder.delete()) {
-                                                aVmFolder.deleteOnExit();
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        } finally {
-                            masterLock.release();
-                        }
-                    } finally {
-                        master.close();
-                    }
-                    Properties target = null;
-                    for (Properties virtualMachine : virtualMachines) {
-                        if (virtualMachine.getProperty("processId").equalsIgnoreCase(processId)) {
-                            target = virtualMachine;
-                            break;
-                        }
-                    }
-                    if (target == null) {
-                        throw new IllegalStateException("Could not locate target process info in " + directory);
-                    }
-                    ServerSocket serverSocket = new ServerSocket(0);
-                    try {
-                        serverSocket.setSoTimeout(timeout);
-                        File receiver = new File(directory, target.getProperty("vmId"));
-                        String key;
-                        synchronized (SECURE_RANDOM) {
-                            key = Long.toHexString(SECURE_RANDOM.nextLong());
-                        }
-                        File reply = new File(receiver, "replyInfo");
-                        long targetUserId;
-                        try {
-                            targetUserId = Long.parseLong(target.getProperty("userUid"));
-                        } catch (NumberFormatException ignored) {
-                            targetUserId = 0L;
-                        }
-                        try {
-                            if (reply.createNewFile()) {
-                                dispatcher.setPermissions(reply, 0600);
-                            }
-                            if (userId == 0L && targetUserId != 0L) {
-                                dispatcher.chownFileToUser(reply, targetUserId);
-                            }
-                            FileOutputStream outputStream = new FileOutputStream(reply);
-                            try {
-                                outputStream.write(key.getBytes("UTF-8"));
-                                outputStream.write("\n".getBytes("UTF-8"));
-                                outputStream.write(Long.toString(serverSocket.getLocalPort()).getBytes("UTF-8"));
-                                outputStream.write("\n".getBytes("UTF-8"));
-                            } finally {
-                                outputStream.close();
-                            }
-                            Map<RandomAccessFile, FileLock> locks = new HashMap<RandomAccessFile, FileLock>();
-                            try {
-                                String pid = Long.toString(dispatcher.pid());
-                                for (Properties virtualMachine : virtualMachines) {
-                                    if (!virtualMachine.getProperty("processId").equalsIgnoreCase(pid)) {
-                                        String attachNotificationSync = virtualMachine.getProperty("attachNotificationSync");
-                                        RandomAccessFile syncFile = new RandomAccessFile(attachNotificationSync == null
-                                                ? new File(directory, "attachNotificationSync")
-                                                : new File(attachNotificationSync), "rw");
-                                        try {
-                                            locks.put(syncFile, syncFile.getChannel().lock());
-                                        } catch (IOException ignored) {
-                                            syncFile.close();
-                                        }
-                                    }
-                                }
-                                int notifications = 0;
-                                File[] item = directory.listFiles();
-                                if (item != null) {
-                                    for (File anItem : item) {
-                                        String name = anItem.getName();
-                                        if (!name.startsWith(".trash_")
-                                                && !name.equalsIgnoreCase("_attachlock")
-                                                && !name.equalsIgnoreCase("_master")
-                                                && !name.equalsIgnoreCase("_notifier")) {
-                                            notifications += 1;
-                                        }
-                                    }
-                                }
-                                boolean global = Boolean.parseBoolean(target.getProperty("globalSemaphore"));
-                                dispatcher.incrementSemaphore(directory, "_notifier", global, notifications);
-                                try {
-                                    Socket socket = serverSocket.accept();
-                                    String answer = new String(read(socket), "UTF-8");
-                                    if (answer.contains(' ' + key + ' ')) {
-                                        return new ForOpenJ9(socket);
-                                    } else {
-                                        socket.close();
-                                        throw new IllegalStateException("Unexpected answered to attachment: " + answer);
-                                    }
-                                } finally {
-                                    dispatcher.decrementSemaphore(directory, "_notifier", global, notifications);
-                                }
-                            } finally {
-                                for (Map.Entry<RandomAccessFile, FileLock> entry : locks.entrySet()) {
-                                    try {
-                                        try {
-                                            entry.getValue().release();
-                                        } finally {
-                                            entry.getKey().close();
-                                        }
-                                    } catch (Throwable ignored) {
-                                        /* do nothing */
-                                    }
-                                }
-                            }
-                        } finally {
-                            if (!reply.delete()) {
-                                reply.deleteOnExit();
-                            }
-                        }
-                    } finally {
-                        serverSocket.close();
-                    }
-                } finally {
-                    attachLockLock.release();
-                }
-            } finally {
-                attachLock.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Properties getSystemProperties() throws IOException {
-            write(socket, "ATTACH_GETSYSTEMPROPERTIES".getBytes("UTF-8"));
-            Properties properties = new Properties();
-            properties.load(new ByteArrayInputStream(read(socket)));
-            return properties;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Properties getAgentProperties() throws IOException {
-            write(socket, "ATTACH_GETAGENTPROPERTIES".getBytes("UTF-8"));
-            Properties properties = new Properties();
-            properties.load(new ByteArrayInputStream(read(socket)));
-            return properties;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgent(String jarFile, @MaybeNull String argument) throws IOException {
-            write(socket, ("ATTACH_LOADAGENT(instrument," + jarFile + '=' + (argument == null ? "" : argument) + ')').getBytes("UTF-8"));
-            String answer = new String(read(socket), "UTF-8");
-            if (answer.startsWith("ATTACH_ERR")) {
-                throw new IllegalStateException("Target VM failed loading agent: " + answer);
-            } else if (!answer.startsWith("ATTACH_ACK") && !answer.startsWith("ATTACH_RESULT=")) {
-                throw new IllegalStateException("Unexpected response: " + answer);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentPath(String path, @MaybeNull String argument) throws IOException {
-            write(socket, ("ATTACH_LOADAGENTPATH(" + path + (argument == null ? "" : (',' + argument)) + ')').getBytes("UTF-8"));
-            String answer = new String(read(socket), "UTF-8");
-            if (answer.startsWith("ATTACH_ERR")) {
-                throw new IllegalStateException("Target VM failed loading native agent: " + answer);
-            } else if (!answer.startsWith("ATTACH_ACK") && !answer.startsWith("ATTACH_RESULT=")) {
-                throw new IllegalStateException("Unexpected response: " + answer);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void loadAgentLibrary(String library, @MaybeNull String argument) throws IOException {
-            write(socket, ("ATTACH_LOADAGENTLIBRARY(" + library + (argument == null ? "" : (',' + argument)) + ')').getBytes("UTF-8"));
-            String answer = new String(read(socket), "UTF-8");
-            if (answer.startsWith("ATTACH_ERR")) {
-                throw new IllegalStateException("Target VM failed loading native library: " + answer);
-            } else if (!answer.startsWith("ATTACH_ACK") && !answer.startsWith("ATTACH_RESULT=")) {
-                throw new IllegalStateException("Unexpected response: " + answer);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void startManagementAgent(Properties properties) throws IOException {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            properties.store(outputStream, null);
-            write(socket, "ATTACH_START_MANAGEMENT_AGENT".getBytes("UTF-8"));
-            write(socket, outputStream.toByteArray());
-            String answer = new String(read(socket), "UTF-8");
-            if (answer.startsWith("ATTACH_ERR")) {
-                throw new IllegalStateException("Target VM could not start management agent: " + answer);
-            } else if (!answer.startsWith("ATTACH_ACK") && !answer.startsWith("ATTACH_RESULT=")) {
-                throw new IllegalStateException("Unexpected response: " + answer);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String startLocalManagementAgent() throws IOException {
-            write(socket, "ATTACH_START_LOCAL_MANAGEMENT_AGENT".getBytes("UTF-8"));
-            String answer = new String(read(socket), "UTF-8");
-            if (answer.startsWith("ATTACH_ERR")) {
-                throw new IllegalStateException("Target VM could not start management agent: " + answer);
-            } else if (answer.startsWith("ATTACH_ACK")) {
-                return answer.substring("ATTACH_ACK".length());
-            } else if (answer.startsWith("ATTACH_RESULT=")) {
-                return answer.substring("ATTACH_RESULT=".length());
-            } else {
-                throw new IllegalStateException("Unexpected response: " + answer);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void detach() throws IOException {
-            try {
-                write(socket, "ATTACH_DETACH".getBytes("UTF-8"));
-                read(socket); // The answer is intentionally ignored.
-            } finally {
-                socket.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2141,81 +1429,45 @@ public interface VirtualMachine {
                  */
                 @SuppressWarnings("deprecation")
                 public ForJnaPosixEnvironment(int attempts, long pause, TimeUnit timeUnit) {
-                    provider = Platform.isAIX()
-                            ? new PosixOwnerProvider.UsingIStat(attempts, pause, timeUnit)
-                            : new PosixOwnerProvider.UsingStat(attempts, pause, timeUnit);
+                    provider = Platform.isAIX() ? new PosixOwnerProvider.UsingIStat(attempts, pause, timeUnit) : new PosixOwnerProvider.UsingStat(attempts, pause, timeUnit);
                     library = Native.loadLibrary("c", PosixLibrary.class);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getTemporaryFolder(String processId) {
-                    if (Platform.isLinux()) {
-                        File file = new File("/proc/" + processId + "/root/tmp");
-                        if (file.isDirectory() && file.canRead()) {
-                            return file.getAbsolutePath();
-                        }
-                    }
-                    String temporaryFolder = System.getenv("TMPDIR");
-                    return temporaryFolder == null ? "/tmp" : temporaryFolder;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int pid() {
-                    return library.getpid();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int userId() {
-                    return library.getuid();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isExistingProcess(int processId) {
-                    return library.kill(processId, PosixLibrary.NULL_SIGNAL) != PosixLibrary.ESRCH;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "OS_OPEN_STREAM", justification = "The stream life-cycle is bound to its process.")
                 public int getOwnerIdOf(File file) {
-                    return provider.getOwnerIdOf(file);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void setPermissions(File file, int permissions) {
-                    library.chmod(file.getAbsolutePath(), permissions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void incrementSemaphore(File directory, String name, boolean global, int count) {
-                    notifySemaphore(directory, name, count, (short) 1, (short) 0, false);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void decrementSemaphore(File directory, String name, boolean global, int count) {
-                    notifySemaphore(directory, name, count, (short) -1, (short) (PosixLibrary.SEM_UNDO | PosixLibrary.IPC_NOWAIT), true);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void chownFileToUser(File file, long userId) {
-                    library.chown(file.getAbsolutePath(), userId);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2228,7 +1480,7 @@ public interface VirtualMachine {
                  * @param flags             The flags to set.
                  * @param acceptUnavailable {@code true} if a {@code EAGAIN} code should be accepted.
                  */
-                @SuppressFBWarnings(value = {"URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD", "UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD"}, justification = "Modifier is required by JNA.")
+                @SuppressFBWarnings(value = { "URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD", "UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD" }, justification = "Modifier is required by JNA.")
                 private void notifySemaphore(File directory, String name, int count, short operation, short flags, boolean acceptUnavailable) {
                     int semaphore = library.semget(library.ftok(new File(directory, name).getAbsolutePath(), 0xA1), 2, 0666);
                     PosixLibrary.SemaphoreOperation target = new PosixLibrary.SemaphoreOperation();
@@ -2238,8 +1490,7 @@ public interface VirtualMachine {
                         try {
                             library.semop(semaphore, target, 1);
                         } catch (LastErrorException exception) {
-                            if (acceptUnavailable && (Native.getLastError() == PosixLibrary.EAGAIN
-                                    || Native.getLastError() == PosixLibrary.EDEADLK)) {
+                            if (acceptUnavailable && (Native.getLastError() == PosixLibrary.EAGAIN || Native.getLastError() == PosixLibrary.EDEADLK)) {
                                 break;
                             } else {
                                 throw exception;
@@ -2384,7 +1635,7 @@ public interface VirtualMachine {
 
                         @Override
                         protected List<String> getFieldOrder() {
-                            return Arrays.asList("number", "operation", "flags");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2435,48 +1686,8 @@ public interface VirtualMachine {
                             this.timeUnit = timeUnit;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int getOwnerIdOf(File file) {
-                            try {
-                                // The binding for 'stat' is very platform dependant. To avoid the complexity of binding the correct method,
-                                // stat is called as a separate command. This is less efficient but more portable.
-                                Process process = Runtime.getRuntime().exec(new String[]{"stat",
-                                        Platform.isMac() ? "-f" : "-c",
-                                        "%u",
-                                        file.getAbsolutePath()});
-                                int attempts = this.attempts;
-                                String line = null;
-                                do {
-                                    try {
-                                        if (process.exitValue() != 0) {
-                                            throw new IllegalStateException("Error while executing stat");
-                                        }
-                                        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), "UTF-8"));
-                                        try {
-                                            line = reader.readLine();
-                                        } finally {
-                                            reader.close();
-                                        }
-                                        break;
-                                    } catch (IllegalThreadStateException ignored) {
-                                        try {
-                                            Thread.sleep(timeUnit.toMillis(pause));
-                                        } catch (InterruptedException exception) {
-                                            Thread.currentThread().interrupt();
-                                            throw new IllegalStateException(exception);
-                                        }
-                                    }
-                                } while (--attempts > 0);
-                                if (line == null) {
-                                    process.destroy();
-                                    throw new IllegalStateException("Command for stat did not exit in time");
-                                }
-                                return Integer.parseInt(line);
-                            } catch (IOException exception) {
-                                throw new IllegalStateException("Unable to execute stat command", exception);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2518,53 +1729,8 @@ public interface VirtualMachine {
                             this.timeUnit = timeUnit;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int getOwnerIdOf(File file) {
-                            try {
-                                Process process = Runtime.getRuntime().exec(new String[]{"istat", file.getAbsolutePath()});
-                                int attempts = this.attempts;
-                                String lines = null;
-                                do {
-                                    try {
-                                        if (process.exitValue() != 0) {
-                                            throw new IllegalStateException("Error while executing istat");
-                                        }
-                                        StringBuilder output = new StringBuilder();
-                                        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), "UTF-8"));
-                                        try {
-                                            String line;
-                                            while ((line = reader.readLine()) != null) {
-                                                output.append(line).append("\n");
-                                            }
-                                        } finally {
-                                            reader.close();
-                                        }
-                                        lines = output.toString();
-                                        break;
-                                    } catch (IllegalThreadStateException ignored) {
-                                        try {
-                                            Thread.sleep(timeUnit.toMillis(pause));
-                                        } catch (InterruptedException exception) {
-                                            Thread.currentThread().interrupt();
-                                            throw new IllegalStateException(exception);
-                                        }
-                                    }
-                                } while (--attempts > 0);
-                                if (lines == null) {
-                                    process.destroy();
-                                    throw new IllegalStateException("Command for istat did not exit in time");
-                                }
-                                Matcher matcher = AIX_OWNER_PATTERN.matcher(lines);
-                                if (matcher.find()) {
-                                    return Integer.parseInt(matcher.group(1));
-                                } else {
-                                    throw new IllegalStateException("Unable to parse response from istat command: " + lines);
-                                }
-                            } catch (IOException exception) {
-                                throw new IllegalStateException("Unable to execute istat command", exception);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2598,105 +1764,40 @@ public interface VirtualMachine {
                     library = Native.loadLibrary("kernel32", WindowsLibrary.class, W32APIOptions.DEFAULT_OPTIONS);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getTemporaryFolder(String processId) {
-                    WinDef.DWORD length = new WinDef.DWORD(WinDef.MAX_PATH);
-                    char[] path = new char[length.intValue()];
-                    if (Kernel32.INSTANCE.GetTempPath(length, path).intValue() == 0) {
-                        throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                    }
-                    return Native.toString(path);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int pid() {
-                    return Kernel32.INSTANCE.GetCurrentProcessId();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int userId() {
-                    return NO_USER_ID;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isExistingProcess(int processId) {
-                    WinNT.HANDLE handle = Kernel32.INSTANCE.OpenProcess(WinNT.PROCESS_QUERY_INFORMATION, false, processId);
-                    if (handle == null) {
-                        throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                    }
-                    IntByReference exists = new IntByReference();
-                    if (!Kernel32.INSTANCE.GetExitCodeProcess(handle, exists)) {
-                        throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                    }
-                    return exists.getValue() == WinBase.STILL_ACTIVE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getOwnerIdOf(File file) {
-                    return NO_USER_ID;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void setPermissions(File file, int permissions) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void incrementSemaphore(File directory, String name, boolean global, int count) {
-                    AttachmentHandle handle = openSemaphore(directory, name, global);
-                    try {
-                        while (count-- > 0) {
-                            if (!library.ReleaseSemaphore(handle.getHandle(), 1, null)) {
-                                throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                            }
-                        }
-                    } finally {
-                        handle.close();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void decrementSemaphore(File directory, String name, boolean global, int count) {
-                    AttachmentHandle handle = openSemaphore(directory, name, global);
-                    try {
-                        while (count-- > 0) {
-                            int result = Kernel32.INSTANCE.WaitForSingleObject(handle.getHandle(), 0);
-                            switch (result) {
-                                case WinBase.WAIT_ABANDONED:
-                                case WinBase.WAIT_OBJECT_0:
-                                    break;
-                                case WinError.WAIT_TIMEOUT:
-                                    return;
-                                default:
-                                    throw new Win32Exception(result);
-                            }
-                        }
-                    } finally {
-                        handle.close();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void chownFileToUser(File file, long userId) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2733,15 +1834,13 @@ public interface VirtualMachine {
                                 }
                             }
                             int result = Kernel32.INSTANCE.WaitForSingleObject(mutex, 2000);
-                            switch (result) {
+                            switch(result) {
                                 case WinBase.WAIT_FAILED:
                                 case WinError.WAIT_TIMEOUT:
                                     throw new Win32Exception(result);
                                 default:
                                     try {
-                                        String target = (global ? "Global\\" : "")
-                                                + (directory.getAbsolutePath() + '_' + name).replaceAll("[^a-zA-Z0-9_]", "")
-                                                + "_semaphore";
+                                        String target = (global ? "Global\\" : "") + (directory.getAbsolutePath() + '_' + name).replaceAll("[^a-zA-Z0-9_]", "") + "_semaphore";
                                         WinNT.HANDLE parent = library.OpenSemaphoreW(WindowsLibrary.SEMAPHORE_ALL_ACCESS, false, target);
                                         if (parent == null) {
                                             parent = library.CreateSemaphoreW(null, 0, Integer.MAX_VALUE, target);
@@ -2807,10 +1906,7 @@ public interface VirtualMachine {
                      */
                     @MaybeNull
                     @SuppressWarnings("checkstyle:methodname")
-                    WinNT.HANDLE CreateSemaphoreW(@MaybeNull WinBase.SECURITY_ATTRIBUTES securityAttributes,
-                                                  long count,
-                                                  long maximumCount,
-                                                  String name);
+                    WinNT.HANDLE CreateSemaphoreW(@MaybeNull WinBase.SECURITY_ATTRIBUTES securityAttributes, long count, long maximumCount, String name);
 
                     /**
                      * Releases the semaphore.
@@ -2858,7 +1954,7 @@ public interface VirtualMachine {
                     /**
                      * A structure representing a mutex's security attributes.
                      */
-                    @SuppressFBWarnings(value = {"URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD", "UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD"}, justification = "Field required by native implementation.")
+                    @SuppressFBWarnings(value = { "URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD", "UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD" }, justification = "Field required by native implementation.")
                     class SecurityAttributes extends Structure {
 
                         /**
@@ -2881,7 +1977,7 @@ public interface VirtualMachine {
 
                         @Override
                         protected List<String> getFieldOrder() {
-                            return Arrays.asList("length", "securityDescriptor", "inherit");
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2912,30 +2008,12 @@ public interface VirtualMachine {
                         this.child = child;
                     }
 
-                    /**
-                     * Returns the handle on which signals are to be sent.
-                     *
-                     * @return The handle on which signals are to be sent.
-                     */
                     protected WinNT.HANDLE getHandle() {
-                        return child;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void close() {
-                        boolean closed;
-                        try {
-                            if (!Kernel32.INSTANCE.CloseHandle(child)) {
-                                throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                            }
-                        } finally {
-                            closed = Kernel32.INSTANCE.CloseHandle(parent);
-                        }
-                        if (!closed) {
-                            throw new Win32Exception(Kernel32.INSTANCE.GetLastError());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }

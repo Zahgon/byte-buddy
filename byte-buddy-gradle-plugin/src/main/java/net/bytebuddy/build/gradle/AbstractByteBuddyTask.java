@@ -32,7 +32,6 @@ import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.Nested;
 import org.gradle.api.tasks.Optional;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -125,237 +124,111 @@ public abstract class AbstractByteBuddyTask extends DefaultTask {
         transformations = new ArrayList<Transformation>();
     }
 
-    /**
-     * Returns the transformations to apply.
-     *
-     * @return The transformations to apply.
-     */
     @Nested
     public List<Transformation> getTransformations() {
-        return transformations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an additional transformation.
-     *
-     * @param closure The closure to configure the transformation.
-     */
     public void transformation(Closure<Transformation> closure) {
-        Transformation transformation = ObjectFactory.newInstance(getProject(), Transformation.class, getProject());
-        transformations.add((Transformation) getProject().configure(transformation == null
-                ? new Transformation(getProject())
-                : transformation, closure));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an additional transformation.
-     *
-     * @param action The action to configure the transformation.
-     */
     public void transformation(Action<Transformation> action) {
-        Transformation transformation = ObjectFactory.newInstance(getProject(), Transformation.class, getProject());
-        if (transformation == null) {
-            transformation = new Transformation(getProject());
-        }
-        action.execute(transformation);
-        transformations.add(transformation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the entry point to use.
-     *
-     * @return The entry point to use.
-     */
     @Input
     public EntryPoint getEntryPoint() {
-        return entryPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the entry point to use.
-     *
-     * @param entryPoint The entry point to use.
-     */
     public void setEntryPoint(EntryPoint entryPoint) {
-        this.entryPoint = entryPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the suffix to use for rebased methods or the empty string if a random suffix should be used.
-     *
-     * @return The suffix to use for rebased methods or the empty string if a random suffix should be used.
-     */
     @Input
     public String getSuffix() {
-        return suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the suffix to use for rebased methods or the empty string if a random suffix should be used.
-     *
-     * @param suffix The suffix to use for rebased methods or the empty string if a random suffix should be used.
-     */
     public void setSuffix(String suffix) {
-        this.suffix = suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the transformation should fail if a live initializer is used.
-     *
-     * @return {@code true} if the transformation should fail if a live initializer is used.
-     */
     @Internal
     public boolean isFailOnLiveInitializer() {
-        return failOnLiveInitializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if the transformation should fail if a live initializer is used.
-     *
-     * @param failOnLiveInitializer {@code true} if the transformation should fail if a live initializer is used.
-     */
     public void setFailOnLiveInitializer(boolean failOnLiveInitializer) {
-        this.failOnLiveInitializer = failOnLiveInitializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a warning should be issued for an empty type set.
-     *
-     * @return {@code true} if a warning should be issued for an empty type set.
-     */
     @Internal
     public boolean isWarnOnEmptyTypeSet() {
-        return warnOnEmptyTypeSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a warning should be issued for an empty type set.
-     *
-     * @param warnOnEmptyTypeSet {@code true} if a warning should be issued for an empty type set.
-     */
     public void setWarnOnEmptyTypeSet(boolean warnOnEmptyTypeSet) {
-        this.warnOnEmptyTypeSet = warnOnEmptyTypeSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this task should fail fast.
-     *
-     * @return {@code true} if this task should fail fast.
-     */
     @Internal
     public boolean isFailFast() {
-        return failFast;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if this task should fail fast.
-     *
-     * @param failFast {@code true} if this task should fail fast.
-     */
     public void setFailFast(boolean failFast) {
-        this.failFast = failFast;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if extended parsing should be used.
-     *
-     * @return {@code true} if extended parsing should be used.
-     */
     @Input
     public boolean isExtendedParsing() {
-        return extendedParsing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if extended parsing should be used.
-     *
-     * @param extendedParsing {@code true} if extended parsing should be used.
-     */
     public void setExtendedParsing(boolean extendedParsing) {
-        this.extendedParsing = extendedParsing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines the discovery for finding plugins on the class path.
-     *
-     * @return The discovery for finding plugins on the class path.
-     */
     @Input
     public Discovery getDiscovery() {
-        return discovery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines the discovery being used for finding plugins on the class path.
-     *
-     * @param discovery The discovery for finding plugins on the class path.
-     */
     public void setDiscovery(Discovery discovery) {
-        this.discovery = discovery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     *
-     * @return The number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     */
     @Internal
     public int getThreads() {
-        return threads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     *
-     * @param threads The number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     */
     public void setThreads(int threads) {
-        this.threads = threads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the class file version to use for creating auxiliary types or {@code null} if the
-     * version is determined implicitly.
-     *
-     * @return The class file version to use for creating auxiliary types.
-     */
     @MaybeNull
     @Input
     @Optional
     public ClassFileVersion getClassFileVersion() {
-        return classFileVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the class file version to use for creating auxiliary types or {@code null} if the
-     * version is determined implicitly.
-     *
-     * @param classFileVersion The class file version to use for creating auxiliary types.
-     */
     public void setClassFileVersion(@MaybeNull ClassFileVersion classFileVersion) {
-        this.classFileVersion = classFileVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the class file version to use for resolving multi-release jar files or {@code null} if the
-     * explicit or implicit class file version of this task should be used.
-     *
-     * @return The class file version to use for resolving multi-release jar files.
-     */
     @MaybeNull
     @Input
     @Optional
     public ClassFileVersion getMultiReleaseClassFileVersion() {
-        return multiReleaseClassFileVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the class file version to use for resolving multi-release jar files.
-     *
-     * @param multiReleaseClassFileVersion The class file version to use for resolving multi-release jar files.
-     */
     public void setMultiReleaseClassFileVersion(@MaybeNull ClassFileVersion multiReleaseClassFileVersion) {
-        this.multiReleaseClassFileVersion = multiReleaseClassFileVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,219 +260,20 @@ public abstract class AbstractByteBuddyTask extends DefaultTask {
     @MaybeNull
     protected abstract Iterable<File> discoverySet();
 
-    /**
-     * Applies the transformation from a source to a target.
-     *
-     * @param source The plugin engine's source.
-     * @param target The plugin engine's target.
-     * @throws IOException If an I/O exception occurs.
-     */
     protected void doApply(Plugin.Engine.Source source, Plugin.Engine.Target target) throws IOException {
-        if (source().equals(target())) {
-            throw new IllegalStateException("Source and target cannot be equal: " + source());
-        }
-        ClassFileVersion classFileVersion;
-        if (this.classFileVersion == null) {
-            classFileVersion = ClassFileVersion.ofThisVm();
-            getLogger().warn("Could not locate Java target version, build is JDK dependant: {}", classFileVersion.getJavaVersion());
-        } else {
-            classFileVersion = this.classFileVersion;
-            getLogger().debug("Java version was configured: {}", classFileVersion.getJavaVersion());
-        }
-        apply(getLogger(),
-                getClass().getClassLoader(),
-                new ArrayList<Transformation>(getTransformations()),
-                getDiscovery(),
-                ClassFileLocator.ForClassLoader.ofPlatformLoader(),
-                classPath(),
-                discoverySet(),
-                getEntryPoint(),
-                classFileVersion,
-                multiReleaseClassFileVersion == null ? classFileVersion : multiReleaseClassFileVersion,
-                Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(File.class, source()),
-                getSuffix(),
-                getThreads(),
-                isExtendedParsing(),
-                isFailFast(),
-                isFailOnLiveInitializer(),
-                isWarnOnEmptyTypeSet(),
-                source,
-                target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Dispatches a Byte Buddy instrumentation Gradle task.
-     *
-     * @param logger                       The logger to use.
-     * @param rootLoader                   The class loader that is used for searching types and applying plugins.
-     * @param transformations              The transformations to apply.
-     * @param discovery                    The discovery for plugins to use.
-     * @param rootLocator                  The root class file locator.
-     * @param artifacts                    The artifacts to include.
-     * @param discoverySet                 The source set to discover plugins from or {@code null} if no source set is used.
-     * @param entryPoint                   The entry point to use.
-     * @param classFileVersion             The class file version to use.
-     * @param multiReleaseClassFileVersion The class file version to use for resolving multi-release jars.
-     * @param rootLocationResolver         An argument resolver for the root location of this build.
-     * @param suffix                       The suffix to use for rebased methods or an empty string for using a random suffix.
-     * @param threads                      The number of threads to use while instrumenting.
-     * @param extendedParsing              {@code true} if extended parsing should be used.
-     * @param failFast                     {@code true} if the build should fail fast.
-     * @param failOnLiveInitializer        {@code true} if the build should fail upon discovering a live initializer.
-     * @param warnOnEmptyTypeSet           {@code true} if a warning should be logged if no types are instrumented.
-     * @param source                       The source to use for instrumenting.
-     * @param target                       The target to use for instrumenting.
-     * @throws IOException If an I/O error occurs.
-     */
-    public static void apply(Logger logger,
-                             ClassLoader rootLoader,
-                             List<Transformation> transformations,
-                             Discovery discovery,
-                             ClassFileLocator rootLocator,
-                             Iterable<File> artifacts,
-                             @MaybeNull Iterable<File> discoverySet,
-                             EntryPoint entryPoint,
-                             ClassFileVersion classFileVersion,
-                             ClassFileVersion multiReleaseClassFileVersion,
-                             Plugin.Factory.UsingReflection.ArgumentResolver rootLocationResolver,
-                             String suffix,
-                             int threads,
-                             boolean extendedParsing,
-                             boolean failFast,
-                             boolean failOnLiveInitializer,
-                             boolean warnOnEmptyTypeSet,
-                             Plugin.Engine.Source source,
-                             Plugin.Engine.Target target) throws IOException {
-        Plugin.Engine.Summary summary;
-        ClassLoader classLoader = ByteBuddySkippingUrlClassLoader.of(rootLoader, discoverySet);
-        try {
-            if (discovery.isDiscover(transformations)) {
-                Set<String> undiscoverable = new HashSet<String>();
-                if (discovery.isRecordConfiguration()) {
-                    for (Transformation transformation : transformations) {
-                        undiscoverable.add(transformation.toPluginName());
-                    }
-                }
-                for (String name : Plugin.Engine.Default.scan(classLoader)) {
-                    if (undiscoverable.add(name)) {
-                        try {
-                            @SuppressWarnings("unchecked")
-                            Class<? extends Plugin> plugin = (Class<? extends Plugin>) Class.forName(name, false, classLoader);
-                            Transformation transformation = new Transformation();
-                            transformation.setPlugin(plugin);
-                            transformations.add(transformation);
-                        } catch (ClassNotFoundException exception) {
-                            throw new IllegalStateException("Discovered plugin is not available: " + name, exception);
-                        }
-                        logger.debug("Registered discovered plugin: {}", name);
-                    } else {
-                        logger.info("Skipping discovered plugin {} which was previously discovered or registered", name);
-                    }
-                }
-            }
-            if (transformations.isEmpty()) {
-                logger.warn("No transformations are specified or discovered. Application will be non-operational.");
-            } else {
-                logger.debug("{} plugins are being applied via configuration and discovery", transformations.size());
-            }
-            List<File> classPath = new ArrayList<File>();
-            for (File file : artifacts) {
-                classPath.add(file);
-            }
-            List<Plugin.Factory> factories = new ArrayList<Plugin.Factory>(transformations.size());
-            for (Transformation transformation : transformations) {
-                try {
-                    factories.add(new Plugin.Factory.UsingReflection(transformation.toPlugin(classLoader))
-                            .with(transformation.makeArgumentResolvers())
-                            .with(rootLocationResolver,
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(Logger.class, logger),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(org.slf4j.Logger.class, logger),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(BuildLogger.class, new GradleBuildLogger(logger)),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(File[].class, classPath.toArray(new File[0]))));
-                    logger.info("Resolved plugin: {}", transformation.toPluginName());
-                } catch (Throwable throwable) {
-                    throw new IllegalStateException("Cannot resolve plugin: " + transformation.toPluginName(), throwable);
-                }
-            }
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>();
-            classFileLocators.add(rootLocator);
-            for (File artifact : artifacts) {
-                classFileLocators.add(artifact.isFile()
-                        ? ClassFileLocator.ForJarFile.of(artifact, multiReleaseClassFileVersion)
-                        : ClassFileLocator.ForFolder.of(artifact, multiReleaseClassFileVersion));
-            }
-            ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileLocators);
-            try {
-                summary = Plugin.Engine.Default.of(entryPoint, classFileVersion, suffix.length() == 0
-                                ? MethodNameTransformer.Suffixing.withRandomSuffix()
-                                : new MethodNameTransformer.Suffixing(suffix))
-                        .with(extendedParsing
-                                ? Plugin.Engine.PoolStrategy.Default.EXTENDED
-                                : Plugin.Engine.PoolStrategy.Default.FAST)
-                        .with(classFileLocator)
-                        .with(multiReleaseClassFileVersion)
-                        .with(new TransformationLogger(logger))
-                        .withErrorHandlers(Plugin.Engine.ErrorHandler.Enforcing.ALL_TYPES_RESOLVED, failOnLiveInitializer
-                                ? Plugin.Engine.ErrorHandler.Enforcing.NO_LIVE_INITIALIZERS
-                                : Plugin.Engine.Listener.NoOp.INSTANCE, failFast
-                                ? Plugin.Engine.ErrorHandler.Failing.FAIL_FAST
-                                : Plugin.Engine.ErrorHandler.Failing.FAIL_LAST)
-                        .with(threads == 0
-                                ? Plugin.Engine.Dispatcher.ForSerialTransformation.Factory.INSTANCE
-                                : new Plugin.Engine.Dispatcher.ForParallelTransformation.WithThrowawayExecutorService.Factory(threads))
-                        .apply(source, target, factories);
-            } finally {
-                classFileLocator.close();
-            }
-        } finally {
-            if (classLoader instanceof Closeable && classLoader instanceof ByteBuddySkippingUrlClassLoader) {
-                ((Closeable) classLoader).close();
-            }
-        }
-        if (!summary.getFailed().isEmpty()) {
-            throw new IllegalStateException(summary.getFailed() + " type transformation(s) have failed");
-        } else if (warnOnEmptyTypeSet && summary.getTransformed().isEmpty()) {
-            logger.warn("No types were transformed during plugin execution");
-        } else {
-            logger.info("Transformed {} type(s)", summary.getTransformed().size());
-        }
+    public static void apply(Logger logger, ClassLoader rootLoader, List<Transformation> transformations, Discovery discovery, ClassFileLocator rootLocator, Iterable<File> artifacts, @MaybeNull Iterable<File> discoverySet, EntryPoint entryPoint, ClassFileVersion classFileVersion, ClassFileVersion multiReleaseClassFileVersion, Plugin.Factory.UsingReflection.ArgumentResolver rootLocationResolver, String suffix, int threads, boolean extendedParsing, boolean failFast, boolean failOnLiveInitializer, boolean warnOnEmptyTypeSet, Plugin.Engine.Source source, Plugin.Engine.Target target) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deletes a collection of files or a folders recursively.
-     *
-     * @param files The files or folders to delete.
-     * @return {@code true} if any of the files or folders were deleted.
-     */
     protected static boolean deleteRecursively(Iterable<File> files) {
-        boolean deleted = false;
-        for (File file : files) {
-            deleted = deleteRecursively(file) || deleted;
-        }
-        return deleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deletes a file or a folder recursively.
-     *
-     * @param file The file or folder to delete.
-     * @return {@code true} if the file or folders were deleted.
-     */
     protected static boolean deleteRecursively(File file) {
-        boolean deleted = false;
-        Queue<File> queue = new LinkedList<File>();
-        queue.add(file);
-        while (!queue.isEmpty()) {
-            File current = queue.remove();
-            File[] child = current.listFiles();
-            if (child == null || child.length == 0) {
-                deleted = current.delete() || deleted;
-            } else {
-                queue.addAll(Arrays.asList(child));
-                queue.add(current);
-            }
-        }
-        return deleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,27 +297,27 @@ public abstract class AbstractByteBuddyTask extends DefaultTask {
 
         @Override
         public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-            logger.debug("Transformed {} using {}", typeDescription, plugins);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-            logger.warn("Failed to transform {} using {}", typeDescription, plugin, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-            logger.warn("Failed to transform {} types", throwables.size());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Plugin plugin, Throwable throwable) {
-            logger.error("Failed to close {}", plugin, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-            logger.debug("Discovered live initializer for {} as a result of transforming {}", definingType, typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -662,42 +336,13 @@ public abstract class AbstractByteBuddyTask extends DefaultTask {
             super(url, parent);
         }
 
-        /**
-         * Resolves a class loader.
-         *
-         * @param classLoader  The class loader of the Byte Buddy plugin.
-         * @param discoverySet The source set to discover plugins from or {@code null} if no source set is used.
-         * @return The resolved class loader.
-         */
         protected static ClassLoader of(ClassLoader classLoader, @MaybeNull Iterable<File> discoverySet) {
-            if (discoverySet == null) {
-                return classLoader;
-            }
-            List<URL> urls = new ArrayList<URL>();
-            for (File file : discoverySet) {
-                try {
-                    urls.add(file.toURI().toURL());
-                } catch (MalformedURLException exception) {
-                    throw new IllegalStateException(exception);
-                }
-            }
-            return urls.isEmpty()
-                    ? classLoader
-                    : new ByteBuddySkippingUrlClassLoader(classLoader, urls.toArray(new URL[0]));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            if (name.startsWith("net.bytebuddy.")) {
-                Class<?> type = getParent().loadClass(name);
-                if (resolve) {
-                    resolveClass(type);
-                }
-                return type;
-            } else {
-                return super.loadClass(name, resolve);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

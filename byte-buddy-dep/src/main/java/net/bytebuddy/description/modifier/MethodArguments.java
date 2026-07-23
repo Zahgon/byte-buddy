@@ -26,7 +26,6 @@ public enum MethodArguments implements ModifierContributor.ForMethod {
      * Describes a method that does not permit varargs.
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Describes a method that permits varargs.
      */
@@ -46,33 +45,19 @@ public enum MethodArguments implements ModifierContributor.ForMethod {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_VARARGS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes a varargs methods.
-     *
-     * @return {@code true} if the current state represents a varargs method.
-     */
     public boolean isVarArgs() {
-        return this == VARARGS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

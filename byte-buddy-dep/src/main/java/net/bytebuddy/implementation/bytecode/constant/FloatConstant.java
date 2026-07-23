@@ -31,12 +31,10 @@ public enum FloatConstant implements StackManipulation {
      * A {@code float} constant of value {@code 0.0f}.
      */
     ZERO(Opcodes.FCONST_0),
-
     /**
      * A {@code float} constant of value {@code 1.0f}.
      */
     ONE(Opcodes.FCONST_1),
-
     /**
      * A {@code float} constant of value {@code 2.0f}.
      */
@@ -61,39 +59,16 @@ public enum FloatConstant implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Creates a stack manipulation for loading a {@code float} value onto the operand stack.
-     * <p>&nbsp;</p>
-     * This is achieved either by invoking a specific opcode, if any, or by creating a constant pool entry.
-     *
-     * @param value The {@code float} value to load onto the stack.
-     * @return A stack manipulation for loading the given {@code float} value.
-     */
     public static StackManipulation forValue(float value) {
-        if (value == 0f) {
-            return ZERO;
-        } else if (value == 1f) {
-            return ONE;
-        } else if (value == 2f) {
-            return TWO;
-        } else {
-            return new ConstantPool(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,12 +91,8 @@ public enum FloatConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitLdcInsn(value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

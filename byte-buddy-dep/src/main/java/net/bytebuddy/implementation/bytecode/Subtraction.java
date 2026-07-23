@@ -28,17 +28,14 @@ public enum Subtraction implements StackManipulation {
      * Subtracts two integers or integer-compatible values.
      */
     INTEGER(Opcodes.ISUB, StackSize.SINGLE),
-
     /**
      * Subtracts two longs.
      */
     LONG(Opcodes.LSUB, StackSize.DOUBLE),
-
     /**
      * Subtracts two floats.
      */
     FLOAT(Opcodes.FSUB, StackSize.SINGLE),
-
     /**
      * Subtracts two doubles.
      */
@@ -65,18 +62,11 @@ public enum Subtraction implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

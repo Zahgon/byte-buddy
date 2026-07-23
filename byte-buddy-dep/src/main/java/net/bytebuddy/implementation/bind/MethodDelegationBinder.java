@@ -29,7 +29,6 @@ import net.bytebuddy.implementation.bytecode.member.MethodReturn;
 import net.bytebuddy.utility.CompoundList;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
-
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -73,11 +72,7 @@ public interface MethodDelegationBinder {
          * @param assigner             The assigner to use.
          * @return A binding representing this attempt to bind the {@code source} method to the {@code target} method.
          */
-        MethodBinding bind(Implementation.Target implementationTarget,
-                           MethodDescription source,
-                           TerminationHandler terminationHandler,
-                           MethodInvoker methodInvoker,
-                           Assigner assigner);
+        MethodBinding bind(Implementation.Target implementationTarget, MethodDescription source, TerminationHandler terminationHandler, MethodInvoker methodInvoker, Assigner assigner);
 
         /**
          * A compiled method delegation binder that only yields illegal bindings.
@@ -89,15 +84,8 @@ public interface MethodDelegationBinder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
-            public MethodBinding bind(Implementation.Target implementationTarget,
-                                      MethodDescription source,
-                                      TerminationHandler terminationHandler,
-                                      MethodInvoker methodInvoker,
-                                      Assigner assigner) {
-                return MethodBinding.Illegal.INSTANCE;
+            public MethodBinding bind(Implementation.Target implementationTarget, MethodDescription source, TerminationHandler terminationHandler, MethodInvoker methodInvoker, Assigner assigner) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -127,11 +115,8 @@ public interface MethodDelegationBinder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation invoke(MethodDescription methodDescription) {
-                return MethodInvocation.invoke(methodDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -155,11 +140,8 @@ public interface MethodDelegationBinder {
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation invoke(MethodDescription methodDescription) {
-                return MethodInvocation.invoke(methodDescription).virtual(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -193,25 +175,16 @@ public interface MethodDelegationBinder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Void getIdentificationToken() {
-                throw new IllegalStateException("An illegal binding does not define an identification token");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                throw new IllegalStateException("An illegal parameter binding must not be applied");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -243,25 +216,16 @@ public interface MethodDelegationBinder {
                 anonymousToken = new Object();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Object getIdentificationToken() {
-                return anonymousToken;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return delegate.isValid();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                return delegate.apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -297,37 +261,20 @@ public interface MethodDelegationBinder {
                 this.identificationToken = identificationToken;
             }
 
-            /**
-             * A factory method for creating a unique binding that infers the tokens type.
-             *
-             * @param delegate            The stack manipulation delegate.
-             * @param identificationToken The identification token.
-             * @param <S>                 The type of the identification token.
-             * @return A new instance representing this unique binding.
-             */
             public static <S> Unique<S> of(StackManipulation delegate, S identificationToken) {
-                return new Unique<S>(delegate, identificationToken);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public T getIdentificationToken() {
-                return identificationToken;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return delegate.isValid();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                return delegate.apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -375,32 +322,20 @@ public interface MethodDelegationBinder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Integer getTargetParameterIndex(Object parameterBindingToken) {
-                throw new IllegalStateException("Method is not bound");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription getTarget() {
-                throw new IllegalStateException("Method is not bound");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                throw new IllegalStateException("Cannot delegate to an unbound method");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -450,33 +385,12 @@ public interface MethodDelegationBinder {
                 nextParameterIndex = 0;
             }
 
-            /**
-             * Appends a stack manipulation for the next parameter of the target method.
-             *
-             * @param parameterBinding A binding representing the next subsequent parameter of the method.
-             * @return {@code false} if the {@code parameterBindingToken} was already bound. A conflicting binding should
-             * usually abort the attempt of binding a method and this {@code Builder} should be discarded.
-             */
             public boolean append(ParameterBinding<?> parameterBinding) {
-                parameterStackManipulations.add(parameterBinding);
-                return registeredTargetIndices.put(parameterBinding.getIdentificationToken(), nextParameterIndex++) == null;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a binding that represents the bindings collected by this {@code Builder}.
-             *
-             * @param terminatingManipulation A stack manipulation that is applied after the method invocation.
-             * @return A binding representing the parameter bindings collected by this builder.
-             */
             public MethodBinding build(StackManipulation terminatingManipulation) {
-                if (candidate.getParameters().size() != nextParameterIndex) {
-                    throw new IllegalStateException("The number of parameters bound does not equal the target's number of parameters");
-                }
-                return new Build(candidate,
-                        registeredTargetIndices,
-                        methodInvoker.invoke(candidate),
-                        parameterStackManipulations,
-                        terminatingManipulation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -522,11 +436,7 @@ public interface MethodDelegationBinder {
                  *                                     parameter value onto the operand stack.
                  * @param terminatingStackManipulation The stack manipulation that is applied after the method invocation.
                  */
-                protected Build(MethodDescription target,
-                                Map<?, Integer> registeredTargetIndices,
-                                StackManipulation methodInvocation,
-                                List<StackManipulation> parameterStackManipulations,
-                                StackManipulation terminatingStackManipulation) {
+                protected Build(MethodDescription target, Map<?, Integer> registeredTargetIndices, StackManipulation methodInvocation, List<StackManipulation> parameterStackManipulations, StackManipulation terminatingStackManipulation) {
                     this.target = target;
                     this.registeredTargetIndices = new HashMap<Object, Integer>(registeredTargetIndices);
                     this.methodInvocation = methodInvocation;
@@ -534,40 +444,21 @@ public interface MethodDelegationBinder {
                     this.terminatingStackManipulation = terminatingStackManipulation;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isValid() {
-                    boolean result = methodInvocation.isValid() && terminatingStackManipulation.isValid();
-                    Iterator<StackManipulation> assignment = parameterStackManipulations.iterator();
-                    while (result && assignment.hasNext()) {
-                        result = assignment.next().isValid();
-                    }
-                    return result;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Integer getTargetParameterIndex(Object parameterBindingToken) {
-                    return registeredTargetIndices.get(parameterBindingToken);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription getTarget() {
-                    return target;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                    return new Compound(
-                            CompoundList.of(parameterStackManipulations, Arrays.asList(methodInvocation, terminatingStackManipulation))
-                    ).apply(methodVisitor, implementationContext);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -613,11 +504,8 @@ public interface MethodDelegationBinder {
              */
             private static final int RIGHT = 1;
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodBinding resolve(AmbiguityResolver ambiguityResolver, MethodDescription source, List<MethodBinding> targets) {
-                return doResolve(ambiguityResolver, source, new ArrayList<MethodBinding>(targets));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -629,53 +517,57 @@ public interface MethodDelegationBinder {
              * @return The method binding that was chosen.
              */
             private MethodBinding doResolve(AmbiguityResolver ambiguityResolver, MethodDescription source, List<MethodBinding> targets) {
-                switch (targets.size()) {
+                switch(targets.size()) {
                     case 1:
                         return targets.get(ONLY);
-                    case 2: {
-                        MethodBinding left = targets.get(LEFT);
-                        MethodBinding right = targets.get(RIGHT);
-                        switch (ambiguityResolver.resolve(source, left, right)) {
-                            case LEFT:
-                                return left;
-                            case RIGHT:
-                                return right;
-                            case AMBIGUOUS:
-                            case UNKNOWN:
-                                throw new IllegalArgumentException("Cannot resolve ambiguous delegation of " + source + " to " + left.getTarget() + " or " + right.getTarget());
-                            default:
-                                throw new AssertionError();
+                    case 2:
+                        {
+                            MethodBinding left = targets.get(LEFT);
+                            MethodBinding right = targets.get(RIGHT);
+                            switch(ambiguityResolver.resolve(source, left, right)) {
+                                case LEFT:
+                                    return left;
+                                case RIGHT:
+                                    return right;
+                                case AMBIGUOUS:
+                                case UNKNOWN:
+                                    throw new IllegalArgumentException("Cannot resolve ambiguous delegation of " + source + " to " + left.getTarget() + " or " + right.getTarget());
+                                default:
+                                    throw new AssertionError();
+                            }
                         }
-                    }
-                    default: /* case 3+: */ {
-                        MethodBinding left = targets.get(LEFT);
-                        MethodBinding right = targets.get(RIGHT);
-                        switch (ambiguityResolver.resolve(source, left, right)) {
-                            case LEFT:
-                                targets.remove(RIGHT);
-                                return doResolve(ambiguityResolver, source, targets);
-                            case RIGHT:
-                                targets.remove(LEFT);
-                                return doResolve(ambiguityResolver, source, targets);
-                            case AMBIGUOUS:
-                            case UNKNOWN:
-                                targets.remove(RIGHT); // Remove right element first due to index alteration!
-                                targets.remove(LEFT);
-                                MethodBinding subResult = doResolve(ambiguityResolver, source, targets);
-                                switch (ambiguityResolver.resolve(source, left, subResult).merge(ambiguityResolver.resolve(source, right, subResult))) {
-                                    case RIGHT:
-                                        return subResult;
-                                    case LEFT:
-                                    case AMBIGUOUS:
-                                    case UNKNOWN:
-                                        throw new IllegalArgumentException("Cannot resolve ambiguous delegation of " + source + " to " + left.getTarget() + " or " + right.getTarget());
-                                    default:
-                                        throw new AssertionError();
-                                }
-                            default:
-                                throw new IllegalStateException("Unexpected amount of targets: " + targets.size());
+                    default:
+                        /* case 3+: */
+                        {
+                            MethodBinding left = targets.get(LEFT);
+                            MethodBinding right = targets.get(RIGHT);
+                            switch(ambiguityResolver.resolve(source, left, right)) {
+                                case LEFT:
+                                    targets.remove(RIGHT);
+                                    return doResolve(ambiguityResolver, source, targets);
+                                case RIGHT:
+                                    targets.remove(LEFT);
+                                    return doResolve(ambiguityResolver, source, targets);
+                                case AMBIGUOUS:
+                                case UNKNOWN:
+                                    // Remove right element first due to index alteration!
+                                    targets.remove(RIGHT);
+                                    targets.remove(LEFT);
+                                    MethodBinding subResult = doResolve(ambiguityResolver, source, targets);
+                                    switch(ambiguityResolver.resolve(source, left, subResult).merge(ambiguityResolver.resolve(source, right, subResult))) {
+                                        case RIGHT:
+                                            return subResult;
+                                        case LEFT:
+                                        case AMBIGUOUS:
+                                        case UNKNOWN:
+                                            throw new IllegalArgumentException("Cannot resolve ambiguous delegation of " + source + " to " + left.getTarget() + " or " + right.getTarget());
+                                        default:
+                                            throw new AssertionError();
+                                    }
+                                default:
+                                    throw new IllegalStateException("Unexpected amount of targets: " + targets.size());
+                            }
                         }
-                    }
                 }
             }
         }
@@ -695,15 +587,8 @@ public interface MethodDelegationBinder {
              */
             private static final int ONLY = 0;
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodBinding resolve(AmbiguityResolver ambiguityResolver, MethodDescription source, List<MethodBinding> targets) {
-                if (targets.size() == 1) {
-                    return targets.get(ONLY);
-                } else {
-                    throw new IllegalStateException(source + " allowed for more than one binding: " + targets);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -734,51 +619,24 @@ public interface MethodDelegationBinder {
                 this.printStream = printStream;
             }
 
-            /**
-             * Creates a binding resolver that writes results to {@link System#out} and delegates to the {@link Default} resolver.
-             *
-             * @return An appropriate binding resolver.
-             */
             public static BindingResolver toSystemOut() {
-                return toSystemOut(Default.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a binding resolver that writes results to {@link System#out} and delegates to the {@link Default} resolver.
-             *
-             * @param bindingResolver The delegate binding resolver.
-             * @return An appropriate binding resolver.
-             */
             public static BindingResolver toSystemOut(BindingResolver bindingResolver) {
-                return new StreamWriting(bindingResolver, System.out);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a binding resolver that writes results to {@link System#err} and delegates to the {@link Default} resolver.
-             *
-             * @return An appropriate binding resolver.
-             */
             public static BindingResolver toSystemError() {
-                return toSystemError(Default.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a binding resolver that writes results to {@link System#err}.
-             *
-             * @param bindingResolver The delegate binding resolver.
-             * @return An appropriate binding resolver.
-             */
             public static BindingResolver toSystemError(BindingResolver bindingResolver) {
-                return new StreamWriting(bindingResolver, System.err);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodBinding resolve(AmbiguityResolver ambiguityResolver, MethodDescription source, List<MethodBinding> targets) {
-                MethodBinding methodBinding = delegate.resolve(ambiguityResolver, source, targets);
-                printStream.println("Binding " + source + " as delegation to " + methodBinding.getTarget());
-                return methodBinding;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -793,11 +651,7 @@ public interface MethodDelegationBinder {
         /**
          * The default ambiguity resolver to use.
          */
-        AmbiguityResolver DEFAULT = new MethodDelegationBinder.AmbiguityResolver.Compound(BindingPriority.Resolver.INSTANCE,
-                DeclaringTypeResolver.INSTANCE,
-                ArgumentTypeResolver.INSTANCE,
-                MethodNameEqualityResolver.INSTANCE,
-                ParameterLengthResolver.INSTANCE);
+        AmbiguityResolver DEFAULT = new MethodDelegationBinder.AmbiguityResolver.Compound(BindingPriority.Resolver.INSTANCE, DeclaringTypeResolver.INSTANCE, ArgumentTypeResolver.INSTANCE, MethodNameEqualityResolver.INSTANCE, ParameterLengthResolver.INSTANCE);
 
         /**
          * Attempts to resolve to conflicting bindings.
@@ -822,17 +676,14 @@ public interface MethodDelegationBinder {
              * Describes a resolution state where no information about dominance could be gathered.
              */
             UNKNOWN(true),
-
             /**
              * Describes a resolution state where the left method dominates the right method.
              */
             LEFT(false),
-
             /**
              * Describes a resolution state where the right method dominates the left method.
              */
             RIGHT(false),
-
             /**
              * Describes a resolution state where both methods have inflicting dominance over each other.
              */
@@ -852,35 +703,12 @@ public interface MethodDelegationBinder {
                 this.unresolved = unresolved;
             }
 
-            /**
-             * Checks if this binding is unresolved.
-             *
-             * @return {@code true} if this binding is unresolved.
-             */
             public boolean isUnresolved() {
-                return unresolved;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Merges two resolutions in order to determine their compatibility.
-             *
-             * @param other The resolution this resolution is to be checked against.
-             * @return The merged resolution.
-             */
             public Resolution merge(Resolution other) {
-                switch (this) {
-                    case UNKNOWN:
-                        return other;
-                    case AMBIGUOUS:
-                        return AMBIGUOUS;
-                    case LEFT:
-                    case RIGHT:
-                        return other == UNKNOWN || other == this
-                                ? this
-                                : AMBIGUOUS;
-                    default:
-                        throw new AssertionError();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -894,11 +722,8 @@ public interface MethodDelegationBinder {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution resolve(MethodDescription source, MethodBinding left, MethodBinding right) {
-                return Resolution.UNKNOWN;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -912,7 +737,6 @@ public interface MethodDelegationBinder {
              * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver.Resolution#LEFT}.
              */
             LEFT(true),
-
             /**
              * A resolver that always resolves to
              * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver.Resolution#RIGHT}.
@@ -933,13 +757,8 @@ public interface MethodDelegationBinder {
                 this.left = left;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution resolve(MethodDescription source, MethodBinding left, MethodBinding right) {
-                return this.left
-                        ? Resolution.LEFT
-                        : Resolution.RIGHT;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -980,16 +799,8 @@ public interface MethodDelegationBinder {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution resolve(MethodDescription source, MethodBinding left, MethodBinding right) {
-                Resolution resolution = Resolution.UNKNOWN;
-                Iterator<? extends AmbiguityResolver> iterator = ambiguityResolvers.iterator();
-                while (resolution.isUnresolved() && iterator.hasNext()) {
-                    resolution = iterator.next().resolve(source, left, right);
-                }
-                return resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1020,27 +831,22 @@ public interface MethodDelegationBinder {
              * A termination handler that returns the delegate method's return value.
              */
             RETURNING {
-                /** {@inheritDoc} */
-                public StackManipulation resolve(Assigner assigner, Assigner.Typing typing, MethodDescription source, MethodDescription target) {
-                    return new StackManipulation.Compound(assigner.assign(target.isConstructor()
-                                    ? target.getDeclaringType().asGenericType()
-                                    : target.getReturnType(),
-                            source.getReturnType(),
-                            typing), MethodReturn.of(source.getReturnType()));
-                }
-            },
 
+                public StackManipulation resolve(Assigner assigner, Assigner.Typing typing, MethodDescription source, MethodDescription target) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A termination handler that drops the delegate method's return value.
              */
             DROPPING {
-                /** {@inheritDoc} */
+
                 public StackManipulation resolve(Assigner assigner, Assigner.Typing typing, MethodDescription source, MethodDescription target) {
-                    return Removal.of(target.isConstructor()
-                            ? target.getDeclaringType()
-                            : target.getReturnType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
+
         }
     }
 
@@ -1086,25 +892,8 @@ public interface MethodDelegationBinder {
             this.bindingResolver = bindingResolver;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodBinding bind(Implementation.Target implementationTarget,
-                                  MethodDescription source,
-                                  TerminationHandler terminationHandler,
-                                  MethodInvoker methodInvoker,
-                                  Assigner assigner) {
-            List<MethodBinding> targets = new ArrayList<MethodBinding>();
-            for (Record record : records) {
-                MethodBinding methodBinding = record.bind(implementationTarget, source, terminationHandler, methodInvoker, assigner);
-                if (methodBinding.isValid()) {
-                    targets.add(methodBinding);
-                }
-            }
-            if (targets.isEmpty()) {
-                throw new IllegalArgumentException("None of " + records + " allows for delegation from " + source);
-            }
-            return bindingResolver.resolve(ambiguityResolver, source, targets);
+        public MethodBinding bind(Implementation.Target implementationTarget, MethodDescription source, TerminationHandler terminationHandler, MethodInvoker methodInvoker, Assigner assigner) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

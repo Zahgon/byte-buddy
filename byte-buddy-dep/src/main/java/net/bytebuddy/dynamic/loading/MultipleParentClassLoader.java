@@ -20,7 +20,6 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.nullability.UnknownNull;
-
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URL;
@@ -36,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static net.bytebuddy.matcher.ElementMatchers.not;
 
@@ -124,56 +122,21 @@ public class MultipleParentClassLoader extends InjectionClassLoader {
         this.parents = parents;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-        for (ClassLoader parent : parents) {
-            try {
-                Class<?> type = parent.loadClass(name);
-                if (resolve) {
-                    resolveClass(type);
-                }
-                return type;
-            } catch (ClassNotFoundException ignored) {
-                /* try next class loader */
-            }
-        }
-        return super.loadClass(name, resolve);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public URL getResource(String name) {
-        for (ClassLoader parent : parents) {
-            URL url = parent.getResource(name);
-            if (url != null) {
-                return url;
-            }
-        }
-        return super.getResource(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Enumeration<URL> getResources(String name) throws IOException {
-        List<Enumeration<URL>> enumerations = new ArrayList<Enumeration<URL>>(parents.size() + 1);
-        for (ClassLoader parent : parents) {
-            enumerations.add(parent.getResources(name));
-        }
-        enumerations.add(super.getResources(name));
-        return new CompoundEnumeration(enumerations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Map<String, Class<?>> doDefineClasses(Map<String, byte[]> typeDefinitions) {
-        Map<String, Class<?>> types = new HashMap<String, Class<?>>();
-        for (Map.Entry<String, byte[]> entry : typeDefinitions.entrySet()) {
-            types.put(entry.getKey(), defineClass(entry.getKey(), entry.getValue(), 0, entry.getValue().length));
-        }
-        return types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,30 +169,13 @@ public class MultipleParentClassLoader extends InjectionClassLoader {
             this.enumerations = enumerations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasMoreElements() {
-            if (current != null && current.hasMoreElements()) {
-                return true;
-            } else if (!enumerations.isEmpty()) {
-                current = enumerations.remove(FIRST);
-                return hasMoreElements();
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR", justification = "Null reference is avoided by element check.")
         public URL nextElement() {
-            if (hasMoreElements()) {
-                return current.nextElement();
-            } else {
-                throw new NoSuchElementException();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -281,195 +227,48 @@ public class MultipleParentClassLoader extends InjectionClassLoader {
             this.sealed = sealed;
         }
 
-        /**
-         * Appends the class loaders of the given types. The bootstrap class loader is implicitly skipped as
-         * it is an implicit parent of any class loader.
-         *
-         * @param type The types of which to collect the class loaders.
-         * @return A new builder instance with the additional class loaders of the provided types if they were not
-         * yet collected.
-         */
         public Builder append(Class<?>... type) {
-            return append(Arrays.asList(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the class loaders of the given types if those class loaders were not yet collected. The bootstrap class
-         * loader is implicitly skipped as it is an implicit parent of any class loader.
-         *
-         * @param types The types of which to collect the class loaders.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder append(Collection<? extends Class<?>> types) {
-            List<ClassLoader> classLoaders = new ArrayList<ClassLoader>(types.size());
-            for (Class<?> type : types) {
-                classLoaders.add(type.getClassLoader());
-            }
-            return append(classLoaders);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the given class loaders if they were not yet collected. The bootstrap class loader is implicitly
-         * skipped as it is an implicit parent of any class loader.
-         *
-         * @param classLoader The class loaders to be collected.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder append(ClassLoader... classLoader) {
-            return append(Arrays.asList(classLoader));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the given class loaders if they were not yet appended. The bootstrap class loader is never appended as
-         * it is an implicit parent of any class loader.
-         *
-         * @param classLoaders The class loaders to collected.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder append(List<? extends ClassLoader> classLoaders) {
-            List<ClassLoader> filtered = new ArrayList<ClassLoader>(this.classLoaders.size() + classLoaders.size());
-            filtered.addAll(this.classLoaders);
-            Set<ClassLoader> registered = new HashSet<ClassLoader>(this.classLoaders);
-            for (ClassLoader classLoader : classLoaders) {
-                if (classLoader != null && registered.add(classLoader)) {
-                    filtered.add(classLoader);
-                }
-            }
-            return new Builder(filtered, sealed);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the class loaders of the given types but filters any duplicates within the hierarchy of class loaders.
-         * The bootstrap class loader is implicitly skipped as it is an implicit parent of any class loader. Class loaders
-         * are prepended to the list of class loaders.
-         *
-         * @param type The types of which to collect the class loaders.
-         * @return A new builder instance with the additional class loaders of the provided types if they were not
-         * yet collected.
-         */
         public Builder appendMostSpecific(Class<?>... type) {
-            return appendMostSpecific(Arrays.asList(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the class loaders of the given types but filters any duplicates within the hierarchy of class loaders.
-         * The bootstrap class loader is implicitly skipped as it is an implicit parent of any class loader. Class loaders
-         * are prepended to the list of class loaders.
-         *
-         * @param types The types of which to collect the class loaders.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder appendMostSpecific(Collection<? extends Class<?>> types) {
-            List<ClassLoader> classLoaders = new ArrayList<ClassLoader>(types.size());
-            for (Class<?> type : types) {
-                classLoaders.add(type.getClassLoader());
-            }
-            return appendMostSpecific(classLoaders);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the given class loaders but removes any class loaders that are the parent of any previously registered class loader.
-         * The bootstrap class loader is implicitly skipped as it is an implicit parent of any class loader.
-         *
-         * @param classLoader The class loaders to be collected.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder appendMostSpecific(ClassLoader... classLoader) {
-            return appendMostSpecific(Arrays.asList(classLoader));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the given class loaders but removes any class loaders that are the parent of any previously registered class loader.
-         * The bootstrap class loader is implicitly skipped as it is an implicit parent of any class loader.
-         *
-         * @param classLoaders The class loaders to collected.
-         * @return A new builder instance with the additional class loaders.
-         */
         public Builder appendMostSpecific(List<? extends ClassLoader> classLoaders) {
-            List<ClassLoader> filtered = new ArrayList<ClassLoader>(this.classLoaders.size() + classLoaders.size());
-            filtered.addAll(this.classLoaders);
-            consideration:
-            for (ClassLoader classLoader : classLoaders) {
-                if (classLoader == null) {
-                    continue;
-                }
-                ClassLoader candidate = classLoader;
-                do {
-                    Iterator<ClassLoader> iterator = filtered.iterator();
-                    while (iterator.hasNext()) {
-                        ClassLoader previous = iterator.next();
-                        if (previous.equals(candidate)) {
-                            iterator.remove();
-                        }
-                    }
-                } while ((candidate = candidate.getParent()) != null);
-                for (ClassLoader previous : filtered) {
-                    do {
-                        if (previous.equals(classLoader)) {
-                            continue consideration;
-                        }
-                    } while ((previous = previous.getParent()) != null);
-                }
-                filtered.add(classLoader);
-            }
-            return new Builder(filtered, sealed);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Only retains all class loaders that match the given matcher.
-         *
-         * @param matcher The matcher to be used for filtering.
-         * @return A builder that does not longer consider any appended class loaders that matched the provided matcher.
-         */
         public Builder filter(ElementMatcher<? super ClassLoader> matcher) {
-            List<ClassLoader> classLoaders = new ArrayList<ClassLoader>(this.classLoaders.size());
-            for (ClassLoader classLoader : this.classLoaders) {
-                if (matcher.matches(classLoader)) {
-                    classLoaders.add(classLoader);
-                }
-            }
-            return new Builder(classLoaders, sealed);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Returns the only class loader that was appended if exactly one class loader was appended or a multiple parent class loader as
-         * a parent of all supplied class loader and with the bootstrap class loader as an implicit parent. If no class loader was appended,
-         * a new class loader is created that declares no parents. If a class loader is created, its explicit parent is set to be the
-         * bootstrap class loader.
-         * </p>
-         * <p>
-         * <b>Important</b>: Byte Buddy does not provide any access control for the creation of the class loader. It is the responsibility
-         * of the user of this builder to provide such privileges.
-         * </p>
-         *
-         * @return A suitable class loader.
-         */
         public ClassLoader build() {
-            return classLoaders.size() == 1
-                    ? classLoaders.get(0)
-                    : doBuild(ClassLoadingStrategy.BOOTSTRAP_LOADER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Returns the only class loader that was appended if exactly one class loader was appended or a multiple parent class loader as
-         * a parent of all supplied class loader and with the bootstrap class loader as an implicit parent. If no class loader was appended,
-         * or if only the supplied parent to this method was included, this class loader is returned,
-         * </p>
-         * <p>
-         * <b>Important</b>: Byte Buddy does not provide any access control for the creation of the class loader. It is the responsibility
-         * of the user of this builder to provide such privileges.
-         * </p>
-         *
-         * @param parent The class loader's contractual parent which is accessible via {@link ClassLoader#getParent()}. If this class loader
-         *               is also included in the appended class loaders, it is not
-         * @return A suitable class loader.
-         */
         public ClassLoader build(ClassLoader parent) {
-            return classLoaders.isEmpty() || classLoaders.size() == 1 && classLoaders.contains(parent)
-                    ? parent
-                    : filter(not(is(parent))).doBuild(parent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

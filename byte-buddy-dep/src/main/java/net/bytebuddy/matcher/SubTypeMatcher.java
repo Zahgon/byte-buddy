@@ -40,16 +40,12 @@ public class SubTypeMatcher<T extends TypeDescription> extends ElementMatcher.Ju
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isAssignableTo(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isSubTypeOf(" + typeDescription + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

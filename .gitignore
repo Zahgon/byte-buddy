@@ -43,3 +43,7 @@ release.properties
 
 # Fuzzing seed corpus is generated at build time; never commit the class files.
 byte-buddy-fuzz/src/test/resources/net/bytebuddy/fuzz/FuzzRegressionTestInputs/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

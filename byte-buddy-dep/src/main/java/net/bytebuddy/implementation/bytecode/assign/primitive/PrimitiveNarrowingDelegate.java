@@ -33,121 +33,107 @@ public enum PrimitiveNarrowingDelegate {
     /**
      * The narrowing delegate for {@code boolean} values.
      */
-    BOOLEAN(StackManipulation.Trivial.INSTANCE,                                                     // to boolean
-            StackManipulation.Illegal.INSTANCE,                                                     // to byte
-            StackManipulation.Illegal.INSTANCE,                                                     // to short
-            StackManipulation.Illegal.INSTANCE,                                                     // to character
-            StackManipulation.Illegal.INSTANCE,                                                     // to integer
-            StackManipulation.Illegal.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    BOOLEAN(// to boolean
+    StackManipulation.Trivial.INSTANCE, // to byte
+    StackManipulation.Illegal.INSTANCE, // to short
+    StackManipulation.Illegal.INSTANCE, // to character
+    StackManipulation.Illegal.INSTANCE, // to integer
+    StackManipulation.Illegal.INSTANCE, // to long
+    StackManipulation.Illegal.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code byte} values.
      */
-    BYTE(StackManipulation.Illegal.INSTANCE,                                                        // to boolean
-            StackManipulation.Trivial.INSTANCE,                                                     // to byte
-            StackManipulation.Illegal.INSTANCE,                                                     // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2C}, StackSize.ZERO.toDecreasingSize()),                     // to character
-            StackManipulation.Illegal.INSTANCE,                                                     // to integer
-            StackManipulation.Illegal.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    BYTE(// to boolean
+    StackManipulation.Illegal.INSTANCE, // to byte
+    StackManipulation.Trivial.INSTANCE, // to short
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2C }, // to character
+    StackSize.ZERO.toDecreasingSize()), // to integer
+    StackManipulation.Illegal.INSTANCE, // to long
+    StackManipulation.Illegal.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code short} values.
      */
-    SHORT(StackManipulation.Illegal.INSTANCE,                                                       // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2B}, StackSize.ZERO.toDecreasingSize()),                     // to byte
-            StackManipulation.Trivial.INSTANCE,                                                     // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2C}, StackSize.ZERO.toDecreasingSize()),                     // to character
-            StackManipulation.Illegal.INSTANCE,                                                     // to integer
-            StackManipulation.Illegal.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    SHORT(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2B }, // to byte
+    StackSize.ZERO.toDecreasingSize()), // to short
+    StackManipulation.Trivial.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2C }, // to character
+    StackSize.ZERO.toDecreasingSize()), // to integer
+    StackManipulation.Illegal.INSTANCE, // to long
+    StackManipulation.Illegal.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code char} values.
      */
-    CHARACTER(StackManipulation.Illegal.INSTANCE,                                                   // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2B}, StackSize.ZERO.toDecreasingSize()),                     // to byte
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2S}, StackSize.ZERO.toDecreasingSize()),                     // to short
-            StackManipulation.Trivial.INSTANCE,                                                     // to character
-            StackManipulation.Illegal.INSTANCE,                                                     // to integer
-            StackManipulation.Illegal.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    CHARACTER(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2B }, // to byte
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2S }, // to short
+    StackSize.ZERO.toDecreasingSize()), // to character
+    StackManipulation.Trivial.INSTANCE, // to integer
+    StackManipulation.Illegal.INSTANCE, // to long
+    StackManipulation.Illegal.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code int} values.
      */
-    INTEGER(StackManipulation.Illegal.INSTANCE,                                                     // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2B}, StackSize.ZERO.toDecreasingSize()),                     // to byte
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2S}, StackSize.ZERO.toDecreasingSize()),                     // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.I2C}, StackSize.ZERO.toDecreasingSize()),                     // to character
-            StackManipulation.Trivial.INSTANCE,                                                     // to integer
-            StackManipulation.Illegal.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    INTEGER(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2B }, // to byte
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2S }, // to short
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.I2C }, // to character
+    StackSize.ZERO.toDecreasingSize()), // to integer
+    StackManipulation.Trivial.INSTANCE, // to long
+    StackManipulation.Illegal.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code long} values.
      */
-    LONG(StackManipulation.Illegal.INSTANCE,                                                        // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.L2I, Opcodes.I2B}, StackSize.SINGLE.toDecreasingSize()),      // to byte
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.L2I, Opcodes.I2S}, StackSize.SINGLE.toDecreasingSize()),      // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.L2I, Opcodes.I2C}, StackSize.SINGLE.toDecreasingSize()),      // to character
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.L2I}, StackSize.SINGLE.toDecreasingSize()),                   // to integer
-            StackManipulation.Trivial.INSTANCE,                                                     // to long
-            StackManipulation.Illegal.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    LONG(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.L2I, Opcodes.I2B }, // to byte
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.L2I, Opcodes.I2S }, // to short
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.L2I, Opcodes.I2C }, // to character
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.L2I }, // to integer
+    StackSize.SINGLE.toDecreasingSize()), // to long
+    StackManipulation.Trivial.INSTANCE, // to float
+    StackManipulation.Illegal.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code float} values.
      */
-    FLOAT(StackManipulation.Illegal.INSTANCE,                                                       // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.F2I, Opcodes.I2B}, StackSize.ZERO.toDecreasingSize()),        // to byte
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.F2I, Opcodes.I2S}, StackSize.ZERO.toDecreasingSize()),        // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.F2I, Opcodes.I2C}, StackSize.ZERO.toDecreasingSize()),        // to character
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.F2I}, StackSize.ZERO.toDecreasingSize()),                     // to integer
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.F2L}, StackSize.SINGLE.toIncreasingSize()),                   // to long
-            StackManipulation.Trivial.INSTANCE,                                                     // to float
-            StackManipulation.Illegal.INSTANCE),                                                    // to double
-
+    // to boolean
+    FLOAT(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.F2I, Opcodes.I2B }, // to byte
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.F2I, Opcodes.I2S }, // to short
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.F2I, Opcodes.I2C }, // to character
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.F2I }, // to integer
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.F2L }, // to long
+    StackSize.SINGLE.toIncreasingSize()), // to float
+    StackManipulation.Trivial.INSTANCE, // to double
+    StackManipulation.Illegal.INSTANCE),
     /**
      * The narrowing delegate for {@code double} values.
      */
-    DOUBLE(StackManipulation.Illegal.INSTANCE,                                                      // to boolean
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2I, Opcodes.I2B}, StackSize.SINGLE.toDecreasingSize()),      // to byte
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2I, Opcodes.I2S}, StackSize.SINGLE.toDecreasingSize()),      // to short
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2I, Opcodes.I2C}, StackSize.SINGLE.toDecreasingSize()),      // to character
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2I}, StackSize.SINGLE.toDecreasingSize()),                   // to integer
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2L}, StackSize.ZERO.toDecreasingSize()),                     // to long
-            new PrimitiveNarrowingDelegate.NarrowingStackManipulation(
-                    new int[]{Opcodes.D2F}, StackSize.SINGLE.toDecreasingSize()),                   // to float
-            StackManipulation.Trivial.INSTANCE);                                                    // to double
+    // to boolean
+    DOUBLE(// to boolean
+    StackManipulation.Illegal.INSTANCE, new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2I, Opcodes.I2B }, // to byte
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2I, Opcodes.I2S }, // to short
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2I, Opcodes.I2C }, // to character
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2I }, // to integer
+    StackSize.SINGLE.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2L }, // to long
+    StackSize.ZERO.toDecreasingSize()), new PrimitiveNarrowingDelegate.NarrowingStackManipulation(new int[] { Opcodes.D2F }, // to float
+    StackSize.SINGLE.toDecreasingSize()), // to double
+    StackManipulation.Trivial.INSTANCE);
 
     /**
      * A stack manipulation that narrows the type that is represented by this instance to a {@code boolean}.
@@ -209,14 +195,7 @@ public enum PrimitiveNarrowingDelegate {
      * @param toDoubleStackManipulation    A stack manipulation that narrows the type that is represented by this
      *                                     instance to a {@code double}.
      */
-    PrimitiveNarrowingDelegate(StackManipulation toBooleanStackManipulation,
-                               StackManipulation toByteStackManipulation,
-                               StackManipulation toShortStackManipulation,
-                               StackManipulation toCharacterStackManipulation,
-                               StackManipulation toIntegerStackManipulation,
-                               StackManipulation toLongStackManipulation,
-                               StackManipulation toFloatStackManipulation,
-                               StackManipulation toDoubleStackManipulation) {
+    PrimitiveNarrowingDelegate(StackManipulation toBooleanStackManipulation, StackManipulation toByteStackManipulation, StackManipulation toShortStackManipulation, StackManipulation toCharacterStackManipulation, StackManipulation toIntegerStackManipulation, StackManipulation toLongStackManipulation, StackManipulation toFloatStackManipulation, StackManipulation toDoubleStackManipulation) {
         this.toBooleanStackManipulation = toBooleanStackManipulation;
         this.toByteStackManipulation = toByteStackManipulation;
         this.toShortStackManipulation = toShortStackManipulation;
@@ -227,60 +206,12 @@ public enum PrimitiveNarrowingDelegate {
         this.toDoubleStackManipulation = toDoubleStackManipulation;
     }
 
-    /**
-     * Locates the delegate that is capable of narrowing the given type into another type.
-     *
-     * @param typeDefinition A non-void primitive type that is to be narrowed into another type.
-     * @return A delegate for the given type.
-     */
     public static PrimitiveNarrowingDelegate forPrimitive(TypeDefinition typeDefinition) {
-        if (typeDefinition.represents(boolean.class)) {
-            return BOOLEAN;
-        } else if (typeDefinition.represents(byte.class)) {
-            return BYTE;
-        } else if (typeDefinition.represents(short.class)) {
-            return SHORT;
-        } else if (typeDefinition.represents(char.class)) {
-            return CHARACTER;
-        } else if (typeDefinition.represents(int.class)) {
-            return INTEGER;
-        } else if (typeDefinition.represents(long.class)) {
-            return LONG;
-        } else if (typeDefinition.represents(float.class)) {
-            return FLOAT;
-        } else if (typeDefinition.represents(double.class)) {
-            return DOUBLE;
-        } else {
-            throw new IllegalArgumentException("Not a primitive, non-void type: " + typeDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Attempts to narrow the represented type into another type.
-     *
-     * @param typeDefinition A non-void primitive type that is the expected result of the narrowing operation.
-     * @return A narrowing instruction or an illegal stack manipulation if such narrowing is not legitimate.
-     */
     public StackManipulation narrowTo(TypeDefinition typeDefinition) {
-        if (typeDefinition.represents(boolean.class)) {
-            return toBooleanStackManipulation;
-        } else if (typeDefinition.represents(byte.class)) {
-            return toByteStackManipulation;
-        } else if (typeDefinition.represents(short.class)) {
-            return toShortStackManipulation;
-        } else if (typeDefinition.represents(char.class)) {
-            return toCharacterStackManipulation;
-        } else if (typeDefinition.represents(int.class)) {
-            return toIntegerStackManipulation;
-        } else if (typeDefinition.represents(long.class)) {
-            return toLongStackManipulation;
-        } else if (typeDefinition.represents(float.class)) {
-            return toFloatStackManipulation;
-        } else if (typeDefinition.represents(double.class)) {
-            return toDoubleStackManipulation;
-        } else {
-            throw new IllegalArgumentException("Not a primitive non-void type: " + typeDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,14 +241,8 @@ public enum PrimitiveNarrowingDelegate {
             this.size = size;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context context) {
-            for (int conversionOpcode : conversionOpcodes) {
-                methodVisitor.visitInsn(conversionOpcode);
-            }
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

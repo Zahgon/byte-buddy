@@ -39,11 +39,9 @@ import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.pool.TypePool;
 import net.bytebuddy.utility.AsmClassReader;
 import net.bytebuddy.utility.AsmClassWriter;
-
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.is;
 
 /**
@@ -78,44 +76,8 @@ public class RebaseDynamicTypeBuilder<T> extends AbstractInliningDynamicTypeBuil
      * @param classFileLocator             The class file locator for locating the original type's class file.
      * @param methodNameTransformer        The method rebase resolver to use for determining the name of a rebased method.
      */
-    public RebaseDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType,
-                                    ClassFileVersion classFileVersion,
-                                    AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                    AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                    AnnotationRetention annotationRetention,
-                                    Implementation.Context.Factory implementationContextFactory,
-                                    MethodGraph.Compiler methodGraphCompiler,
-                                    TypeValidation typeValidation,
-                                    VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                    AsmClassReader.Factory classReaderFactory,
-                                    AsmClassWriter.Factory classWriterFactory,
-                                    LatentMatcher<? super MethodDescription> ignoredMethods,
-                                    TypeDescription originalType,
-                                    ClassFileLocator classFileLocator,
-                                    MethodNameTransformer methodNameTransformer) {
-        this(instrumentedType,
-                new FieldRegistry.Default(),
-                new MethodRegistry.Default(),
-                new RecordComponentRegistry.Default(),
-                annotationRetention.isEnabled()
-                        ? new TypeAttributeAppender.ForInstrumentedType.Differentiating(originalType)
-                        : TypeAttributeAppender.ForInstrumentedType.INSTANCE,
-                AsmVisitorWrapper.NoOp.INSTANCE,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                Collections.<DynamicType>emptyList(),
-                originalType,
-                classFileLocator,
-                methodNameTransformer);
+    public RebaseDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, TypeDescription originalType, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+        this(instrumentedType, new FieldRegistry.Default(), new MethodRegistry.Default(), new RecordComponentRegistry.Default(), annotationRetention.isEnabled() ? new TypeAttributeAppender.ForInstrumentedType.Differentiating(originalType) : TypeAttributeAppender.ForInstrumentedType.INSTANCE, AsmVisitorWrapper.NoOp.INSTANCE, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, visibilityBridgeStrategy, classReaderFactory, classWriterFactory, ignoredMethods, Collections.<DynamicType>emptyList(), originalType, classFileLocator, methodNameTransformer);
     }
 
     /**
@@ -143,126 +105,17 @@ public class RebaseDynamicTypeBuilder<T> extends AbstractInliningDynamicTypeBuil
      * @param classFileLocator             The class file locator for locating the original type's class file.
      * @param methodNameTransformer        The method rebase resolver to use for determining the name of a rebased method.
      */
-    protected RebaseDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType,
-                                       FieldRegistry fieldRegistry,
-                                       MethodRegistry methodRegistry,
-                                       RecordComponentRegistry recordComponentRegistry,
-                                       TypeAttributeAppender typeAttributeAppender,
-                                       AsmVisitorWrapper asmVisitorWrapper,
-                                       ClassFileVersion classFileVersion,
-                                       AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                       AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                       AnnotationRetention annotationRetention,
-                                       Implementation.Context.Factory implementationContextFactory,
-                                       MethodGraph.Compiler methodGraphCompiler,
-                                       TypeValidation typeValidation,
-                                       VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                       AsmClassReader.Factory classReaderFactory,
-                                       AsmClassWriter.Factory classWriterFactory,
-                                       LatentMatcher<? super MethodDescription> ignoredMethods,
-                                       List<? extends DynamicType> auxiliaryTypes,
-                                       TypeDescription originalType,
-                                       ClassFileLocator classFileLocator,
-                                       MethodNameTransformer methodNameTransformer) {
-        super(instrumentedType,
-                fieldRegistry,
-                methodRegistry,
-                recordComponentRegistry,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes,
-                originalType,
-                classFileLocator);
+    protected RebaseDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes, TypeDescription originalType, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+        super(instrumentedType, fieldRegistry, methodRegistry, recordComponentRegistry, typeAttributeAppender, asmVisitorWrapper, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, visibilityBridgeStrategy, classReaderFactory, classWriterFactory, ignoredMethods, auxiliaryTypes, originalType, classFileLocator);
         this.methodNameTransformer = methodNameTransformer;
     }
 
     @Override
-    protected DynamicType.Builder<T> materialize(InstrumentedType.WithFlexibleName instrumentedType,
-                                                 FieldRegistry fieldRegistry,
-                                                 MethodRegistry methodRegistry,
-                                                 RecordComponentRegistry recordComponentRegistry,
-                                                 TypeAttributeAppender typeAttributeAppender,
-                                                 AsmVisitorWrapper asmVisitorWrapper,
-                                                 ClassFileVersion classFileVersion,
-                                                 AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                 AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                 AnnotationRetention annotationRetention,
-                                                 Implementation.Context.Factory implementationContextFactory,
-                                                 MethodGraph.Compiler methodGraphCompiler,
-                                                 TypeValidation typeValidation,
-                                                 VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                                 AsmClassReader.Factory classReaderFactory,
-                                                 AsmClassWriter.Factory classWriterFactory,
-                                                 LatentMatcher<? super MethodDescription> ignoredMethods,
-                                                 List<? extends DynamicType> auxiliaryTypes) {
-        return new RebaseDynamicTypeBuilder<T>(instrumentedType,
-                fieldRegistry,
-                methodRegistry,
-                recordComponentRegistry,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes,
-                originalType,
-                classFileLocator,
-                methodNameTransformer);
+    protected DynamicType.Builder<T> materialize(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter(TypePool typePool) {
-        MethodRegistry.Prepared methodRegistry = this.methodRegistry.prepare(instrumentedType,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                InliningImplementationMatcher.of(ignoredMethods, originalType));
-        HashSet<MethodDescription.SignatureToken> rebaseables = new HashSet<MethodDescription.SignatureToken>(
-                originalType.getDeclaredMethods().asSignatureTokenList(is(originalType), instrumentedType));
-        rebaseables.retainAll(methodRegistry.getInstrumentedMethods().asSignatureTokenList());
-        MethodRebaseResolver methodRebaseResolver = MethodRebaseResolver.Default.make(methodRegistry.getInstrumentedType(),
-                rebaseables,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                methodNameTransformer);
-        return TypeWriter.Default.<T>forRebasing(methodRegistry,
-                auxiliaryTypes,
-                fieldRegistry.compile(methodRegistry.getInstrumentedType()),
-                recordComponentRegistry.compile(methodRegistry.getInstrumentedType()),
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                annotationValueFilterFactory,
-                annotationRetention,
-                auxiliaryTypeNamingStrategy,
-                implementationContextFactory,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                TypePool.Explicit.wrap(instrumentedType, auxiliaryTypes, typePool),
-                originalType,
-                classFileLocator,
-                methodRebaseResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

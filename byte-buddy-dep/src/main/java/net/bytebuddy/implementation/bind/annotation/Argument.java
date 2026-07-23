@@ -26,13 +26,11 @@ import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -99,38 +97,24 @@ public @interface Argument {
          * {@link net.bytebuddy.implementation.bind.MethodDelegationBinder.AmbiguityResolver}.
          */
         UNIQUE {
-            @Override
-            protected MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source,
-                                                                             TypeDescription.Generic target,
-                                                                             int sourceParameterIndex,
-                                                                             Assigner assigner,
-                                                                             Assigner.Typing typing,
-                                                                             int parameterOffset) {
-                return MethodDelegationBinder.ParameterBinding.Unique.of(
-                        new StackManipulation.Compound(
-                                MethodVariableAccess.of(source).loadFrom(parameterOffset),
-                                assigner.assign(source, target, typing)),
-                        new ArgumentTypeResolver.ParameterIndexToken(sourceParameterIndex)
-                );
-            }
-        },
 
+            @Override
+            protected MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source, TypeDescription.Generic target, int sourceParameterIndex, Assigner assigner, Assigner.Typing typing, int parameterOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * The binding is anonymous, i.e. it can be present on several parameters of the same method.
          */
         ANONYMOUS {
+
             @Override
-            protected MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source,
-                                                                             TypeDescription.Generic target,
-                                                                             int sourceParameterIndex,
-                                                                             Assigner assigner,
-                                                                             Assigner.Typing typing,
-                                                                             int parameterOffset) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(
-                        new StackManipulation.Compound(MethodVariableAccess.of(source).loadFrom(parameterOffset), assigner.assign(source, target, typing))
-                );
+            protected MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source, TypeDescription.Generic target, int sourceParameterIndex, Assigner assigner, Assigner.Typing typing, int parameterOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Creates a binding that corresponds to this binding mechanic.
@@ -143,12 +127,7 @@ public @interface Argument {
          * @param parameterOffset      The offset of the source method's parameter.
          * @return A binding considering the chosen binding mechanic.
          */
-        protected abstract MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source,
-                                                                                  TypeDescription.Generic target,
-                                                                                  int sourceParameterIndex,
-                                                                                  Assigner assigner,
-                                                                                  Assigner.Typing typing,
-                                                                                  int parameterOffset);
+        protected abstract MethodDelegationBinder.ParameterBinding<?> makeBinding(TypeDescription.Generic source, TypeDescription.Generic target, int sourceParameterIndex, Assigner assigner, Assigner.Typing typing, int parameterOffset);
     }
 
     /**
@@ -184,36 +163,12 @@ public @interface Argument {
             BINDING_MECHANIC = methods.filter(named("bindingMechanic")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Argument> getHandledType() {
-            return Argument.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Argument> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (annotation.getValue(VALUE).resolve(Integer.class) < 0) {
-                throw new IllegalArgumentException("@Argument annotation on " + target + " specifies negative index");
-            } else if (source.getParameters().size() <= annotation.getValue(VALUE).resolve(Integer.class)) {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            return annotation.getValue(BINDING_MECHANIC)
-                    .load(Argument.class.getClassLoader())
-                    .resolve(BindingMechanic.class)
-                    .makeBinding(source.getParameters().get(annotation.getValue(VALUE).resolve(Integer.class)).getType(),
-                            target.getType(),
-                            annotation.getValue(VALUE).resolve(Integer.class),
-                            assigner,
-                            typing,
-                            source.getParameters().get(annotation.getValue(VALUE).resolve(Integer.class)).getOffset());
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Argument> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

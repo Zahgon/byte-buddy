@@ -17,7 +17,6 @@ package net.bytebuddy.utility;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.Random;
 
 /**
@@ -100,64 +99,24 @@ public class RandomString {
         this.random = random;
     }
 
-    /**
-     * Creates a random {@link java.lang.String} of {@link net.bytebuddy.utility.RandomString#DEFAULT_LENGTH} length.
-     *
-     * @return A random {@link java.lang.String}.
-     */
     public static String make() {
-        return make(DEFAULT_LENGTH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a random {@link java.lang.String} of the given {@code length}.
-     *
-     * @param length The length of the random {@link String}.
-     * @return A random {@link java.lang.String}.
-     */
     public static String make(int length) {
-        return new RandomString(length).nextString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Represents a object value as a string hash. This string is not technically random but generates a fixed character
-     * sequence based on the hash provided.
-     *
-     * @param value The value to represent as a string or {@code null}.
-     * @return A string representing the supplied value as a string.
-     */
     public static String hashOf(@MaybeNull Object value) {
-        return hashOf(value == null
-                ? 0
-                : value.getClass().hashCode() ^ System.identityHashCode(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Represents an integer value as a string hash. This string is not technically random but generates a fixed character
-     * sequence based on the hash provided.
-     *
-     * @param value The value to represent as a string.
-     * @return A string representing the supplied value as a string.
-     */
     public static String hashOf(int value) {
-        char[] buffer = new char[(Integer.SIZE / KEY_BITS) + ((Integer.SIZE % KEY_BITS) == 0 ? 0 : 1)];
-        for (int index = 0; index < buffer.length; index++) {
-            buffer[index] = SYMBOL[(value >>> index * KEY_BITS) & (-1 >>> (Integer.SIZE - KEY_BITS))];
-        }
-        return new String(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new random {@link java.lang.String}.
-     *
-     * @return A random {@link java.lang.String} of the given length for this instance.
-     */
     @SuppressFBWarnings(value = "DMI_RANDOM_USED_ONLY_ONCE", justification = "Random value is used on each invocation.")
     public String nextString() {
-        char[] buffer = new char[length];
-        for (int index = 0; index < length; index++) {
-            buffer[index] = SYMBOL[random.nextInt(SYMBOL.length)];
-        }
-        return new String(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

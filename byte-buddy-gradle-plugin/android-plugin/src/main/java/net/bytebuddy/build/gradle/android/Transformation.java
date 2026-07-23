@@ -24,7 +24,6 @@ import org.gradle.api.GradleException;
 import org.gradle.api.Project;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Optional;
-
 import javax.inject.Inject;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,92 +76,42 @@ public class Transformation {
         arguments = new ArrayList<PluginArgument>();
     }
 
-    /**
-     * Returns a list of arguments that are provided to the plugin for construction.
-     *
-     * @return A list of arguments that are provided to the plugin for construction.
-     */
     @Input
     public List<PluginArgument> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a plugin argument to consider during instantiation.
-     *
-     * @param closure The closure for configuring the argument.
-     */
     public void argument(Closure<?> closure) {
-        getArguments().add((PluginArgument) project.configure(new PluginArgument(getArguments().size()), closure));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a plugin argument to consider during instantiation.
-     *
-     * @param action The action for configuring the argument.
-     */
     public void argument(Action<PluginArgument> action) {
-        PluginArgument argument = new PluginArgument(getArguments().size());
-        action.execute(argument);
-        getArguments().add(argument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the plugin type to apply.
-     *
-     * @return The plugin type to apply.
-     */
     @Input
     @MaybeNull
     @Optional
     public Class<? extends Plugin> getPlugin() {
-        return plugin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the plugin type to apply.
-     *
-     * @param plugin The plugin type to apply.
-     */
     public void setPlugin(@MaybeNull Class<? extends Plugin> plugin) {
-        this.plugin = plugin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the fully-qualified name of the plugin type to apply.
-     *
-     * @return The fully-qualified name of the plugin type to apply.
-     */
     @Input
     @MaybeNull
     @Optional
     public String getPluginName() {
-        return pluginName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the fully-qualified name of the plugin type to apply.
-     *
-     * @param pluginName The fully-qualified name of the plugin type to apply.
-     */
     public void setPluginName(@MaybeNull String pluginName) {
-        this.pluginName = pluginName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object resolve() {
-        try {
-            Class<?> type = Class.forName("net.bytebuddy.build.gradle.Transformation");
-            Object instance = type.getConstructor(Project.class).newInstance(project);
-            @SuppressWarnings("unchecked")
-            List<Object> arguments = (List<Object>) type.getMethod("getArguments").invoke(instance);
-            for (PluginArgument argument : this.arguments) {
-                arguments.add(argument.resolve());
-            }
-            type.getMethod("setPlugin").invoke(instance, plugin);
-            type.getMethod("setPluginName", String.class).invoke(instance, pluginName);
-            return instance;
-        } catch (Exception exception) {
-            throw new GradleException("Could not resolve plugin argument", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

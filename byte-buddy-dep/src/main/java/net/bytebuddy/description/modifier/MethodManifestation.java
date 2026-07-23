@@ -28,32 +28,26 @@ public enum MethodManifestation implements ModifierContributor.ForMethod {
      * Modifier for a non-native, non-abstract, non-final method. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a native method.
      */
     NATIVE(Opcodes.ACC_NATIVE),
-
     /**
      * Modifier for an abstract method.
      */
     ABSTRACT(Opcodes.ACC_ABSTRACT),
-
     /**
      * Modifier for a final method.
      */
     FINAL(Opcodes.ACC_FINAL),
-
     /**
      * Modifier for a native and final method.
      */
     FINAL_NATIVE(Opcodes.ACC_FINAL | Opcodes.ACC_NATIVE),
-
     /**
      * Modifier for a bridge method.
      */
     BRIDGE(Opcodes.ACC_BRIDGE),
-
     /**
      * Modifier for a final bridge method.
      */
@@ -73,60 +67,31 @@ public enum MethodManifestation implements ModifierContributor.ForMethod {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_NATIVE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_FINAL | Opcodes.ACC_BRIDGE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this instance represents a {@code native} method.
-     *
-     * @return {@code true} if this instance represents a {@code native} method.
-     */
     public boolean isNative() {
-        return (mask & Opcodes.ACC_NATIVE) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this instance represents a {@code abstract} method.
-     *
-     * @return {@code true} if this instance represents a {@code abstract} method.
-     */
     public boolean isAbstract() {
-        return (mask & Opcodes.ACC_ABSTRACT) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this instance represents a {@code final} method.
-     *
-     * @return {@code true} if this instance represents a {@code final} method.
-     */
     public boolean isFinal() {
-        return (mask & Opcodes.ACC_FINAL) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this instance represents a bridge method.
-     *
-     * @return {@code true} if this instance represents a bridge method.
-     */
     public boolean isBridge() {
-        return (mask & Opcodes.ACC_BRIDGE) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

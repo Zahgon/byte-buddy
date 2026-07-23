@@ -28,17 +28,14 @@ public enum Multiplication implements StackManipulation {
      * Multiplies two integers or integer-compatible values.
      */
     INTEGER(Opcodes.IMUL, StackSize.SINGLE),
-
     /**
      * Multiplies two longs.
      */
     LONG(Opcodes.LMUL, StackSize.DOUBLE),
-
     /**
      * Multiplies two floats.
      */
     FLOAT(Opcodes.FMUL, StackSize.SINGLE),
-
     /**
      * Multiplies two doubles.
      */
@@ -65,18 +62,11 @@ public enum Multiplication implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

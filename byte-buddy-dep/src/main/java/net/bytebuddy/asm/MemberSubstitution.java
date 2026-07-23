@@ -69,7 +69,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.visitor.LocalVariableAwareMethodVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Documented;
@@ -88,7 +87,6 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.hasDescriptor;
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
@@ -170,11 +168,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      * @param failIfNoMatch       {@code true} if the instrumentation should fail if applied to a method without match.
      * @param replacementFactory  The replacement factory to use.
      */
-    protected MemberSubstitution(MethodGraph.Compiler methodGraphCompiler,
-                                 TypePoolResolver typePoolResolver,
-                                 boolean strict,
-                                 boolean failIfNoMatch,
-                                 Replacement.Factory replacementFactory) {
+    protected MemberSubstitution(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory) {
         this.methodGraphCompiler = methodGraphCompiler;
         this.typePoolResolver = typePoolResolver;
         this.failIfNoMatch = failIfNoMatch;
@@ -182,165 +176,60 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
         this.replacementFactory = replacementFactory;
     }
 
-    /**
-     * Creates a member substitution that requires the resolution of all fields and methods that are referenced within a method body. Doing so,
-     * this component raises an exception if any member cannot be resolved what makes this component unusable when facing optional types.
-     *
-     * @return A strict member substitution.
-     */
     public static MemberSubstitution strict() {
-        return new MemberSubstitution(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a member substitution that skips any unresolvable fields or methods that are referenced within a method body. Using a relaxed
-     * member substitution, methods containing optional types are supported. In the process, it is however possible that misconfigurations
-     * of this component remain undiscovered.
-     *
-     * @return A relaxed member substitution.
-     */
     public static MemberSubstitution relaxed() {
-        return new MemberSubstitution(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Substitutes any interaction with a field or method that matches the given matcher.
-     *
-     * @param matcher The matcher to determine what access to byte code elements to substitute.
-     * @return A specification that allows to determine how to substitute any interaction with byte code elements that match the supplied matcher.
-     */
     public WithoutSpecification<Target.ForMember> element(ElementMatcher<? super ByteCodeElement.Member> matcher) {
-        return new WithoutSpecification.ForMatchedByteCodeElement(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Substitutes any field access that matches the given matcher.
-     *
-     * @param matcher The matcher to determine what fields to substitute.
-     * @return A specification that allows to determine how to substitute any field access that match the supplied matcher.
-     */
     public WithoutSpecification.ForMatchedField field(ElementMatcher<? super FieldDescription> matcher) {
-        return new WithoutSpecification.ForMatchedField(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Substitutes any method invocation that matches the given matcher.
-     *
-     * @param matcher The matcher to determine what methods to substitute.
-     * @return A specification that allows to determine how to substitute any method invocations that match the supplied matcher.
-     */
     public WithoutSpecification.ForMatchedMethod method(ElementMatcher<? super MethodDescription> matcher) {
-        return new WithoutSpecification.ForMatchedMethod(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Substitutes any constructor invocation that matches the given matcher.
-     *
-     * @param matcher The matcher to determine what constructors to substitute.
-     * @return A specification that allows to determine how to substitute any constructor invocations that match the supplied matcher.
-     */
     public WithoutSpecification<Target.ForMember> constructor(ElementMatcher<? super MethodDescription> matcher) {
-        return invokable(isConstructor().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Substitutes any method or constructor invocation that matches the given matcher.
-     *
-     * @param matcher The matcher to determine what method or constructors to substitute.
-     * @return A specification that allows to determine how to substitute any constructor invocations that match the supplied matcher.
-     */
     public WithoutSpecification<Target.ForMember> invokable(ElementMatcher<? super MethodDescription> matcher) {
-        return new WithoutSpecification.ForMatchedMethod(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Matches invokedynamic instructions which represents Java lambda expressions.
-     *
-     * @return A member substitution for Java lambda expressions.
-     */
     public WithoutSpecification.ForMatchedDynamicInvocation lambdaExpression() {
-        return dynamic(new LambdaMetaFactoryMatcher());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Matches invokedynamic instructions that are dispatched for the supplied method handle.
-     *
-     * @param matcher A matcher for the invokedynamic's bootstrap method.
-     * @return A member substitution for invokedynamic instructions that are dispatched by any matched bootstrap method.
-     */
     public WithoutSpecification.ForMatchedDynamicInvocation dynamic(ElementMatcher<? super JavaConstant.MethodHandle> matcher) {
-        return new WithoutSpecification.ForMatchedDynamicInvocation(methodGraphCompiler,
-                typePoolResolver,
-                strict,
-                failIfNoMatch,
-                replacementFactory,
-                matcher,
-                ElementMatchers.<String>any(),
-                ElementMatchers.<JavaConstant.MethodType>any(),
-                ElementMatchers.<List<? extends JavaConstant>>any());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies the use of a specific method graph compiler for the resolution of virtual methods.
-     *
-     * @param methodGraphCompiler The method graph compiler to use.
-     * @return A new member substitution that is equal to this but uses the specified method graph compiler.
-     */
     public MemberSubstitution with(MethodGraph.Compiler methodGraphCompiler) {
-        return new MemberSubstitution(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies a type pool resolver to be used for locating members.
-     *
-     * @param typePoolResolver The type pool resolver to use.
-     * @return A new instance of this member substitution that uses the supplied type pool resolver.
-     */
     public MemberSubstitution with(TypePoolResolver typePoolResolver) {
-        return new MemberSubstitution(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies if this substitution should fail if applied on a method without a match.
-     *
-     * @param failIfNoMatch {@code true} if the instrumentation should fail if applied to a method without match.
-     * @return A new instance of this member substitution that fails if applied on a method without a match.
-     */
     public MemberSubstitution failIfNoMatch(boolean failIfNoMatch) {
-        return new MemberSubstitution(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies this member substitution to any method that matches the supplied matcher.
-     *
-     * @param matcher The matcher to determine this substitutions application.
-     * @return An ASM visitor wrapper that applies all specified substitutions for any matched method.
-     */
     public AsmVisitorWrapper.ForDeclaredMethods on(ElementMatcher<? super MethodDescription> matcher) {
-        return new AsmVisitorWrapper.ForDeclaredMethods().invokable(matcher, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public MethodVisitor wrap(TypeDescription instrumentedType,
-                              MethodDescription instrumentedMethod,
-                              MethodVisitor methodVisitor,
-                              Implementation.Context implementationContext,
-                              TypePool typePool,
-                              int writerFlags,
-                              int readerFlags) {
-        typePool = typePoolResolver.resolve(instrumentedType, instrumentedMethod, typePool);
-        return new SubstitutingMethodVisitor(methodVisitor,
-                instrumentedType,
-                instrumentedMethod,
-                methodGraphCompiler,
-                strict,
-                failIfNoMatch,
-                replacementFactory.make(instrumentedType, instrumentedMethod, typePool),
-                implementationContext,
-                typePool,
-                implementationContext.getClassFileVersion().isAtLeast(ClassFileVersion.JAVA_V11));
+    public MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,11 +274,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param failIfNoMatch       {@code true} if the instrumentation should fail if applied to a method without match.
          * @param replacementFactory  The replacement factory to use for creating substitutions.
          */
-        protected WithoutSpecification(MethodGraph.Compiler methodGraphCompiler,
-                                       TypePoolResolver typePoolResolver,
-                                       boolean strict,
-                                       boolean failIfNoMatch,
-                                       Replacement.Factory replacementFactory) {
+        protected WithoutSpecification(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory) {
             this.methodGraphCompiler = methodGraphCompiler;
             this.typePoolResolver = typePoolResolver;
             this.strict = strict;
@@ -397,179 +282,55 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
             this.replacementFactory = replacementFactory;
         }
 
-        /**
-         * Subs any interaction with a matched byte code element. Any value read from the element will be replaced with the stubbed
-         * value's default, i.e. {@code null} for reference types and the specific {@code 0} value for primitive types. Any written
-         * value will simply be discarded.
-         *
-         * @return A member substitution that stubs any interaction with a matched byte code element.
-         */
         public MemberSubstitution stub() {
-            return replaceWith(Substitution.Stubbing.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces any interaction with a matched byte code element with the provided compile-time constant.
-         *
-         * @param value The compile-time constant to set.
-         * @return A member substitution that replaces any interaction with the supplied compile-time constant.
-         */
         public MemberSubstitution replaceWithConstant(Object value) {
-            ConstantValue constant = ConstantValue.Simple.wrap(value);
-            return replaceWith(new Substitution.ForValue(constant.toStackManipulation(), constant.getTypeDescription().asGenericType()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Replaces any interaction with a matched byte code element by an interaction with the specified field. If a field
-         * is replacing a method or constructor invocation, it is treated as if it was a field getter or setter respectively.
-         * </p>
-         * <p>
-         * A replacement can only be applied if the field is compatible to the original byte code element, i.e. consumes an
-         * instance of the declaring type if it is not {@code static} as an argument and consumes or produces an instance of
-         * the field's type.
-         * </p>
-         *
-         * @param field The field to access instead of interacting with any of the matched byte code elements.
-         * @return A member substitution that replaces any matched byte code element with an access of the specified field.
-         */
         public MemberSubstitution replaceWith(Field field) {
-            return replaceWith(new FieldDescription.ForLoadedField(field));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Replaces any interaction with a matched byte code element by an interaction with the specified field. If a field
-         * is replacing a method or constructor invocation, it is treated as if it was a field getter or setter respectively.
-         * </p>
-         * <p>
-         * A replacement can only be applied if the field is compatible to the original byte code element, i.e. consumes an
-         * instance of the declaring type if it is not {@code static} as an argument and consumes or produces an instance of
-         * the field's type.
-         * </p>
-         *
-         * @param fieldDescription The field to access instead of interacting with any of the matched byte code elements.
-         * @return A member substitution that replaces any matched byte code element with an access of the specified field.
-         */
         public MemberSubstitution replaceWith(FieldDescription fieldDescription) {
-            return replaceWith(new Substitution.ForFieldAccess.OfGivenField(fieldDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces any interaction with a matched byte code element with a non-static field access on the first
-         * parameter of the matched element. When matching a non-static field access or method invocation, the
-         * substituted field is located on the same receiver type as the original access. For static access, the
-         * first argument is used as a receiver.
-         *
-         * @param matcher A matcher for locating a field on the original interaction's receiver type.
-         * @return A member substitution that replaces any matched byte code element with an access of the matched field.
-         */
         public MemberSubstitution replaceWithField(ElementMatcher<? super FieldDescription> matcher) {
-            return replaceWith(new Substitution.ForFieldAccess.OfMatchedField(matcher));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Replaces any interaction with a matched byte code element by an invocation of the specified method. If a method
-         * is replacing a field access, it is treated as if it was replacing an invocation of the field's getter or setter respectively.
-         * </p>
-         * <p>
-         * A replacement can only be applied if the method is compatible to the original byte code element, i.e. consumes compatible
-         * arguments and returns a compatible value. If the method is not {@code static}, it is treated as if {@code this} was an implicit
-         * first argument.
-         * </p>
-         *
-         * @param method The method to invoke instead of interacting with any of the matched byte code elements.
-         * @return A member substitution that replaces any matched byte code element with an invocation of the specified method.
-         */
         public MemberSubstitution replaceWith(Method method) {
-            return replaceWith(new MethodDescription.ForLoadedMethod(method));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * <p>
-         * Replaces any interaction with a matched byte code element by an invocation of the specified method. If a method
-         * is replacing a field access, it is treated as if it was replacing an invocation of the field's getter or setter respectively.
-         * </p>
-         * <p>
-         * A replacement can only be applied if the method is compatible to the original byte code element, i.e. consumes compatible
-         * arguments and returns a compatible value. If the method is not {@code static}, it is treated as if {@code this} was an implicit
-         * first argument.
-         * </p>
-         * <p>
-         * <b>Important</b>: It is not allowed to specify a constructor or the static type initializer as a replacement.
-         * </p>
-         *
-         * @param methodDescription The method to invoke instead of interacting with any of the matched byte code elements.
-         * @return A member substitution that replaces any matched byte code element with an invocation of the specified method.
-         */
         public MemberSubstitution replaceWith(MethodDescription methodDescription) {
-            if (!methodDescription.isMethod()) {
-                throw new IllegalArgumentException("Cannot use " + methodDescription + " as a replacement");
-            }
-            return replaceWith(new Substitution.ForMethodInvocation.OfGivenMethod(methodDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces any interaction with a matched byte code element with a non-static method access on the first
-         * parameter of the matched element. When matching a non-static field access or method invocation, the
-         * substituted method is located on the same receiver type as the original access. For static access, the
-         * first argument is used as a receiver.
-         *
-         * @param matcher A matcher for locating a method on the original interaction's receiver type.
-         * @return A member substitution that replaces any matched byte code element with an access of the matched method.
-         */
         public MemberSubstitution replaceWithMethod(ElementMatcher<? super MethodDescription> matcher) {
-            return replaceWithMethod(matcher, methodGraphCompiler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces any interaction with a matched byte code element with a non-static method access on the first
-         * parameter of the matched element. When matching a non-static field access or method invocation, the
-         * substituted method is located on the same receiver type as the original access. For static access, the
-         * first argument is used as a receiver.
-         *
-         * @param matcher             A matcher for locating a method on the original interaction's receiver type.
-         * @param methodGraphCompiler The method graph compiler to use for locating a method.
-         * @return A member substitution that replaces any matched byte code element with an access of the matched method.
-         */
         public MemberSubstitution replaceWithMethod(ElementMatcher<? super MethodDescription> matcher, MethodGraph.Compiler methodGraphCompiler) {
-            return replaceWith(new Substitution.ForMethodInvocation.OfMatchedMethod(matcher, methodGraphCompiler));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces any interaction with a matched byte code element with an invocation of the instrumented
-         * method. This can cause an infinite recursive call if the arguments to the method are not altered.
-         *
-         * @return A member substitution that replaces any matched byte code element with an invocation of the
-         * instrumented method.
-         */
         public MemberSubstitution replaceWithInstrumentedMethod() {
-            return replaceWith(Substitution.ForMethodInvocation.OfInstrumentedMethod.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces the matched byte code elements with a chain of substitutions that can operate on the same values as the substituted element. This is a
-         * shortcut for creating a substitution chain with a default assigner.
-         *
-         * @param step The steps to apply for a substitution.
-         * @return A member substitution that replaces any matched byte code element with the provided substitution chain.
-         */
         @SafeVarargsPlugin.Enhance
-        @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+        // In absence of @SafeVarargs
+        @SuppressWarnings("unchecked")
         public final MemberSubstitution replaceWithChain(Substitution.Chain.Step.Factory<? super T>... step) {
-            return replaceWithChain(Arrays.asList(step));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Replaces the matched byte code elements with a chain of substitutions that can operate on the same values as the substituted element. This is a
-         * shortcut for creating a substitution chain with a default assigner.
-         *
-         * @param steps The steps to apply for a substitution.
-         * @return A member substitution that replaces any matched byte code element with the provided substitution chain.
-         */
         public MemberSubstitution replaceWithChain(List<? extends Substitution.Chain.Step.Factory<? super T>> steps) {
-            return replaceWith(Substitution.Chain.<T>withDefaultAssigner().executing(steps));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -619,15 +380,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param typeMatcher         A matcher for an invokedynamic instruction's result type.
              * @param argumentsMatcher    A matcher for an invokedynamic instruction's constant arguments.
              */
-            protected ForMatchedDynamicInvocation(MethodGraph.Compiler methodGraphCompiler,
-                                                  TypePoolResolver typePoolResolver,
-                                                  boolean strict,
-                                                  boolean failIfNoMatch,
-                                                  Replacement.Factory replacementFactory,
-                                                  ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher,
-                                                  ElementMatcher.Junction<? super String> nameMatcher,
-                                                  ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher,
-                                                  ElementMatcher.Junction<? super List<? extends JavaConstant>> argumentsMatcher) {
+            protected ForMatchedDynamicInvocation(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher, ElementMatcher.Junction<? super String> nameMatcher, ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher, ElementMatcher.Junction<? super List<? extends JavaConstant>> argumentsMatcher) {
                 super(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
                 this.handleMatcher = handleMatcher;
                 this.nameMatcher = nameMatcher;
@@ -635,71 +388,21 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.argumentsMatcher = argumentsMatcher;
             }
 
-            /**
-             * Reduces matched invokedynamic instructions to such instructions that declare a name which is matched by the supplied matcher.
-             *
-             * @param nameMatcher A matcher for an invokedynamic instruction's name.
-             * @return A member substitution for an invokedynamic instruction with a name that is matched by the given matcher.
-             */
             public ForMatchedDynamicInvocation withName(ElementMatcher<? super String> nameMatcher) {
-                return new ForMatchedDynamicInvocation(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        replacementFactory,
-                        handleMatcher,
-                        this.nameMatcher.<String>and(nameMatcher),
-                        typeMatcher,
-                        argumentsMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Reduces matched invokedynamic instructions to such instructions that require a type which is matched by the supplied matcher.
-             *
-             * @param typeMatcher A matcher for an invokedynamic instruction's required type.
-             * @return A member substitution for an invokedynamic instruction with a required type that is matched by the given matcher.
-             */
             public ForMatchedDynamicInvocation withType(ElementMatcher<? super JavaConstant.MethodType> typeMatcher) {
-                return new ForMatchedDynamicInvocation(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        replacementFactory,
-                        handleMatcher,
-                        nameMatcher,
-                        this.typeMatcher.<JavaConstant.MethodType>and(typeMatcher),
-                        argumentsMatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Reduces matched invokedynamic instructions to such instructions that is provided with constant arguments which are matched by the supplied matcher.
-             *
-             * @param argumentsMatcher A matcher for an invokedynamic instruction's constant arguments.
-             * @return A member substitution for an invokedynamic instruction with constant arguments that are matched by the given matcher.
-             */
             public ForMatchedDynamicInvocation withArguments(ElementMatcher<? super List<? extends JavaConstant>> argumentsMatcher) {
-                return new ForMatchedDynamicInvocation(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        replacementFactory,
-                        handleMatcher,
-                        nameMatcher,
-                        typeMatcher,
-                        this.argumentsMatcher.<List<? extends JavaConstant>>and(argumentsMatcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public MemberSubstitution replaceWith(Substitution.Factory<? super Target.ForDynamicInvocation> substitutionFactory) {
-                return new MemberSubstitution(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        new Replacement.Factory.Compound(this.replacementFactory, new Replacement.ForDynamicInvocation.Factory(handleMatcher,
-                                nameMatcher,
-                                typeMatcher,
-                                argumentsMatcher,
-                                substitutionFactory)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -724,25 +427,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param replacementFactory  The replacement factory to use.
              * @param matcher             A matcher for any byte code elements that should be substituted.
              */
-            protected ForMatchedByteCodeElement(MethodGraph.Compiler methodGraphCompiler,
-                                                TypePoolResolver typePoolResolver,
-                                                boolean strict,
-                                                boolean failIfNoMatch,
-                                                Replacement.Factory replacementFactory,
-                                                ElementMatcher<? super ByteCodeElement.Member> matcher) {
+            protected ForMatchedByteCodeElement(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super ByteCodeElement.Member> matcher) {
                 super(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
                 this.matcher = matcher;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MemberSubstitution replaceWith(Substitution.Factory<? super Target.ForMember> substitutionFactory) {
-                return new MemberSubstitution(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        new Replacement.Factory.Compound(this.replacementFactory, Replacement.ForElementMatchers.Factory.of(matcher, substitutionFactory)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -777,12 +468,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param replacementFactory  The replacement factory to use.
              * @param matcher             A matcher for any field that should be substituted.
              */
-            protected ForMatchedField(MethodGraph.Compiler methodGraphCompiler,
-                                      TypePoolResolver typePoolResolver,
-                                      boolean strict,
-                                      boolean failIfNoMatch,
-                                      Replacement.Factory replacementFactory,
-                                      ElementMatcher<? super FieldDescription> matcher) {
+            protected ForMatchedField(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super FieldDescription> matcher) {
                 this(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher, true, true);
             }
 
@@ -798,47 +484,23 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param matchRead           {@code true} if read access to a field should be substituted.
              * @param matchWrite          {@code true} if write access to a field should be substituted.
              */
-            protected ForMatchedField(MethodGraph.Compiler methodGraphCompiler,
-                                      TypePoolResolver typePoolResolver,
-                                      boolean strict,
-                                      boolean failIfNoMatch,
-                                      Replacement.Factory replacementFactory,
-                                      ElementMatcher<? super FieldDescription> matcher,
-                                      boolean matchRead,
-                                      boolean matchWrite) {
+            protected ForMatchedField(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super FieldDescription> matcher, boolean matchRead, boolean matchWrite) {
                 super(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
                 this.matcher = matcher;
                 this.matchRead = matchRead;
                 this.matchWrite = matchWrite;
             }
 
-            /**
-             * When invoked, only read access of the previously matched field is substituted.
-             *
-             * @return This instance with the limitation that only read access to the matched field is substituted.
-             */
             public WithoutSpecification<Target.ForMember> onRead() {
-                return new ForMatchedField(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher, true, false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * When invoked, only write access of the previously matched field is substituted.
-             *
-             * @return This instance with the limitation that only write access to the matched field is substituted.
-             */
             public WithoutSpecification<Target.ForMember> onWrite() {
-                return new ForMatchedField(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher, false, true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MemberSubstitution replaceWith(Substitution.Factory<? super Target.ForMember> substitutionFactory) {
-                return new MemberSubstitution(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        new Replacement.Factory.Compound(this.replacementFactory, Replacement.ForElementMatchers.Factory.ofField(matcher, matchRead, matchWrite, substitutionFactory)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -873,12 +535,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param replacementFactory  The replacement factory to use.
              * @param matcher             A matcher for any method or constructor that should be substituted.
              */
-            protected ForMatchedMethod(MethodGraph.Compiler methodGraphCompiler,
-                                       TypePoolResolver typePoolResolver,
-                                       boolean strict,
-                                       boolean failIfNoMatch,
-                                       Replacement.Factory replacementFactory,
-                                       ElementMatcher<? super MethodDescription> matcher) {
+            protected ForMatchedMethod(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super MethodDescription> matcher) {
                 this(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory, matcher, true, true);
             }
 
@@ -894,61 +551,23 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param includeVirtualCalls {@code true} if this specification includes virtual invocations.
              * @param includeSuperCalls   {@code true} if this specification includes {@code super} invocations.
              */
-            protected ForMatchedMethod(MethodGraph.Compiler methodGraphCompiler,
-                                       TypePoolResolver typePoolResolver,
-                                       boolean strict,
-                                       boolean failIfNoMatch,
-                                       Replacement.Factory replacementFactory,
-                                       ElementMatcher<? super MethodDescription> matcher,
-                                       boolean includeVirtualCalls,
-                                       boolean includeSuperCalls) {
+            protected ForMatchedMethod(MethodGraph.Compiler methodGraphCompiler, TypePoolResolver typePoolResolver, boolean strict, boolean failIfNoMatch, Replacement.Factory replacementFactory, ElementMatcher<? super MethodDescription> matcher, boolean includeVirtualCalls, boolean includeSuperCalls) {
                 super(methodGraphCompiler, typePoolResolver, strict, failIfNoMatch, replacementFactory);
                 this.matcher = matcher;
                 this.includeVirtualCalls = includeVirtualCalls;
                 this.includeSuperCalls = includeSuperCalls;
             }
 
-            /**
-             * Limits the substituted method calls to method calls that invoke a method virtually (as opposed to a {@code super} invocation).
-             *
-             * @return This specification where only virtual methods are matched if they are not invoked as a virtual call.
-             */
             public WithoutSpecification<Target.ForMember> onVirtualCall() {
-                return new ForMatchedMethod(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        replacementFactory,
-                        isVirtual().and(matcher),
-                        true,
-                        false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Limits the substituted method calls to method calls that invoke a method as a {@code super} call.
-             *
-             * @return This specification where only virtual methods are matched if they are not invoked as a super call.
-             */
             public WithoutSpecification<Target.ForMember> onSuperCall() {
-                return new ForMatchedMethod(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        replacementFactory,
-                        isVirtual().and(matcher),
-                        false,
-                        true);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MemberSubstitution replaceWith(Substitution.Factory<? super Target.ForMember> substitutionFactory) {
-                return new MemberSubstitution(methodGraphCompiler,
-                        typePoolResolver,
-                        strict,
-                        failIfNoMatch,
-                        new Replacement.Factory.Compound(this.replacementFactory, Replacement.ForElementMatchers.Factory.ofMethod(matcher, includeVirtualCalls, includeSuperCalls, substitutionFactory)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -978,11 +597,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return typePool;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1006,11 +622,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.typePool = typePool;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return this.typePool;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1050,21 +663,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.readerMode = readerMode;
             }
 
-            /**
-             * Creates a new type pool resolver that supplements the supplied class loader to the implicit type pool.
-             *
-             * @param classLoader The class loader to use as a supplement which can be {@code null} to represent the bootstrap loader.
-             * @return An appropriate type pool resolver.
-             */
             public static TypePoolResolver of(@MaybeNull ClassLoader classLoader) {
-                return new ForClassFileLocator(ClassFileLocator.ForClassLoader.of(classLoader));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypePool resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return new TypePool.Default(new TypePool.CacheProvider.Simple(), classFileLocator, readerMode, typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1114,38 +718,20 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.member = member;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getName() {
-                return member.getInternalName();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isStaticDispatch() {
-                return member.isStatic()
-                        || member instanceof MethodDescription
-                        && ((MethodDescription) member).isConstructor();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the actual (sub-)type on which the member is accessed.
-             *
-             * @return The actual (sub-)type on which the member is accessed.
-             */
             public TypeDescription getReceiverType() {
-                return receiverType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the member that is being accessed.
-             *
-             * @return The member that is being accessed.
-             */
             public ByteCodeElement.Member getMember() {
-                return member;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1182,36 +768,20 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.arguments = arguments;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isStaticDispatch() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the requested type of the target for the invokedynamic instruction.
-             *
-             * @return The requested type of the target for the invokedynamic instruction.
-             */
             public JavaConstant.MethodType getMethodType() {
-                return methodType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getName() {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the constant arguments that are provided to the invokedynamic instruction.
-             *
-             * @return The constant arguments that are provided to the invokedynamic instruction.
-             */
             public List<? extends JavaConstant> getArguments() {
-                return arguments;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1234,12 +804,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param freeOffset        The first free offset of the local variable array that can be used for storing values.
          * @return A stack manipulation that represents the access.
          */
-        StackManipulation resolve(T target,
-                                  TypeList.Generic parameters,
-                                  TypeDescription.Generic result,
-                                  JavaConstant.MethodHandle methodHandle,
-                                  StackManipulation stackManipulation,
-                                  int freeOffset);
+        StackManipulation resolve(T target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset);
 
         /**
          * A factory for creating a substitution for an instrumented method.
@@ -1270,27 +835,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(Target target,
-                                             TypeList.Generic parameters,
-                                             TypeDescription.Generic result,
-                                             JavaConstant.MethodHandle methodHandle,
-                                             StackManipulation stackManipulation,
-                                             int freeOffset) {
-                List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(parameters.size());
-                for (int index = parameters.size() - 1; index >= 0; index--) {
-                    stackManipulations.add(Removal.of(parameters.get(index)));
-                }
-                return new StackManipulation.Compound(CompoundList.of(stackManipulations, DefaultValue.of(result.asErasure())));
+            public StackManipulation resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1321,30 +871,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(Target target,
-                                             TypeList.Generic parameters,
-                                             TypeDescription.Generic result,
-                                             JavaConstant.MethodHandle methodHandle,
-                                             StackManipulation stackManipulation,
-                                             int freeOffset) {
-                List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(parameters.size());
-                for (int index = parameters.size() - 1; index >= 0; index--) {
-                    stackManipulations.add(Removal.of(parameters.get(index)));
-                }
-                if (!typeDescription.asErasure().isAssignableTo(result.asErasure())) {
-                    throw new IllegalStateException("Cannot assign " + typeDescription + " to " + result);
-                }
-                return new StackManipulation.Compound(CompoundList.of(stackManipulations, this.stackManipulation));
+            public StackManipulation resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1375,38 +907,9 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.fieldResolver = fieldResolver;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
-            public StackManipulation resolve(Target target,
-                                             TypeList.Generic parameters,
-                                             TypeDescription.Generic result,
-                                             JavaConstant.MethodHandle methodHandle,
-                                             StackManipulation stackManipulation,
-                                             int freeOffset) {
-                FieldDescription fieldDescription = fieldResolver.resolve(target, parameters, result);
-                if (!fieldDescription.isAccessibleTo(instrumentedType)) {
-                    throw new IllegalStateException(instrumentedType + " cannot access " + fieldDescription);
-                } else if (result.represents(void.class)) {
-                    if (parameters.size() != (fieldDescription.isStatic() ? 1 : 2)) {
-                        throw new IllegalStateException("Cannot set " + fieldDescription + " with " + parameters);
-                    } else if (!fieldDescription.isStatic() && !parameters.get(0).asErasure().isAssignableTo(fieldDescription.getDeclaringType().asErasure())) {
-                        throw new IllegalStateException("Cannot set " + fieldDescription + " on " + parameters.get(0));
-                    } else if (!parameters.get(fieldDescription.isStatic() ? 0 : 1).asErasure().isAssignableTo(fieldDescription.getType().asErasure())) {
-                        throw new IllegalStateException("Cannot set " + fieldDescription + " to " + parameters.get(fieldDescription.isStatic() ? 0 : 1));
-                    }
-                    return FieldAccess.forField(fieldDescription).write();
-                } else {
-                    if (parameters.size() != (fieldDescription.isStatic() ? 0 : 1)) {
-                        throw new IllegalStateException("Cannot set " + fieldDescription + " with " + parameters);
-                    } else if (!fieldDescription.isStatic() && !parameters.get(0).asErasure().isAssignableTo(fieldDescription.getDeclaringType().asErasure())) {
-                        throw new IllegalStateException("Cannot get " + fieldDescription + " on " + parameters.get(0));
-                    } else if (!fieldDescription.getType().asErasure().isAssignableTo(result.asErasure())) {
-                        throw new IllegalStateException("Cannot get " + fieldDescription + " as " + result);
-                    }
-                    return FieldAccess.forField(fieldDescription).read();
-                }
+            public StackManipulation resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1444,11 +947,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.fieldDescription = fieldDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDescription resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result) {
-                        return fieldDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1479,26 +979,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.matcher = matcher;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDescription resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result) {
-                        if (parameters.isEmpty()) {
-                            throw new IllegalStateException("Cannot substitute parameterless instruction with " + parameters);
-                        } else if (parameters.get(0).isPrimitive() || parameters.get(0).isArray()) {
-                            throw new IllegalStateException("Cannot access field on primitive or array type for " + parameters.get(0));
-                        }
-                        TypeDefinition current = parameters.get(0).accept(new TypeDescription.Generic.Visitor.Substitutor.ForReplacement(instrumentedType));
-                        do {
-                            FieldList<?> fields = current.getDeclaredFields().filter(not(isStatic()).<FieldDescription>and(isVisibleTo(instrumentedType)).and(matcher));
-                            if (fields.size() == 1) {
-                                return fields.getOnly();
-                            } else if (fields.size() > 1) {
-                                throw new IllegalStateException("Ambiguous field location of " + fields);
-                            }
-                            current = current.getSuperClass();
-                        } while (current != null);
-                        throw new IllegalStateException("Cannot locate field matching " + matcher + " on " + target);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1523,11 +1005,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.fieldDescription = fieldDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForFieldAccess(instrumentedType, new FieldResolver.Simple(fieldDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1551,11 +1030,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.matcher = matcher;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForFieldAccess(instrumentedType, new FieldResolver.ForElementMatcher(instrumentedType, matcher));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1587,33 +1063,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.methodResolver = methodResolver;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(Target target,
-                                             TypeList.Generic parameters,
-                                             TypeDescription.Generic result,
-                                             JavaConstant.MethodHandle methodHandle,
-                                             StackManipulation stackManipulation,
-                                             int freeOffset) {
-                MethodDescription methodDescription = methodResolver.resolve(target, parameters, result);
-                if (!methodDescription.isAccessibleTo(instrumentedType)) {
-                    throw new IllegalStateException(instrumentedType + " cannot access " + methodDescription);
-                }
-                TypeList.Generic mapped = methodDescription.isStatic()
-                        ? methodDescription.getParameters().asTypeList()
-                        : new TypeList.Generic.Explicit(CompoundList.of(methodDescription.getDeclaringType(), methodDescription.getParameters().asTypeList()));
-                if (!methodDescription.getReturnType().asErasure().isAssignableTo(result.asErasure())) {
-                    throw new IllegalStateException("Cannot assign return value of " + methodDescription + " to " + result);
-                } else if (mapped.size() != parameters.size()) {
-                    throw new IllegalStateException("Cannot invoke " + methodDescription + " on " + parameters.size() + " parameters");
-                }
-                for (int index = 0; index < mapped.size(); index++) {
-                    if (!parameters.get(index).asErasure().isAssignableTo(mapped.get(index).asErasure())) {
-                        throw new IllegalStateException("Cannot invoke " + methodDescription + " on parameter " + index + " of type " + parameters.get(index));
-                    }
-                }
-                return methodDescription.isVirtual() ? MethodInvocation.invoke(methodDescription).virtual(mapped.get(THIS_REFERENCE).asErasure()) : MethodInvocation.invoke(methodDescription);
+            public StackManipulation resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1651,11 +1102,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.methodDescription = methodDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result) {
-                        return methodDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1693,24 +1141,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.matcher = matcher;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result) {
-                        if (parameters.isEmpty()) {
-                            throw new IllegalStateException("Cannot substitute parameterless instruction with " + parameters);
-                        } else if (parameters.get(0).isPrimitive() || parameters.get(0).isArray()) {
-                            throw new IllegalStateException("Cannot invoke method on primitive or array type for " + parameters.get(0));
-                        }
-                        TypeDefinition typeDefinition = parameters.get(0).accept(new TypeDescription.Generic.Visitor.Substitutor.ForReplacement(instrumentedType));
-                        List<MethodDescription> candidates = CompoundList.<MethodDescription>of(methodGraphCompiler.compile(typeDefinition, instrumentedType).listNodes()
-                                .asMethodList()
-                                .filter(matcher), typeDefinition.getDeclaredMethods().filter(isPrivate().<MethodDescription>and(isVisibleTo(instrumentedType)).and(matcher)));
-                        if (candidates.size() == 1) {
-                            return candidates.get(0);
-                        } else {
-                            throw new IllegalStateException("Not exactly one method that matches " + matcher + ": " + candidates);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1725,11 +1157,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForMethodInvocation(instrumentedType, new MethodResolver.Simple(instrumentedMethod));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1753,11 +1182,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.methodDescription = methodDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForMethodInvocation(instrumentedType, new MethodResolver.Simple(methodDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1788,11 +1214,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.methodGraphCompiler = methodGraphCompiler;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<Target> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForMethodInvocation(instrumentedType, new MethodResolver.Matching(instrumentedType, methodGraphCompiler, matcher));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1833,66 +1256,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.steps = steps;
             }
 
-            /**
-             * Creates a new substitution chain that uses a default assigner and static typing.
-             *
-             * @param <U> The type of the matched target.
-             * @return A new substitution chain.
-             */
             public static <U extends Target> Chain.Factory<U> withDefaultAssigner() {
-                return with(Assigner.DEFAULT, Assigner.Typing.STATIC);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a new substitution chain.
-             *
-             * @param assigner The assigner to use.
-             * @param typing   The typing of the assignment to use.
-             * @param <U>      The type of the matched target.
-             * @return A new substitution chain.
-             */
             public static <U extends Target> Chain.Factory<U> with(Assigner assigner, Assigner.Typing typing) {
-                return new Chain.Factory<U>(assigner, typing, Collections.<Step.Factory<? super U>>emptyList());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(S target,
-                                             TypeList.Generic parameters,
-                                             TypeDescription.Generic result,
-                                             JavaConstant.MethodHandle methodHandle,
-                                             StackManipulation stackManipulation,
-                                             int freeOffset) {
-                List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(1
-                        + parameters.size() + steps.size() * 2
-                        + (result.represents(void.class) ? 0 : 2));
-                Map<Integer, Integer> offsets = new HashMap<Integer, Integer>();
-                for (int index = parameters.size() - 1; index >= 0; index--) {
-                    stackManipulations.add(MethodVariableAccess.of(parameters.get(index)).storeAt(freeOffset));
-                    offsets.put(index, freeOffset);
-                    freeOffset += parameters.get(index).getStackSize().getSize();
-                }
-                stackManipulations.add(DefaultValue.of(result));
-                TypeDescription.Generic current = result;
-                for (Step<? super S> step : steps) {
-                    Step.Resolution resolution = step.resolve(target,
-                            parameters,
-                            result,
-                            methodHandle,
-                            stackManipulation,
-                            current,
-                            offsets,
-                            freeOffset);
-                    stackManipulations.add(resolution.getStackManipulation());
-                    current = resolution.getResultType();
-                }
-                StackManipulation assignment = assigner.assign(current, result, typing);
-                if (!assignment.isValid()) {
-                    throw new IllegalStateException("Failed to assign " + current + " to " + result);
-                }
-                stackManipulations.add(assignment);
-                return new StackManipulation.Compound(stackManipulations);
+            public StackManipulation resolve(S target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1915,14 +1288,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                  * @param freeOffset        The first free offset in the local variable array.
                  * @return A resolved substitution step for the supplied inputs.
                  */
-                Resolution resolve(U target,
-                                   TypeList.Generic parameters,
-                                   TypeDescription.Generic result,
-                                   JavaConstant.MethodHandle methodHandle,
-                                   StackManipulation stackManipulation,
-                                   TypeDescription.Generic current,
-                                   Map<Integer, Integer> offsets,
-                                   int freeOffset);
+                Resolution resolve(U target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset);
 
                 /**
                  * A resolved substitution step.
@@ -1973,76 +1339,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        List<StackManipulation> stackManipulations;
-                        if (target instanceof Target.ForMember) {
-                            ByteCodeElement.Member member = ((Target.ForMember) target).getMember();
-                            if (member instanceof MethodDescription && ((MethodDescription) member).isConstructor()) {
-                                stackManipulations = new ArrayList<StackManipulation>(parameters.size() + 4);
-                                stackManipulations.add(Removal.of(current));
-                                stackManipulations.add(TypeCreation.of(member.getDeclaringType().asErasure()));
-                                stackManipulations.add(Duplication.SINGLE);
-                            } else {
-                                stackManipulations = new ArrayList<StackManipulation>(parameters.size() + 4);
-                                stackManipulations.add(Removal.of(current));
-                            }
-                            for (int index = 0; index < parameters.size(); index++) {
-                                stackManipulations.add(MethodVariableAccess.of(parameters.get(index)).loadFrom(offsets.get(index)));
-                            }
-                            if (member instanceof MethodDescription) {
-                                stackManipulations.add(stackManipulation);
-                                return new Simple(new StackManipulation.Compound(stackManipulations), ((MethodDescription) member).isConstructor()
-                                        ? member.getDeclaringType().asGenericType()
-                                        : ((MethodDescription) member).getReturnType());
-                            } else if (member instanceof FieldDescription) {
-                                if (member.isStatic()) {
-                                    if (parameters.isEmpty()) {
-                                        stackManipulations.add(stackManipulation);
-                                        return new Simple(new StackManipulation.Compound(stackManipulations), ((FieldDescription) member).getType());
-                                    } else /* if (parameters.size() == 1) */ {
-                                        stackManipulations.add(stackManipulation);
-                                        return new Simple(new StackManipulation.Compound(stackManipulations), TypeDefinition.Sort.describe(void.class));
-                                    }
-                                } else {
-                                    if (parameters.size() == 1) {
-                                        stackManipulations.add(FieldAccess.forField((FieldDescription) member).read());
-                                        return new Simple(new StackManipulation.Compound(stackManipulations), ((FieldDescription) member).getType());
-                                    } else /* if (parameters.size() == 2) */ {
-                                        stackManipulations.add(FieldAccess.forField((FieldDescription) member).write());
-                                        return new Simple(new StackManipulation.Compound(stackManipulations), TypeDefinition.Sort.describe(void.class));
-                                    }
-                                }
-                            } else {
-                                throw new IllegalStateException("Unexpected member: " + member);
-                            }
-                        } else if (target instanceof Target.ForDynamicInvocation) {
-                            stackManipulations = new ArrayList<StackManipulation>(parameters.size() + 4);
-                            stackManipulations.add(Removal.of(current));
-                            for (int index = 0; index < parameters.size(); index++) {
-                                stackManipulations.add(MethodVariableAccess.of(parameters.get(index)).loadFrom(offsets.get(index)));
-                            }
-                            stackManipulations.add(stackManipulation);
-                            return new Simple(new StackManipulation.Compound(stackManipulations), ((Target.ForDynamicInvocation) target).getMethodType().getReturnType().asGenericType());
-                        } else {
-                            throw new IllegalStateException("Unexpected target: " + target);
-                        }
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2083,52 +1385,24 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.resultType = resultType;
                     }
 
-                    /**
-                     * Resolves a compile-time constant as the next step value.
-                     *
-                     * @param value The compile-time constant to resolve.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> of(Object value) {
-                        ConstantValue constant = ConstantValue.Simple.wrap(value);
-                        return new Simple(constant.toStackManipulation(), constant.getTypeDescription().asGenericType());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        return current.represents(void.class)
-                                ? this
-                                : new Simple(new StackManipulation.Compound(Removal.of(current), this.stackManipulation), resultType);
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation getStackManipulation() {
-                        return stackManipulation;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription.Generic getResultType() {
-                        return resultType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2161,51 +1435,20 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.assigner = assigner;
                     }
 
-                    /**
-                     * Creates a step factory that casts the current stack top value to the specified type.
-                     *
-                     * @param type The type that should be cast to.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> castTo(Type type) {
-                        return new Factory(TypeDefinition.Sort.describe(type));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Creates a step factory that casts the current stack top value to the specified type.
-                     *
-                     * @param typeDescription The description of the type that should be cast to.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> castTo(TypeDescription.Generic typeDescription) {
-                        return new Factory(typeDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Creates a step factory that casts the current stack top value to the expected return value.
-                     *
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> castToSubstitutionResult() {
-                        return new Factory(null);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        StackManipulation assignment = assigner.assign(current, this.result == null ? result : this.result, Assigner.Typing.DYNAMIC);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Failed to assign " + current + " to " + (this.result == null ? result : this.result));
-                        }
-                        return new Simple(assignment, this.result == null ? result : this.result);
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2230,11 +1473,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.result = result;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                            return new ForAssignment(result, assigner);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2287,40 +1527,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.typing = typing;
                     }
 
-                    /**
-                     * Resolves a step substitution factory for a compile-time constant to replace an argument value at a given index.
-                     *
-                     * @param value The compile-time constant to replace.
-                     * @param index The index of the substituted argument.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> of(Object value, int index) {
-                        if (index < 0) {
-                            throw new IllegalArgumentException("Index cannot be negative: " + index);
-                        }
-                        ConstantValue constant = ConstantValue.Simple.wrap(value);
-                        return new Factory(constant.toStackManipulation(), constant.getTypeDescription().asGenericType(), index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        if (index >= parameters.size()) {
-                            throw new IllegalStateException(target + " has not " + index + " arguments");
-                        }
-                        StackManipulation assignment = assigner.assign(typeDescription, parameters.get(index), typing);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + typeDescription + " to " + parameters.get(index));
-                        }
-                        return new Simple(new StackManipulation.Compound(substitution, assignment, MethodVariableAccess.of(parameters.get(index)).storeAt(offsets.get(index))), current);
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2368,11 +1580,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.index = index;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                            return new ForArgumentSubstitution(stackManipulation, typeDescription, index, assigner, typing);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2397,63 +1606,24 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.index = index;
                     }
 
-                    /**
-                     * Creates a factory that loads the argument for the targeted value's parameter of the specified index.
-                     *
-                     * @param index The index to load.
-                     * @return An appropriate factory.
-                     */
                     public static Factory<Target> ofTarget(int index) {
-                        if (index < 0) {
-                            throw new IllegalArgumentException("Argument index cannot be negative: " + index);
-                        }
-                        return new ForArgumentLoading(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Creates a factory that loads the argument for the instrumented method's parameter of the specified index.
-                     *
-                     * @param index The index to load.
-                     * @return An appropriate factory.
-                     */
                     public static Factory<Target> ofInstrumentedMethod(int index) {
-                        if (index < 0) {
-                            throw new IllegalArgumentException("Argument index cannot be negative: " + index);
-                        }
-                        return new OfInstrumentedMethod(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Creates a factory that loads the {@code this} reference of the instrumented method.
-                     *
-                     * @return An appropriate factory.
-                     */
                     public static Factory<Target> ofThis() {
-                        return OfInstrumentedMethodThis.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        if (index >= parameters.size()) {
-                            throw new IllegalStateException(target + " has not " + index + " arguments");
-                        }
-                        return new Simple(new StackManipulation.Compound(Removal.of(current), MethodVariableAccess.of(parameters.get(index)).loadFrom(offsets.get(index))), parameters.get(index));
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2466,17 +1636,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                          */
                         INSTANCE;
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Step<Target> make(Assigner assigner,
-                                                 Assigner.Typing typing,
-                                                 TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod) {
-                            if (instrumentedMethod.isStatic()) {
-                                throw new IllegalStateException(instrumentedMethod + " is static and does not define a this reference");
-                            }
-                            return new Simple(MethodVariableAccess.loadThis(), instrumentedType.asGenericType());
+                        public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2500,18 +1661,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.index = index;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Step<Target> make(Assigner assigner,
-                                                 Assigner.Typing typing,
-                                                 TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod) {
-                            if (instrumentedMethod.getParameters().size() < index) {
-                                throw new IllegalStateException(instrumentedMethod + " does not declare " + index + " parameters");
-                            }
-                            ParameterDescription parameterDescription = instrumentedMethod.getParameters().get(index);
-                            return new Simple(MethodVariableAccess.load(parameterDescription), parameterDescription.getType());
+                        public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2550,29 +1701,9 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.typing = typing;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Field description always has declaring type.")
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(2);
-                        if (fieldDescription.isStatic()) {
-                            stackManipulations.add(Removal.of(current));
-                        } else {
-                            StackManipulation assignment = assigner.assign(current, fieldDescription.getDeclaringType().asGenericType(), typing);
-                            if (!assignment.isValid()) {
-                                throw new IllegalStateException("Cannot assign " + current + " to " + fieldDescription.getDeclaringType());
-                            }
-                            stackManipulations.add(assignment);
-                        }
-                        return doResolve(target, parameters, offsets, new StackManipulation.Compound(stackManipulations));
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2584,10 +1715,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                      * @param stackManipulation A stack manipulation to prepare the field access.
                      * @return A resolved substitution step for the supplied inputs.
                      */
-                    protected abstract Resolution doResolve(Target target,
-                                                            TypeList.Generic parameters,
-                                                            Map<Integer, Integer> offsets,
-                                                            StackManipulation stackManipulation);
+                    protected abstract Resolution doResolve(Target target, TypeList.Generic parameters, Map<Integer, Integer> offsets, StackManipulation stackManipulation);
 
                     /**
                      * A step for reading a field.
@@ -2606,14 +1734,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             super(fieldDescription, assigner, typing);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        protected Resolution doResolve(Target target,
-                                                       TypeList.Generic parameters,
-                                                       Map<Integer, Integer> offsets,
-                                                       StackManipulation stackManipulation) {
-                            return new Simple(new StackManipulation.Compound(stackManipulation, FieldAccess.forField(fieldDescription).read()), fieldDescription.getType());
+                        protected Resolution doResolve(Target target, TypeList.Generic parameters, Map<Integer, Integer> offsets, StackManipulation stackManipulation) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -2645,11 +1767,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.fieldDescription = fieldDescription;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new Read(fieldDescription, assigner, typing);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -2678,25 +1797,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.index = index;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        protected Resolution doResolve(Target target,
-                                                       TypeList.Generic parameters,
-                                                       Map<Integer, Integer> offsets,
-                                                       StackManipulation stackManipulation) {
-                            int index = target.isStaticDispatch() ? this.index : this.index + 1;
-                            if (index >= parameters.size()) {
-                                throw new IllegalStateException("Target does not define an argument with index " + index);
-                            }
-                            StackManipulation assignment = assigner.assign(parameters.get(index), fieldDescription.getType(), typing);
-                            if (!assignment.isValid()) {
-                                throw new IllegalStateException("Cannot write " + parameters.get(index) + " to " + fieldDescription);
-                            }
-                            return new Simple(new StackManipulation.Compound(stackManipulation,
-                                    MethodVariableAccess.of(parameters.get(index)).loadFrom(offsets.get(index)),
-                                    assignment,
-                                    FieldAccess.forField(fieldDescription).write()), TypeDefinition.Sort.describe(void.class));
+                        protected Resolution doResolve(Target target, TypeList.Generic parameters, Map<Integer, Integer> offsets, StackManipulation stackManipulation) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -2736,11 +1838,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.index = index;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new Write(fieldDescription, assigner, typing, index);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -2788,45 +1887,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.typing = typing;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(3 + parameters.size() * 2);
-                        if (methodDescription.isStatic()) {
-                            stackManipulations.add(Removal.of(current));
-                        } else if (methodDescription.isConstructor()) {
-                            stackManipulations.add(Removal.of(current));
-                            stackManipulations.add(TypeCreation.of(methodDescription.getDeclaringType().asErasure()));
-                        } else {
-                            StackManipulation assignment = assigner.assign(current, methodDescription.getDeclaringType().asGenericType(), typing);
-                            if (!assignment.isValid()) {
-                                throw new IllegalStateException("Cannot assign " + current + " to " + methodDescription.getDeclaringType());
-                            }
-                            stackManipulations.add(assignment);
-                        }
-                        boolean shift = !target.isStaticDispatch();
-                        for (int index = 0; index < methodDescription.getParameters().size(); index++) {
-                            int substitution = substitutions.containsKey(index + (shift ? 1 : 0)) ? substitutions.get(index + (shift ? 1 : 0)) : index + (shift ? 1 : 0);
-                            if (substitution >= parameters.size()) {
-                                throw new IllegalStateException(target + " does not support an index " + substitution);
-                            }
-                            stackManipulations.add(MethodVariableAccess.of(parameters.get(substitution)).loadFrom(offsets.get(substitution)));
-                            StackManipulation assignment = assigner.assign(parameters.get(substitution), methodDescription.getParameters().get(index).getType(), typing);
-                            if (!assignment.isValid()) {
-                                throw new IllegalStateException("Cannot assign parameter with " + index + " of type " + parameters.get(substitution) + " to " + methodDescription);
-                            }
-                            stackManipulations.add(assignment);
-                        }
-                        stackManipulations.add(MethodInvocation.invoke(methodDescription));
-                        return new Simple(new StackManipulation.Compound(stackManipulations), methodDescription.getReturnType());
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2906,11 +1968,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.substitutions = substitutions;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                            return new ForInvocation(methodDescription, substitutions, assigner, typing);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2947,37 +2006,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         this.offsetMappings = offsetMappings;
                     }
 
-                    /**
-                     * Returns a delegating step factory for the supplied method.
-                     *
-                     * @param method The method to delegate to.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> to(Method method) {
-                        return to(new MethodDescription.ForLoadedMethod(method));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Returns a delegating step factory for the supplied constructor.
-                     *
-                     * @param constructor The constructor to delegate to.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> to(Constructor<?> constructor) {
-                        return to(new MethodDescription.ForLoadedConstructor(constructor));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Returns a delegating step factory for the supplied method description..
-                     *
-                     * @param methodDescription A description of the method or constructor to delegate to.
-                     * @return An appropriate step factory.
-                     */
                     public static Step.Factory<Target> to(MethodDescription.InDefinedShape methodDescription) {
-                        if (methodDescription.isTypeInitializer()) {
-                            throw new IllegalArgumentException("Cannot delegate to a type initializer: " + methodDescription);
-                        }
-                        return to(methodDescription, Dispatcher.ForRegularInvocation.Factory.INSTANCE, Collections.<OffsetMapping.Factory<?>>emptyList());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2992,58 +2030,15 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                         if (delegate.isTypeInitializer()) {
                             throw new IllegalArgumentException("Cannot delegate to type initializer: " + delegate);
                         }
-                        return new Factory(delegate, dispatcherFactory.make(delegate), CompoundList.of(Arrays.<OffsetMapping.Factory<?>>asList(
-                                OffsetMapping.ForArgument.Factory.INSTANCE,
-                                OffsetMapping.ForThisReference.Factory.INSTANCE,
-                                OffsetMapping.ForAllArguments.Factory.INSTANCE,
-                                OffsetMapping.ForSelfCallHandle.Factory.INSTANCE,
-                                OffsetMapping.ForHandle.Factory.INSTANCE,
-                                OffsetMapping.ForDynamicConstant.Factory.INSTANCE,
-                                OffsetMapping.ForField.Unresolved.Factory.INSTANCE,
-                                OffsetMapping.ForFieldHandle.Unresolved.GetterFactory.INSTANCE,
-                                OffsetMapping.ForFieldHandle.Unresolved.SetterFactory.INSTANCE,
-                                OffsetMapping.ForOrigin.Factory.INSTANCE,
-                                OffsetMapping.ForStubValue.Factory.INSTANCE,
-                                new OffsetMapping.ForStackManipulation.OfDefaultValue<Unused>(Unused.class),
-                                OffsetMapping.ForCurrent.Factory.INSTANCE), userFactories));
+                        return new Factory(delegate, dispatcherFactory.make(delegate), CompoundList.of(Arrays.<OffsetMapping.Factory<?>>asList(OffsetMapping.ForArgument.Factory.INSTANCE, OffsetMapping.ForThisReference.Factory.INSTANCE, OffsetMapping.ForAllArguments.Factory.INSTANCE, OffsetMapping.ForSelfCallHandle.Factory.INSTANCE, OffsetMapping.ForHandle.Factory.INSTANCE, OffsetMapping.ForDynamicConstant.Factory.INSTANCE, OffsetMapping.ForField.Unresolved.Factory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.GetterFactory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.SetterFactory.INSTANCE, OffsetMapping.ForOrigin.Factory.INSTANCE, OffsetMapping.ForStubValue.Factory.INSTANCE, new OffsetMapping.ForStackManipulation.OfDefaultValue<Unused>(Unused.class), OffsetMapping.ForCurrent.Factory.INSTANCE), userFactories));
                     }
 
-                    /**
-                     * Returns a builder for creating a {@link ForDelegation} with custom configuration.
-                     *
-                     * @return A bulder for creating a custom delegator.
-                     */
                     public static WithCustomMapping withCustomMapping() {
-                        return new WithCustomMapping(Dispatcher.ForRegularInvocation.Factory.INSTANCE, Collections.<Class<? extends Annotation>, OffsetMapping.Factory<?>>emptyMap());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Resolution resolve(Target target,
-                                              TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              TypeDescription.Generic current,
-                                              Map<Integer, Integer> offsets,
-                                              int freeOffset) {
-                        List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(offsetMappings.size() + 3);
-                        stackManipulations.add(current.represents(void.class)
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.of(current).storeAt(freeOffset));
-                        stackManipulations.add(dispatcher.initialize());
-                        for (OffsetMapping.Resolved offsetMapping : offsetMappings) {
-                            stackManipulations.add(offsetMapping.apply(target,
-                                    parameters,
-                                    result,
-                                    current,
-                                    methodHandle,
-                                    offsets,
-                                    freeOffset));
-                        }
-                        stackManipulations.add(dispatcher.apply(target, methodHandle));
-                        return new Simple(new StackManipulation.Compound(stackManipulations), returned);
+                    public Resolution resolve(Target target, TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, TypeDescription.Generic current, Map<Integer, Integer> offsets, int freeOffset) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3085,7 +2080,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 for (AnnotationDescription annotationDescription : delegate.getDeclaredAnnotations()) {
                                     OffsetMapping.Factory<?> factory = offsetMappings.get(annotationDescription.getAnnotationType());
                                     if (factory != null) {
-                                        @SuppressWarnings("unchecked") OffsetMapping current = factory.make(delegate, (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()));
+                                        @SuppressWarnings("unchecked")
+                                        OffsetMapping current = factory.make(delegate, (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()));
                                         if (offsetMapping == null) {
                                             offsetMapping = current;
                                         } else {
@@ -3093,9 +2089,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         }
                                     }
                                 }
-                                this.offsetMappings.add(offsetMapping == null
-                                        ? new OffsetMapping.ForThisReference(delegate.getDeclaringType().asGenericType(), null, Source.SUBSTITUTED_ELEMENT, false)
-                                        : offsetMapping);
+                                this.offsetMappings.add(offsetMapping == null ? new OffsetMapping.ForThisReference(delegate.getDeclaringType().asGenericType(), null, Source.SUBSTITUTED_ELEMENT, false) : offsetMapping);
                             }
                             for (int index = 0; index < delegate.getParameters().size(); index++) {
                                 ParameterDescription.InDefinedShape parameterDescription = delegate.getParameters().get(index);
@@ -3103,7 +2097,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 for (AnnotationDescription annotationDescription : parameterDescription.getDeclaredAnnotations()) {
                                     OffsetMapping.Factory<?> factory = offsetMappings.get(annotationDescription.getAnnotationType());
                                     if (factory != null) {
-                                        @SuppressWarnings("unchecked") OffsetMapping current = factory.make(parameterDescription, (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()));
+                                        @SuppressWarnings("unchecked")
+                                        OffsetMapping current = factory.make(parameterDescription, (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()));
                                         if (offsetMapping == null) {
                                             offsetMapping = current;
                                         } else {
@@ -3111,23 +2106,14 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         }
                                     }
                                 }
-                                this.offsetMappings.add(offsetMapping == null
-                                        ? new OffsetMapping.ForArgument(parameterDescription.getType(), index, null, Source.SUBSTITUTED_ELEMENT, false)
-                                        : offsetMapping);
+                                this.offsetMappings.add(offsetMapping == null ? new OffsetMapping.ForArgument(parameterDescription.getType(), index, null, Source.SUBSTITUTED_ELEMENT, false) : offsetMapping);
                             }
                             this.delegate = delegate;
                             this.dispatcher = dispatcher;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Step<Target> make(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                            List<OffsetMapping.Resolved> targets = new ArrayList<OffsetMapping.Resolved>(offsetMappings.size());
-                            for (OffsetMapping offsetMapping : offsetMappings) {
-                                targets.add(offsetMapping.resolve(assigner, typing, instrumentedType, instrumentedMethod));
-                            }
-                            return new ForDelegation(delegate.getReturnType(), dispatcher.resolve(instrumentedType, instrumentedMethod), targets);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -3164,13 +2150,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              * @param offset       The offset of the value that was produced by the previous step.
                              * @return An appropriate stack manipulation.
                              */
-                            StackManipulation apply(Target target,
-                                                    TypeList.Generic parameters,
-                                                    TypeDescription.Generic result,
-                                                    TypeDescription.Generic current,
-                                                    JavaConstant.MethodHandle methodHandle,
-                                                    Map<Integer, Integer> offsets,
-                                                    int offset);
+                            StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset);
 
                             /**
                              * An offset mapping that loads a stack manipulation.
@@ -3192,17 +2172,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.stackManipulation = stackManipulation;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    return stackManipulation;
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -3246,18 +2217,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              */
                             abstract class AbstractBase<S extends Annotation> implements OffsetMapping.Factory<S> {
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<S> annotation) {
-                                    return make(target.getDeclaringType().asGenericType(), annotation);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<S> annotation) {
-                                    return make(target.getType(), annotation);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -3277,11 +2242,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              */
                             abstract class WithParameterSupportOnly<S extends Annotation> implements OffsetMapping.Factory<S> {
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<S> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3314,16 +2276,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.offsetMapping = offsetMapping;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<S> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected OffsetMapping make(TypeDescription.Generic target, AnnotationDescription.Loadable<S> annotation) {
-                                    return offsetMapping;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -3362,25 +2321,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.typeDescription = typeDescription;
                             }
 
-                            /**
-                             * Resolves an offset mapping that binds the provided annotation type to a given constant value.
-                             *
-                             * @param annotationType The annotation type to bind.
-                             * @param value          The constant value being bound or {@code null}.
-                             * @param <S>            The type of the annotation.
-                             * @return An appropriate factory for an offset mapping.
-                             */
                             public static <S extends Annotation> OffsetMapping.Factory<S> of(Class<S> annotationType, @MaybeNull Object value) {
-                                return value == null
-                                        ? new OffsetMapping.ForStackManipulation.OfDefaultValue<S>(annotationType)
-                                        : new OffsetMapping.ForStackManipulation.Factory<S>(annotationType, ConstantValue.Simple.wrap(value));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForStackManipulation.Resolved(assigner, typing, stackManipulation, typeDescription, targetType);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -3423,11 +2369,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param typeDescription   The type of the value that is produced by the stack manipulation.
                                  * @param targetType        The type of the parameter or method target that is bound by this mapping.
                                  */
-                                protected Resolved(Assigner assigner,
-                                                   Assigner.Typing typing,
-                                                   StackManipulation stackManipulation,
-                                                   TypeDescription.Generic typeDescription,
-                                                   TypeDescription.Generic targetType) {
+                                protected Resolved(Assigner assigner, Assigner.Typing typing, StackManipulation stackManipulation, TypeDescription.Generic typeDescription, TypeDescription.Generic targetType) {
                                     this.assigner = assigner;
                                     this.typing = typing;
                                     this.stackManipulation = stackManipulation;
@@ -3435,21 +2377,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.targetType = targetType;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    StackManipulation assignment = assigner.assign(typeDescription, targetType, typing);
-                                    if (!assignment.isValid()) {
-                                        throw new IllegalStateException("Cannot assign " + typeDescription + " to " + targetType);
-                                    }
-                                    return new StackManipulation.Compound(stackManipulation, assignment);
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3476,25 +2405,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.annotationType = annotationType;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<T> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation) {
-                                    return new ForStackManipulation(DefaultValue.of(target.getType()), target.getType(), target.getType());
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3527,42 +2447,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.property = property;
                                 }
 
-                                /**
-                                 * Resolves an offset mapping factory where the provided property is assigned to any parameter that
-                                 * is annotated with the given annotation.
-                                 *
-                                 * @param annotationType The annotation type.
-                                 * @param property       The name of the property on the
-                                 * @param <S>            The type of the annotation from which the property is read.
-                                 * @return An appropriate factory for an offset mapping.
-                                 */
                                 public static <S extends Annotation> OffsetMapping.Factory<S> of(Class<S> annotationType, String property) {
-                                    if (!annotationType.isAnnotation()) {
-                                        throw new IllegalArgumentException("Not an annotation type: " + annotationType);
-                                    }
-                                    try {
-                                        return new ForStackManipulation.OfAnnotationProperty<S>(annotationType, new MethodDescription.ForLoadedMethod(annotationType.getMethod(property)));
-                                    } catch (NoSuchMethodException exception) {
-                                        throw new IllegalArgumentException("Cannot find a property " + property + " on " + annotationType, exception);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<T> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation) {
-                                    ConstantValue value = ConstantValue.Simple.wrapOrNull(annotation.getValue(property).resolve());
-                                    if (value == null) {
-                                        throw new IllegalStateException("Not a constant value property: " + property);
-                                    }
-                                    return new ForStackManipulation(value.toStackManipulation(), value.getTypeDescription().asGenericType(), target.getType());
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3602,33 +2496,17 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.typeDescription = typeDescription;
                                 }
 
-                                /**
-                                 * Creates a factory for an offset mapping that deserializes a given value that is then assigned to the annotated parameter or used as a method target.
-                                 *
-                                 * @param type       The annotation type.
-                                 * @param value      The serialized value.
-                                 * @param targetType The type of the value that is deserialized.
-                                 * @param <S>        The type of the annotation.
-                                 * @param <U>        The type of the serialized value.
-                                 * @return An appropriate factory for an offset mapping.
-                                 */
                                 public static <S extends Annotation, U extends Serializable> OffsetMapping.Factory<S> of(Class<S> type, U value, Class<? super U> targetType) {
-                                    if (!targetType.isInstance(value)) {
-                                        throw new IllegalArgumentException(value + " is no instance of " + targetType);
-                                    }
-                                    return new ForStackManipulation.OfSerializedConstant<S>(type, SerializedConstant.of(value), net.bytebuddy.description.type.TypeDescription.ForLoadedType.of(targetType).asGenericType());
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<T> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected OffsetMapping make(TypeDescription.Generic target, AnnotationDescription.Loadable<T> annotation) {
-                                    return new ForStackManipulation(deserialization, typeDescription, target);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3668,30 +2546,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.arguments = arguments;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<T> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected OffsetMapping make(TypeDescription.Generic target, AnnotationDescription.Loadable<T> annotation) {
-                                    if (!target.isInterface()) {
-                                        throw new IllegalArgumentException(target + " is not an interface");
-                                    } else if (!target.getInterfaces().isEmpty()) {
-                                        throw new IllegalArgumentException(target + " must not extend other interfaces");
-                                    } else if (!target.isPublic()) {
-                                        throw new IllegalArgumentException(target + " is mot public");
-                                    }
-                                    MethodList<?> methodCandidates = target.getDeclaredMethods().filter(isAbstract());
-                                    if (methodCandidates.size() != 1) {
-                                        throw new IllegalArgumentException(target + " must declare exactly one abstract method");
-                                    }
-                                    return new OffsetMapping.ForStackManipulation(MethodInvocation.invoke(bootstrapMethod).dynamic(methodCandidates.getOnly().getInternalName(),
-                                            target.asErasure(),
-                                            Collections.<TypeDescription>emptyList(),
-                                            arguments), target, target);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3741,16 +2602,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.typeDescription = typeDescription;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<T> getAnnotationType() {
-                                    return annotationType;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected OffsetMapping make(TypeDescription.Generic target, AnnotationDescription.Loadable<T> annotation) {
-                                    return new ForStackManipulation(stackManipulation, typeDescription, target);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -3808,11 +2666,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.optional = optional;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForArgument.Resolved(targetType, index, this.typing == null ? typing : this.typing, source, optional, assigner, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -3857,37 +2712,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     ARGUMENT_OPTIONAL = methods.filter(named("optional")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<Argument> getAnnotationType() {
-                                    return Argument.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<Argument> annotation) {
-                                    return new ForArgument(target.getDeclaringType().asGenericType(),
-                                            annotation.getValue(ARGUMENT_VALUE).resolve(Integer.class),
-                                            annotation.getValue(ARGUMENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                            annotation.getValue(ARGUMENT_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(ARGUMENT_OPTIONAL).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Argument> annotation) {
-                                    int index = annotation.getValue(ARGUMENT_VALUE).resolve(Integer.class);
-                                    if (index < 0) {
-                                        throw new IllegalStateException("Cannot assign negative parameter index " + index + " for " + target);
-                                    }
-                                    return new ForArgument(target.getType(),
-                                            index,
-                                            annotation.getValue(ARGUMENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                            annotation.getValue(ARGUMENT_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(ARGUMENT_OPTIONAL).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -3946,13 +2780,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param assigner           The assigner to use.
                                  * @param instrumentedMethod The instrumented method.
                                  */
-                                protected Resolved(TypeDescription.Generic targetType,
-                                                   int index,
-                                                   Assigner.Typing typing,
-                                                   Source source,
-                                                   boolean optional,
-                                                   Assigner assigner,
-                                                   MethodDescription instrumentedMethod) {
+                                protected Resolved(TypeDescription.Generic targetType, int index, Assigner.Typing typing, Source source, boolean optional, Assigner assigner, MethodDescription instrumentedMethod) {
                                     this.targetType = targetType;
                                     this.index = index;
                                     this.typing = typing;
@@ -3962,28 +2790,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    Source.Value value = source.argument(index, parameters, offsets, target, instrumentedMethod);
-                                    if (value != null) {
-                                        StackManipulation assignment = assigner.assign(value.getTypeDescription(), targetType, typing);
-                                        if (!assignment.isValid()) {
-                                            throw new IllegalStateException("Cannot assign " + value.getTypeDescription() + " to " + targetType);
-                                        }
-                                        return new StackManipulation.Compound(MethodVariableAccess.of(value.getTypeDescription()).loadFrom(value.getOffset()), assignment);
-                                    } else if (optional) {
-                                        return DefaultValue.of(targetType);
-                                    } else {
-                                        throw new IllegalStateException("No argument with index " + index + " available for " + target);
-                                    }
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4033,11 +2841,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.optional = optional;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForThisReference.Resolved(targetType, this.typing == null ? typing : this.typing, source, optional, assigner, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4088,12 +2893,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param assigner           The assigner to use.
                                  * @param instrumentedMethod The instrumented method.
                                  */
-                                protected Resolved(TypeDescription.Generic targetType,
-                                                   Assigner.Typing typing,
-                                                   Source source,
-                                                   boolean optional,
-                                                   Assigner assigner,
-                                                   MethodDescription instrumentedMethod) {
+                                protected Resolved(TypeDescription.Generic targetType, Assigner.Typing typing, Source source, boolean optional, Assigner assigner, MethodDescription instrumentedMethod) {
                                     this.targetType = targetType;
                                     this.typing = typing;
                                     this.source = source;
@@ -4102,28 +2902,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    Source.Value value = source.self(parameters, offsets, target, instrumentedMethod);
-                                    if (value != null) {
-                                        StackManipulation assignment = assigner.assign(value.getTypeDescription(), targetType, typing);
-                                        if (!assignment.isValid()) {
-                                            throw new IllegalStateException("Cannot assign " + value.getTypeDescription() + " to " + targetType);
-                                        }
-                                        return new StackManipulation.Compound(MethodVariableAccess.of(value.getTypeDescription()).loadFrom(value.getOffset()), assignment);
-                                    } else if (optional) {
-                                        return DefaultValue.of(targetType);
-                                    } else {
-                                        throw new IllegalStateException("No this reference available for " + target);
-                                    }
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4162,31 +2942,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     THIS_OPTIONAL = methods.filter(named("optional")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<This> getAnnotationType() {
-                                    return This.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<This> annotation) {
-                                    return new ForThisReference(target.getDeclaringType().asGenericType(),
-                                            annotation.getValue(THIS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                            annotation.getValue(THIS_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(THIS_OPTIONAL).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<This> annotation) {
-                                    return new ForThisReference(target.getType(),
-                                            annotation.getValue(THIS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                            annotation.getValue(THIS_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(THIS_OPTIONAL).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4241,11 +3006,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.nullIfEmpty = nullIfEmpty;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForAllArguments.Resolved(targetComponentType, this.typing == null ? typing : this.typing, source, includeSelf, nullIfEmpty, assigner, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4289,33 +3051,17 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     ALL_ARGUMENTS_NULL_IF_EMPTY = methods.filter(named("nullIfEmpty")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<AllArguments> getAnnotationType() {
-                                    return AllArguments.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<AllArguments> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<AllArguments> annotation) {
-                                    if (!target.getType().isArray()) {
-                                        throw new IllegalStateException("Expected array as parameter type for " + target);
-                                    }
-                                    return new ForAllArguments(target.getType().getComponentType(),
-                                            annotation.getValue(ALL_ARGUMENTS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                            annotation.getValue(ALL_ARGUMENTS_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(ALL_ARGUMENTS_INCLUDE_SELF).resolve(Boolean.class),
-                                            annotation.getValue(ALL_ARGUMENTS_NULL_IF_EMPTY).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4371,13 +3117,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param assigner            The assigner to use.
                                  * @param instrumentedMethod  The instrumented method.
                                  */
-                                protected Resolved(TypeDescription.Generic targetComponentType,
-                                                   Assigner.Typing typing,
-                                                   Source source,
-                                                   boolean includeSelf,
-                                                   boolean nullIfEmpty,
-                                                   Assigner assigner,
-                                                   MethodDescription instrumentedMethod) {
+                                protected Resolved(TypeDescription.Generic targetComponentType, Assigner.Typing typing, Source source, boolean includeSelf, boolean nullIfEmpty, Assigner assigner, MethodDescription instrumentedMethod) {
                                     this.targetComponentType = targetComponentType;
                                     this.typing = typing;
                                     this.source = source;
@@ -4387,30 +3127,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    List<Source.Value> values = source.arguments(includeSelf, parameters, offsets, target, instrumentedMethod);
-                                    if (nullIfEmpty && values.isEmpty()) {
-                                        return NullConstant.INSTANCE;
-                                    } else {
-                                        List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>();
-                                        for (Source.Value value : values) {
-                                            StackManipulation assignment = assigner.assign(value.getTypeDescription(), targetComponentType, typing);
-                                            if (!assignment.isValid()) {
-                                                throw new IllegalStateException("Cannot assign " + value.getTypeDescription() + " to " + targetComponentType);
-                                            }
-                                            stackManipulations.add(new StackManipulation.Compound(MethodVariableAccess.of(value.getTypeDescription()).loadFrom(value.getOffset()), assignment));
-                                        }
-                                        return ArrayFactory.forType(targetComponentType).withValues(stackManipulations);
-                                    }
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4442,11 +3160,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.bound = bound;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return bound ? new ForSelfCallHandle.Bound(source, instrumentedMethod) : new ForSelfCallHandle.Unbound(source, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4478,30 +3193,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     SELF_CALL_HANDLE_BOUND = methods.filter(named("bound")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<SelfCallHandle> getAnnotationType() {
-                                    return SelfCallHandle.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<SelfCallHandle> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<SelfCallHandle> annotation) {
-                                    if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                                        throw new IllegalStateException("Cannot assign method handle to " + target);
-                                    }
-                                    return new ForSelfCallHandle(
-                                            annotation.getValue(SELF_CALL_HANDLE_SOURCE).resolve(EnumerationDescription.class).load(Source.class),
-                                            annotation.getValue(SELF_CALL_HANDLE_BOUND).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4532,39 +3233,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    Source.Value dispatched = source.self(parameters, offsets, target, instrumentedMethod);
-                                    List<Source.Value> values = source.arguments(false, parameters, offsets, target, instrumentedMethod);
-                                    List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(1 + (values.size()
-                                            + (dispatched == null ? 0 : 2))
-                                            + (values.isEmpty() ? 0 : 1));
-                                    stackManipulations.add(source.handle(methodHandle, instrumentedMethod).toStackManipulation());
-                                    if (dispatched != null) {
-                                        stackManipulations.add(MethodVariableAccess.of(dispatched.getTypeDescription()).loadFrom(dispatched.getOffset()));
-                                        stackManipulations.add(MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLE.getTypeStub(), new MethodDescription.Token("bindTo",
-                                                Opcodes.ACC_PUBLIC,
-                                                JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                                new TypeList.Generic.Explicit(TypeDefinition.Sort.describe(Object.class))))));
-                                    }
-                                    if (!values.isEmpty()) {
-                                        for (Source.Value value : values) {
-                                            stackManipulations.add(MethodVariableAccess.of(value.getTypeDescription()).loadFrom(value.getOffset()));
-                                        }
-                                        stackManipulations.add(MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLES.getTypeStub(), new MethodDescription.Token("insertArguments",
-                                                Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
-                                                JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                                new TypeList.Generic.Explicit(JavaType.METHOD_HANDLE.getTypeStub(), TypeDefinition.Sort.describe(int.class), TypeDefinition.Sort.describe(Object[].class))))));
-                                    }
-                                    return new StackManipulation.Compound(stackManipulations);
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4595,17 +3265,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    return source.handle(methodHandle, instrumentedMethod).toStackManipulation();
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4650,11 +3311,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              * @param returnType     The type that is returned from the handle.
                              * @param parameterTypes The parameter types required by the handle.
                              */
-                            protected ForHandle(JavaConstant.MethodHandle.HandleType type,
-                                                TypeDescription owner,
-                                                String name,
-                                                TypeDescription returnType,
-                                                List<? extends TypeDescription> parameterTypes) {
+                            protected ForHandle(JavaConstant.MethodHandle.HandleType type, TypeDescription owner, String name, TypeDescription returnType, List<? extends TypeDescription> parameterTypes) {
                                 this.type = type;
                                 this.owner = owner;
                                 this.name = name;
@@ -4662,18 +3319,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.parameterTypes = parameterTypes;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Resolved resolve(Assigner assigner,
-                                                    Assigner.Typing typing,
-                                                    TypeDescription instrumentedType,
-                                                    MethodDescription instrumentedMethod) {
-                                return new Resolved.ForStackManipulation(new JavaConstantValue(new JavaConstant.MethodHandle(type,
-                                        owner.represents(void.class) ? instrumentedType : owner,
-                                        name,
-                                        returnType,
-                                        parameterTypes)));
+                            public Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4723,33 +3370,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     HANDLE_PARAMETER_TYPES = methods.filter(named("parameterTypes")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<Handle> getAnnotationType() {
-                                    return Handle.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<Handle> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Handle> annotation) {
-                                    if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                                        throw new IllegalStateException("Cannot assign method handle to " + target);
-                                    }
-                                    return new ForHandle(
-                                            annotation.getValue(HANDLE_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                                            annotation.getValue(HANDLE_OWNER).resolve(TypeDescription.class),
-                                            annotation.getValue(HANDLE_NAME).resolve(String.class),
-                                            annotation.getValue(HANDLE_RETURN_TYPE).resolve(TypeDescription.class),
-                                            Arrays.asList(annotation.getValue(HANDLE_PARAMETER_TYPES).resolve(TypeDescription[].class)));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4818,15 +3448,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              * @param arguments               The constant arguments to the bootstrap method.
                              * @param invokedynamic           {@code true} if invokedynamic should be used to bind the constant.
                              */
-                            public ForDynamicConstant(String name,
-                                                      TypeDescription typeDescription,
-                                                      JavaConstant.MethodHandle.HandleType bootstrapType,
-                                                      TypeDescription bootstrapOwner,
-                                                      String bootstrapName,
-                                                      TypeDescription bootstrapReturnType,
-                                                      List<? extends TypeDescription> bootstrapParameterTypes,
-                                                      List<JavaConstant> arguments,
-                                                      boolean invokedynamic) {
+                            public ForDynamicConstant(String name, TypeDescription typeDescription, JavaConstant.MethodHandle.HandleType bootstrapType, TypeDescription bootstrapOwner, String bootstrapName, TypeDescription bootstrapReturnType, List<? extends TypeDescription> bootstrapParameterTypes, List<JavaConstant> arguments, boolean invokedynamic) {
                                 this.name = name;
                                 this.typeDescription = typeDescription;
                                 this.bootstrapType = bootstrapType;
@@ -4838,33 +3460,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.invokedynamic = invokedynamic;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Resolved resolve(Assigner assigner,
-                                                    Assigner.Typing typing,
-                                                    TypeDescription instrumentedType,
-                                                    MethodDescription instrumentedMethod) {
-                                if (invokedynamic) {
-                                    return new Resolved.ForStackManipulation(new Invokedynamic(name,
-                                            JavaConstant.MethodType.of(typeDescription),
-                                            new JavaConstant.MethodHandle(bootstrapType,
-                                                    bootstrapOwner.represents(void.class) ? instrumentedType : bootstrapOwner,
-                                                    bootstrapName,
-                                                    bootstrapReturnType,
-                                                    bootstrapParameterTypes),
-                                            arguments));
-                                } else {
-                                    return new Resolved.ForStackManipulation(new JavaConstantValue(new JavaConstant.Dynamic(
-                                            name,
-                                            typeDescription,
-                                            new JavaConstant.MethodHandle(bootstrapType,
-                                                    bootstrapOwner.represents(void.class) ? instrumentedType : bootstrapOwner,
-                                                    bootstrapName,
-                                                    bootstrapReturnType,
-                                                    bootstrapParameterTypes),
-                                            arguments)));
-                                }
+                            public Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4926,34 +3523,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     INVOKEDYNAMIC = methods.filter(named("invokedynamic")).getOnly();
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<DynamicConstant> getAnnotationType() {
-                                    return DynamicConstant.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<DynamicConstant> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<DynamicConstant> annotation) {
-                                    return new ForDynamicConstant(
-                                            annotation.getValue(NAME).resolve(String.class),
-                                            target.getType().asErasure(),
-                                            annotation.getValue(BOOTSTRAP_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                                            annotation.getValue(BOOTSTRAP_OWNER).resolve(TypeDescription.class),
-                                            annotation.getValue(BOOTSTRAP_NAME).resolve(String.class),
-                                            annotation.getValue(BOOTSTRAP_RETURN_TYPE).resolve(TypeDescription.class),
-                                            Arrays.asList(annotation.getValue(BOOTSTRAP_PARAMETER_TYPES).resolve(TypeDescription[].class)),
-                                            Collections.<JavaConstant>emptyList(),
-                                            annotation.getValue(INVOKEDYNAMIC).resolve(Boolean.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -5012,21 +3591,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.typing = typing;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                FieldDescription fieldDescription = resolve(instrumentedType, instrumentedMethod);
-                                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                                    throw new IllegalStateException("Cannot access non-static field " + fieldDescription + " from static method " + instrumentedMethod);
-                                }
-                                StackManipulation assignment = assigner.assign(fieldDescription.getType(), target, this.typing == null ? typing : this.typing);
-                                if (!assignment.isValid()) {
-                                    throw new IllegalStateException("Cannot assign " + fieldDescription + " to " + target);
-                                }
-                                return new OffsetMapping.Resolved.ForStackManipulation(new StackManipulation.Compound(fieldDescription.isStatic()
-                                        ? StackManipulation.Trivial.INSTANCE
-                                        : MethodVariableAccess.loadThis(), FieldAccess.forField(fieldDescription).read(), assignment));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -5068,15 +3634,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                 @Override
                                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                    FieldLocator locator = fieldLocator(instrumentedType);
-                                    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
-                                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
-                                            : locator.locate(name);
-                                    if (!resolution.isResolved()) {
-                                        throw new IllegalStateException("Cannot locate field named " + name + " for " + instrumentedType);
-                                    } else {
-                                        return resolution.getField();
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -5099,9 +3657,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                      * @param annotation The annotation describing the access.
                                      */
                                     protected WithImplicitType(TypeDescription.Generic target, AnnotationDescription.Loadable<FieldValue> annotation) {
-                                        this(target,
-                                                annotation.getValue(FIELD_VALUE_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                                annotation.getValue(FIELD_VALUE_VALUE).resolve(String.class));
+                                        this(target, annotation.getValue(FIELD_VALUE_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(FIELD_VALUE_VALUE).resolve(String.class));
                                     }
 
                                     /**
@@ -5117,7 +3673,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                     @Override
                                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                                        return new FieldLocator.ForClassHierarchy(instrumentedType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
 
@@ -5140,10 +3696,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                      * @param declaringType The field's declaring type.
                                      */
                                     protected WithExplicitType(TypeDescription.Generic target, AnnotationDescription.Loadable<FieldValue> annotation, TypeDescription declaringType) {
-                                        this(target,
-                                                annotation.getValue(FIELD_VALUE_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                                annotation.getValue(FIELD_VALUE_VALUE).resolve(String.class),
-                                                declaringType);
+                                        this(target, annotation.getValue(FIELD_VALUE_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(FIELD_VALUE_VALUE).resolve(String.class), declaringType);
                                     }
 
                                     /**
@@ -5161,10 +3714,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                     @Override
                                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                                        if (!declaringType.represents(TargetType.class) && !instrumentedType.isAssignableTo(declaringType)) {
-                                            throw new IllegalStateException(declaringType + " is no super type of " + instrumentedType);
-                                        }
-                                        return new FieldLocator.ForExactType(TargetType.resolve(declaringType, instrumentedType));
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
 
@@ -5178,31 +3728,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                      */
                                     INSTANCE;
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public Class<FieldValue> getAnnotationType() {
-                                        return FieldValue.class;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldValue> annotation) {
-                                        TypeDescription declaringType = annotation.getValue(FIELD_VALUE_DECLARING_TYPE).resolve(TypeDescription.class);
-                                        return declaringType.represents(void.class)
-                                                ? new Unresolved.WithImplicitType(target.getDeclaringType().asGenericType(), annotation)
-                                                : new Unresolved.WithExplicitType(target.getDeclaringType().asGenericType(), annotation, declaringType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldValue> annotation) {
-                                        TypeDescription declaringType = annotation.getValue(FIELD_VALUE_DECLARING_TYPE).resolve(TypeDescription.class);
-                                        return declaringType.represents(void.class)
-                                                ? new Unresolved.WithImplicitType(target.getType(), annotation)
-                                                : new Unresolved.WithExplicitType(target.getType(), annotation, declaringType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
                             }
@@ -5233,12 +3768,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 @Override
                                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                    if (!fieldDescription.isStatic() && !fieldDescription.getDeclaringType().asErasure().isAssignableFrom(instrumentedType)) {
-                                        throw new IllegalStateException(fieldDescription + " is no member of " + instrumentedType);
-                                    } else if (!fieldDescription.isVisibleTo(instrumentedType)) {
-                                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                                    }
-                                    return fieldDescription;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -5287,16 +3817,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         this.typing = typing;
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public Class<T> getAnnotationType() {
-                                        return annotationType;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected OffsetMapping make(TypeDescription.Generic target, AnnotationDescription.Loadable<T> annotation) {
-                                        return new ForField.Resolved(target, typing, fieldDescription);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
                             }
@@ -5322,24 +3849,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.access = access;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                FieldDescription fieldDescription = resolve(instrumentedType, instrumentedMethod);
-                                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                                    throw new IllegalStateException("Cannot access non-static field " + fieldDescription + " from static method " + instrumentedMethod);
-                                }
-                                if (fieldDescription.isStatic()) {
-                                    return new OffsetMapping.Resolved.ForStackManipulation(access.resolve(fieldDescription.asDefined()).toStackManipulation());
-                                } else {
-                                    return new OffsetMapping.Resolved.ForStackManipulation(new StackManipulation.Compound(
-                                            access.resolve(fieldDescription.asDefined()).toStackManipulation(), MethodVariableAccess.REFERENCE.loadFrom(THIS_REFERENCE),
-                                            MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLE.getTypeStub(), new MethodDescription.Token("bindTo",
-                                                    Opcodes.ACC_PUBLIC,
-                                                    JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                                    new TypeList.Generic.Explicit(TypeDefinition.Sort.describe(Object.class)))))));
-                                }
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -5360,21 +3871,24 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * Describes a field getter.
                                  */
                                 GETTER {
+
                                     @Override
                                     protected JavaConstant.MethodHandle resolve(FieldDescription.InDefinedShape fieldDescription) {
-                                        return JavaConstant.MethodHandle.ofGetter(fieldDescription);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Describes a field setter.
                                  */
                                 SETTER {
+
                                     @Override
                                     protected JavaConstant.MethodHandle resolve(FieldDescription.InDefinedShape fieldDescription) {
-                                        return JavaConstant.MethodHandle.ofSetter(fieldDescription);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                };
+                                }
+                                ;
 
                                 /**
                                  * Resolves a handle for the represented field access.
@@ -5414,15 +3928,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                 @Override
                                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                    FieldLocator locator = fieldLocator(instrumentedType);
-                                    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
-                                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
-                                            : locator.locate(name);
-                                    if (!resolution.isResolved()) {
-                                        throw new IllegalStateException("Cannot locate field named " + name + " for " + instrumentedType);
-                                    } else {
-                                        return resolution.getField();
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -5450,7 +3956,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                     @Override
                                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                                        return new FieldLocator.ForClassHierarchy(instrumentedType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
 
@@ -5479,10 +3985,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
                                     @Override
                                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                                        if (!declaringType.represents(TargetType.class) && !instrumentedType.isAssignableTo(declaringType)) {
-                                            throw new IllegalStateException(declaringType + " is no super type of " + instrumentedType);
-                                        }
-                                        return new FieldLocator.ForExactType(TargetType.resolve(declaringType, instrumentedType));
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
 
@@ -5515,31 +4018,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         FIELD_GETTER_HANDLE_DECLARING_TYPE = methods.filter(named("declaringType")).getOnly();
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public Class<FieldGetterHandle> getAnnotationType() {
-                                        return FieldGetterHandle.class;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldGetterHandle> annotation) {
-                                        throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldGetterHandle> annotation) {
-                                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                                        }
-                                        TypeDescription declaringType = annotation.getValue(FIELD_GETTER_HANDLE_DECLARING_TYPE).resolve(TypeDescription.class);
-                                        return declaringType.represents(void.class)
-                                                ? new ForFieldHandle.Unresolved.WithImplicitType(Access.GETTER, annotation.getValue(FIELD_GETTER_HANDLE_VALUE).resolve(String.class))
-                                                : new ForFieldHandle.Unresolved.WithExplicitType(Access.GETTER, annotation.getValue(FIELD_GETTER_HANDLE_VALUE).resolve(String.class), declaringType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
 
@@ -5572,31 +4060,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         FIELD_SETTER_HANDLE_DECLARING_TYPE = methods.filter(named("declaringType")).getOnly();
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public Class<FieldSetterHandle> getAnnotationType() {
-                                        return FieldSetterHandle.class;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldSetterHandle> annotation) {
-                                        throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldSetterHandle> annotation) {
-                                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                                        }
-                                        TypeDescription declaringType = annotation.getValue(FIELD_SETTER_HANDLE_DECLARING_TYPE).resolve(TypeDescription.class);
-                                        return declaringType.represents(void.class)
-                                                ? new ForFieldHandle.Unresolved.WithImplicitType(Access.SETTER, annotation.getValue(FIELD_SETTER_HANDLE_VALUE).resolve(String.class))
-                                                : new ForFieldHandle.Unresolved.WithExplicitType(Access.SETTER, annotation.getValue(FIELD_SETTER_HANDLE_VALUE).resolve(String.class), declaringType);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
                             }
@@ -5626,12 +4099,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 @Override
                                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                    if (!fieldDescription.isStatic() && !fieldDescription.getDeclaringType().asErasure().isAssignableFrom(instrumentedType)) {
-                                        throw new IllegalStateException(fieldDescription + " is no member of " + instrumentedType);
-                                    } else if (!fieldDescription.isVisibleTo(instrumentedType)) {
-                                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                                    }
-                                    return fieldDescription;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -5670,28 +4138,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                         this.access = access;
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public Class<T> getAnnotationType() {
-                                        return annotationType;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation) {
-                                        throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
-                                    /**
-                                     * {@inheritDoc}
-                                     */
                                     public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation) {
-                                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                                        }
-                                        return new ForFieldHandle.Resolved(access, fieldDescription);
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
                                 }
                             }
@@ -5724,11 +4180,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.source = source;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForOrigin.Resolved(sort, source, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -5740,161 +4193,162 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * Represents the supplied value as a {@link Method}.
                                  */
                                 METHOD {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return member instanceof MethodDescription && ((MethodDescription) member).isMethod();
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return MethodConstant.of(((MethodDescription) member).asDefined());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@link Constructor}.
                                  */
                                 CONSTRUCTOR {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return member instanceof MethodDescription && ((MethodDescription) member).isConstructor();
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return MethodConstant.of(((MethodDescription) member).asDefined());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@link Field}.
                                  */
                                 FIELD {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return member instanceof FieldDescription;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return new FieldConstant(((FieldDescription) member).asDefined());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a modifier as an integer.
                                  */
                                 MODIFIERS {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return IntegerConstant.forValue(member.getModifiers());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@code java.lang.reflect.Executable}.
                                  */
                                 EXECUTABLE {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return member instanceof MethodDescription;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return MethodConstant.of(((MethodDescription) member).asDefined());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@link Class}.
                                  */
                                 TYPE {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return ClassConstant.of(member.getDeclaringType().asErasure());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@code java.lang.invoke.MethodHandles.Lookup}.
                                  */
                                 LOOKUP {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return MethodInvocation.lookup();
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@code java.lang.invoke.MethodHandle}.
                                  */
                                 METHOD_HANDLE {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        JavaConstant.MethodHandle handle;
-                                        if (member instanceof MethodDescription) {
-                                            handle = JavaConstant.MethodHandle.of(((MethodDescription) member).asDefined());
-                                        } else if (member instanceof FieldDescription) {
-                                            handle = returnType.represents(void.class)
-                                                    ? JavaConstant.MethodHandle.ofSetter(((FieldDescription) member).asDefined())
-                                                    : JavaConstant.MethodHandle.ofGetter(((FieldDescription) member).asDefined());
-                                        } else {
-                                            throw new IllegalStateException("Unexpected byte code element: " + member);
-                                        }
-                                        return handle.toStackManipulation();
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as a {@code java.lang.invoke.MethodType}.
                                  */
                                 METHOD_TYPE {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return JavaConstant.MethodType.of(returnType, parameterTypes).toStackManipulation();
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                },
-
+                                }
+                                ,
                                 /**
                                  * Represents the supplied value as its {@link Object#toString()} representation.
                                  */
                                 STRING {
+
                                     @Override
                                     protected boolean isRepresentable(ByteCodeElement.Member member) {
-                                        return true;
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
 
                                     @Override
                                     protected StackManipulation resolve(ByteCodeElement.Member member, List<TypeDescription> parameterTypes, TypeDescription returnType) {
-                                        return new TextConstant(member.toString());
+                                        throw new UnsupportedOperationException("STUB: not implemented");
                                     }
-                                };
+                                }
+                                ;
 
                                 /**
                                  * Checks if the supplied member can be represented by this sort.
@@ -5928,54 +4382,18 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 /**
                                  * The {@link Origin#source()} property.
                                  */
-                                private static final MethodDescription.InDefinedShape ORIGIN_TYPE = TypeDescription.ForLoadedType.of(Origin.class)
-                                        .getDeclaredMethods()
-                                        .filter(named("source"))
-                                        .getOnly();
+                                private static final MethodDescription.InDefinedShape ORIGIN_TYPE = TypeDescription.ForLoadedType.of(Origin.class).getDeclaredMethods().filter(named("source")).getOnly();
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<Origin> getAnnotationType() {
-                                    return Origin.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<Origin> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Origin> annotation) {
-                                    Sort sort;
-                                    if (target.getType().asErasure().represents(Class.class)) {
-                                        sort = Sort.TYPE;
-                                    } else if (target.getType().asErasure().represents(Method.class)) {
-                                        sort = Sort.METHOD;
-                                    } else if (target.getType().asErasure().represents(Constructor.class)) {
-                                        sort = Sort.CONSTRUCTOR;
-                                    } else if (target.getType().asErasure().represents(Field.class)) {
-                                        sort = Sort.FIELD;
-                                    } else if (target.getType().asErasure().represents(int.class)) {
-                                        sort = Sort.MODIFIERS;
-                                    } else if (JavaType.EXECUTABLE.getTypeStub().equals(target.getType().asErasure())) {
-                                        sort = Sort.EXECUTABLE;
-                                    } else if (JavaType.METHOD_HANDLE.getTypeStub().equals(target.getType().asErasure())) {
-                                        sort = Sort.METHOD_HANDLE;
-                                    } else if (JavaType.METHOD_TYPE.getTypeStub().equals(target.getType().asErasure())) {
-                                        sort = Sort.METHOD_TYPE;
-                                    } else if (JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().equals(target.getType().asErasure())) {
-                                        sort = Sort.LOOKUP;
-                                    } else if (target.getType().asErasure().isAssignableFrom(String.class)) {
-                                        sort = Sort.STRING;
-                                    } else {
-                                        throw new IllegalStateException("Non-supported type " + target.getType() + " for @Origin annotation");
-                                    }
-                                    return new ForOrigin(sort, annotation.getValue(ORIGIN_TYPE).resolve(EnumerationDescription.class).load(Source.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -6013,20 +4431,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    if (!source.isRepresentable(sort, target, instrumentedMethod)) {
-                                        throw new IllegalStateException("Cannot represent " + sort + " for " + source + " in " + instrumentedMethod);
-                                    }
-                                    return source.resolve(sort, target, parameters, result, instrumentedMethod);
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6051,11 +4457,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.source = source;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new Resolved(source, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -6085,17 +4488,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    return DefaultValue.of(source.handle(methodHandle, instrumentedMethod).getReturnType());
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -6113,33 +4507,18 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 /**
                                  * The {@link StubValue#source()} property.
                                  */
-                                private static final MethodDescription.InDefinedShape STUB_VALUE_SOURCE = TypeDescription.ForLoadedType.of(StubValue.class)
-                                        .getDeclaredMethods()
-                                        .filter(named("source"))
-                                        .getOnly();
+                                private static final MethodDescription.InDefinedShape STUB_VALUE_SOURCE = TypeDescription.ForLoadedType.of(StubValue.class).getDeclaredMethods().filter(named("source")).getOnly();
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<StubValue> getAnnotationType() {
-                                    return StubValue.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<StubValue> annotation) {
-                                    throw new UnsupportedOperationException("This factory does not support binding a method receiver");
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<StubValue> annotation) {
-                                    if (!target.getType().represents(Object.class)) {
-                                        throw new IllegalStateException("Expected " + target + " to declare an Object type");
-                                    }
-                                    return new ForStubValue(annotation.getValue(STUB_VALUE_SOURCE).resolve(EnumerationDescription.class).load(Source.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6173,11 +4552,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.typing = typing;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public OffsetMapping.Resolved resolve(Assigner assigner, Assigner.Typing typing, TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForCurrent.Resolved(targetType, assigner, this.typing == null ? typing : this.typing);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -6193,31 +4569,18 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 /**
                                  * The {@link Current#typing()} property.
                                  */
-                                private static final MethodDescription.InDefinedShape CURRENT_TYPING = TypeDescription.ForLoadedType.of(Current.class)
-                                        .getDeclaredMethods()
-                                        .filter(named("typing"))
-                                        .getOnly();
+                                private static final MethodDescription.InDefinedShape CURRENT_TYPING = TypeDescription.ForLoadedType.of(Current.class).getDeclaredMethods().filter(named("typing")).getOnly();
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Class<Current> getAnnotationType() {
-                                    return Current.class;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(MethodDescription.InDefinedShape target, AnnotationDescription.Loadable<Current> annotation) {
-                                    return new ForCurrent(target.getDeclaringType().asGenericType(),
-                                            annotation.getValue(CURRENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Current> annotation) {
-                                    return new ForCurrent(target.getType(), annotation.getValue(CURRENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -6255,21 +4618,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.typing = typing;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
-                                public StackManipulation apply(Target target,
-                                                               TypeList.Generic parameters,
-                                                               TypeDescription.Generic result,
-                                                               TypeDescription.Generic current,
-                                                               JavaConstant.MethodHandle methodHandle,
-                                                               Map<Integer, Integer> offsets,
-                                                               int offset) {
-                                    StackManipulation assignment = assigner.assign(current, targetType, typing);
-                                    if (!assignment.isValid()) {
-                                        throw new IllegalStateException("Cannot assign " + current + " to " + targetType);
-                                    }
-                                    return new StackManipulation.Compound(MethodVariableAccess.of(current).loadFrom(offset), assignment);
+                                public StackManipulation apply(Target target, TypeList.Generic parameters, TypeDescription.Generic result, TypeDescription.Generic current, JavaConstant.MethodHandle methodHandle, Map<Integer, Integer> offsets, int offset) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6340,27 +4690,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.delegate = delegate;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Resolved resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return this;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation initialize() {
-                                return delegate.isConstructor()
-                                        ? new StackManipulation.Compound(TypeCreation.of(delegate.getDeclaringType().asErasure()), Duplication.SINGLE)
-                                        : StackManipulation.Trivial.INSTANCE;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public StackManipulation apply(Target target, JavaConstant.MethodHandle methodHandle) {
-                                return MethodInvocation.invoke(delegate);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -6373,11 +4712,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  */
                                 INSTANCE;
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Dispatcher make(MethodDescription.InDefinedShape delegate) {
-                                    return new ForRegularInvocation(delegate);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6410,34 +4746,18 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                              * @param delegate        The delegation method.
                              * @param resolver        A resolver for supplying arguments to the bootstrap method.
                              */
-                            protected ForDynamicInvocation(MethodDescription.InDefinedShape bootstrapMethod,
-                                                           MethodDescription.InDefinedShape delegate,
-                                                           BootstrapArgumentResolver resolver) {
+                            protected ForDynamicInvocation(MethodDescription.InDefinedShape bootstrapMethod, MethodDescription.InDefinedShape delegate, BootstrapArgumentResolver resolver) {
                                 this.bootstrapMethod = bootstrapMethod;
                                 this.delegate = delegate;
                                 this.resolver = resolver;
                             }
 
-                            /**
-                             * Creates a dispatcher factory for a dynamic method invocation.
-                             *
-                             * @param bootstrapMethod The bootstrap method.
-                             * @param resolverFactory A resolver for supplying arguments to the bootstrap method.
-                             * @return An appropriate dispatcher factory.
-                             */
-                            protected static Dispatcher.Factory of(MethodDescription.InDefinedShape bootstrapMethod,
-                                                                   BootstrapArgumentResolver.Factory resolverFactory) {
-                                if (!bootstrapMethod.isInvokeBootstrap()) {
-                                    throw new IllegalStateException("Not a bootstrap method: " + bootstrapMethod);
-                                }
-                                return new ForDynamicInvocation.Factory(bootstrapMethod, resolverFactory);
+                            protected static Dispatcher.Factory of(MethodDescription.InDefinedShape bootstrapMethod, BootstrapArgumentResolver.Factory resolverFactory) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Dispatcher.Resolved resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new ForDynamicInvocation.Resolved(bootstrapMethod, delegate, resolver.resolve(instrumentedType, instrumentedMethod));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -6468,33 +4788,18 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param delegate        The delegation target.
                                  * @param resolver        The bootstrap argument resolver to use.
                                  */
-                                protected Resolved(MethodDescription.InDefinedShape bootstrapMethod,
-                                                   MethodDescription.InDefinedShape delegate,
-                                                   BootstrapArgumentResolver.Resolved resolver) {
+                                protected Resolved(MethodDescription.InDefinedShape bootstrapMethod, MethodDescription.InDefinedShape delegate, BootstrapArgumentResolver.Resolved resolver) {
                                     this.bootstrapMethod = bootstrapMethod;
                                     this.delegate = delegate;
                                     this.resolver = resolver;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public StackManipulation initialize() {
-                                    return StackManipulation.Trivial.INSTANCE;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public StackManipulation apply(Target target, JavaConstant.MethodHandle methodHandle) {
-                                    List<JavaConstant> constants = resolver.make(target, methodHandle);
-                                    if (!bootstrapMethod.isInvokeBootstrap(TypeList.Explicit.of(constants))) {
-                                        throw new IllegalArgumentException(bootstrapMethod + " is not accepting advice bootstrap arguments: " + constants);
-                                    }
-                                    return MethodInvocation.invoke(bootstrapMethod).dynamic(delegate.getInternalName(),
-                                            delegate.getReturnType().asErasure(),
-                                            delegate.getParameters().asTypeList().asErasures(),
-                                            constants);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -6520,17 +4825,13 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  * @param bootstrapMethod The bootstrap method.
                                  * @param resolverFactory A factory for a bootstrap argument resolver.
                                  */
-                                protected Factory(MethodDescription.InDefinedShape bootstrapMethod,
-                                                  BootstrapArgumentResolver.Factory resolverFactory) {
+                                protected Factory(MethodDescription.InDefinedShape bootstrapMethod, BootstrapArgumentResolver.Factory resolverFactory) {
                                     this.bootstrapMethod = bootstrapMethod;
                                     this.resolverFactory = resolverFactory;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Dispatcher make(MethodDescription.InDefinedShape delegate) {
-                                    return new ForDynamicInvocation(bootstrapMethod, delegate, resolverFactory.make(delegate));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6610,11 +4911,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                 this.delegate = delegate;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public BootstrapArgumentResolver.Resolved resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                                return new Resolved(delegate, instrumentedType, instrumentedMethod);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -6651,30 +4949,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                     this.instrumentedMethod = instrumentedMethod;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public List<JavaConstant> make(Target target, JavaConstant.MethodHandle methodHandle) {
-                                    if (instrumentedMethod.isTypeInitializer()) {
-                                        return Arrays.asList(JavaConstant.Simple.ofLoaded(delegate.getDeclaringType().getName()),
-                                                JavaConstant.Simple.of(target instanceof Target.ForMember
-                                                        ? ((Target.ForMember) target).getReceiverType()
-                                                        : TypeDescription.ForLoadedType.of(void.class)),
-                                                JavaConstant.Simple.ofLoaded(target.getName()),
-                                                methodHandle,
-                                                JavaConstant.Simple.of(instrumentedType),
-                                                JavaConstant.Simple.ofLoaded(instrumentedMethod.getInternalName()));
-                                    } else {
-                                        return Arrays.asList(JavaConstant.Simple.ofLoaded(delegate.getDeclaringType().getName()),
-                                                JavaConstant.Simple.of(target instanceof Target.ForMember
-                                                        ? ((Target.ForMember) target).getReceiverType()
-                                                        : TypeDescription.ForLoadedType.of(void.class)),
-                                                JavaConstant.Simple.ofLoaded(target.getName()),
-                                                methodHandle,
-                                                JavaConstant.Simple.of(instrumentedType),
-                                                JavaConstant.Simple.ofLoaded(instrumentedMethod.getInternalName()),
-                                                JavaConstant.MethodHandle.of(instrumentedMethod.asDefined()));
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -6688,11 +4964,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                                  */
                                 INSTANCE;
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public BootstrapArgumentResolver make(MethodDescription.InDefinedShape delegate) {
-                                    return new ForDefaultValues(delegate);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -6724,521 +4997,149 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                             this.offsetMappings = offsetMappings;
                         }
 
-                        /**
-                         * Binds the supplied annotation to a type constant of the supplied value. Constants can be strings, method handles, method types
-                         * and any primitive or the value {@code null}.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The value to bind to the annotation or {@code null} to bind the parameter type's default value.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, @MaybeNull Object value) {
-                            return bind(OffsetMapping.ForStackManipulation.of(type, value));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the value of the supplied field. The field must be visible by the
-                         * instrumented type and must be declared by a super type of the instrumented field.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param field The field to bind to this annotation.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Field field) {
-                            return bind(type, new FieldDescription.ForLoadedField(field));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the value of the supplied field. The field must be visible by the
-                         * instrumented type and must be declared by a super type of the instrumented field. The binding is defined
-                         * as read-only and applied static typing.
-                         *
-                         * @param type             The type of the annotation being bound.
-                         * @param fieldDescription The field to bind to this annotation.
-                         * @param <T>              The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, FieldDescription fieldDescription) {
-                            return bind(new OffsetMapping.ForField.Resolved.Factory<T>(type, fieldDescription));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied type constant.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The type constant to bind.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Class<?> value) {
-                            return bind(type, TypeDescription.ForLoadedType.of(value));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied type constant.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The type constant to bind.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, TypeDescription value) {
-                            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, ConstantValue.Simple.wrap(value)));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied enumeration constant.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The enumeration constant to bind.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Enum<?> value) {
-                            return bind(type, new EnumerationDescription.ForLoadedEnumeration(value));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied enumeration constant.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The enumeration constant to bind.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, EnumerationDescription value) {
-                            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, ConstantValue.Simple.wrap(value)));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied fixed value.
-                         *
-                         * @param type  The type of the annotation being bound.
-                         * @param value The value to bind to this annotation.
-                         * @param <T>   The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         @SuppressWarnings("unchecked")
                         public <T extends Annotation> WithCustomMapping bindSerialized(Class<T> type, Serializable value) {
-                            return bindSerialized(type, value, (Class<Serializable>) value.getClass());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the supplied fixed value.
-                         *
-                         * @param type       The type of the annotation being bound.
-                         * @param value      The value to bind to this annotation.
-                         * @param targetType The type of {@code value} as which the instance should be treated.
-                         * @param <T>        The annotation type.
-                         * @param <S>        The type of the serialized instance.
-                         * @return A new builder for a delegate that considers the supplied annotation type during binding.
-                         */
                         public <T extends Annotation, S extends Serializable> WithCustomMapping bindSerialized(Class<T> type, S value, Class<? super S> targetType) {
-                            return bind(OffsetMapping.ForStackManipulation.OfSerializedConstant.of(type, value, targetType));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the annotation's property of the specified name.
-                         *
-                         * @param type     The type of the annotation being bound.
-                         * @param property The name of the annotation property to be bound.
-                         * @param <T>      The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindProperty(Class<T> type, String property) {
-                            return bind(OffsetMapping.ForStackManipulation.OfAnnotationProperty.of(type, property));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the given Java constant.
-                         *
-                         * @param type     The type of the annotation being bound.
-                         * @param constant The constant value that is bound.
-                         * @param <T>      The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, ConstantValue constant) {
-                            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, constant.toStackManipulation(), constant.getTypeDescription().asGenericType()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the annotation's property of the specified name.
-                         *
-                         * @param type              The type of the annotation being bound.
-                         * @param stackManipulation The stack manipulation loading the bound value.
-                         * @param targetType        The type of the loaded value.
-                         * @param <T>               The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, StackManipulation stackManipulation, java.lang.reflect.Type targetType) {
-                            return bind(type, stackManipulation, TypeDefinition.Sort.describe(targetType));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the annotation's property of the specified name.
-                         *
-                         * @param type              The type of the annotation being bound.
-                         * @param stackManipulation The stack manipulation loading the bound value.
-                         * @param targetType        The type of the loaded value.
-                         * @param <T>               The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, StackManipulation stackManipulation, TypeDescription.Generic targetType) {
-                            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, stackManipulation, targetType));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param constructor         The constructor being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Constructor<?> constructor, Class<?> functionalInterface) {
-                            return bindLambda(type, new MethodDescription.ForLoadedConstructor(constructor), TypeDescription.ForLoadedType.of(functionalInterface));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param constructor         The constructor being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Constructor<?> constructor, Class<?> functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
-                            return bindLambda(type, new MethodDescription.ForLoadedConstructor(constructor), TypeDescription.ForLoadedType.of(functionalInterface), methodGraphCompiler);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param method              The method being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Method method, Class<?> functionalInterface) {
-                            return bindLambda(type, new MethodDescription.ForLoadedMethod(method), TypeDescription.ForLoadedType.of(functionalInterface));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param method              The method being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Method method, Class<?> functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
-                            return bindLambda(type, new MethodDescription.ForLoadedMethod(method), TypeDescription.ForLoadedType.of(functionalInterface), methodGraphCompiler);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param methodDescription   The method or constructor being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, MethodDescription.InDefinedShape methodDescription, TypeDescription functionalInterface) {
-                            return bindLambda(type, methodDescription, functionalInterface, MethodGraph.Compiler.DEFAULT);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-                         *
-                         * @param type                The type of the annotation being bound.
-                         * @param methodDescription   The method or constuctor being bound as the lambda expression's implementation.
-                         * @param functionalInterface The functional interface that represents the lambda expression.
-                         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-                         * @param <T>                 The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
-                        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                                   MethodDescription.InDefinedShape methodDescription,
-                                                                                   TypeDescription functionalInterface,
-                                                                                   MethodGraph.Compiler methodGraphCompiler) {
-                            if (!functionalInterface.isInterface()) {
-                                throw new IllegalArgumentException(functionalInterface + " is not an interface type");
-                            }
-                            MethodList<?> methods = methodGraphCompiler.compile((TypeDefinition) functionalInterface).listNodes().asMethodList().filter(isAbstract());
-                            if (methods.size() != 1) {
-                                throw new IllegalArgumentException(functionalInterface + " does not define exactly one abstract method: " + methods);
-                            }
-                            return bindDynamic(type, new MethodDescription.Latent(new TypeDescription.Latent("java.lang.invoke.LambdaMetafactory",
-                                            Opcodes.ACC_PUBLIC,
-                                            TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)),
-                                            "metafactory",
-                                            Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC,
-                                            Collections.<TypeVariableToken>emptyList(),
-                                            JavaType.CALL_SITE.getTypeStub().asGenericType(),
-                                            Arrays.asList(
-                                                    new ParameterDescription.Token(JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().asGenericType()),
-                                                    new ParameterDescription.Token(TypeDescription.ForLoadedType.of(String.class).asGenericType()),
-                                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType()),
-                                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType()),
-                                                    new ParameterDescription.Token(JavaType.METHOD_HANDLE.getTypeStub().asGenericType()),
-                                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType())),
-                                            Collections.<TypeDescription.Generic>emptyList(),
-                                            Collections.<AnnotationDescription>emptyList(),
-                                            AnnotationValue.UNDEFINED,
-                                            TypeDescription.Generic.UNDEFINED),
-                                    JavaConstant.MethodType.ofSignature(methods.asDefined().getOnly()),
-                                    JavaConstant.MethodHandle.of(methodDescription),
-                                    JavaConstant.MethodType.ofSignature(methods.asDefined().getOnly()));
+                        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, MethodDescription.InDefinedShape methodDescription, TypeDescription functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap method returning the call site.
-                         * @param constant        The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Method bootstrapMethod, Object... constant) {
-                            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap method returning the call site.
-                         * @param constants       The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Method bootstrapMethod, List<?> constants) {
-                            return bindDynamic(type, new MethodDescription.ForLoadedMethod(bootstrapMethod), constants);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap constructor returning the call site.
-                         * @param constant        The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Constructor<?> bootstrapMethod, Object... constant) {
-                            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap constructor returning the call site.
-                         * @param constants       The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Constructor<?> bootstrapMethod, List<?> constants) {
-                            return bindDynamic(type, new MethodDescription.ForLoadedConstructor(bootstrapMethod), constants);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap method or constructor returning the call site.
-                         * @param constant        The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, MethodDescription.InDefinedShape bootstrapMethod, Object... constant) {
-                            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to a dynamically bootstrapped value.
-                         *
-                         * @param type            The type of the annotation being bound.
-                         * @param bootstrapMethod The bootstrap method or constructor returning the call site.
-                         * @param constants       The arguments supplied to the bootstrap method.
-                         * @param <T>             The annotation type.
-                         * @return A new builder for a delegate that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, MethodDescription.InDefinedShape bootstrapMethod, List<?> constants) {
-                            List<JavaConstant> arguments = JavaConstant.Simple.wrap(constants);
-                            if (!bootstrapMethod.isInvokeBootstrap(TypeList.Explicit.of(arguments))) {
-                                throw new IllegalArgumentException("Not a valid bootstrap method " + bootstrapMethod + " for " + arguments);
-                            }
-                            return bind(new OffsetMapping.ForStackManipulation.OfDynamicInvocation<T>(type, bootstrapMethod, arguments));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds the supplied annotation to the annotation's property of the specified name.
-                         *
-                         * @param type          The type of the annotation being bound.
-                         * @param offsetMapping The offset mapping being bound.
-                         * @param <T>           The annotation type.
-                         * @return A new builder for a delegation that considers the supplied annotation during binding.
-                         */
                         public <T extends Annotation> WithCustomMapping bind(Class<T> type, OffsetMapping offsetMapping) {
-                            return bind(new OffsetMapping.Factory.Simple<T>(type, offsetMapping));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Binds an annotation to a dynamically computed value. Whenever the {@link ForDelegation} target discovers the given annotation on
-                         * a parameter of an advice method, the dynamic value is asked to provide a value that is then assigned to the parameter in question.
-                         *
-                         * @param offsetMapping The dynamic value that is computed for binding the parameter to a value.
-                         * @return A new builder for a delegation that considers the supplied annotation type during binding.
-                         */
                         public WithCustomMapping bind(OffsetMapping.Factory<?> offsetMapping) {
-                            Map<Class<? extends Annotation>, OffsetMapping.Factory<?>> offsetMappings = new LinkedHashMap<Class<? extends Annotation>, OffsetMapping.Factory<?>>(this.offsetMappings);
-                            if (!offsetMapping.getAnnotationType().isAnnotation()) {
-                                throw new IllegalArgumentException("Not an annotation type: " + offsetMapping.getAnnotationType());
-                            } else if (offsetMappings.put(offsetMapping.getAnnotationType(), offsetMapping) != null) {
-                                throw new IllegalArgumentException("Annotation type already mapped: " + offsetMapping.getAnnotationType());
-                            }
-                            return new WithCustomMapping(dispatcherFactory, offsetMappings);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-                         * method arguments are:
-                         * <ul>
-                         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-                         * <li>A {@link String} representing the constructor's internal name {@code <init>}.</li>
-                         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-                         * <li>A {@link String} representation of the delegate's binary class name.</li>
-                         * <li>A {@link Class} representing the receiver type of the substituted element.</li>
-                         * <li>A {@link String} representing the internal name of the substituted element.</li>
-                         * <li>A {@code java.lang.invoke.MethodHandle} to the substituted element.</li>
-                         * <li>A {@link Class} describing the instrumented type.</li>
-                         * <li>A {@link String} representing the instrumented method or constructor.</li>
-                         * </ul>
-                         *
-                         * @param constructor The bootstrap constructor.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied constructor for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(Constructor<?> constructor) {
-                            return bootstrap(new MethodDescription.ForLoadedConstructor(constructor));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied constructor as a dynamic invocation bootstrap target for delegating advice methods.
-                         *
-                         * @param constructor     The bootstrap method or constructor.
-                         * @param resolverFactory A factory for resolving the arguments to the bootstrap method.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied constructor for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(Constructor<?> constructor, BootstrapArgumentResolver.Factory resolverFactory) {
-                            return bootstrap(new MethodDescription.ForLoadedConstructor(constructor), resolverFactory);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied method as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-                         * method arguments are:
-                         * <ul>
-                         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-                         * <li>A {@link String} representing the method's name.</li>
-                         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-                         * <li>A {@link String} representation of the delegate's binary class name.</li>
-                         * <li>A {@link Class} representing the receiver type of the substituted element.</li>
-                         * <li>A {@link String} representing the internal name of the substituted element.</li>
-                         * <li>A {@code java.lang.invoke.MethodHandle} to the substituted element.</li>
-                         * <li>A {@link Class} describing the instrumented type.</li>
-                         * <li>A {@link String} representing the instrumented method or constructor.</li>
-                         * </ul>
-                         *
-                         * @param method The bootstrap method.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied method for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(Method method) {
-                            return bootstrap(new MethodDescription.ForLoadedMethod(method));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied method as a dynamic invocation bootstrap target for delegating advice methods.
-                         *
-                         * @param method          The bootstrap method or constructor.
-                         * @param resolverFactory A factory for resolving the arguments to the bootstrap method.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied method for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(Method method, BootstrapArgumentResolver.Factory resolverFactory) {
-                            return bootstrap(new MethodDescription.ForLoadedMethod(method), resolverFactory);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied method description as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-                         * method arguments are:
-                         * <ul>
-                         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-                         * <li>A {@link String} representing the target's internal name.</li>
-                         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-                         * <li>A {@link String} representation of the delegate's binary class name.</li>
-                         * <li>A {@link Class} representing the receiver type of the substituted element.</li>
-                         * <li>A {@link String} representing the internal name of the substituted element.</li>
-                         * <li>A {@code java.lang.invoke.MethodHandle} to the substituted element.</li>
-                         * <li>A {@link Class} describing the instrumented type.</li>
-                         * <li>A {@link String} representing the instrumented method or constructor.</li>
-                         * <li>A method handle of the instrumented method or constructor, only if the instrumented method is not a type initializer.</li>
-                         * </ul>
-                         *
-                         * @param bootstrap The bootstrap method or constructor.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied method or constructor for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap) {
-                            return bootstrap(bootstrap, BootstrapArgumentResolver.ForDefaultValues.Factory.INSTANCE);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Defines the supplied method description as a dynamic invocation bootstrap target for delegating advice methods.
-                         *
-                         * @param bootstrap       The bootstrap method or constructor.
-                         * @param resolverFactory A factory for resolving the arguments to the bootstrap method.
-                         * @return A new builder for a delegation within a member substitution that uses the supplied method or constructor for bootstrapping.
-                         */
                         public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap, BootstrapArgumentResolver.Factory resolverFactory) {
-                            return new WithCustomMapping(Dispatcher.ForDynamicInvocation.of(bootstrap, resolverFactory), offsetMappings);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Returns a delegating step factory for the supplied method.
-                         *
-                         * @param method The method to delegate to.
-                         * @return An appropriate step factory.
-                         */
                         public Step.Factory<Target> to(Method method) {
-                            return to(new MethodDescription.ForLoadedMethod(method));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Returns a delegating step factory for the supplied constructor.
-                         *
-                         * @param constructor the constructor to delegate to.
-                         * @return An appropriate step factory.
-                         */
                         public Step.Factory<Target> to(Constructor<?> constructor) {
-                            return to(new MethodDescription.ForLoadedConstructor(constructor));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * Returns a delegating step factory for the supplied method description.
-                         *
-                         * @param methodDescription A description of the method or constructor to delegate to.
-                         * @return An appropriate step factory.
-                         */
                         public Step.Factory<Target> to(MethodDescription.InDefinedShape methodDescription) {
-                            return ForDelegation.to(methodDescription, dispatcherFactory, new ArrayList<OffsetMapping.Factory<?>>(offsetMappings.values()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -7280,40 +5181,19 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.steps = steps;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Substitution<? super U> make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    if (steps.isEmpty()) {
-                        return Stubbing.INSTANCE;
-                    }
-                    List<Step<? super U>> steps = new ArrayList<Step<? super U>>(this.steps.size());
-                    for (Step.Factory<? super U> step : this.steps) {
-                        steps.add(step.make(assigner, typing, instrumentedType, instrumentedMethod));
-                    }
-                    return new Chain<U>(assigner, typing, steps);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Appends the supplied steps to the substitution chain.
-                 *
-                 * @param step The steps to append.
-                 * @return A new substitution chain that is equal to this substitution chain but with the supplied steps appended.
-                 */
                 @SafeVarargsPlugin.Enhance
-                @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                // In absence of @SafeVarargs
+                @SuppressWarnings("unchecked")
                 public final Factory<U> executing(Step.Factory<? super U>... step) {
-                    return executing(Arrays.asList(step));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Appends the supplied steps to the substitution chain.
-                 *
-                 * @param steps The steps to append.
-                 * @return A new substitution chain that is equal to this substitution chain but with the supplied steps appended.
-                 */
                 public Factory<U> executing(List<? extends Step.Factory<? super U>> steps) {
-                    return new Factory<U>(assigner, typing, CompoundList.of(this.steps, steps));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7334,11 +5214,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param writeAccess        {@code true} if this field was written to.
          * @return A binding for the discovered field access.
          */
-        Binding bind(TypeDescription instrumentedType,
-                     MethodDescription instrumentedMethod,
-                     TypeDescription typeDescription,
-                     FieldDescription fieldDescription,
-                     boolean writeAccess);
+        Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, FieldDescription fieldDescription, boolean writeAccess);
 
         /**
          * Binds this replacement for a field that was discovered.
@@ -7350,11 +5226,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param invocationType     The invocation type for this method.
          * @return A binding for the discovered method invocation.
          */
-        Binding bind(TypeDescription instrumentedType,
-                     MethodDescription instrumentedMethod,
-                     TypeDescription typeDescription,
-                     MethodDescription methodDescription,
-                     InvocationType invocationType);
+        Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, MethodDescription methodDescription, InvocationType invocationType);
 
         /**
          * Binds this replacement for a dynamic method invocation that was discovered.
@@ -7367,12 +5239,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param constants          The constant arguments to the bootstrap method.
          * @return A binding for the discovered method invocation.
          */
-        Binding bind(TypeDescription instrumentedType,
-                     MethodDescription instrumentedMethod,
-                     JavaConstant.MethodHandle methodHandle,
-                     JavaConstant.MethodType methodType,
-                     String name,
-                     List<JavaConstant> constants);
+        Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, JavaConstant.MethodHandle methodHandle, JavaConstant.MethodType methodType, String name, List<JavaConstant> constants);
 
         /**
          * A binding for a replacement of a field or method access within another method.
@@ -7396,11 +5263,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param freeOffset        The first offset that can be used for storing local variables.
              * @return A stack manipulation that represents the replacement.
              */
-            StackManipulation make(TypeList.Generic parameters,
-                                   TypeDescription.Generic result,
-                                   JavaConstant.MethodHandle methodHandle,
-                                   StackManipulation stackManipulation,
-                                   int freeOffset);
+            StackManipulation make(TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset);
 
             /**
              * An unresolved binding.
@@ -7412,18 +5275,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isBound() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation make(TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
-                    throw new IllegalStateException("Cannot resolve unresolved binding");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7461,27 +5318,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.substitution = substitution;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isBound() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation make(TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              int freeOffset) {
-                    return substitution.resolve(new Target.ForMember(receiver, member),
-                            parameters,
-                            result,
-                            methodHandle,
-                            stackManipulation,
-                            freeOffset);
+                public StackManipulation make(TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7526,27 +5368,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.substitution = substitution;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isBound() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation make(TypeList.Generic parameters,
-                                              TypeDescription.Generic result,
-                                              JavaConstant.MethodHandle methodHandle,
-                                              StackManipulation stackManipulation,
-                                              int freeOffset) {
-                    return substitution.resolve(new Target.ForDynamicInvocation(methodType, name, arguments),
-                            parameters,
-                            result,
-                            methodHandle,
-                            stackManipulation,
-                            freeOffset);
+                public StackManipulation make(TypeList.Generic parameters, TypeDescription.Generic result, JavaConstant.MethodHandle methodHandle, StackManipulation stackManipulation, int freeOffset) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7602,15 +5429,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Replacement make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    List<Replacement> replacements = new ArrayList<Replacement>();
-                    for (Factory factory : factories) {
-                        replacements.add(factory.make(instrumentedType, instrumentedMethod, typePool));
-                    }
-                    return new ForFirstBinding(replacements);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7624,52 +5444,21 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * Describes a virtual method invocation.
              */
             VIRTUAL,
-
             /**
              * Describes a super method invocation.
              */
             SUPER,
-
             /**
              * Describes any method invocation that is not virtual or a super method invocation.
              */
             OTHER;
 
-            /**
-             * Resolves an invocation type.
-             *
-             * @param opcode            The opcode that is used for invoking the method.
-             * @param methodDescription The method that is being invoked.
-             * @return The invocation type for the method given that opcode.
-             */
             protected static InvocationType of(int opcode, MethodDescription methodDescription) {
-                switch (opcode) {
-                    case Opcodes.INVOKEVIRTUAL:
-                    case Opcodes.INVOKEINTERFACE:
-                        return InvocationType.VIRTUAL;
-                    case Opcodes.INVOKESPECIAL:
-                        return methodDescription.isVirtual() ? SUPER : OTHER;
-                    default:
-                        return OTHER;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Checks if this invocation type matches the specified inputs.
-             *
-             * @param includeVirtualCalls {@code true} if a virtual method should be matched.
-             * @param includeSuperCalls   {@code true} if a super method call should be matched.
-             * @return {@code true} if this invocation type matches the specified parameters.
-             */
             protected boolean matches(boolean includeVirtualCalls, boolean includeSuperCalls) {
-                switch (this) {
-                    case VIRTUAL:
-                        return includeVirtualCalls;
-                    case SUPER:
-                        return includeSuperCalls;
-                    default:
-                        return true;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -7683,45 +5472,20 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Replacement make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                FieldDescription fieldDescription,
-                                boolean writeAccess) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, FieldDescription fieldDescription, boolean writeAccess) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                MethodDescription methodDescription,
-                                InvocationType invocationType) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, MethodDescription methodDescription, InvocationType invocationType) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                JavaConstant.MethodHandle methodHandle,
-                                JavaConstant.MethodType methodType,
-                                String name,
-                                List<JavaConstant> constants) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, JavaConstant.MethodHandle methodHandle, JavaConstant.MethodType methodType, String name, List<JavaConstant> constants) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -7777,13 +5541,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param includeSuperCalls   {@code true} if super method calls should be matched.
              * @param substitution        The substitution to trigger if a member is matched.
              */
-            protected ForElementMatchers(ElementMatcher<? super FieldDescription> fieldMatcher,
-                                         ElementMatcher<? super MethodDescription> methodMatcher,
-                                         boolean matchFieldRead,
-                                         boolean matchFieldWrite,
-                                         boolean includeVirtualCalls,
-                                         boolean includeSuperCalls,
-                                         Substitution<? super Target.ForMember> substitution) {
+            protected ForElementMatchers(ElementMatcher<? super FieldDescription> fieldMatcher, ElementMatcher<? super MethodDescription> methodMatcher, boolean matchFieldRead, boolean matchFieldWrite, boolean includeVirtualCalls, boolean includeSuperCalls, Substitution<? super Target.ForMember> substitution) {
                 this.fieldMatcher = fieldMatcher;
                 this.methodMatcher = methodMatcher;
                 this.matchFieldRead = matchFieldRead;
@@ -7793,42 +5551,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.substitution = substitution;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                FieldDescription fieldDescription,
-                                boolean writeAccess) {
-                return (writeAccess ? matchFieldWrite : matchFieldRead) && fieldMatcher.matches(fieldDescription)
-                        ? new Binding.ForMember(typeDescription, fieldDescription, substitution)
-                        : Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, FieldDescription fieldDescription, boolean writeAccess) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                MethodDescription methodDescription,
-                                InvocationType invocationType) {
-                return invocationType.matches(includeVirtualCalls, includeSuperCalls) && methodMatcher.matches(methodDescription)
-                        ? new Binding.ForMember(typeDescription, methodDescription, substitution)
-                        : Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, MethodDescription methodDescription, InvocationType invocationType) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                JavaConstant.MethodHandle methodHandle,
-                                JavaConstant.MethodType methodType,
-                                String name,
-                                List<JavaConstant> constants) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, JavaConstant.MethodHandle methodHandle, JavaConstant.MethodType methodType, String name, List<JavaConstant> constants) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -7883,13 +5615,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                  * @param includeSuperCalls   {@code true} if super method calls should be matched.
                  * @param substitutionFactory The substitution factory to create a substitution from.
                  */
-                protected Factory(ElementMatcher<? super FieldDescription> fieldMatcher,
-                                  ElementMatcher<? super MethodDescription> methodMatcher,
-                                  boolean matchFieldRead,
-                                  boolean matchFieldWrite,
-                                  boolean includeVirtualCalls,
-                                  boolean includeSuperCalls,
-                                  Substitution.Factory<? super Target.ForMember> substitutionFactory) {
+                protected Factory(ElementMatcher<? super FieldDescription> fieldMatcher, ElementMatcher<? super MethodDescription> methodMatcher, boolean matchFieldRead, boolean matchFieldWrite, boolean includeVirtualCalls, boolean includeSuperCalls, Substitution.Factory<? super Target.ForMember> substitutionFactory) {
                     this.fieldMatcher = fieldMatcher;
                     this.methodMatcher = methodMatcher;
                     this.matchFieldRead = matchFieldRead;
@@ -7899,54 +5625,20 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.substitutionFactory = substitutionFactory;
                 }
 
-                /**
-                 * Creates a factory for applying a substitution on all matched byte code elements for all access types.
-                 *
-                 * @param matcher The matcher to apply.
-                 * @param factory The substitution factory to create a substitution from.
-                 * @return An appropriate replacement factory for the supplied matcher and substitution factory.
-                 */
                 protected static Replacement.Factory of(ElementMatcher<? super ByteCodeElement.Member> matcher, Substitution.Factory<? super Target.ForMember> factory) {
-                    return new Factory(matcher, matcher, true, true, true, true, factory);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a factory that only matches field access for given access types.
-                 *
-                 * @param matcher         The matcher to identify fields for substitution.
-                 * @param matchFieldRead  {@code true} if field read access should be matched.
-                 * @param matchFieldWrite {@code true} if field write access should be matched.
-                 * @param factory         The substitution factory to apply for fields that match the specified criteria.
-                 * @return An appropriate replacement factory.
-                 */
                 protected static Replacement.Factory ofField(ElementMatcher<? super FieldDescription> matcher, boolean matchFieldRead, boolean matchFieldWrite, Substitution.Factory<? super Target.ForMember> factory) {
-                    return new Factory(matcher, none(), matchFieldRead, matchFieldWrite, false, false, factory);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a factory that only matches method and constructor invocations for given invocation types.
-                 *
-                 * @param matcher             The matcher to identify methods and constructors for substitution.
-                 * @param includeVirtualCalls {@code true} if virtual method calls should be matched.
-                 * @param includeSuperCalls   {@code true} if super method calls should be matched.
-                 * @param factory             The substitution factory to apply for methods and constructors that match the specified criteria.
-                 * @return An appropriate replacement factory.
-                 */
                 protected static Replacement.Factory ofMethod(ElementMatcher<? super MethodDescription> matcher, boolean includeVirtualCalls, boolean includeSuperCalls, Substitution.Factory<? super Target.ForMember> factory) {
-                    return new Factory(none(), matcher, false, false, includeVirtualCalls, includeSuperCalls, factory);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Replacement make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForElementMatchers(fieldMatcher,
-                            methodMatcher,
-                            matchFieldRead,
-                            matchFieldWrite,
-                            includeVirtualCalls,
-                            includeSuperCalls,
-                            substitutionFactory.make(instrumentedType, instrumentedMethod, typePool));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -7991,11 +5683,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
              * @param argumentsMatcher A matcher for an invokedynamic instruction's constant arguments.
              * @param substitution     The substitution to apply.
              */
-            protected ForDynamicInvocation(ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher,
-                                           ElementMatcher.Junction<? super String> nameMatcher,
-                                           ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher,
-                                           ElementMatcher.Junction<? super List<JavaConstant>> argumentsMatcher,
-                                           Substitution<? super Target.ForDynamicInvocation> substitution) {
+            protected ForDynamicInvocation(ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher, ElementMatcher.Junction<? super String> nameMatcher, ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher, ElementMatcher.Junction<? super List<JavaConstant>> argumentsMatcher, Substitution<? super Target.ForDynamicInvocation> substitution) {
                 this.handleMatcher = handleMatcher;
                 this.nameMatcher = nameMatcher;
                 this.typeMatcher = typeMatcher;
@@ -8003,44 +5691,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.substitution = substitution;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                FieldDescription fieldDescription,
-                                boolean writeAccess) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, FieldDescription fieldDescription, boolean writeAccess) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                MethodDescription methodDescription,
-                                InvocationType invocationType) {
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, MethodDescription methodDescription, InvocationType invocationType) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                JavaConstant.MethodHandle methodHandle,
-                                JavaConstant.MethodType methodType,
-                                String name,
-                                List<JavaConstant> constants) {
-                if (handleMatcher.matches(methodHandle)
-                        && nameMatcher.matches(name)
-                        && typeMatcher.matches(methodType)
-                        && argumentsMatcher.matches(constants)) {
-                    return new Binding.ForDynamicInvocation(methodType, name, constants, substitution);
-                }
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, JavaConstant.MethodHandle methodHandle, JavaConstant.MethodType methodType, String name, List<JavaConstant> constants) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -8083,11 +5743,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                  * @param argumentsMatcher    A matcher for an invokedynamic instruction's constant arguments.
                  * @param substitutionFactory A factory for creating a substitution.
                  */
-                protected Factory(ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher,
-                                  ElementMatcher.Junction<? super String> nameMatcher,
-                                  ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher,
-                                  ElementMatcher.Junction<? super List<JavaConstant>> argumentsMatcher,
-                                  Substitution.Factory<? super Target.ForDynamicInvocation> substitutionFactory) {
+                protected Factory(ElementMatcher<? super JavaConstant.MethodHandle> handleMatcher, ElementMatcher.Junction<? super String> nameMatcher, ElementMatcher.Junction<? super JavaConstant.MethodType> typeMatcher, ElementMatcher.Junction<? super List<JavaConstant>> argumentsMatcher, Substitution.Factory<? super Target.ForDynamicInvocation> substitutionFactory) {
                     this.handleMatcher = handleMatcher;
                     this.nameMatcher = nameMatcher;
                     this.typeMatcher = typeMatcher;
@@ -8095,15 +5751,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                     this.substitutionFactory = substitutionFactory;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Replacement make(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypePool typePool) {
-                    return new ForDynamicInvocation(handleMatcher,
-                            nameMatcher,
-                            typeMatcher,
-                            argumentsMatcher,
-                            substitutionFactory.make(instrumentedType, instrumentedMethod, typePool));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8128,61 +5777,16 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.replacements = replacements;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                FieldDescription fieldDescription,
-                                boolean writeAccess) {
-                for (Replacement replacement : replacements) {
-                    Binding binding = replacement.bind(instrumentedType, instrumentedMethod, typeDescription, fieldDescription, writeAccess);
-                    if (binding.isBound()) {
-                        return binding;
-                    }
-                }
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, FieldDescription fieldDescription, boolean writeAccess) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                TypeDescription typeDescription,
-                                MethodDescription methodDescription,
-                                InvocationType invocationType) {
-                for (Replacement replacement : replacements) {
-                    Binding binding = replacement.bind(instrumentedType, instrumentedMethod, typeDescription, methodDescription, invocationType);
-                    if (binding.isBound()) {
-                        return binding;
-                    }
-                }
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, TypeDescription typeDescription, MethodDescription methodDescription, InvocationType invocationType) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Binding bind(TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                JavaConstant.MethodHandle methodHandle,
-                                JavaConstant.MethodType methodType,
-                                String name,
-                                List<JavaConstant> constants) {
-                for (Replacement replacement : replacements) {
-                    Binding binding = replacement.bind(instrumentedType,
-                            instrumentedMethod,
-                            methodHandle,
-                            methodType,
-                            name,
-                            constants);
-                    if (binding.isBound()) {
-                        return binding;
-                    }
-                }
-                return Binding.Unresolved.INSTANCE;
+            public Binding bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, JavaConstant.MethodHandle methodHandle, JavaConstant.MethodType methodType, String name, List<JavaConstant> constants) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -8266,16 +5870,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param typePool              The type pool to use.
          * @param virtualPrivateCalls   {@code true}, virtual method calls might target private methods in accordance to the nest mate specification.
          */
-        protected SubstitutingMethodVisitor(MethodVisitor methodVisitor,
-                                            TypeDescription instrumentedType,
-                                            MethodDescription instrumentedMethod,
-                                            MethodGraph.Compiler methodGraphCompiler,
-                                            boolean strict,
-                                            boolean failIfNoMatch,
-                                            Replacement replacement,
-                                            Implementation.Context implementationContext,
-                                            TypePool typePool,
-                                            boolean virtualPrivateCalls) {
+        protected SubstitutingMethodVisitor(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodGraph.Compiler methodGraphCompiler, boolean strict, boolean failIfNoMatch, Replacement replacement, Implementation.Context implementationContext, TypePool typePool, boolean virtualPrivateCalls) {
             super(methodVisitor, instrumentedMethod);
             this.instrumentedType = instrumentedType;
             this.instrumentedMethod = instrumentedMethod;
@@ -8292,192 +5887,22 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
 
         @Override
         public void visitFieldInsn(int opcode, String owner, String internalName, String descriptor) {
-            TypePool.Resolution resolution = typePool.describe(owner.replace('/', '.'));
-            if (resolution.isResolved()) {
-                FieldList<?> candidates;
-                Iterator<TypeDefinition> iterator = resolution.resolve().iterator();
-                do {
-                    candidates = iterator.next().getDeclaredFields().filter(strict
-                            ? ElementMatchers.<FieldDescription>named(internalName).and(hasDescriptor(descriptor))
-                            : ElementMatchers.<FieldDescription>failSafe(named(internalName).and(hasDescriptor(descriptor))));
-                } while (iterator.hasNext() && candidates.isEmpty());
-                if (!candidates.isEmpty()) {
-                    Replacement.Binding binding = replacement.bind(instrumentedType,
-                            instrumentedMethod,
-                            resolution.resolve(),
-                            candidates.getOnly(),
-                            opcode == Opcodes.PUTFIELD || opcode == Opcodes.PUTSTATIC);
-                    if (binding.isBound()) {
-                        TypeList.Generic parameters;
-                        TypeDescription.Generic result;
-                        boolean read;
-                        switch (opcode) {
-                            case Opcodes.PUTFIELD:
-                                parameters = new TypeList.Generic.Explicit(candidates.getOnly().getDeclaringType(), candidates.getOnly().getType());
-                                result = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
-                                read = false;
-                                break;
-                            case Opcodes.PUTSTATIC:
-                                parameters = new TypeList.Generic.Explicit(candidates.getOnly().getType());
-                                result = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
-                                read = false;
-                                break;
-                            case Opcodes.GETFIELD:
-                                parameters = new TypeList.Generic.Explicit(candidates.getOnly().getDeclaringType());
-                                result = candidates.getOnly().getType();
-                                read = true;
-                                break;
-                            case Opcodes.GETSTATIC:
-                                parameters = new TypeList.Generic.Empty();
-                                result = candidates.getOnly().getType();
-                                read = true;
-                                break;
-                            default:
-                                throw new IllegalStateException("Unexpected opcode: " + opcode);
-                        }
-                        stackSizeBuffer = Math.max(stackSizeBuffer, binding.make(parameters,
-                                result,
-                                read
-                                        ? JavaConstant.MethodHandle.ofGetter(candidates.getOnly().asDefined())
-                                        : JavaConstant.MethodHandle.ofSetter(candidates.getOnly().asDefined()),
-                                read
-                                        ? FieldAccess.forField(candidates.getOnly()).read()
-                                        : FieldAccess.forField(candidates.getOnly()).write(),
-                                getFreeOffset()).apply(new LocalVariableTracingMethodVisitor(mv), implementationContext).getMaximalSize());
-                        matched = true;
-                        return;
-                    }
-                } else if (strict) {
-                    throw new IllegalStateException("Could not resolve " + owner.replace('/', '.') + "." + internalName + descriptor + " using " + typePool);
-                }
-            } else if (strict) {
-                throw new IllegalStateException("Could not resolve " + owner.replace('/', '.') + " using " + typePool);
-            }
-            super.visitFieldInsn(opcode, owner, internalName, descriptor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitMethodInsn(int opcode, String owner, String internalName, String descriptor, boolean isInterface) {
-            TypePool.Resolution resolution = typePool.describe(owner.replace('/', '.'));
-            if (resolution.isResolved()) {
-                MethodList<?> candidates;
-                if (opcode == Opcodes.INVOKESPECIAL && internalName.equals(MethodDescription.CONSTRUCTOR_INTERNAL_NAME)) {
-                    candidates = resolution.resolve().getDeclaredMethods().filter(strict
-                            ? ElementMatchers.<MethodDescription>isConstructor().and(hasDescriptor(descriptor))
-                            : ElementMatchers.<MethodDescription>failSafe(isConstructor().and(hasDescriptor(descriptor))));
-                } else if (opcode == Opcodes.INVOKESTATIC) {
-                    Iterator<TypeDefinition> iterator = resolution.resolve().iterator();
-                    do {
-                        candidates = iterator.next().getDeclaredMethods().filter(strict
-                                ? ElementMatchers.<MethodDescription>named(internalName).and(hasDescriptor(descriptor))
-                                : ElementMatchers.<MethodDescription>failSafe(named(internalName).and(hasDescriptor(descriptor))));
-                    } while (iterator.hasNext() && candidates.isEmpty());
-                } else if (opcode == Opcodes.INVOKESPECIAL) {
-                    candidates = resolution.resolve().getDeclaredMethods().filter(strict
-                            ? ElementMatchers.<MethodDescription>named(internalName).and(hasDescriptor(descriptor))
-                            : ElementMatchers.<MethodDescription>failSafe(named(internalName).and(hasDescriptor(descriptor))));
-                } else if (virtualPrivateCalls) {
-                    candidates = resolution.resolve().getDeclaredMethods().filter(strict
-                            ? ElementMatchers.<MethodDescription>isPrivate().and(not(isStatic())).and(named(internalName).and(hasDescriptor(descriptor)))
-                            : ElementMatchers.<MethodDescription>failSafe(isPrivate().<MethodDescription>and(not(isStatic())).and(named(internalName).and(hasDescriptor(descriptor)))));
-                    if (candidates.isEmpty()) {
-                        candidates = methodGraphCompiler.compile((TypeDefinition) resolution.resolve(), instrumentedType).listNodes().asMethodList().filter(strict
-                                ? ElementMatchers.<MethodDescription>named(internalName).and(hasDescriptor(descriptor))
-                                : ElementMatchers.<MethodDescription>failSafe(named(internalName).and(hasDescriptor(descriptor))));
-                    }
-                } else {
-                    candidates = methodGraphCompiler.compile((TypeDefinition) resolution.resolve(), instrumentedType).listNodes().asMethodList().filter(strict
-                            ? ElementMatchers.<MethodDescription>named(internalName).and(hasDescriptor(descriptor))
-                            : ElementMatchers.<MethodDescription>failSafe(named(internalName).and(hasDescriptor(descriptor))));
-                }
-                if (!candidates.isEmpty()) {
-                    Replacement.Binding binding = replacement.bind(instrumentedType,
-                            instrumentedMethod,
-                            resolution.resolve(),
-                            candidates.getOnly(),
-                            Replacement.InvocationType.of(opcode, candidates.getOnly()));
-                    if (binding.isBound()) {
-                        StackManipulation.Size size = binding.make(
-                                candidates.getOnly().isStatic() || candidates.getOnly().isConstructor()
-                                        ? candidates.getOnly().getParameters().asTypeList()
-                                        : new TypeList.Generic.Explicit(CompoundList.of(resolution.resolve(), candidates.getOnly().getParameters().asTypeList())),
-                                candidates.getOnly().isConstructor()
-                                        ? candidates.getOnly().getDeclaringType().asGenericType()
-                                        : candidates.getOnly().getReturnType(),
-                                opcode == Opcodes.INVOKESPECIAL && candidates.getOnly().isMethod() && !candidates.getOnly().isPrivate()
-                                        ? JavaConstant.MethodHandle.ofSpecial(candidates.getOnly().asDefined(), resolution.resolve())
-                                        : JavaConstant.MethodHandle.of(candidates.getOnly().asDefined()),
-                                opcode == Opcodes.INVOKESPECIAL && candidates.getOnly().isMethod() && !candidates.getOnly().isPrivate()
-                                        ? MethodInvocation.invoke(candidates.getOnly()).special(resolution.resolve())
-                                        : MethodInvocation.invoke(candidates.getOnly()), getFreeOffset()).apply(new LocalVariableTracingMethodVisitor(mv), implementationContext);
-                        if (candidates.getOnly().isConstructor()) {
-                            stackSizeBuffer = Math.max(stackSizeBuffer, size.getMaximalSize() + 2);
-                            stackSizeBuffer = Math.max(stackSizeBuffer, new StackManipulation.Compound(Duplication.SINGLE.flipOver(TypeDescription.ForLoadedType.of(Object.class)),
-                                    Removal.SINGLE,
-                                    Removal.SINGLE,
-                                    Duplication.SINGLE.flipOver(TypeDescription.ForLoadedType.of(Object.class)),
-                                    Removal.SINGLE,
-                                    Removal.SINGLE).apply(mv, implementationContext).getMaximalSize() + StackSize.SINGLE.getSize());
-                        } else {
-                            stackSizeBuffer = Math.max(stackSizeBuffer, size.getMaximalSize());
-                        }
-                        matched = true;
-                        return;
-                    }
-                } else if (strict) {
-                    throw new IllegalStateException("Could not resolve " + owner.replace('/', '.') + "." + internalName + descriptor + " using " + typePool);
-                }
-            } else if (strict) {
-                throw new IllegalStateException("Could not resolve " + owner.replace('/', '.') + " using " + typePool);
-            }
-            super.visitMethodInsn(opcode, owner, internalName, descriptor, isInterface);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitInvokeDynamicInsn(String name, String descriptor, org.objectweb.asm.Handle handle, Object... argument) {
-            JavaConstant.MethodHandle methodHandle;
-            JavaConstant.MethodType methodType;
-            List<JavaConstant> constants = new ArrayList<JavaConstant>(argument.length);
-            try {
-                methodHandle = JavaConstant.MethodHandle.ofAsm(typePool, handle);
-                methodType = JavaConstant.MethodType.ofAsm(typePool, org.objectweb.asm.Type.getMethodType(descriptor));
-                for (Object anArgument : argument) {
-                    constants.add(JavaConstant.Simple.ofAsm(typePool, anArgument));
-                }
-            } catch (TypePool.Resolution.NoSuchTypeException exception) {
-                if (strict) {
-                    throw new IllegalStateException("Could not resolve " + exception.getName() + " using " + typePool);
-                }
-                methodHandle = null;
-                methodType = null;
-            }
-            if (methodHandle != null && methodType != null && constants.size() == argument.length) {
-                Replacement.Binding binding = replacement.bind(instrumentedType,
-                        instrumentedMethod,
-                        methodHandle,
-                        methodType,
-                        name,
-                        constants);
-                if (binding.isBound()) {
-                    StackManipulation.Size size = binding.make(methodType.getParameterTypes().asGenericTypes(),
-                            methodType.getReturnType().asGenericType(),
-                            methodHandle,
-                            new Invokedynamic(name, methodType, methodHandle, constants),
-                            getFreeOffset()).apply(new LocalVariableTracingMethodVisitor(mv), implementationContext);
-                    stackSizeBuffer = Math.max(stackSizeBuffer, size.getMaximalSize());
-                    matched = true;
-                    return;
-                }
-            }
-            super.visitInvokeDynamicInsn(name, descriptor, handle, argument);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitMaxs(int stackSize, int localVariableLength) {
-            if (failIfNoMatch && !matched) {
-                throw new IllegalStateException("No substitution found within " + instrumentedMethod + " of " + instrumentedType);
-            }
-            super.visitMaxs(stackSize + stackSizeBuffer, Math.max(localVariableExtension, localVariableLength));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -8497,18 +5922,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
             @Override
             @SuppressFBWarnings(value = "SF_SWITCH_NO_DEFAULT", justification = "No action required on default option.")
             public void visitVarInsn(int opcode, int offset) {
-                switch (opcode) {
-                    case Opcodes.ISTORE:
-                    case Opcodes.FSTORE:
-                    case Opcodes.ASTORE:
-                        localVariableExtension = Math.max(localVariableExtension, offset + 1);
-                        break;
-                    case Opcodes.LSTORE:
-                    case Opcodes.DSTORE:
-                        localVariableExtension = Math.max(localVariableExtension, offset + 2);
-                        break;
-                }
-                super.visitVarInsn(opcode, offset);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -8527,7 +5941,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      */
     @Documented
     @Retention(RetentionPolicy.RUNTIME)
-    @java.lang.annotation.Target({ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR})
+    @java.lang.annotation.Target({ ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR })
     public @interface This {
 
         /**
@@ -8566,7 +5980,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      */
     @Documented
     @Retention(RetentionPolicy.RUNTIME)
-    @java.lang.annotation.Target({ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR})
+    @java.lang.annotation.Target({ ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR })
     public @interface Argument {
 
         /**
@@ -8821,7 +6235,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      */
     @Documented
     @Retention(RetentionPolicy.RUNTIME)
-    @java.lang.annotation.Target({ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR})
+    @java.lang.annotation.Target({ ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR })
     public @interface FieldValue {
 
         /**
@@ -8976,7 +6390,6 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
     @Retention(RetentionPolicy.RUNTIME)
     @java.lang.annotation.Target(ElementType.PARAMETER)
     public @interface Unused {
-        /* empty */
     }
 
     /**
@@ -9014,7 +6427,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      */
     @Documented
     @Retention(RetentionPolicy.RUNTIME)
-    @java.lang.annotation.Target({ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR})
+    @java.lang.annotation.Target({ ElementType.PARAMETER, ElementType.METHOD, ElementType.CONSTRUCTOR })
     public @interface Current {
 
         /**
@@ -9035,142 +6448,78 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * Indicates that an element should be loaded in context of the substituted method, constructor or field.
          */
         SUBSTITUTED_ELEMENT {
+
             @Override
             @MaybeNull
-            protected Source.Value self(TypeList.Generic parameters,
-                                        Map<Integer, Integer> offsets,
-                                        Target target,
-                                        MethodDescription instrumentedMethod) {
-                return target.isStaticDispatch()
-                        ? null
-                        : new Source.Value(parameters.get(THIS_REFERENCE), offsets.get(THIS_REFERENCE));
+            protected Source.Value self(TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
-            protected Source.Value argument(int index,
-                                            TypeList.Generic parameters,
-                                            Map<Integer, Integer> offsets,
-                                            Target target,
-                                            MethodDescription instrumentedMethod) {
-                return index < parameters.size() - (target.isStaticDispatch() ? 0 : 1)
-                        ? new Source.Value(parameters.get(index + (target.isStaticDispatch() ? 0 : 1)), offsets.get(index + (target.isStaticDispatch() ? 0 : 1)))
-                        : null;
+            protected Source.Value argument(int index, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected List<Source.Value> arguments(boolean includesSelf,
-                                                   TypeList.Generic parameters,
-                                                   Map<Integer, Integer> offsets,
-                                                   Target target,
-                                                   MethodDescription instrumentedMethod) {
-                List<Source.Value> values = new ArrayList<Source.Value>(parameters.size() - (!includesSelf && target.isStaticDispatch() ? 1 : 0));
-                for (int index = target.isStaticDispatch() || includesSelf ? 0 : 1; index < parameters.size(); index++) {
-                    values.add(new Source.Value(parameters.get(index), offsets.get(index)));
-                }
-                return values;
+            protected List<Source.Value> arguments(boolean includesSelf, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected JavaConstant.MethodHandle handle(JavaConstant.MethodHandle methodHandle, MethodDescription instrumentedMethod) {
-                return methodHandle;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                              Target target,
-                                              MethodDescription instrumentedMethod) {
-                return target instanceof Target.ForMember && sort.isRepresentable(((Target.ForMember) target).getMember());
+            protected boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                                Target target,
-                                                TypeList.Generic parameters,
-                                                TypeDescription.Generic result,
-                                                MethodDescription instrumentedMethod) {
-                ByteCodeElement.Member member = ((Target.ForMember) target).getMember();
-                return sort.resolve(member, parameters.asErasures(), result.asErasure());
+            protected StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, TypeList.Generic parameters, TypeDescription.Generic result, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Indicates that an element should be loaded in context of the instrumented method.
          */
         ENCLOSING_METHOD {
+
             @Override
             @MaybeNull
-            protected Source.Value self(TypeList.Generic parameters,
-                                        Map<Integer, Integer> offsets,
-                                        Target target,
-                                        MethodDescription instrumentedMethod) {
-                return instrumentedMethod.isStatic()
-                        ? null
-                        : new Source.Value(instrumentedMethod.getDeclaringType().asGenericType(), THIS_REFERENCE);
+            protected Source.Value self(TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
-            protected Source.Value argument(int index,
-                                            TypeList.Generic parameters,
-                                            Map<Integer, Integer> offsets,
-                                            Target target,
-                                            MethodDescription instrumentedMethod) {
-                if (index < instrumentedMethod.getParameters().size()) {
-                    ParameterDescription parameterDescription = instrumentedMethod.getParameters().get(index);
-                    return new Source.Value(parameterDescription.getType(), parameterDescription.getOffset());
-                } else {
-                    return null;
-                }
+            protected Source.Value argument(int index, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected List<Source.Value> arguments(boolean includesSelf,
-                                                   TypeList.Generic parameters,
-                                                   Map<Integer, Integer> offsets,
-                                                   Target target,
-                                                   MethodDescription instrumentedMethod) {
-                List<Source.Value> values;
-                if (includesSelf && !instrumentedMethod.isStatic()) {
-                    values = new ArrayList<Source.Value>(instrumentedMethod.getParameters().size() + 1);
-                    values.add(new Source.Value(instrumentedMethod.getDeclaringType().asGenericType(), THIS_REFERENCE));
-                } else {
-                    values = new ArrayList<Source.Value>(instrumentedMethod.getParameters().size());
-                }
-                for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                    values.add(new Source.Value(parameterDescription.getType(), parameterDescription.getOffset()));
-                }
-                return values;
+            protected List<Source.Value> arguments(boolean includesSelf, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected JavaConstant.MethodHandle handle(JavaConstant.MethodHandle methodHandle,
-                                                       MethodDescription instrumentedMethod) {
-                return JavaConstant.MethodHandle.of(instrumentedMethod.asDefined());
+            protected JavaConstant.MethodHandle handle(JavaConstant.MethodHandle methodHandle, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                              Target target,
-                                              MethodDescription instrumentedMethod) {
-                return sort.isRepresentable(instrumentedMethod);
+            protected boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                                Target target,
-                                                TypeList.Generic parameters,
-                                                TypeDescription.Generic result,
-                                                MethodDescription instrumentedMethod) {
-                return sort.resolve(instrumentedMethod,
-                        instrumentedMethod.isStatic() || instrumentedMethod.isConstructor()
-                                ? instrumentedMethod.getParameters().asTypeList().asErasures()
-                                : CompoundList.of(instrumentedMethod.getDeclaringType().asErasure(), instrumentedMethod.getParameters().asTypeList().asErasures()),
-                        instrumentedMethod.isConstructor()
-                                ? instrumentedMethod.getDeclaringType().asErasure()
-                                : instrumentedMethod.getReturnType().asErasure());
+            protected StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, TypeList.Generic parameters, TypeDescription.Generic result, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Resolves a value representation of the {@code this} reference or {@code null} if no such reference is available.
@@ -9182,10 +6531,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @return A representation of the {@code this} reference or {@code null} if no such reference is available.
          */
         @MaybeNull
-        protected abstract Source.Value self(TypeList.Generic parameters,
-                                             Map<Integer, Integer> offsets,
-                                             Target target,
-                                             MethodDescription instrumentedMethod);
+        protected abstract Source.Value self(TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod);
 
         /**
          * Resolves a value representation of the parameter of the specified index or {@code null} if no such parameter is available.
@@ -9198,11 +6544,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @return A representation of the parameter of the specified index or {@code null} if no such parameter is available.
          */
         @MaybeNull
-        protected abstract Source.Value argument(int index,
-                                                 TypeList.Generic parameters,
-                                                 Map<Integer, Integer> offsets,
-                                                 Target target,
-                                                 MethodDescription instrumentedMethod);
+        protected abstract Source.Value argument(int index, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod);
 
         /**
          * Resolves a list of value representation of all parameters.
@@ -9214,11 +6556,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param instrumentedMethod The instrumented method.
          * @return A list of representation of all values of all parameters.
          */
-        protected abstract List<Source.Value> arguments(boolean includesSelf,
-                                                        TypeList.Generic parameters,
-                                                        Map<Integer, Integer> offsets,
-                                                        Target target,
-                                                        MethodDescription instrumentedMethod);
+        protected abstract List<Source.Value> arguments(boolean includesSelf, TypeList.Generic parameters, Map<Integer, Integer> offsets, Target target, MethodDescription instrumentedMethod);
 
         /**
          * Resolves a method handle.
@@ -9227,8 +6565,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param instrumentedMethod The instrumented method.
          * @return An appropriate method handle.
          */
-        protected abstract JavaConstant.MethodHandle handle(JavaConstant.MethodHandle methodHandle,
-                                                            MethodDescription instrumentedMethod);
+        protected abstract JavaConstant.MethodHandle handle(JavaConstant.MethodHandle methodHandle, MethodDescription instrumentedMethod);
 
         /**
          * Validates if the supplied origin sort is representable.
@@ -9238,9 +6575,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param instrumentedMethod The instrumented method.
          * @return {@code true} if the supplied sort of origin is representable.
          */
-        protected abstract boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                                   Target target,
-                                                   MethodDescription instrumentedMethod);
+        protected abstract boolean isRepresentable(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, MethodDescription instrumentedMethod);
 
         /**
          * Resolves a stack manipulation that loads the supplied sort of origin onto the operand stack.
@@ -9252,11 +6587,7 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
          * @param instrumentedMethod The instrumented method.
          * @return A stack manipulation loading the supplied sort of origin onto the operand stack.
          */
-        protected abstract StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort,
-                                                     Target target,
-                                                     TypeList.Generic parameters,
-                                                     TypeDescription.Generic result,
-                                                     MethodDescription instrumentedMethod);
+        protected abstract StackManipulation resolve(Substitution.Chain.Step.ForDelegation.OffsetMapping.ForOrigin.Sort sort, Target target, TypeList.Generic parameters, TypeDescription.Generic result, MethodDescription instrumentedMethod);
 
         /**
          * Represents a value that can be loaded from a given offset.
@@ -9285,22 +6616,12 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
                 this.offset = offset;
             }
 
-            /**
-             * Returns the type of the loaded value.
-             *
-             * @return The type of the loaded value.
-             */
             protected TypeDescription.Generic getTypeDescription() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the offset of the loaded value.
-             *
-             * @return The offset of the loaded value.
-             */
             protected int getOffset() {
-                return offset;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -9310,11 +6631,8 @@ public class MemberSubstitution implements AsmVisitorWrapper.ForDeclaredMethods.
      */
     protected static class LambdaMetaFactoryMatcher implements ElementMatcher<JavaConstant.MethodHandle> {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean matches(@MaybeNull JavaConstant.MethodHandle target) {
-            return target != null && target.getOwnerType().getName().equals("java.lang.invoke.LambdaMetafactory");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

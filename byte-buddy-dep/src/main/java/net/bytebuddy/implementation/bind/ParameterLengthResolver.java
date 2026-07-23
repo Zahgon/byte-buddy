@@ -28,20 +28,7 @@ public enum ParameterLengthResolver implements MethodDelegationBinder.AmbiguityR
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
-    public Resolution resolve(MethodDescription source,
-                              MethodDelegationBinder.MethodBinding left,
-                              MethodDelegationBinder.MethodBinding right) {
-        int leftLength = left.getTarget().getParameters().size();
-        int rightLength = right.getTarget().getParameters().size();
-        if (leftLength == rightLength) {
-            return Resolution.AMBIGUOUS;
-        } else if (leftLength < rightLength) {
-            return Resolution.RIGHT;
-        } else {
-            return Resolution.LEFT;
-        }
+    public Resolution resolve(MethodDescription source, MethodDelegationBinder.MethodBinding left, MethodDelegationBinder.MethodBinding right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

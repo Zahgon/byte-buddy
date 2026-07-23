@@ -29,7 +29,6 @@ import net.bytebuddy.dynamic.loading.ClassLoadingStrategy;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.privilege.SetAccessibleAction;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.AnnotationTypeMismatchException;
 import java.lang.annotation.Documented;
@@ -51,7 +50,6 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.isPublic;
 import static net.bytebuddy.matcher.ElementMatchers.isStatic;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -186,35 +184,33 @@ public interface AnnotationDescription {
          * A rendering dispatcher for any VM previous to Java 14.
          */
         LEGACY_VM,
-
         /**
          * A rendering dispatcher for Java 14 until Java 18.
          */
         JAVA_14_CAPABLE_VM {
+
             @Override
             public void appendPrefix(StringBuilder toString, String key, int count) {
-                if (count > 1 || !key.equals("value")) {
-                    super.appendPrefix(toString, key, count);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * A rendering dispatcher for Java 19 onward.
          */
         JAVA_19_CAPABLE_VM {
+
             @Override
             public void appendPrefix(StringBuilder toString, String key, int count) {
-                if (count > 1 || !key.equals("value")) {
-                    super.appendPrefix(toString, key, count);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void appendType(StringBuilder toString, TypeDescription typeDescription) {
-                toString.append(typeDescription.getCanonicalName());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * The rendering dispatcher for the current VM.
@@ -235,25 +231,12 @@ public interface AnnotationDescription {
             }
         }
 
-        /**
-         * Appends the key property prefix to a string builder representing an annotation's string representation.
-         *
-         * @param toString The string builder that creates the string representation.
-         * @param key      The key's name.
-         * @param count    The property count.
-         */
         public void appendPrefix(StringBuilder toString, String key, int count) {
-            toString.append(key).append('=');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the type name of the annotation being rendered.
-         *
-         * @param toString        The string builder that creates the string representation.
-         * @param typeDescription The annotation type being rendered.
-         */
         public void appendType(StringBuilder toString, TypeDescription typeDescription) {
-            toString.append(typeDescription.getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -310,79 +293,17 @@ public interface AnnotationDescription {
             this.values = values;
         }
 
-        /**
-         * Creates a proxy instance for the supplied annotation type and values.
-         *
-         * @param classLoader    The class loader that should be used for loading the annotation's values.
-         * @param annotationType The annotation's type.
-         * @param values         The values that the annotation contains.
-         * @param <S>            The type of the handled annotation.
-         * @return A proxy for the annotation type and values.
-         */
         @SuppressWarnings("unchecked")
-        public static <S extends Annotation> S of(@MaybeNull ClassLoader classLoader,
-                                                  Class<S> annotationType,
-                                                  Map<String, ? extends AnnotationValue<?, ?>> values) {
-            LinkedHashMap<Method, AnnotationValue.Loaded<?>> loadedValues = new LinkedHashMap<Method, AnnotationValue.Loaded<?>>();
-            for (Method method : annotationType.getDeclaredMethods()) {
-                AnnotationValue<?, ?> annotationValue = values.get(method.getName());
-                if (annotationValue == null) {
-                    Object defaultValue = method.getDefaultValue();
-                    loadedValues.put(method, (defaultValue == null
-                            ? new AnnotationValue.ForMissingValue<Void, Void>(new TypeDescription.ForLoadedType(method.getDeclaringClass()), method.getName())
-                            : AnnotationDescription.ForLoadedAnnotation.asValue(defaultValue, method.getReturnType())).load(classLoader));
-                } else {
-                    loadedValues.put(method, annotationValue.filter(new MethodDescription.ForLoadedMethod(method)).load(classLoader));
-                }
-            }
-            return (S) Proxy.newProxyInstance(classLoader, new Class<?>[]{annotationType}, new AnnotationInvocationHandler<S>(annotationType, loadedValues));
+        public static <S extends Annotation> S of(@MaybeNull ClassLoader classLoader, Class<S> annotationType, Map<String, ? extends AnnotationValue<?, ?>> values) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Object invoke(Object proxy, Method method, @MaybeNull Object[] argument) {
-            if (method.getDeclaringClass() != annotationType) {
-                if (method.getName().equals(HASH_CODE)) {
-                    return hashCodeRepresentation();
-                } else if (method.getName().equals(EQUALS) && method.getParameterTypes().length == 1) {
-                    return equalsRepresentation(proxy, argument[0]);
-                } else if (method.getName().equals(TO_STRING)) {
-                    return toStringRepresentation();
-                } else if (method.getName().equals(ANNOTATION_TYPE)) {
-                    return annotationType;
-                } else {
-                    throw new IllegalStateException("Unexpected method: " + method);
-                }
-            }
-            return values.get(method).resolve();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the string representation of the represented annotation.
-         *
-         * @return The string representation of the represented annotation.
-         */
         protected String toStringRepresentation() {
-            StringBuilder toString = new StringBuilder();
-            toString.append('@');
-            RenderingDispatcher.CURRENT.appendType(toString, TypeDescription.ForLoadedType.of(annotationType));
-            toString.append('(');
-            boolean firstMember = true;
-            for (Map.Entry<Method, AnnotationValue.Loaded<?>> entry : values.entrySet()) {
-                if (!entry.getValue().getState().isDefined()) {
-                    continue;
-                }
-                if (firstMember) {
-                    firstMember = false;
-                } else {
-                    toString.append(", ");
-                }
-                RenderingDispatcher.CURRENT.appendPrefix(toString, entry.getKey().getName(), values.entrySet().size());
-                toString.append(entry.getValue().toString());
-            }
-            toString.append(')');
-            return toString.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -426,7 +347,8 @@ public interface AnnotationDescription {
                             return false;
                         }
                     } catch (RuntimeException exception) {
-                        return false; // Incomplete annotations are not equal to one another.
+                        // Incomplete annotations are not equal to one another.
+                        return false;
                     }
                 }
                 return true;
@@ -440,31 +362,12 @@ public interface AnnotationDescription {
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = annotationType.hashCode();
-            result = 31 * result + values.hashCode();
-            for (Map.Entry<Method, ?> entry : values.entrySet()) {
-                result = 31 * result + entry.getValue().hashCode();
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof AnnotationInvocationHandler)) {
-                return false;
-            }
-            AnnotationInvocationHandler<?> that = (AnnotationInvocationHandler<?>) other;
-            if (!annotationType.equals(that.annotationType)) {
-                return false;
-            }
-            for (Map.Entry<Method, AnnotationValue.Loaded<?>> entry : values.entrySet()) {
-                if (!entry.getValue().equals(that.values.get(entry.getKey()))) {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -499,146 +402,52 @@ public interface AnnotationDescription {
                     DEFAULT_TARGET.add(elementType);
                 }
             }
-            RETENTION_VALUE = TypeDescription.ForLoadedType.of(Retention.class)
-                    .getDeclaredMethods()
-                    .filter(named("value"))
-                    .getOnly();
-            TARGET_VALUE = TypeDescription.ForLoadedType.of(Target.class)
-                    .getDeclaredMethods()
-                    .filter(named("value"))
-                    .getOnly();
+            RETENTION_VALUE = TypeDescription.ForLoadedType.of(Retention.class).getDeclaredMethods().filter(named("value")).getOnly();
+            TARGET_VALUE = TypeDescription.ForLoadedType.of(Target.class).getDeclaredMethods().filter(named("value")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<?, ?> getValue(String property) {
-            MethodList<MethodDescription.InDefinedShape> candidates = getAnnotationType().getDeclaredMethods().filter(named(property)
-                    .and(takesArguments(0))
-                    .and(isPublic())
-                    .and(not(isStatic())));
-            if (candidates.size() == 1) {
-                return getValue(candidates.getOnly());
-            } else {
-                throw new IllegalArgumentException("Unknown property of " + getAnnotationType() + ": " + property);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RetentionPolicy getRetention() {
-            AnnotationDescription.Loadable<Retention> retention = getAnnotationType().getDeclaredAnnotations().ofType(Retention.class);
-            return retention == null
-                    ? RetentionPolicy.CLASS
-                    : retention.getValue(RETENTION_VALUE).load(ClassLoadingStrategy.BOOTSTRAP_LOADER).resolve(RetentionPolicy.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<ElementType> getElementTypes() {
-            AnnotationDescription.Loadable<Target> target = getAnnotationType().getDeclaredAnnotations().ofType(Target.class);
-            return target == null
-                    ? Collections.unmodifiableSet(DEFAULT_TARGET)
-                    : new HashSet<ElementType>(Arrays.asList(target.getValue(TARGET_VALUE).load(ClassLoadingStrategy.BOOTSTRAP_LOADER).resolve(ElementType[].class)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSupportedOn(ElementType elementType) {
-            return isSupportedOn(elementType.name());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSupportedOn(String elementType) {
-            AnnotationDescription.Loadable<Target> target = getAnnotationType().getDeclaredAnnotations().ofType(Target.class);
-            if (target == null) {
-                if (elementType.equals("TYPE_USE")) {
-                    return true;
-                }
-                for (ElementType candidate : DEFAULT_TARGET) {
-                    if (candidate.name().equals(elementType)) {
-                        return true;
-                    }
-                }
-            } else {
-                for (EnumerationDescription enumerationDescription : target.getValue(TARGET_VALUE).resolve(EnumerationDescription[].class)) {
-                    if (enumerationDescription.getValue().equals(elementType)) {
-                        return true;
-                    }
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInherited() {
-            return getAnnotationType().getDeclaredAnnotations().isAnnotationPresent(Inherited.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDocumented() {
-            return getAnnotationType().getDeclaredAnnotations().isAnnotationPresent(Documented.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int hashCode = 0;
-            for (MethodDescription.InDefinedShape methodDescription : getAnnotationType().getDeclaredMethods()) {
-                hashCode += 31 * getValue(methodDescription).hashCode();
-            }
-            return hashCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof AnnotationDescription)) {
-                return false;
-            }
-            AnnotationDescription annotationDescription = ((AnnotationDescription) other);
-            TypeDescription annotationType = getAnnotationType();
-            if (!annotationDescription.getAnnotationType().equals(annotationType)) {
-                return false;
-            }
-            for (MethodDescription.InDefinedShape methodDescription : annotationType.getDeclaredMethods()) {
-                if (!getValue(methodDescription).equals(annotationDescription.getValue(methodDescription))) {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            TypeDescription annotationType = getAnnotationType();
-            StringBuilder toString = new StringBuilder().append('@');
-            RenderingDispatcher.CURRENT.appendType(toString, annotationType);
-            toString.append('(');
-            boolean firstMember = true;
-            for (MethodDescription.InDefinedShape methodDescription : annotationType.getDeclaredMethods()) {
-                AnnotationValue<?, ?> value = getValue(methodDescription);
-                if (value.getState() == AnnotationValue.State.UNDEFINED) {
-                    continue;
-                } else if (firstMember) {
-                    firstMember = false;
-                } else {
-                    toString.append(", ");
-                }
-                RenderingDispatcher.CURRENT.appendPrefix(toString, methodDescription.getName(), annotationType.getDeclaredMethods().size());
-                toString.append(value);
-            }
-            return toString.append(')').toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -699,24 +508,12 @@ public interface AnnotationDescription {
             return action.run();
         }
 
-        /**
-         * Creates a description of the given annotation.
-         *
-         * @param annotation The annotation to be described.
-         * @param <U>        The type of the annotation.
-         * @return A description of the given annotation.
-         */
         public static <U extends Annotation> Loadable<U> of(U annotation) {
-            return new ForLoadedAnnotation<U>(annotation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S load() {
-            return annotationType == annotation.annotationType()
-                    ? annotation
-                    : AnnotationInvocationHandler.of(annotationType.getClassLoader(), annotationType, asValue(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -736,13 +533,9 @@ public interface AnnotationDescription {
                     if (cause instanceof TypeNotPresentException) {
                         annotationValues.put(property.getName(), new AnnotationValue.ForMissingType<Void, Void>(((TypeNotPresentException) cause).typeName()));
                     } else if (cause instanceof EnumConstantNotPresentException) {
-                        annotationValues.put(property.getName(), new AnnotationValue.ForEnumerationDescription.WithUnknownConstant(
-                                new TypeDescription.ForLoadedType(((EnumConstantNotPresentException) cause).enumType()),
-                                ((EnumConstantNotPresentException) cause).constantName()));
+                        annotationValues.put(property.getName(), new AnnotationValue.ForEnumerationDescription.WithUnknownConstant(new TypeDescription.ForLoadedType(((EnumConstantNotPresentException) cause).enumType()), ((EnumConstantNotPresentException) cause).constantName()));
                     } else if (cause instanceof AnnotationTypeMismatchException) {
-                        annotationValues.put(property.getName(), new AnnotationValue.ForMismatchedType<Void, Void>(
-                                new MethodDescription.ForLoadedMethod(((AnnotationTypeMismatchException) cause).element()),
-                                ((AnnotationTypeMismatchException) cause).foundType()));
+                        annotationValues.put(property.getName(), new AnnotationValue.ForMismatchedType<Void, Void>(new MethodDescription.ForLoadedMethod(((AnnotationTypeMismatchException) cause).element()), ((AnnotationTypeMismatchException) cause).foundType()));
                     } else if (!(cause instanceof IncompleteAnnotationException)) {
                         throw new IllegalStateException("Cannot read " + property, cause);
                     }
@@ -753,114 +546,24 @@ public interface AnnotationDescription {
             return annotationValues;
         }
 
-        /**
-         * Transforms an annotation property to an annotation value.
-         *
-         * @param type  The annotation's type.
-         * @param value The annotations value.
-         * @return An annotation value representation.
-         */
-        @SuppressWarnings({"unchecked", "rawtypes"})
+        @SuppressWarnings({ "unchecked", "rawtypes" })
         public static AnnotationValue<?, ?> asValue(Object value, Class<?> type) {
-            // Because enums can implement annotation interfaces, the enum property needs to be checked first.
-            if (Enum.class.isAssignableFrom(type)) {
-                return AnnotationValue.ForEnumerationDescription.<Enum>of(new EnumerationDescription.ForLoadedEnumeration((Enum) value));
-            } else if (Enum[].class.isAssignableFrom(type)) {
-                Enum<?>[] element = (Enum<?>[]) value;
-                EnumerationDescription[] enumerationDescription = new EnumerationDescription[element.length];
-                int index = 0;
-                for (Enum<?> anElement : element) {
-                    enumerationDescription[index++] = new EnumerationDescription.ForLoadedEnumeration(anElement);
-                }
-                return AnnotationValue.ForDescriptionArray.<Enum>of(TypeDescription.ForLoadedType.of(type.getComponentType()), enumerationDescription);
-            } else if (Annotation.class.isAssignableFrom(type)) {
-                return AnnotationValue.ForAnnotationDescription.<Annotation>of(TypeDescription.ForLoadedType.of(type), asValue((Annotation) value));
-            } else if (Annotation[].class.isAssignableFrom(type)) {
-                Annotation[] element = (Annotation[]) value;
-                AnnotationDescription[] annotationDescription = new AnnotationDescription[element.length];
-                int index = 0;
-                for (Annotation anElement : element) {
-                    annotationDescription[index++] = new AnnotationDescription.Latent(TypeDescription.ForLoadedType.of(type.getComponentType()), asValue(anElement));
-                }
-                return AnnotationValue.ForDescriptionArray.of(TypeDescription.ForLoadedType.of(type.getComponentType()), annotationDescription);
-            } else if (Class.class.isAssignableFrom(type)) {
-                return AnnotationValue.ForTypeDescription.<Class>of(TypeDescription.ForLoadedType.of((Class<?>) value));
-            } else if (Class[].class.isAssignableFrom(type)) {
-                Class<?>[] element = (Class<?>[]) value;
-                TypeDescription[] typeDescription = new TypeDescription[element.length];
-                int index = 0;
-                for (Class<?> anElement : element) {
-                    typeDescription[index++] = TypeDescription.ForLoadedType.of(anElement);
-                }
-                return AnnotationValue.ForDescriptionArray.of(typeDescription);
-            } else {
-                return AnnotationValue.ForConstant.of(value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        @SuppressWarnings({"deprecation", "rawtypes"})
+        @SuppressWarnings({ "deprecation", "rawtypes" })
         @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should always be wrapped for clarity.")
         public AnnotationValue<?, ?> getValue(MethodDescription.InDefinedShape property) {
-            if (!property.getDeclaringType().represents(annotation.annotationType())) {
-                throw new IllegalArgumentException(property + " does not represent " + annotation.annotationType());
-            }
-            try {
-                boolean accessible = property.getDeclaringType().isPublic(); // method is required to be public
-                Method method = property instanceof MethodDescription.ForLoadedMethod
-                        ? ((MethodDescription.ForLoadedMethod) property).getLoadedMethod()
-                        : null;
-                if (method == null || method.getDeclaringClass() != annotation.annotationType() || (!accessible && !method.isAccessible())) {
-                    method = annotation.annotationType().getMethod(property.getName());
-                    if (!accessible) {
-                        doPrivileged(new SetAccessibleAction<Method>(method));
-                    }
-                }
-                return asValue(method.invoke(annotation, NO_ARGUMENT), method.getReturnType()).filter(property);
-            } catch (InvocationTargetException exception) {
-                Throwable cause = exception.getTargetException();
-                if (cause instanceof TypeNotPresentException) {
-                    return new AnnotationValue.ForMissingType<Void, Void>(((TypeNotPresentException) cause).typeName());
-                } else if (cause instanceof EnumConstantNotPresentException) {
-                    return new AnnotationValue.ForEnumerationDescription.WithUnknownConstant(
-                            new TypeDescription.ForLoadedType(((EnumConstantNotPresentException) cause).enumType()),
-                            ((EnumConstantNotPresentException) cause).constantName());
-                } else if (cause instanceof AnnotationTypeMismatchException) {
-                    return new AnnotationValue.ForMismatchedType<Void, Void>(
-                            new MethodDescription.ForLoadedMethod(((AnnotationTypeMismatchException) cause).element()),
-                            ((AnnotationTypeMismatchException) cause).foundType());
-                } else if (cause instanceof IncompleteAnnotationException) {
-                    return new AnnotationValue.ForMissingValue<Void, Void>(
-                            new TypeDescription.ForLoadedType(((IncompleteAnnotationException) cause).annotationType()),
-                            ((IncompleteAnnotationException) cause).elementName());
-                } else {
-                    throw new IllegalStateException("Error reading annotation property " + property, cause);
-                }
-            } catch (Exception exception) {
-                throw new IllegalStateException("Cannot access annotation property " + property, exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public <T extends Annotation> Loadable<T> prepare(Class<T> annotationType) {
-            if (!annotation.annotationType().getName().equals(annotationType.getName())) {
-                throw new IllegalArgumentException(annotationType + " does not represent " + annotation.annotationType());
-            }
-            return annotationType == annotation.annotationType()
-                    ? (Loadable<T>) this
-                    : new ForLoadedAnnotation<T>((T) annotation, annotationType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getAnnotationType() {
-            return TypeDescription.ForLoadedType.of(annotation.annotationType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -890,38 +593,16 @@ public interface AnnotationDescription {
             this.annotationValues = annotationValues;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationValue<?, ?> getValue(MethodDescription.InDefinedShape property) {
-            if (!property.getDeclaringType().equals(annotationType)) {
-                throw new IllegalArgumentException("Not a property of " + annotationType + ": " + property);
-            }
-            AnnotationValue<?, ?> value = annotationValues.get(property.getName());
-            if (value != null) {
-                return value.filter(property);
-            }
-            AnnotationValue<?, ?> defaultValue = property.getDefaultValue();
-            return defaultValue == null
-                    ? new AnnotationValue.ForMissingValue<Void, Void>(annotationType, property.getName())
-                    : defaultValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getAnnotationType() {
-            return annotationType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public <T extends Annotation> Loadable<T> prepare(Class<T> annotationType) {
-            if (!this.annotationType.represents(annotationType)) {
-                throw new IllegalArgumentException(annotationType + " does not represent " + this.annotationType);
-            }
-            return new Loadable<T>(annotationType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -945,32 +626,20 @@ public interface AnnotationDescription {
                 this.annotationType = annotationType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public S load() {
-                return AnnotationDescription.AnnotationInvocationHandler.of(annotationType.getClassLoader(), annotationType, annotationValues);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationValue<?, ?> getValue(MethodDescription.InDefinedShape property) {
-                return Latent.this.getValue(property);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getAnnotationType() {
-                return TypeDescription.ForLoadedType.of(annotationType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <T extends Annotation> Loadable<T> prepare(Class<T> annotationType) {
-                return Latent.this.prepare(annotationType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1002,455 +671,157 @@ public interface AnnotationDescription {
             this.annotationValues = annotationValues;
         }
 
-        /**
-         * Creates a builder for creating an annotation of the given type.
-         *
-         * @param annotationType The annotation type.
-         * @return A builder for creating an annotation of the given type.
-         */
         public static Builder ofType(Class<? extends Annotation> annotationType) {
-            return ofType(TypeDescription.ForLoadedType.of(annotationType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a builder for creating an annotation of the given type.
-         *
-         * @param annotationType A description of the annotation type.
-         * @return A builder for creating an annotation of the given type.
-         */
         public static Builder ofType(TypeDescription annotationType) {
-            if (!annotationType.isAnnotation()) {
-                throw new IllegalArgumentException("Not an annotation type: " + annotationType);
-            }
-            return new Builder(annotationType, Collections.<String, AnnotationValue<?, ?>>emptyMap());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional, given property.
-         *
-         * @param property The name of the property to define.
-         * @param value    An explicit description of the annotation value.
-         * @return A builder with the additional, given property.
-         */
         public Builder define(String property, AnnotationValue<?, ?> value) {
-            MethodList<MethodDescription.InDefinedShape> methodDescriptions = annotationType.getDeclaredMethods().filter(named(property));
-            if (methodDescriptions.isEmpty()) {
-                throw new IllegalArgumentException(annotationType + " does not define a property named " + property);
-            }
-            Map<String, AnnotationValue<?, ?>> annotationValues = new HashMap<String, AnnotationValue<?, ?>>(this.annotationValues);
-            if (annotationValues.put(methodDescriptions.getOnly().getName(), value) != null) {
-                throw new IllegalArgumentException("Property already defined: " + property);
-            }
-            return new Builder(annotationType, annotationValues);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The enumeration value to define.
-         * @return A builder with the additional enumeration property.
-         */
         public Builder define(String property, Enum<?> value) {
-            return define(property, new EnumerationDescription.ForLoadedEnumeration(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration property.
-         *
-         * @param property        The name of the property to define.
-         * @param enumerationType The type of the enumeration.
-         * @param value           The enumeration value to define.
-         * @return A builder with the additional enumeration property.
-         */
         public Builder define(String property, TypeDescription enumerationType, String value) {
-            return define(property, new EnumerationDescription.Latent(enumerationType, value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration property.
-         *
-         * @param property The name of the property to define.
-         * @param value    A description of the enumeration value to define.
-         * @return A builder with the additional enumeration property.
-         */
-        @SuppressWarnings({"unchecked", "rawtypes"})
+        @SuppressWarnings({ "unchecked", "rawtypes" })
         public Builder define(String property, EnumerationDescription value) {
-            return define(property, AnnotationValue.ForEnumerationDescription.<Enum>of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional annotation property.
-         *
-         * @param property   The name of the property to define.
-         * @param annotation The annotation value to define.
-         * @return A builder with the additional annotation property.
-         */
         public Builder define(String property, Annotation annotation) {
-            return define(property, new ForLoadedAnnotation<Annotation>(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional annotation property.
-         *
-         * @param property              The name of the property to define.
-         * @param annotationDescription A description of the annotation value to define.
-         * @return A builder with the additional annotation property.
-         */
         public Builder define(String property, AnnotationDescription annotationDescription) {
-            return define(property, new AnnotationValue.ForAnnotationDescription<Annotation>(annotationDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional class property.
-         *
-         * @param property The name of the property to define.
-         * @param type     The class value to define.
-         * @return A builder with the additional class property.
-         */
         public Builder define(String property, Class<?> type) {
-            return define(property, TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional class property.
-         *
-         * @param property        The name of the property to define.
-         * @param typeDescription A description of the type to define as a property value.
-         * @return A builder with the additional class property.
-         */
-        @SuppressWarnings({"unchecked", "rawtypes"})
+        @SuppressWarnings({ "unchecked", "rawtypes" })
         public Builder define(String property, TypeDescription typeDescription) {
-            return define(property, AnnotationValue.ForTypeDescription.<Class>of(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration array property.
-         *
-         * @param property        The name of the property to define.
-         * @param enumerationType The type of the enumeration, i.e. the component type of the enumeration array.
-         * @param value           The enumeration values to be contained by the array.
-         * @param <T>             The enumeration type.
-         * @return A builder with the additional class property.
-         */
         @SuppressWarnings("unchecked")
         public <T extends Enum<?>> Builder defineEnumerationArray(String property, Class<T> enumerationType, T... value) {
-            EnumerationDescription[] enumerationDescription = new EnumerationDescription[value.length];
-            int index = 0;
-            for (T aValue : value) {
-                enumerationDescription[index++] = new EnumerationDescription.ForLoadedEnumeration(aValue);
-            }
-            return defineEnumerationArray(property, TypeDescription.ForLoadedType.of(enumerationType), enumerationDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration array property.
-         *
-         * @param property        The name of the property to define.
-         * @param enumerationType The type of the enumerations, i.e. is the component type of the enumeration array.
-         * @param value           The enumeration values to be contained by the array.
-         * @return A builder with the additional enumeration property.
-         */
         public Builder defineEnumerationArray(String property, TypeDescription enumerationType, String... value) {
-            if (!enumerationType.isEnum()) {
-                throw new IllegalArgumentException("Not an enumeration type: " + enumerationType);
-            }
-            EnumerationDescription[] enumerationDescription = new EnumerationDescription[value.length];
-            for (int i = 0; i < value.length; i++) {
-                enumerationDescription[i] = new EnumerationDescription.Latent(enumerationType, value[i]);
-            }
-            return defineEnumerationArray(property, enumerationType, enumerationDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional enumeration array property.
-         *
-         * @param property        The name of the property to define.
-         * @param enumerationType The type of the enumerations, i.e. the component type of the enumeration array.
-         * @param value           Descriptions of the enumerations to be contained by the array.
-         * @return A builder with the additional enumeration property.
-         */
-        @SuppressWarnings({"unchecked", "rawtypes"})
+        @SuppressWarnings({ "unchecked", "rawtypes" })
         public Builder defineEnumerationArray(String property, TypeDescription enumerationType, EnumerationDescription... value) {
-            return define(property, AnnotationValue.ForDescriptionArray.<Enum>of(enumerationType, value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional annotation array property.
-         *
-         * @param property       The name of the property to define.
-         * @param annotationType The type of the annotations, i.e. the component type of the enumeration array.
-         * @param annotation     The annotation values to be contained by the array.
-         * @param <T>            The annotation type.
-         * @return A builder with the additional annotation property.
-         */
         @SuppressWarnings("unchecked")
         public <T extends Annotation> Builder defineAnnotationArray(String property, Class<T> annotationType, T... annotation) {
-            return defineAnnotationArray(property,
-                    TypeDescription.ForLoadedType.of(annotationType),
-                    new AnnotationList.ForLoadedAnnotations(Arrays.asList(annotation)).toArray(new AnnotationDescription[0]));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional annotation array property.
-         *
-         * @param property              The name of the property to define.
-         * @param annotationType        The type of the annotations, i.e. the component type of the enumeration array.
-         * @param annotationDescription Descriptions of the annotation values to be contained by the array.
-         * @return A builder with the additional annotation property.
-         */
         public Builder defineAnnotationArray(String property, TypeDescription annotationType, AnnotationDescription... annotationDescription) {
-            return define(property, AnnotationValue.ForDescriptionArray.of(annotationType, annotationDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional type array property.
-         *
-         * @param property The name of the property to define.
-         * @param type     The types that should be contained by the array.
-         * @return A builder with the additional type array property.
-         */
         public Builder defineTypeArray(String property, Class<?>... type) {
-            return defineTypeArray(property, new TypeList.ForLoadedTypes(type).toArray(new TypeDescription[0]));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional type array property.
-         *
-         * @param property        The name of the property to define.
-         * @param typeDescription Descriptions of the types that should be contained by the array.
-         * @return A builder with the additional type array property.
-         */
         public Builder defineTypeArray(String property, TypeDescription... typeDescription) {
-            return define(property, AnnotationValue.ForDescriptionArray.of(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code boolean} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code boolean} value to define for the property.
-         * @return A builder with the additional {@code boolean} property.
-         */
         public Builder define(String property, boolean value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code byte} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code byte} value to define for the property.
-         * @return A builder with the additional {@code byte} property.
-         */
         public Builder define(String property, byte value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code char} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code char} value to define for the property.
-         * @return A builder with the additional {@code char} property.
-         */
         public Builder define(String property, char value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code short} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code short} value to define for the property.
-         * @return A builder with the additional {@code short} property.
-         */
         public Builder define(String property, short value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code int} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code int} value to define for the property.
-         * @return A builder with the additional {@code int} property.
-         */
         public Builder define(String property, int value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code long} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code long} value to define for the property.
-         * @return A builder with the additional {@code long} property.
-         */
         public Builder define(String property, long value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code float} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code float} value to define for the property.
-         * @return A builder with the additional {@code float} property.
-         */
         public Builder define(String property, float value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code double} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code double} value to define for the property.
-         * @return A builder with the additional {@code double} property.
-         */
         public Builder define(String property, double value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@link java.lang.String} property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@link java.lang.String} value to define for the property.
-         * @return A builder with the additional {@link java.lang.String} property.
-         */
         public Builder define(String property, String value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code boolean} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code boolean} values to define for the property.
-         * @return A builder with the additional {@code boolean} array property.
-         */
         public Builder defineArray(String property, boolean... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code byte} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code byte} values to define for the property.
-         * @return A builder with the additional {@code byte} array property.
-         */
         public Builder defineArray(String property, byte... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code char} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code char} values to define for the property.
-         * @return A builder with the additional {@code char} array property.
-         */
         public Builder defineArray(String property, char... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code short} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code short} values to define for the property.
-         * @return A builder with the additional {@code short} array property.
-         */
         public Builder defineArray(String property, short... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code int} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code int} values to define for the property.
-         * @return A builder with the additional {@code int} array property.
-         */
         public Builder defineArray(String property, int... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code long} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code long} values to define for the property.
-         * @return A builder with the additional {@code long} array property.
-         */
         public Builder defineArray(String property, long... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code float} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code float} values to define for the property.
-         * @return A builder with the additional {@code float} array property.
-         */
         public Builder defineArray(String property, float... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@code double} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@code double} values to define for the property.
-         * @return A builder with the additional {@code double} array property.
-         */
         public Builder defineArray(String property, double... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a builder with the additional {@link java.lang.String} array property.
-         *
-         * @param property The name of the property to define.
-         * @param value    The {@link java.lang.String} array value to define for the property.
-         * @return A builder with the additional {@link java.lang.String} array property.
-         */
         public Builder defineArray(String property, String... value) {
-            return define(property, AnnotationValue.ForConstant.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation description for the values that were defined for this builder. It is validated that all
-         * properties are defined if no default value is set for an annotation property.
-         *
-         * @return An appropriate annotation description.
-         */
         public AnnotationDescription build() {
-            for (MethodDescription.InDefinedShape methodDescription : annotationType.getDeclaredMethods()) {
-                AnnotationValue<?, ?> annotationValue = annotationValues.get(methodDescription.getName());
-                if (annotationValue == null && methodDescription.getDefaultValue() == null) {
-                    throw new IllegalStateException("No value or default value defined for " + methodDescription.getName());
-                } else if (annotationValue != null && annotationValue.filter(methodDescription).getState() != AnnotationValue.State.RESOLVED) {
-                    throw new IllegalStateException("Illegal annotation value for " + methodDescription + ": " + annotationValue);
-                }
-            }
-            return new Latent(annotationType, annotationValues);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an annotation description for the values that were defined for this builder.
-         *
-         * @param validated {@code true} if the annotation description should be validated for having included all values.
-         * @return An appropriate annotation description.
-         */
         public AnnotationDescription build(boolean validated) {
-            return validated
-                    ? build()
-                    : new Latent(annotationType, annotationValues);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

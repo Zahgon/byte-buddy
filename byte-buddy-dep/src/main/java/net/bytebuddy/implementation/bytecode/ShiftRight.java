@@ -28,7 +28,6 @@ public enum ShiftRight implements StackManipulation {
      * Shifts right two integers or integer-compatible values.
      */
     INTEGER(Opcodes.ISHR, StackSize.SINGLE, Unsigned.INTEGER),
-
     /**
      * Shifts right two longs.
      */
@@ -62,28 +61,16 @@ public enum ShiftRight implements StackManipulation {
         this.unsigned = unsigned;
     }
 
-    /**
-     * Returns the unsigned equivalent of this operation.
-     *
-     * @return The unsigned equivalent of this operation.
-     */
     public StackManipulation toUnsigned() {
-        return unsigned;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +82,6 @@ public enum ShiftRight implements StackManipulation {
          * Shifts right unsigned two integers or integer-compatible values.
          */
         INTEGER(Opcodes.IUSHR, StackSize.SINGLE),
-
         /**
          * Shifts right unsigned two longs.
          */
@@ -122,19 +108,12 @@ public enum ShiftRight implements StackManipulation {
             this.stackSize = stackSize;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitInsn(opcode);
-            return stackSize.toDecreasingSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

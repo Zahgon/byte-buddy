@@ -63,7 +63,6 @@ public interface Assigner {
          * Requires static typing.
          */
         STATIC(false),
-
         /**
          * Allows dynamic typing.
          */
@@ -83,25 +82,12 @@ public interface Assigner {
             this.dynamic = dynamic;
         }
 
-        /**
-         * Resolves a typing constant for the presented boolean where {@code true} indicates that dynamic typing is a legitimate choice.
-         *
-         * @param dynamic An indicator for if dynamic typing is a legitimate choice.
-         * @return A corresponding typing constant.
-         */
         public static Typing of(boolean dynamic) {
-            return dynamic
-                    ? DYNAMIC
-                    : STATIC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this instance's typing behavior permits dynamic typing.
-         *
-         * @return {@code true} if dynamic typing is a legitimate choice.
-         */
         public boolean isDynamic() {
-            return dynamic;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -114,25 +100,22 @@ public interface Assigner {
          * An type assigner that only considers equal generic types to be assignable.
          */
         GENERIC {
-            /** {@inheritDoc} */
-            public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-                return source.equals(target)
-                        ? StackManipulation.Trivial.INSTANCE
-                        : StackManipulation.Illegal.INSTANCE;
-            }
-        },
 
+            public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A type assigner that considers two generic types to be equal if their erasure is equal.
          */
         ERASURE {
-            /** {@inheritDoc} */
+
             public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-                return source.asErasure().equals(target.asErasure())
-                        ? StackManipulation.Trivial.INSTANCE
-                        : StackManipulation.Illegal.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+
     }
 
     /**
@@ -145,11 +128,8 @@ public interface Assigner {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-            return StackManipulation.Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

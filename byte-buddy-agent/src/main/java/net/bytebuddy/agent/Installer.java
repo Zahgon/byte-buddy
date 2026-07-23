@@ -17,7 +17,6 @@ package net.bytebuddy.agent;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.agent.utility.nullability.MaybeNull;
-
 import java.lang.instrument.Instrumentation;
 import java.lang.reflect.InvocationTargetException;
 import java.security.Permission;
@@ -49,70 +48,16 @@ public class Installer {
         throw new UnsupportedOperationException("This class is a utility class and not supposed to be instantiated");
     }
 
-    /**
-     * <p>
-     * Returns the instrumentation that was loaded by the Byte Buddy agent. When a security manager is active,
-     * the {@code RuntimePermission} for {@code getInstrumentation} is required by the caller.
-     * </p>
-     * <p>
-     * <b>Important</b>: This method must only be invoked via the {@link ClassLoader#getSystemClassLoader()} where any
-     * Java agent is loaded. It is possible that two versions of this class exist for different class loaders.
-     * </p>
-     *
-     * @return The instrumentation instance of the Byte Buddy agent.
-     */
     public static Instrumentation getInstrumentation() {
-        try {
-            Object securityManager = System.class.getMethod("getSecurityManager").invoke(null);
-            if (securityManager != null) {
-                Object permission = Class.forName("java.lang.RuntimePermission")
-                        .getConstructor(String.class)
-                        .newInstance("net.bytebuddy.agent.getInstrumentation");
-                Class.forName("java.lang.SecurityManager")
-                        .getMethod("checkPermission", Permission.class)
-                        .invoke(securityManager, permission);
-            }
-        } catch (NoSuchMethodException ignored) {
-            /* security manager not available on current VM */
-        } catch (ClassNotFoundException ignored) {
-            /* security manager not available on current VM */
-        } catch (InvocationTargetException exception) {
-            Throwable cause = exception.getTargetException();
-            if (cause instanceof RuntimeException) {
-                throw (RuntimeException) cause;
-            } else {
-                throw new IllegalStateException("Failed to assert access rights using security manager", cause);
-            }
-        } catch (IllegalAccessException exception) {
-            throw new IllegalStateException("Failed to access security manager", exception);
-        } catch (InstantiationException exception) {
-            throw new IllegalStateException("Failed to instantiate runtime permission", exception);
-        }
-        Instrumentation instrumentation = Installer.instrumentation;
-        if (instrumentation == null) {
-            throw new IllegalStateException("The Byte Buddy agent is not loaded or this method is not called via the system class loader");
-        }
-        return instrumentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allows the installation of this agent via a command line argument.
-     *
-     * @param arguments       The unused agent arguments.
-     * @param instrumentation The instrumentation instance.
-     */
     public static void premain(String arguments, Instrumentation instrumentation) {
-        doMain(instrumentation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Allows the installation of this agent via the attach API.
-     *
-     * @param arguments       The unused agent arguments.
-     * @param instrumentation The instrumentation instance.
-     */
     public static void agentmain(String arguments, Instrumentation instrumentation) {
-        doMain(instrumentation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,9 +73,7 @@ public class Installer {
         Installer.instrumentation = instrumentation;
         try {
             if (!Installer.class.getName().equals(NAME)) {
-                Class.forName(NAME, false, ClassLoader.getSystemClassLoader())
-                        .getField("instrumentation")
-                        .set(null, instrumentation);
+                Class.forName(NAME, false, ClassLoader.getSystemClassLoader()).getField("instrumentation").set(null, instrumentation);
             }
         } catch (Throwable ignored) {
             /* do nothing */

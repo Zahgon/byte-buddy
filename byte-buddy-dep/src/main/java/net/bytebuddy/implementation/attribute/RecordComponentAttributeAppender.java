@@ -20,7 +20,6 @@ import net.bytebuddy.description.annotation.AnnotationDescription;
 import net.bytebuddy.description.type.RecordComponentDescription;
 import net.bytebuddy.description.type.TypeDescription;
 import org.objectweb.asm.RecordComponentVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -49,18 +48,12 @@ public interface RecordComponentAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(RecordComponentVisitor recordComponentVisitor, RecordComponentDescription recordComponentDescription, AnnotationValueFilter annotationValueFilter) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -114,15 +107,8 @@ public interface RecordComponentAttributeAppender {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentAttributeAppender make(TypeDescription typeDescription) {
-                List<RecordComponentAttributeAppender> recordComponentAttributeAppenders = new ArrayList<RecordComponentAttributeAppender>(factories.size());
-                for (Factory factory : factories) {
-                    recordComponentAttributeAppenders.add(factory.make(typeDescription));
-                }
-                return new RecordComponentAttributeAppender.Compound(recordComponentAttributeAppenders);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -137,22 +123,12 @@ public interface RecordComponentAttributeAppender {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(RecordComponentVisitor recordComponentVisitor, RecordComponentDescription recordComponentDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender annotationAppender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnRecordComponent(recordComponentVisitor));
-            annotationAppender = recordComponentDescription.getType().accept(AnnotationAppender.ForTypeAnnotations.ofFieldType(annotationAppender, annotationValueFilter));
-            for (AnnotationDescription annotation : recordComponentDescription.getDeclaredAnnotations()) {
-                annotationAppender = annotationAppender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -177,21 +153,12 @@ public interface RecordComponentAttributeAppender {
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(RecordComponentVisitor recordComponentVisitor, RecordComponentDescription recordComponentDescription, AnnotationValueFilter annotationValueFilter) {
-            AnnotationAppender appender = new AnnotationAppender.Default(new AnnotationAppender.Target.OnRecordComponent(recordComponentVisitor));
-            for (AnnotationDescription annotation : annotations) {
-                appender = appender.append(annotation, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -234,13 +201,8 @@ public interface RecordComponentAttributeAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(RecordComponentVisitor recordComponentVisitor, RecordComponentDescription recordComponentDescription, AnnotationValueFilter annotationValueFilter) {
-            for (RecordComponentAttributeAppender recordComponentAttributeAppender : recordComponentAttributeAppenders) {
-                recordComponentAttributeAppender.apply(recordComponentVisitor, recordComponentDescription, annotationValueFilter);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

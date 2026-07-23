@@ -15,7 +15,6 @@
  */
 package net.bytebuddy.implementation.bytecode.assign;
 
-
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
@@ -45,24 +44,11 @@ public class TypeCasting extends StackManipulation.AbstractBase {
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * Creates a casting to the given, non-primitive type.
-     *
-     * @param typeDefinition The type to which a value should be casted.
-     * @return A stack manipulation that represents the casting.
-     */
     public static StackManipulation to(TypeDefinition typeDefinition) {
-        if (typeDefinition.isPrimitive()) {
-            throw new IllegalArgumentException("Cannot cast to primitive type: " + typeDefinition);
-        }
-        return new TypeCasting(typeDefinition.asErasure());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitTypeInsn(Opcodes.CHECKCAST, typeDescription.getInternalName());
-        return StackSize.ZERO.toIncreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

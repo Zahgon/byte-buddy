@@ -40,15 +40,12 @@ public class NegatingMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> 
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        return !matcher.matches(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "not(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

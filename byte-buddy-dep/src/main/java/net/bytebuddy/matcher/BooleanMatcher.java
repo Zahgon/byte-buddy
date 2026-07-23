@@ -36,16 +36,9 @@ public class BooleanMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> {
      */
     private static final BooleanMatcher<?> FALSE = new BooleanMatcher<Object>(false);
 
-    /**
-     * Returns an element matcher that returns the provided result.
-     *
-     * @param <T>     The type of the matched entity.
-     * @param matches A matcher that always matches or never matches.
-     * @return A matcher that returns the provided result for all inputs.
-     */
     @SuppressWarnings("unchecked")
     public static <T> ElementMatcher.Junction<T> of(boolean matches) {
-        return (ElementMatcher.Junction<T>) (matches ? TRUE : FALSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,15 +55,12 @@ public class BooleanMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> {
         this.matches = matches;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        return matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return Boolean.toString(matches);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,7 +26,6 @@ public enum ParameterManifestation implements ModifierContributor.ForParameter {
      * A non-final parameter. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * A final parameter.
      */
@@ -46,33 +45,19 @@ public enum ParameterManifestation implements ModifierContributor.ForParameter {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_FINAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if this instance represents a final state.
-     *
-     * @return {@code true} if this instance represents a final state.
-     */
     public boolean isFinal() {
-        return this == FINAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

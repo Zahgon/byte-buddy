@@ -71,7 +71,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.visitor.ContextClassVisitor;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -99,7 +98,6 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarInputStream;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
 import static net.bytebuddy.matcher.ElementMatchers.isEquals;
@@ -1977,11 +1975,8 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class Delegator<V> extends ModuleDefinition.AbstractBase.Delegator<V> implements ExportsDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}ModuleDefinition
-                     */
                     public ExportsDefinition<V> to(String... module) {
-                        return to(Arrays.asList(module));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2016,11 +2011,8 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class Delegator<V> extends ModuleDefinition.AbstractBase.Delegator<V> implements OpensDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public OpensDefinition<V> to(String... module) {
-                        return to(Arrays.asList(module));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2032,142 +2024,72 @@ public interface DynamicType extends ClassFileLocator {
              */
             abstract class AbstractBase<U> extends Builder.AbstractBase.Delegator<U> implements ModuleDefinition<U> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> mainClass(@MaybeNull Class<?> type) {
-                    return mainClass(type == null
-                            ? null
-                            : TypeDescription.ForLoadedType.of(type));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> mainClass(@MaybeNull TypeDescription typeDescription) {
-                    if (typeDescription != null && (typeDescription.isArray() || typeDescription.isPrimitive())) {
-                        throw new IllegalArgumentException("Cannot use primitive types for main class: " + typeDescription);
-                    }
-                    return mainClass(typeDescription == null
-                            ? null
-                            : typeDescription.getName());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> packages(String... aPackage) {
-                    return packages(Arrays.asList(aPackage));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> requires(String... module) {
-                    return requires(Arrays.asList(module));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> requires(Collection<String> modules) {
-                    ModuleDefinition<U> definition = this;
-                    for (String module : modules) {
-                        definition = definition.requires(module);
-                    }
-                    return definition;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RequiresDefinition<U> require(String module, ModifierContributor.ForModule.OfRequire... modifierContributor) {
-                    return require(module, Arrays.asList(modifierContributor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RequiresDefinition<U> require(String module, Collection<? extends ModifierContributor.ForModule.OfRequire> modifierContributors) {
-                    return require(module, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> exports(String... aPackage) {
-                    return exports(Arrays.asList(aPackage));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> exports(Collection<String> packages) {
-                    ModuleDefinition<U> definition = this;
-                    for (String aPackage : packages) {
-                        definition = definition.export(aPackage);
-                    }
-                    return definition;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> export(String aPackage, ModifierContributor.ForModule.OfExport... modifierContributor) {
-                    return export(aPackage, Arrays.asList(modifierContributor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> export(String aPackage, Collection<? extends ModifierContributor.ForModule.OfExport> modifierContributors) {
-                    return export(aPackage, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> opens(String... aPackage) {
-                    return opens(Arrays.asList(aPackage));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> opens(Collection<String> packages) {
-                    ModuleDefinition<U> definition = this;
-                    for (String aPackage : packages) {
-                        definition = definition.open(aPackage);
-                    }
-                    return definition;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> open(String aPackage, ModifierContributor.ForModule.OfOpen... modifierContributor) {
-                    return open(aPackage, Arrays.asList(modifierContributor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> open(String aPackage, Collection<? extends ModifierContributor.ForModule.OfOpen> modifierContributors) {
-                    return open(aPackage, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> uses(Class<?>... service) {
-                    return uses(new TypeList.ForLoadedTypes(service));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> uses(TypeDescription... service) {
-                    return uses(Arrays.asList(service));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2187,56 +2109,28 @@ public interface DynamicType extends ClassFileLocator {
                     return uses(names);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> uses(String... service) {
-                    return uses(Arrays.asList(service));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> provides(Class<?> service, Class<?>... implementations) {
-                    return provides(service, Arrays.asList(implementations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> provides(Class<?> service, Collection<Class<?>> implementations) {
-                    return provides(TypeDescription.ForLoadedType.of(service), new TypeList.ForLoadedTypes(new ArrayList<Class<?>>(implementations)));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> provides(TypeDescription service, TypeDescription... implementation) {
-                    return provides(service, Arrays.asList(implementation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> provides(TypeDescription service, Collection<TypeDescription> implementations) {
-                    if (service.isArray() || service.isPrimitive()) {
-                        throw new IllegalArgumentException("Service must be a regular class: " + service);
-                    }
-                    List<String> names = new ArrayList<String>(implementations.size());
-                    for (TypeDescription implementation : implementations) {
-                        if (implementation.isArray() || implementation.isPrimitive() || implementation.isAbstract()) {
-                            throw new IllegalArgumentException("Service implementation must be a regular, non-abstract class: " + implementation);
-                        }
-                        names.add(implementation.getName());
-                    }
-                    return provides(service.getName(), names);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> provides(String service, String... implementations) {
-                    return provides(service, Arrays.asList(implementations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2246,60 +2140,36 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 public abstract static class Delegator<V> extends ModuleDefinition.AbstractBase<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> version(@MaybeNull String version) {
-                        return materialize().version(version);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> mainClass(@MaybeNull String name) {
-                        return materialize().mainClass(name);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> packages(Collection<String> packages) {
-                        return materialize().packages(packages);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public RequiresDefinition<V> require(String module, int modifiers) {
-                        return materialize().require(module, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> export(String aPackage, int modifiers) {
-                        return materialize().export(aPackage, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> open(String aPackage, int modifiers) {
-                        return materialize().open(aPackage, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> uses(Collection<String> services) {
-                        return materialize().uses(services);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<V> provides(String service, Collection<String> implementations) {
-                        return materialize().provides(service, implementations);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
@@ -2388,25 +2258,16 @@ public interface DynamicType extends ClassFileLocator {
              */
             abstract class AbstractBase<U> extends Builder.AbstractBase.Delegator<U> implements TypeVariableDefinition<U> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableDefinition<U> annotateTypeVariable(Annotation... annotation) {
-                    return annotateTypeVariable(Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableDefinition<U> annotateTypeVariable(List<? extends Annotation> annotations) {
-                    return annotateTypeVariable(new AnnotationList.ForLoadedAnnotations(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableDefinition<U> annotateTypeVariable(AnnotationDescription... annotation) {
-                    return annotateTypeVariable(Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2604,49 +2465,28 @@ public interface DynamicType extends ClassFileLocator {
                      */
                     abstract class AbstractBase<U> extends Optional.AbstractBase<U> implements Optional.Valuable<U> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(boolean value) {
-                            return defaultValue(value ? 1 : 0);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(int value) {
-                            return defaultValue(value);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(long value) {
-                            return defaultValue(value);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(float value) {
-                            return defaultValue(value);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(double value) {
-                            return defaultValue(value);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public FieldDefinition.Optional<U> value(String value) {
-                            if (value == null) {
-                                throw new IllegalArgumentException("Cannot define 'null' as constant value");
-                            }
-                            return defaultValue(value);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -2690,32 +2530,25 @@ public interface DynamicType extends ClassFileLocator {
                              * @param transformer                   The field transformer to apply.
                              * @param defaultValue                  The field's default value or {@code null} if no value is to be defined.
                              */
-                            protected Adapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                              Transformer<FieldDescription> transformer,
-                                              @MaybeNull Object defaultValue) {
+                            protected Adapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue) {
                                 this.fieldAttributeAppenderFactory = fieldAttributeAppenderFactory;
                                 this.transformer = transformer;
                                 this.defaultValue = defaultValue;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public FieldDefinition.Optional<V> attribute(FieldAttributeAppender.Factory fieldAttributeAppenderFactory) {
-                                return materialize(new FieldAttributeAppender.Factory.Compound(this.fieldAttributeAppenderFactory, fieldAttributeAppenderFactory), transformer, defaultValue);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                            // In absence of @SafeVarargs
+                            @SuppressWarnings("unchecked")
                             public FieldDefinition.Optional<V> transform(Transformer<FieldDescription> transformer) {
-                                return materialize(fieldAttributeAppenderFactory, new Transformer.Compound<FieldDescription>(this.transformer, transformer), defaultValue);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             @Override
                             protected FieldDefinition.Optional<V> defaultValue(Object defaultValue) {
-                                return materialize(fieldAttributeAppenderFactory, transformer, defaultValue);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -2726,9 +2559,7 @@ public interface DynamicType extends ClassFileLocator {
                              * @param defaultValue                  The field's default value or {@code null} if no value is to be defined.
                              * @return A new field definition that represents the supplied values.
                              */
-                            protected abstract FieldDefinition.Optional<V> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                                                                       Transformer<FieldDescription> transformer,
-                                                                                       @MaybeNull Object defaultValue);
+                            protected abstract FieldDefinition.Optional<V> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue);
                         }
                     }
                 }
@@ -2740,25 +2571,16 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<U> extends Builder.AbstractBase.Delegator<U> implements FieldDefinition.Optional<U> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDefinition.Optional<U> annotateField(Annotation... annotation) {
-                        return annotateField(Arrays.asList(annotation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDefinition.Optional<U> annotateField(List<? extends Annotation> annotations) {
-                        return annotateField(new AnnotationList.ForLoadedAnnotations(annotations));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDefinition.Optional<U> annotateField(AnnotationDescription... annotation) {
-                        return annotateField(Arrays.asList(annotation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2899,11 +2721,8 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<V> extends MethodDefinition.AbstractBase<V> implements ReceiverTypeDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition<V> receiverType(AnnotatedElement receiverType) {
-                        return receiverType(TypeDefinition.Sort.describeAnnotated(receiverType));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2982,11 +2801,8 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<V> implements ImplementationDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public <W> MethodDefinition.ReceiverTypeDefinition<V> defaultValue(W value, Class<? extends W> type) {
-                        return defaultValue(AnnotationDescription.ForLoadedAnnotation.asValue(value, type));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3096,25 +2912,16 @@ public interface DynamicType extends ClassFileLocator {
                      */
                     abstract class AbstractBase<W> extends TypeVariableDefinition.AbstractBase<W> implements Annotatable<W> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableDefinition.Annotatable<W> annotateTypeVariable(Annotation... annotation) {
-                            return annotateTypeVariable(Arrays.asList(annotation));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableDefinition.Annotatable<W> annotateTypeVariable(List<? extends Annotation> annotations) {
-                            return annotateTypeVariable(new AnnotationList.ForLoadedAnnotations(annotations));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableDefinition.Annotatable<W> annotateTypeVariable(AnnotationDescription... annotation) {
-                            return annotateTypeVariable(Arrays.asList(annotation));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -3124,39 +2931,24 @@ public interface DynamicType extends ClassFileLocator {
                          */
                         protected abstract static class Adapter<X> extends TypeVariableDefinition.Annotatable.AbstractBase<X> {
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeVariableDefinition.Annotatable<X> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                                return materialize().typeVariable(symbol, bounds);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> intercept(Implementation implementation) {
-                                return materialize().intercept(implementation);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> withoutCode() {
-                                return materialize().withoutCode();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                                return materialize().defaultValue(annotationValue);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public <V> MethodDefinition.ReceiverTypeDefinition<X> defaultValue(V value, Class<? extends V> type) {
-                                return materialize().defaultValue(value, type);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -3176,32 +2968,20 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<V> extends ImplementationDefinition.AbstractBase<V> implements TypeVariableDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Annotatable<V> typeVariable(String symbol) {
-                        return typeVariable(symbol, Collections.singletonList(Object.class));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Annotatable<V> typeVariable(String symbol, Type... bound) {
-                        return typeVariable(symbol, Arrays.asList(bound));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Annotatable<V> typeVariable(String symbol, List<? extends Type> bounds) {
-                        return typeVariable(symbol, new TypeList.Generic.ForLoadedTypes(bounds));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Annotatable<V> typeVariable(String symbol, TypeDefinition... bound) {
-                        return typeVariable(symbol, Arrays.asList(bound));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3252,25 +3032,16 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<V> extends TypeVariableDefinition.AbstractBase<V> implements ExceptionDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExceptionDefinition<V> throwing(Type... type) {
-                        return throwing(Arrays.asList(type));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExceptionDefinition<V> throwing(List<? extends Type> types) {
-                        return throwing(new TypeList.Generic.ForLoadedTypes(types));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExceptionDefinition<V> throwing(TypeDefinition... type) {
-                        return throwing(Arrays.asList(type));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3398,25 +3169,16 @@ public interface DynamicType extends ClassFileLocator {
                      */
                     abstract class AbstractBase<W> extends ParameterDefinition.AbstractBase<W> implements Annotatable<W> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ParameterDefinition.Annotatable<W> annotateParameter(Annotation... annotation) {
-                            return annotateParameter(Arrays.asList(annotation));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ParameterDefinition.Annotatable<W> annotateParameter(List<? extends Annotation> annotations) {
-                            return annotateParameter(new AnnotationList.ForLoadedAnnotations(annotations));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ParameterDefinition.Annotatable<W> annotateParameter(AnnotationDescription... annotation) {
-                            return annotateParameter(Arrays.asList(annotation));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -3426,53 +3188,32 @@ public interface DynamicType extends ClassFileLocator {
                          */
                         protected abstract static class Adapter<X> extends ParameterDefinition.Annotatable.AbstractBase<X> {
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public ParameterDefinition.Annotatable<X> withParameter(TypeDefinition type, String name, int modifiers) {
-                                return materialize().withParameter(type, name, modifiers);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public ExceptionDefinition<X> throwing(Collection<? extends TypeDefinition> types) {
-                                return materialize().throwing(types);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeVariableDefinition.Annotatable<X> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                                return materialize().typeVariable(symbol, bounds);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> intercept(Implementation implementation) {
-                                return materialize().intercept(implementation);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> withoutCode() {
-                                return materialize().withoutCode();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public MethodDefinition.ReceiverTypeDefinition<X> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                                return materialize().defaultValue(annotationValue);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public <V> MethodDefinition.ReceiverTypeDefinition<X> defaultValue(V value, Class<? extends V> type) {
-                                return materialize().defaultValue(value, type);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -3560,25 +3301,16 @@ public interface DynamicType extends ClassFileLocator {
                          */
                         abstract class AbstractBase<W> extends Simple.AbstractBase<W> implements Annotatable<W> {
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Simple.Annotatable<W> annotateParameter(Annotation... annotation) {
-                                return annotateParameter(Arrays.asList(annotation));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Simple.Annotatable<W> annotateParameter(List<? extends Annotation> annotations) {
-                                return annotateParameter(new AnnotationList.ForLoadedAnnotations(annotations));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public Simple.Annotatable<W> annotateParameter(AnnotationDescription... annotation) {
-                                return annotateParameter(Arrays.asList(annotation));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -3588,53 +3320,32 @@ public interface DynamicType extends ClassFileLocator {
                              */
                             protected abstract static class Adapter<X> extends Simple.Annotatable.AbstractBase<X> {
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Simple.Annotatable<X> withParameter(TypeDefinition type) {
-                                    return materialize().withParameter(type);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public ExceptionDefinition<X> throwing(Collection<? extends TypeDefinition> types) {
-                                    return materialize().throwing(types);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public TypeVariableDefinition.Annotatable<X> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                                    return materialize().typeVariable(symbol, bounds);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public MethodDefinition.ReceiverTypeDefinition<X> intercept(Implementation implementation) {
-                                    return materialize().intercept(implementation);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public MethodDefinition.ReceiverTypeDefinition<X> withoutCode() {
-                                    return materialize().withoutCode();
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public MethodDefinition.ReceiverTypeDefinition<X> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                                    return materialize().defaultValue(annotationValue);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public <V> MethodDefinition.ReceiverTypeDefinition<X> defaultValue(V value, Class<? extends V> type) {
-                                    return materialize().defaultValue(value, type);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 /**
@@ -3654,11 +3365,8 @@ public interface DynamicType extends ClassFileLocator {
                      */
                     abstract class AbstractBase<W> extends ExceptionDefinition.AbstractBase<W> implements Simple<W> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Simple.Annotatable<W> withParameter(Type type) {
-                            return withParameter(TypeDefinition.Sort.describe(type));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -3716,43 +3424,24 @@ public interface DynamicType extends ClassFileLocator {
                      */
                     abstract class AbstractBase<W> extends ParameterDefinition.AbstractBase<W> implements Initial<W> {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Simple.Annotatable<W> withParameter(Type type) {
-                            return withParameter(TypeDefinition.Sort.describe(type));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ExceptionDefinition<W> withParameters(Type... type) {
-                            return withParameters(Arrays.asList(type));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ExceptionDefinition<W> withParameters(List<? extends Type> types) {
-                            return withParameters(new TypeList.Generic.ForLoadedTypes(types));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ExceptionDefinition<W> withParameters(TypeDefinition... type) {
-                            return withParameters(Arrays.asList(type));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ExceptionDefinition<W> withParameters(Collection<? extends TypeDefinition> types) {
-                            ParameterDefinition.Simple<W> parameterDefinition = this;
-                            for (TypeDefinition type : types) {
-                                parameterDefinition = parameterDefinition.withParameter(type);
-                            }
-                            return parameterDefinition;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -3764,39 +3453,24 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<V> extends ExceptionDefinition.AbstractBase<V> implements ParameterDefinition<V> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDefinition.Annotatable<V> withParameter(Type type, String name, ModifierContributor.ForParameter... modifierContributor) {
-                        return withParameter(type, name, Arrays.asList(modifierContributor));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDefinition.Annotatable<V> withParameter(Type type, String name, Collection<? extends ModifierContributor.ForParameter> modifierContributors) {
-                        return withParameter(type, name, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDefinition.Annotatable<V> withParameter(Type type, String name, int modifiers) {
-                        return withParameter(TypeDefinition.Sort.describe(type), name, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDefinition.Annotatable<V> withParameter(TypeDefinition type, String name, ModifierContributor.ForParameter... modifierContributor) {
-                        return withParameter(type, name, Arrays.asList(modifierContributor));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDefinition.Annotatable<V> withParameter(TypeDefinition type, String name, Collection<? extends ModifierContributor.ForParameter> modifierContributors) {
-                        return withParameter(type, name, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3808,46 +3482,28 @@ public interface DynamicType extends ClassFileLocator {
              */
             abstract class AbstractBase<U> extends Builder.AbstractBase.Delegator<U> implements MethodDefinition<U> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateMethod(Annotation... annotation) {
-                    return annotateMethod(Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateMethod(List<? extends Annotation> annotations) {
-                    return annotateMethod(new AnnotationList.ForLoadedAnnotations(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateMethod(AnnotationDescription... annotation) {
-                    return annotateMethod(Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateParameter(int index, Annotation... annotation) {
-                    return annotateParameter(index, Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateParameter(int index, List<? extends Annotation> annotations) {
-                    return annotateParameter(index, new AnnotationList.ForLoadedAnnotations(annotations));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition<U> annotateParameter(int index, AnnotationDescription... annotation) {
-                    return annotateParameter(index, Arrays.asList(annotation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3880,27 +3536,20 @@ public interface DynamicType extends ClassFileLocator {
                      * @param methodAttributeAppenderFactory The method attribute appender factory to apply onto the method that is currently being implemented.
                      * @param transformer                    The transformer to apply onto the method that is currently being implemented.
                      */
-                    protected Adapter(MethodRegistry.Handler handler,
-                                      MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                      Transformer<MethodDescription> transformer) {
+                    protected Adapter(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer) {
                         this.handler = handler;
                         this.methodAttributeAppenderFactory = methodAttributeAppenderFactory;
                         this.transformer = transformer;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition<V> attribute(MethodAttributeAppender.Factory methodAttributeAppenderFactory) {
-                        return materialize(handler, new MethodAttributeAppender.Factory.Compound(this.methodAttributeAppenderFactory, methodAttributeAppenderFactory), transformer);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                    // In absence of @SafeVarargs
+                    @SuppressWarnings("unchecked")
                     public MethodDefinition<V> transform(Transformer<MethodDescription> transformer) {
-                        return materialize(handler, methodAttributeAppenderFactory, new Transformer.Compound<MethodDescription>(this.transformer, transformer));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3911,9 +3560,7 @@ public interface DynamicType extends ClassFileLocator {
                      * @param transformer                    The method transformer to apply onto the method that is currently being implemented.
                      * @return Returns a method definition for the supplied properties.
                      */
-                    protected abstract MethodDefinition<V> materialize(MethodRegistry.Handler handler,
-                                                                       MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                                                       Transformer<MethodDescription> transformer);
+                    protected abstract MethodDefinition<V> materialize(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer);
                 }
             }
         }
@@ -3989,25 +3636,16 @@ public interface DynamicType extends ClassFileLocator {
                  */
                 abstract class AbstractBase<U> extends Builder.AbstractBase.Delegator<U> implements RecordComponentDefinition.Optional<U> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateRecordComponent(Annotation... annotation) {
-                        return annotateRecordComponent(Arrays.asList(annotation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateRecordComponent(List<? extends Annotation> annotations) {
-                        return annotateRecordComponent(new AnnotationList.ForLoadedAnnotations(annotations));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateRecordComponent(AnnotationDescription... annotation) {
-                        return annotateRecordComponent(Arrays.asList(annotation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -4020,529 +3658,280 @@ public interface DynamicType extends ClassFileLocator {
          */
         abstract class AbstractBase<S> implements Builder<S> {
 
-            /**
-             * {@inheritDoc}
-             */
             public ModuleDefinition<S> module(String name, ModifierContributor.ForModule... modifierContributors) {
-                return module(name, Arrays.asList(modifierContributors));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ModuleDefinition<S> module(String name, Collection<? extends ModifierContributor.ForModule> modifierContributors) {
-                return module(name, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ModuleDefinition<S> adjustModule(ModifierContributor.ForModule... modifierContributor) {
-                return adjustModule(Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InnerTypeDefinition.ForType<S> innerTypeOf(Class<?> type) {
-                return innerTypeOf(TypeDescription.ForLoadedType.of(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InnerTypeDefinition<S> innerTypeOf(Method method) {
-                return innerTypeOf(new MethodDescription.ForLoadedMethod(method));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InnerTypeDefinition<S> innerTypeOf(Constructor<?> constructor) {
-                return innerTypeOf(new MethodDescription.ForLoadedConstructor(constructor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> declaredTypes(Class<?>... type) {
-                return declaredTypes(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> declaredTypes(TypeDescription... type) {
-                return declaredTypes(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> declaredTypes(List<? extends Class<?>> type) {
-                return declaredTypes(new TypeList.ForLoadedTypes(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> noNestMate() {
-                return nestHost(TargetType.DESCRIPTION);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> nestHost(Class<?> type) {
-                return nestHost(TypeDescription.ForLoadedType.of(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> nestMembers(Class<?>... type) {
-                return nestMembers(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> nestMembers(TypeDescription... type) {
-                return nestMembers(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> nestMembers(List<? extends Class<?>> types) {
-                return nestMembers(new TypeList.ForLoadedTypes(types));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> permittedSubclass(Class<?>... type) {
-                return permittedSubclass(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> permittedSubclass(TypeDescription... type) {
-                return permittedSubclass(Arrays.asList(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> permittedSubclass(List<? extends Class<?>> types) {
-                return permittedSubclass(new TypeList.ForLoadedTypes(types));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> annotateType(Annotation... annotation) {
-                return annotateType(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> annotateType(List<? extends Annotation> annotations) {
-                return annotateType(new AnnotationList.ForLoadedAnnotations(annotations));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> annotateType(AnnotationDescription... annotation) {
-                return annotateType(Arrays.asList(annotation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> modifiers(ModifierContributor.ForType... modifierContributor) {
-                return modifiers(Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> modifiers(Collection<? extends ModifierContributor.ForType> modifierContributors) {
-                return modifiers(ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> merge(ModifierContributor.ForType... modifierContributor) {
-                return merge(Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition.Optional<S> implement(Type... interfaceType) {
-                return implement(Arrays.asList(interfaceType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition.Optional<S> implement(List<? extends Type> interfaceTypes) {
-                return implement(new TypeList.Generic.ForLoadedTypes(interfaceTypes));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition.Optional<S> implement(TypeDefinition... interfaceType) {
-                return implement(Arrays.asList(interfaceType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableDefinition<S> typeVariable(String symbol) {
-                return typeVariable(symbol, TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableDefinition<S> typeVariable(String symbol, Type... bound) {
-                return typeVariable(symbol, Arrays.asList(bound));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableDefinition<S> typeVariable(String symbol, List<? extends Type> bounds) {
-                return typeVariable(symbol, new TypeList.Generic.ForLoadedTypes(bounds));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableDefinition<S> typeVariable(String symbol, TypeDefinition... bound) {
-                return typeVariable(symbol, Arrays.asList(bound));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentDefinition.Optional<S> defineRecordComponent(String name, Type type) {
-                return defineRecordComponent(name, TypeDefinition.Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentDefinition.Optional<S> define(RecordComponentDescription recordComponentDescription) {
-                return defineRecordComponent(recordComponentDescription.getActualName(), recordComponentDescription.getType());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentDefinition<S> recordComponent(ElementMatcher<? super RecordComponentDescription> matcher) {
-                return recordComponent(new LatentMatcher.Resolved<RecordComponentDescription>(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> defineField(String name, Type type, ModifierContributor.ForField... modifierContributor) {
-                return defineField(name, type, Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> defineField(String name, Type type, Collection<? extends ModifierContributor.ForField> modifierContributors) {
-                return defineField(name, type, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> defineField(String name, Type type, int modifiers) {
-                return defineField(name, TypeDefinition.Sort.describe(type), modifiers);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> defineField(String name, TypeDefinition type, ModifierContributor.ForField... modifierContributor) {
-                return defineField(name, type, Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> defineField(String name, TypeDefinition type, Collection<? extends ModifierContributor.ForField> modifierContributors) {
-                return defineField(name, type, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> define(Field field) {
-                return define(new FieldDescription.ForLoadedField(field));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional.Valuable<S> define(FieldDescription field) {
-                return defineField(field.getName(), field.getType(), field.getModifiers());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional<S> serialVersionUid(long serialVersionUid) {
-                return defineField("serialVersionUID", long.class, Visibility.PRIVATE, FieldManifestation.FINAL, Ownership.STATIC).value(serialVersionUid);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Valuable<S> field(ElementMatcher<? super FieldDescription> matcher) {
-                return field(new LatentMatcher.Resolved<FieldDescription>(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> ignoreAlso(ElementMatcher<? super MethodDescription> ignoredMethods) {
-                return ignoreAlso(new LatentMatcher.Resolved<MethodDescription>(ignoredMethods));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineMethod(String name, Type returnType, ModifierContributor.ForMethod... modifierContributor) {
-                return defineMethod(name, returnType, Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineMethod(String name, Type returnType, Collection<? extends ModifierContributor.ForMethod> modifierContributors) {
-                return defineMethod(name, returnType, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineMethod(String name, Type returnType, int modifiers) {
-                return defineMethod(name, TypeDefinition.Sort.describe(returnType), modifiers);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineMethod(String name, TypeDefinition returnType, ModifierContributor.ForMethod... modifierContributor) {
-                return defineMethod(name, returnType, Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineMethod(String name, TypeDefinition returnType, Collection<? extends ModifierContributor.ForMethod> modifierContributors) {
-                return defineMethod(name, returnType, ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineConstructor(ModifierContributor.ForMethod... modifierContributor) {
-                return defineConstructor(Arrays.asList(modifierContributor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ParameterDefinition.Initial<S> defineConstructor(Collection<? extends ModifierContributor.ForMethod> modifierContributors) {
-                return defineConstructor(ModifierContributor.Resolver.of(modifierContributors).resolve());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> define(Method method) {
-                return define(new MethodDescription.ForLoadedMethod(method));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> define(Constructor<?> constructor) {
-                return define(new MethodDescription.ForLoadedConstructor(constructor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> define(MethodDescription methodDescription) {
-                MethodDefinition.ParameterDefinition.Initial<S> initialParameterDefinition = methodDescription.isConstructor()
-                        ? defineConstructor(methodDescription.getModifiers())
-                        : defineMethod(methodDescription.getInternalName(), methodDescription.getReturnType(), methodDescription.getModifiers());
-                ParameterList<?> parameterList = methodDescription.getParameters();
-                MethodDefinition.ExceptionDefinition<S> exceptionDefinition;
-                if (parameterList.hasExplicitMetaData()) {
-                    MethodDefinition.ParameterDefinition<S> parameterDefinition = initialParameterDefinition;
-                    for (ParameterDescription parameter : parameterList) {
-                        parameterDefinition = parameterDefinition.withParameter(parameter.getType(), parameter.getName(), parameter.getModifiers());
-                    }
-                    exceptionDefinition = parameterDefinition;
-                } else {
-                    exceptionDefinition = initialParameterDefinition.withParameters(parameterList.asTypeList());
-                }
-                MethodDefinition.TypeVariableDefinition<S> typeVariableDefinition = exceptionDefinition.throwing(methodDescription.getExceptionTypes());
-                for (TypeDescription.Generic typeVariable : methodDescription.getTypeVariables()) {
-                    typeVariableDefinition = typeVariableDefinition.typeVariable(typeVariable.getSymbol(), typeVariable.getUpperBounds());
-                }
-                return typeVariableDefinition;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional<S> defineProperty(String name, Type type) {
-                return defineProperty(name, TypeDefinition.Sort.describe(type));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional<S> defineProperty(String name, Type type, boolean readOnly) {
-                return defineProperty(name, TypeDefinition.Sort.describe(type), readOnly);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional<S> defineProperty(String name, TypeDefinition type) {
-                return defineProperty(name, type, false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDefinition.Optional<S> defineProperty(String name, TypeDefinition type, boolean readOnly) {
-                if (name.length() == 0) {
-                    throw new IllegalArgumentException("A bean property cannot have an empty name");
-                } else if (type.represents(void.class)) {
-                    throw new IllegalArgumentException("A bean property cannot have a void type");
-                }
-                DynamicType.Builder<S> builder = this;
-                FieldManifestation fieldManifestation;
-                if (!readOnly) {
-                    builder = builder
-                            .defineMethod("set" + Character.toUpperCase(name.charAt(0)) + name.substring(1), void.class, Visibility.PUBLIC)
-                            .withParameters(type)
-                            .intercept(FieldAccessor.ofField(name));
-                    fieldManifestation = FieldManifestation.PLAIN;
-                } else {
-                    fieldManifestation = FieldManifestation.FINAL;
-                }
-                return builder
-                        .defineMethod((type.represents(boolean.class)
-                                ? "is"
-                                : "get") + Character.toUpperCase(name.charAt(0)) + name.substring(1), type, Visibility.PUBLIC)
-                        .intercept(FieldAccessor.ofField(name))
-                        .defineField(name, type, Visibility.PRIVATE, fieldManifestation);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> method(ElementMatcher<? super MethodDescription> matcher) {
-                return invokable(isMethod().and(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> constructor(ElementMatcher<? super MethodDescription> matcher) {
-                return invokable(isConstructor().and(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDefinition.ImplementationDefinition<S> invokable(ElementMatcher<? super MethodDescription> matcher) {
-                return invokable(new LatentMatcher.Resolved<MethodDescription>(matcher));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> withHashCodeEquals() {
-                return method(isHashCode())
-                        .intercept(HashCodeMethod.usingDefaultOffset().withIgnoredFields(isSynthetic()))
-                        .method(isEquals())
-                        .intercept(EqualsMethod.isolated().withIgnoredFields(isSynthetic()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> withToString() {
-                return method(isToString()).intercept(ToStringMethod.prefixedBySimpleClassName());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> require(TypeDescription type, byte[] binaryRepresentation) {
-                return require(type, binaryRepresentation, LoadedTypeInitializer.NoOp.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> require(TypeDescription type, byte[] binaryRepresentation, LoadedTypeInitializer typeInitializer) {
-                return require(new Default(type, binaryRepresentation, typeInitializer, Collections.<DynamicType>emptyList()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Builder<S> require(DynamicType... auxiliaryType) {
-                return require(Arrays.asList(auxiliaryType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ContextClassVisitor wrap(ClassVisitor classVisitor) {
-                return wrap(classVisitor, AsmVisitorWrapper.NO_FLAGS, AsmVisitorWrapper.NO_FLAGS);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ContextClassVisitor wrap(ClassVisitor classVisitor, TypePool typePool) {
-                return wrap(classVisitor, typePool, AsmVisitorWrapper.NO_FLAGS, AsmVisitorWrapper.NO_FLAGS);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Unloaded<S> make(TypePool typePool) {
-                return make(TypeResolutionStrategy.Passive.INSTANCE, typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Unloaded<S> make() {
-                return make(TypeResolutionStrategy.Passive.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4552,298 +3941,172 @@ public interface DynamicType extends ClassFileLocator {
              */
             public abstract static class Delegator<U> extends AbstractBase<U> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> module(String name, int modifiers) {
-                    return materialize().module(name, modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> adjustModule(ModifierContributor.ForModule... modifierContributor) {
-                    return materialize().adjustModule(modifierContributor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> adjustModule(Collection<? extends ModifierContributor.ForModule> modifierContributors) {
-                    return materialize().adjustModule(modifierContributors);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> visit(AsmVisitorWrapper asmVisitorWrapper) {
-                    return materialize().visit(asmVisitorWrapper);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> initializer(LoadedTypeInitializer loadedTypeInitializer) {
-                    return materialize().initializer(loadedTypeInitializer);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> annotateType(Collection<? extends AnnotationDescription> annotations) {
-                    return materialize().annotateType(annotations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> attribute(TypeAttributeAppender typeAttributeAppender) {
-                    return materialize().attribute(typeAttributeAppender);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> modifiers(int modifiers) {
-                    return materialize().modifiers(modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> merge(Collection<? extends ModifierContributor.ForType> modifierContributors) {
-                    return materialize().merge(modifierContributors);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> suffix(String suffix) {
-                    return materialize().suffix(suffix);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> name(String name) {
-                    return materialize().name(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> topLevelType() {
-                    return materialize().topLevelType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InnerTypeDefinition.ForType<U> innerTypeOf(TypeDescription type) {
-                    return materialize().innerTypeOf(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InnerTypeDefinition<U> innerTypeOf(MethodDescription.InDefinedShape methodDescription) {
-                    return materialize().innerTypeOf(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> declaredTypes(Collection<? extends TypeDescription> types) {
-                    return materialize().declaredTypes(types);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> nestHost(TypeDescription type) {
-                    return materialize().nestHost(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> nestMembers(Collection<? extends TypeDescription> types) {
-                    return materialize().nestMembers(types);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> permittedSubclass(Collection<? extends TypeDescription> types) {
-                    return materialize().permittedSubclass(types);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> unsealed() {
-                    return materialize().unsealed();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ImplementationDefinition.Optional<U> implement(Collection<? extends TypeDefinition> interfaceTypes) {
-                    return materialize().implement(interfaceTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> initializer(ByteCodeAppender byteCodeAppender) {
-                    return materialize().initializer(byteCodeAppender);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> ignoreAlso(ElementMatcher<? super MethodDescription> ignoredMethods) {
-                    return materialize().ignoreAlso(ignoredMethods);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> ignoreAlso(LatentMatcher<? super MethodDescription> ignoredMethods) {
-                    return materialize().ignoreAlso(ignoredMethods);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableDefinition<U> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                    return materialize().typeVariable(symbol, bounds);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> transform(ElementMatcher<? super TypeDescription.Generic> matcher, Transformer<TypeVariableToken> transformer) {
-                    return materialize().transform(matcher, transformer);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDefinition.Optional.Valuable<U> defineField(String name, TypeDefinition type, int modifiers) {
-                    return materialize().defineField(name, type, modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDefinition.Valuable<U> field(LatentMatcher<? super FieldDescription> matcher) {
-                    return materialize().field(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ParameterDefinition.Initial<U> defineMethod(String name, TypeDefinition returnType, int modifiers) {
-                    return materialize().defineMethod(name, returnType, modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ParameterDefinition.Initial<U> defineConstructor(int modifiers) {
-                    return materialize().defineConstructor(modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ImplementationDefinition<U> invokable(LatentMatcher<? super MethodDescription> matcher) {
-                    return materialize().invokable(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> require(Collection<DynamicType> auxiliaryTypes) {
-                    return materialize().require(auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition.Optional<U> defineRecordComponent(String name, TypeDefinition type) {
-                    return materialize().defineRecordComponent(name, type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition.Optional<U> define(RecordComponentDescription recordComponentDescription) {
-                    return materialize().define(recordComponentDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition<U> recordComponent(ElementMatcher<? super RecordComponentDescription> matcher) {
-                    return materialize().recordComponent(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition<U> recordComponent(LatentMatcher<? super RecordComponentDescription> matcher) {
-                    return materialize().recordComponent(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ContextClassVisitor wrap(ClassVisitor classVisitor, int writerFlags, int readerFlags) {
-                    return materialize().wrap(classVisitor, writerFlags, readerFlags);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ContextClassVisitor wrap(ClassVisitor classVisitor, TypePool typePool, int writerFlags, int readerFlags) {
-                    return materialize().wrap(classVisitor, typePool, writerFlags, readerFlags);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DynamicType.Unloaded<U> make() {
-                    return materialize().make();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Unloaded<U> make(TypeResolutionStrategy typeResolutionStrategy) {
-                    return materialize().make(typeResolutionStrategy);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Unloaded<U> make(TypePool typePool) {
-                    return materialize().make(typePool);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Unloaded<U> make(TypeResolutionStrategy typeResolutionStrategy, TypePool typePool) {
-                    return materialize().make(typeResolutionStrategy, typePool);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription toTypeDescription() {
-                    return materialize().toTypeDescription();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4861,32 +4124,20 @@ public interface DynamicType extends ClassFileLocator {
              */
             public abstract static class UsingTypeWriter<U> extends AbstractBase<U> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ContextClassVisitor wrap(ClassVisitor classVisitor, int writerFlags, int readerFlags) {
-                    return toTypeWriter().wrap(classVisitor, writerFlags, readerFlags);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ContextClassVisitor wrap(ClassVisitor classVisitor, TypePool typePool, int writerFlags, int readerFlags) {
-                    return toTypeWriter(typePool).wrap(classVisitor, writerFlags, readerFlags);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DynamicType.Unloaded<U> make(TypeResolutionStrategy typeResolutionStrategy) {
-                    return toTypeWriter().make(typeResolutionStrategy.resolve());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public DynamicType.Unloaded<U> make(TypeResolutionStrategy typeResolutionStrategy, TypePool typePool) {
-                    return toTypeWriter(typePool).make(typeResolutionStrategy.resolve());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5025,24 +4276,7 @@ public interface DynamicType extends ClassFileLocator {
                  * @param ignoredMethods               A matcher for identifying methods that should be excluded from instrumentation.
                  * @param auxiliaryTypes               A list of explicitly defined auxiliary types.
                  */
-                protected Adapter(InstrumentedType.WithFlexibleName instrumentedType,
-                                  FieldRegistry fieldRegistry,
-                                  MethodRegistry methodRegistry,
-                                  RecordComponentRegistry recordComponentRegistry,
-                                  TypeAttributeAppender typeAttributeAppender,
-                                  AsmVisitorWrapper asmVisitorWrapper,
-                                  ClassFileVersion classFileVersion,
-                                  AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                  AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                  AnnotationRetention annotationRetention,
-                                  Implementation.Context.Factory implementationContextFactory,
-                                  MethodGraph.Compiler methodGraphCompiler,
-                                  TypeValidation typeValidation,
-                                  VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                  AsmClassReader.Factory classReaderFactory,
-                                  AsmClassWriter.Factory classWriterFactory,
-                                  LatentMatcher<? super MethodDescription> ignoredMethods,
-                                  List<? extends DynamicType> auxiliaryTypes) {
+                protected Adapter(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes) {
                     this.instrumentedType = instrumentedType;
                     this.fieldRegistry = fieldRegistry;
                     this.methodRegistry = methodRegistry;
@@ -5063,549 +4297,134 @@ public interface DynamicType extends ClassFileLocator {
                     this.auxiliaryTypes = auxiliaryTypes;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> module(String name, int modifiers) {
-                    return new ModuleDefinitionAdapter(name, modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ModuleDefinition<U> adjustModule(Collection<? extends ModifierContributor.ForModule> modifierContributors) {
-                    ModuleDescription moduleDescription = instrumentedType.toModuleDescription();
-                    if (moduleDescription == null) {
-                        throw new IllegalStateException("Expected previous module description for " + instrumentedType);
-                    }
-                    return new ModuleDefinitionAdapter(moduleDescription.getActualName(),
-                            ModifierContributor.Resolver.of(modifierContributors).resolve(moduleDescription.getModifiers()),
-                            moduleDescription.getVersion(),
-                            moduleDescription.getMainClass(),
-                            moduleDescription.getPackages(),
-                            moduleDescription.getRequires(),
-                            moduleDescription.getExports(),
-                            moduleDescription.getOpens(),
-                            moduleDescription.getUses(),
-                            moduleDescription.getProvides());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDefinition.Optional.Valuable<U> defineField(String name, TypeDefinition type, int modifiers) {
-                    return new FieldDefinitionAdapter(new FieldDescription.Token(name, modifiers, type.asGenericType()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDefinition.Valuable<U> field(LatentMatcher<? super FieldDescription> matcher) {
-                    return new FieldMatchAdapter(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ParameterDefinition.Initial<U> defineMethod(String name, TypeDefinition returnType, int modifiers) {
-                    return new MethodDefinitionAdapter(new MethodDescription.Token(name, modifiers, returnType.asGenericType()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ParameterDefinition.Initial<U> defineConstructor(int modifiers) {
-                    return new MethodDefinitionAdapter(new MethodDescription.Token(modifiers));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ImplementationDefinition<U> invokable(LatentMatcher<? super MethodDescription> matcher) {
-                    return new MethodMatchAdapter(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDefinition.ImplementationDefinition.Optional<U> implement(Collection<? extends TypeDefinition> interfaceTypes) {
-                    return new OptionalMethodMatchAdapter(new TypeList.Generic.Explicit(new ArrayList<TypeDefinition>(interfaceTypes)));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                // In absence of @SafeVarargs
+                @SuppressWarnings("unchecked")
                 public Builder<U> ignoreAlso(LatentMatcher<? super MethodDescription> ignoredMethods) {
-                    return materialize(instrumentedType,
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            new LatentMatcher.Disjunction<MethodDescription>(this.ignoredMethods, ignoredMethods),
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition.Optional<U> defineRecordComponent(String name, TypeDefinition type) {
-                    return new RecordComponentDefinitionAdapter(new RecordComponentDescription.Token(name, type.asGenericType()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDefinition<U> recordComponent(LatentMatcher<? super RecordComponentDescription> matcher) {
-                    return new RecordComponentMatchAdapter(matcher);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> initializer(ByteCodeAppender byteCodeAppender) {
-                    return materialize(instrumentedType.withInitializer(byteCodeAppender),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> initializer(LoadedTypeInitializer loadedTypeInitializer) {
-                    return materialize(instrumentedType.withInitializer(loadedTypeInitializer),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> name(String name) {
-                    return materialize(instrumentedType.withName(name),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> suffix(String suffix) {
-                    return name(instrumentedType.getName() + "$" + suffix);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> modifiers(int modifiers) {
-                    return materialize(instrumentedType.withModifiers(modifiers),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> merge(Collection<? extends ModifierContributor.ForType> modifierContributors) {
-                    return materialize(instrumentedType.withModifiers(ModifierContributor.Resolver.of(modifierContributors).resolve(instrumentedType.getModifiers())),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> topLevelType() {
-                    return Adapter.this.materialize(instrumentedType
-                                    .withDeclaringType(TypeDescription.UNDEFINED)
-                                    .withEnclosingType(TypeDescription.UNDEFINED)
-                                    .withLocalClass(false),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InnerTypeDefinition.ForType<U> innerTypeOf(TypeDescription type) {
-                    return new InnerTypeDefinitionForTypeAdapter(type);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InnerTypeDefinition<U> innerTypeOf(MethodDescription.InDefinedShape methodDescription) {
-                    return methodDescription.isTypeInitializer()
-                            ? new InnerTypeDefinitionForTypeAdapter(methodDescription.getDeclaringType())
-                            : new InnerTypeDefinitionForMethodAdapter(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> declaredTypes(Collection<? extends TypeDescription> types) {
-                    return materialize(instrumentedType.withDeclaredTypes(new TypeList.Explicit(new ArrayList<TypeDescription>(types))),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> nestHost(TypeDescription type) {
-                    return materialize(instrumentedType.withNestHost(type),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> nestMembers(Collection<? extends TypeDescription> types) {
-                    return materialize(instrumentedType.withNestMembers(new TypeList.Explicit(new ArrayList<TypeDescription>(types))),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> permittedSubclass(Collection<? extends TypeDescription> types) {
-                    return materialize(instrumentedType.withPermittedSubclasses(new TypeList.Explicit(new ArrayList<TypeDescription>(types))),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> unsealed() {
-                    return materialize(instrumentedType.withPermittedSubclasses(TypeList.UNDEFINED),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeVariableDefinition<U> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                    return new TypeVariableDefinitionAdapter(new TypeVariableToken(symbol, new TypeList.Generic.Explicit(new ArrayList<TypeDefinition>(bounds))));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> transform(ElementMatcher<? super TypeDescription.Generic> matcher, Transformer<TypeVariableToken> transformer) {
-                    return materialize(instrumentedType.withTypeVariables(matcher, transformer),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> attribute(TypeAttributeAppender typeAttributeAppender) {
-                    return materialize(instrumentedType,
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            new TypeAttributeAppender.Compound(this.typeAttributeAppender, typeAttributeAppender),
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> annotateType(Collection<? extends AnnotationDescription> annotations) {
-                    ModuleDescription moduleDescription = instrumentedType.toModuleDescription();
-                    return materialize(instrumentedType
-                                    .withAnnotations(new ArrayList<AnnotationDescription>(annotations))
-                                    .withModuleDescription(moduleDescription == null ? ModuleDescription.UNDEFINED : new ModuleDescription.Latent(moduleDescription.getActualName(),
-                                            moduleDescription.getModifiers(),
-                                            moduleDescription.getVersion(),
-                                            moduleDescription.getMainClass(),
-                                            moduleDescription.getPackages(),
-                                            moduleDescription.getRequires(),
-                                            moduleDescription.getExports(),
-                                            moduleDescription.getOpens(),
-                                            moduleDescription.getUses(),
-                                            moduleDescription.getProvides(),
-                                            CompoundList.of(instrumentedType.getDeclaredAnnotations(), new ArrayList<AnnotationDescription>(annotations)))),
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> visit(AsmVisitorWrapper asmVisitorWrapper) {
-                    return materialize(instrumentedType,
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            new AsmVisitorWrapper.Compound(this.asmVisitorWrapper, asmVisitorWrapper),
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            auxiliaryTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Builder<U> require(Collection<DynamicType> auxiliaryTypes) {
-                    return materialize(instrumentedType,
-                            fieldRegistry,
-                            methodRegistry,
-                            recordComponentRegistry,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            implementationContextFactory,
-                            methodGraphCompiler,
-                            typeValidation,
-                            visibilityBridgeStrategy,
-                            classReaderFactory,
-                            classWriterFactory,
-                            ignoredMethods,
-                            CompoundList.of(this.auxiliaryTypes, new ArrayList<DynamicType>(auxiliaryTypes)));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription toTypeDescription() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5631,24 +4450,7 @@ public interface DynamicType extends ClassFileLocator {
                  * @param auxiliaryTypes               A list of explicitly required auxiliary types.
                  * @return A type builder that represents the supplied arguments.
                  */
-                protected abstract Builder<U> materialize(InstrumentedType.WithFlexibleName instrumentedType,
-                                                          FieldRegistry fieldRegistry,
-                                                          MethodRegistry methodRegistry,
-                                                          RecordComponentRegistry recordComponentRegistry,
-                                                          TypeAttributeAppender typeAttributeAppender,
-                                                          AsmVisitorWrapper asmVisitorWrapper,
-                                                          ClassFileVersion classFileVersion,
-                                                          AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                          AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                          AnnotationRetention annotationRetention,
-                                                          Implementation.Context.Factory implementationContextFactory,
-                                                          MethodGraph.Compiler methodGraphCompiler,
-                                                          TypeValidation typeValidation,
-                                                          VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                                          AsmClassReader.Factory classReaderFactory,
-                                                          AsmClassWriter.Factory classWriterFactory,
-                                                          LatentMatcher<? super MethodDescription> ignoredMethods,
-                                                          List<? extends DynamicType> auxiliaryTypes);
+                protected abstract Builder<U> materialize(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes);
 
                 /**
                  * An adapter for defining a module.
@@ -5711,18 +4513,7 @@ public interface DynamicType extends ClassFileLocator {
                     private final Map<String, ModuleDescription.Provides> provides;
 
                     protected ModuleDefinitionAdapter(String name, int modifiers) {
-                        this(name,
-                                modifiers,
-                                null,
-                                null,
-                                Collections.<String>emptySet(),
-                                "java.base".equals(name)
-                                        ? Collections.<String, ModuleDescription.Requires>emptyMap()
-                                        : Collections.<String, ModuleDescription.Requires>singletonMap("java.base", new ModuleDescription.Requires.Simple(null, Opcodes.ACC_MANDATED)),
-                                Collections.<String, ModuleDescription.Exports>emptyMap(),
-                                Collections.<String, ModuleDescription.Opens>emptyMap(),
-                                Collections.<String>emptySet(),
-                                Collections.<String, ModuleDescription.Provides>emptyMap());
+                        this(name, modifiers, null, null, Collections.<String>emptySet(), "java.base".equals(name) ? Collections.<String, ModuleDescription.Requires>emptyMap() : Collections.<String, ModuleDescription.Requires>singletonMap("java.base", new ModuleDescription.Requires.Simple(null, Opcodes.ACC_MANDATED)), Collections.<String, ModuleDescription.Exports>emptyMap(), Collections.<String, ModuleDescription.Opens>emptyMap(), Collections.<String>emptySet(), Collections.<String, ModuleDescription.Provides>emptyMap());
                     }
 
                     /**
@@ -5739,16 +4530,7 @@ public interface DynamicType extends ClassFileLocator {
                      * @param uses      The services that this module uses.
                      * @param provides  The services that this module provides.
                      */
-                    protected ModuleDefinitionAdapter(String name,
-                                                      int modifiers,
-                                                      @MaybeNull String version,
-                                                      @MaybeNull String mainClass,
-                                                      Set<String> packages,
-                                                      Map<String, ModuleDescription.Requires> requires,
-                                                      Map<String, ModuleDescription.Exports> exports,
-                                                      Map<String, ModuleDescription.Opens> opens,
-                                                      Set<String> uses,
-                                                      Map<String, ModuleDescription.Provides> provides) {
+                    protected ModuleDefinitionAdapter(String name, int modifiers, @MaybeNull String version, @MaybeNull String mainClass, Set<String> packages, Map<String, ModuleDescription.Requires> requires, Map<String, ModuleDescription.Exports> exports, Map<String, ModuleDescription.Opens> opens, Set<String> uses, Map<String, ModuleDescription.Provides> provides) {
                         this.name = name;
                         this.modifiers = modifiers;
                         this.version = version;
@@ -5761,143 +4543,41 @@ public interface DynamicType extends ClassFileLocator {
                         this.provides = provides;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<U> version(@MaybeNull String version) {
-                        return new ModuleDefinitionAdapter(name,
-                                modifiers,
-                                version,
-                                mainClass,
-                                packages,
-                                requires,
-                                exports,
-                                opens,
-                                uses,
-                                provides);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<U> mainClass(@MaybeNull String name) {
-                        return new ModuleDefinitionAdapter(this.name,
-                                modifiers,
-                                version,
-                                name,
-                                packages,
-                                requires,
-                                exports,
-                                opens,
-                                uses,
-                                provides);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<U> packages(Collection<String> packages) {
-                        Set<String> merged = new LinkedHashSet<String>(this.packages);
-                        merged.addAll(packages);
-                        return new ModuleDefinitionAdapter(name,
-                                modifiers,
-                                version,
-                                mainClass,
-                                merged,
-                                requires,
-                                exports,
-                                opens,
-                                uses,
-                                provides);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public RequiresDefinition<U> require(String module, int modifiers) {
-                        return new RequiresDefinitionAdapter(module, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ExportsDefinition<U> export(String aPackage, int modifiers) {
-                        return new ExportsDefinitionAdapter(aPackage, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public OpensDefinition<U> open(String aPackage, int modifiers) {
-                        return new OpensDefinitionAdapter(aPackage, modifiers);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<U> uses(Collection<String> services) {
-                        Set<String> uses = new LinkedHashSet<String>(this.uses);
-                        uses.addAll(services);
-                        return new ModuleDefinitionAdapter(name,
-                                modifiers,
-                                version,
-                                mainClass,
-                                packages,
-                                requires,
-                                exports,
-                                opens,
-                                uses,
-                                provides);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ModuleDefinition<U> provides(String service, Collection<String> implementations) {
-                        Map<String, ModuleDescription.Provides> provides = new LinkedHashMap<String, ModuleDescription.Provides>(this.provides);
-                        provides.put(service, new ModuleDescription.Provides.Simple(new LinkedHashSet<String>(implementations)));
-                        return new ModuleDefinitionAdapter(name,
-                                modifiers,
-                                version,
-                                mainClass,
-                                packages,
-                                requires,
-                                exports,
-                                opens,
-                                uses,
-                                provides);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Builder.AbstractBase.Adapter.this.materialize(instrumentedType.withModuleDescription(new ModuleDescription.Latent(name,
-                                        modifiers,
-                                        version,
-                                        mainClass,
-                                        packages,
-                                        requires,
-                                        exports,
-                                        opens,
-                                        uses,
-                                        provides,
-                                        instrumentedType.getDeclaredAnnotations())).withModifiers(modifiers),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5946,27 +4626,13 @@ public interface DynamicType extends ClassFileLocator {
                             this.version = version;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public RequiresDefinition<U> requiredVersion(@MaybeNull String version) {
-                            return new RequiresDefinitionAdapter(module, modifiers, version);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected ModuleDefinition<U> materialize() {
-                            Map<String, ModuleDescription.Requires> requires = new LinkedHashMap<String, ModuleDescription.Requires>(ModuleDefinitionAdapter.this.requires);
-                            requires.put(module, new ModuleDescription.Requires.Simple(version, modifiers));
-                            return new ModuleDefinitionAdapter(name,
-                                    ModuleDefinitionAdapter.this.modifiers,
-                                    ModuleDefinitionAdapter.this.version,
-                                    mainClass,
-                                    packages,
-                                    requires,
-                                    exports,
-                                    opens,
-                                    uses,
-                                    provides);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6014,29 +4680,13 @@ public interface DynamicType extends ClassFileLocator {
                             this.targets = targets;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ExportsDefinition<U> to(Collection<String> modules) {
-                            Set<String> targets = new LinkedHashSet<String>(this.targets);
-                            targets.addAll(modules);
-                            return new ExportsDefinitionAdapter(aPackage, modifiers, targets);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected ModuleDefinition<U> materialize() {
-                            Map<String, ModuleDescription.Exports> exports = new LinkedHashMap<String, ModuleDescription.Exports>(ModuleDefinitionAdapter.this.exports);
-                            exports.put(aPackage, new ModuleDescription.Exports.Simple(targets, modifiers));
-                            return new ModuleDefinitionAdapter(name,
-                                    ModuleDefinitionAdapter.this.modifiers,
-                                    version,
-                                    mainClass,
-                                    packages,
-                                    requires,
-                                    exports,
-                                    opens,
-                                    uses,
-                                    provides);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6084,29 +4734,13 @@ public interface DynamicType extends ClassFileLocator {
                             this.targets = targets;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public OpensDefinition<U> to(Collection<String> modules) {
-                            Set<String> targets = new LinkedHashSet<String>(this.targets);
-                            targets.addAll(modules);
-                            return new OpensDefinitionAdapter(aPackage, modifiers, targets);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected ModuleDefinition<U> materialize() {
-                            Map<String, ModuleDescription.Opens> opens = new LinkedHashMap<String, ModuleDescription.Opens>(ModuleDefinitionAdapter.this.opens);
-                            opens.put(aPackage, new ModuleDescription.Opens.Simple(targets, modifiers));
-                            return new ModuleDefinitionAdapter(name,
-                                    ModuleDefinitionAdapter.this.modifiers,
-                                    version,
-                                    mainClass,
-                                    packages,
-                                    requires,
-                                    exports,
-                                    opens,
-                                    uses,
-                                    provides);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6131,84 +4765,17 @@ public interface DynamicType extends ClassFileLocator {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Builder<U> asAnonymousType() {
-                        return Adapter.this.materialize(instrumentedType
-                                        .withDeclaringType(TypeDescription.UNDEFINED)
-                                        .withEnclosingType(typeDescription)
-                                        .withAnonymousClass(true),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Builder<U> asMemberType() {
-                        return Adapter.this.materialize(instrumentedType
-                                        .withDeclaringType(typeDescription)
-                                        .withEnclosingType(typeDescription)
-                                        .withAnonymousClass(false)
-                                        .withLocalClass(false),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Adapter.this.materialize(instrumentedType
-                                        .withDeclaringType(TypeDescription.UNDEFINED)
-                                        .withEnclosingType(typeDescription)
-                                        .withLocalClass(true),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6232,56 +4799,13 @@ public interface DynamicType extends ClassFileLocator {
                         this.methodDescription = methodDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Builder<U> asAnonymousType() {
-                        return Adapter.this.materialize(instrumentedType
-                                        .withDeclaringType(TypeDescription.UNDEFINED)
-                                        .withEnclosingMethod(methodDescription)
-                                        .withAnonymousClass(true),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Adapter.this.materialize(instrumentedType
-                                        .withDeclaringType(TypeDescription.UNDEFINED)
-                                        .withEnclosingMethod(methodDescription)
-                                        .withLocalClass(true),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6305,35 +4829,13 @@ public interface DynamicType extends ClassFileLocator {
                         this.token = token;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeVariableDefinition<U> annotateTypeVariable(Collection<? extends AnnotationDescription> annotations) {
-                        return new TypeVariableDefinitionAdapter(new TypeVariableToken(token.getSymbol(),
-                                token.getBounds(),
-                                CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations))));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Adapter.this.materialize(instrumentedType.withTypeVariable(token),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6354,10 +4856,7 @@ public interface DynamicType extends ClassFileLocator {
                      * @param token The token representing the current field definition.
                      */
                     protected FieldDefinitionAdapter(FieldDescription.Token token) {
-                        this(FieldAttributeAppender.ForInstrumentedField.INSTANCE,
-                                Transformer.NoOp.<FieldDescription>make(),
-                                FieldDescription.NO_DEFAULT_VALUE,
-                                token);
+                        this(FieldAttributeAppender.ForInstrumentedField.INSTANCE, Transformer.NoOp.<FieldDescription>make(), FieldDescription.NO_DEFAULT_VALUE, token);
                     }
 
                     /**
@@ -6368,51 +4867,23 @@ public interface DynamicType extends ClassFileLocator {
                      * @param defaultValue                  The field's default value or {@code null} if no value is to be defined.
                      * @param token                         The token representing the current field definition.
                      */
-                    protected FieldDefinitionAdapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                                     Transformer<FieldDescription> transformer,
-                                                     @MaybeNull Object defaultValue,
-                                                     FieldDescription.Token token) {
+                    protected FieldDefinitionAdapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue, FieldDescription.Token token) {
                         super(fieldAttributeAppenderFactory, transformer, defaultValue);
                         this.token = token;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateField(Collection<? extends AnnotationDescription> annotations) {
-                        return new FieldDefinitionAdapter(fieldAttributeAppenderFactory, transformer, defaultValue, new FieldDescription.Token(token.getName(),
-                                token.getModifiers(),
-                                token.getType(),
-                                CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations))));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Builder.AbstractBase.Adapter.this.materialize(instrumentedType.withField(token),
-                                fieldRegistry.prepend(new LatentMatcher.ForFieldToken(token), fieldAttributeAppenderFactory, defaultValue, transformer),
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected Optional<U> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                                      Transformer<FieldDescription> transformer,
-                                                      @MaybeNull Object defaultValue) {
-                        return new FieldDefinitionAdapter(fieldAttributeAppenderFactory, transformer, defaultValue, token);
+                    protected Optional<U> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6433,10 +4904,7 @@ public interface DynamicType extends ClassFileLocator {
                      * @param matcher The matcher for any fields to apply this matcher to.
                      */
                     protected FieldMatchAdapter(LatentMatcher<? super FieldDescription> matcher) {
-                        this(FieldAttributeAppender.NoOp.INSTANCE,
-                                Transformer.NoOp.<FieldDescription>make(),
-                                FieldDescription.NO_DEFAULT_VALUE,
-                                matcher);
+                        this(FieldAttributeAppender.NoOp.INSTANCE, Transformer.NoOp.<FieldDescription>make(), FieldDescription.NO_DEFAULT_VALUE, matcher);
                     }
 
                     /**
@@ -6447,48 +4915,23 @@ public interface DynamicType extends ClassFileLocator {
                      * @param defaultValue                  The field's default value or {@code null} if no value is to be defined.
                      * @param matcher                       The matcher for any fields to apply this matcher to.
                      */
-                    protected FieldMatchAdapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                                Transformer<FieldDescription> transformer,
-                                                @MaybeNull Object defaultValue,
-                                                LatentMatcher<? super FieldDescription> matcher) {
+                    protected FieldMatchAdapter(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue, LatentMatcher<? super FieldDescription> matcher) {
                         super(fieldAttributeAppenderFactory, transformer, defaultValue);
                         this.matcher = matcher;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateField(Collection<? extends AnnotationDescription> annotations) {
-                        return attribute(new FieldAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations)));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Builder.AbstractBase.Adapter.this.materialize(instrumentedType,
-                                fieldRegistry.prepend(matcher, fieldAttributeAppenderFactory, defaultValue, transformer),
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected Optional<U> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                                      Transformer<FieldDescription> transformer,
-                                                      @MaybeNull Object defaultValue) {
-                        return new FieldMatchAdapter(fieldAttributeAppenderFactory, transformer, defaultValue, matcher);
+                    protected Optional<U> materialize(FieldAttributeAppender.Factory fieldAttributeAppenderFactory, Transformer<FieldDescription> transformer, @MaybeNull Object defaultValue) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6512,79 +4955,32 @@ public interface DynamicType extends ClassFileLocator {
                         this.token = token;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ParameterDefinition.Annotatable<U> withParameter(TypeDefinition type, String name, int modifiers) {
-                        return new ParameterAnnotationAdapter(new ParameterDescription.Token(type.asGenericType(), name, modifiers));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Simple.Annotatable<U> withParameter(TypeDefinition type) {
-                        return new SimpleParameterAnnotationAdapter(new ParameterDescription.Token(type.asGenericType()));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ExceptionDefinition<U> throwing(Collection<? extends TypeDefinition> types) {
-                        return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                token.getModifiers(),
-                                token.getTypeVariableTokens(),
-                                token.getReturnType(),
-                                token.getParameterTokens(),
-                                CompoundList.of(token.getExceptionTypes(), new TypeList.Generic.Explicit(new ArrayList<TypeDefinition>(types))),
-                                token.getAnnotations(),
-                                token.getDefaultValue(),
-                                token.getReceiverType()));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.TypeVariableDefinition.Annotatable<U> typeVariable(String symbol, Collection<? extends TypeDefinition> bounds) {
-                        return new TypeVariableAnnotationAdapter(new TypeVariableToken(symbol, new TypeList.Generic.Explicit(new ArrayList<TypeDefinition>(bounds))));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> intercept(Implementation implementation) {
-                        return materialize(new MethodRegistry.Handler.ForImplementation(implementation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> withoutCode() {
-                        return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                (token.getModifiers() & Opcodes.ACC_NATIVE) == 0
-                                        ? ModifierContributor.Resolver.of(MethodManifestation.ABSTRACT).resolve(token.getModifiers())
-                                        : token.getModifiers(),
-                                token.getTypeVariableTokens(),
-                                token.getReturnType(),
-                                token.getParameterTokens(),
-                                token.getExceptionTypes(),
-                                token.getAnnotations(),
-                                token.getDefaultValue(),
-                                token.getReceiverType())).materialize(MethodRegistry.Handler.ForAbstractMethod.INSTANCE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                        return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                ModifierContributor.Resolver.of(MethodManifestation.ABSTRACT).resolve(token.getModifiers()),
-                                token.getTypeVariableTokens(),
-                                token.getReturnType(),
-                                token.getParameterTokens(),
-                                token.getExceptionTypes(),
-                                token.getAnnotations(),
-                                annotationValue,
-                                token.getReceiverType())).materialize(new MethodRegistry.Handler.ForAnnotationValue(annotationValue));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -6619,24 +5015,11 @@ public interface DynamicType extends ClassFileLocator {
 
                         @Override
                         protected MethodDefinition.ParameterDefinition<U> materialize() {
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(MethodDefinitionAdapter.this.token.getName(),
-                                    MethodDefinitionAdapter.this.token.getModifiers(),
-                                    CompoundList.of(MethodDefinitionAdapter.this.token.getTypeVariableTokens(), token),
-                                    MethodDefinitionAdapter.this.token.getReturnType(),
-                                    MethodDefinitionAdapter.this.token.getParameterTokens(),
-                                    MethodDefinitionAdapter.this.token.getExceptionTypes(),
-                                    MethodDefinitionAdapter.this.token.getAnnotations(),
-                                    MethodDefinitionAdapter.this.token.getDefaultValue(),
-                                    MethodDefinitionAdapter.this.token.getReceiverType()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Annotatable<U> annotateTypeVariable(Collection<? extends AnnotationDescription> annotations) {
-                            return new TypeVariableAnnotationAdapter(new TypeVariableToken(token.getSymbol(),
-                                    token.getBounds(),
-                                    CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations))));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6660,27 +5043,13 @@ public interface DynamicType extends ClassFileLocator {
                             this.token = token;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition.ParameterDefinition.Annotatable<U> annotateParameter(Collection<? extends AnnotationDescription> annotations) {
-                            return new ParameterAnnotationAdapter(new ParameterDescription.Token(token.getType(),
-                                    CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations)),
-                                    token.getName(),
-                                    token.getModifiers()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected MethodDefinition.ParameterDefinition<U> materialize() {
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(MethodDefinitionAdapter.this.token.getName(),
-                                    MethodDefinitionAdapter.this.token.getModifiers(),
-                                    MethodDefinitionAdapter.this.token.getTypeVariableTokens(),
-                                    MethodDefinitionAdapter.this.token.getReturnType(),
-                                    CompoundList.of(MethodDefinitionAdapter.this.token.getParameterTokens(), token),
-                                    MethodDefinitionAdapter.this.token.getExceptionTypes(),
-                                    MethodDefinitionAdapter.this.token.getAnnotations(),
-                                    MethodDefinitionAdapter.this.token.getDefaultValue(),
-                                    MethodDefinitionAdapter.this.token.getReceiverType()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6704,27 +5073,13 @@ public interface DynamicType extends ClassFileLocator {
                             this.token = token;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition.ParameterDefinition.Simple.Annotatable<U> annotateParameter(Collection<? extends AnnotationDescription> annotations) {
-                            return new SimpleParameterAnnotationAdapter(new ParameterDescription.Token(token.getType(),
-                                    CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations)),
-                                    token.getName(),
-                                    token.getModifiers()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected MethodDefinition.ParameterDefinition.Simple<U> materialize() {
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(MethodDefinitionAdapter.this.token.getName(),
-                                    MethodDefinitionAdapter.this.token.getModifiers(),
-                                    MethodDefinitionAdapter.this.token.getTypeVariableTokens(),
-                                    MethodDefinitionAdapter.this.token.getReturnType(),
-                                    CompoundList.of(MethodDefinitionAdapter.this.token.getParameterTokens(), token),
-                                    MethodDefinitionAdapter.this.token.getExceptionTypes(),
-                                    MethodDefinitionAdapter.this.token.getAnnotations(),
-                                    MethodDefinitionAdapter.this.token.getDefaultValue(),
-                                    MethodDefinitionAdapter.this.token.getReceiverType()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6740,9 +5095,7 @@ public interface DynamicType extends ClassFileLocator {
                          * @param handler The handler that determines how a method is implemented.
                          */
                         protected AnnotationAdapter(MethodRegistry.Handler handler) {
-                            this(handler,
-                                    MethodAttributeAppender.ForInstrumentedMethod.INCLUDING_RECEIVER,
-                                    Transformer.NoOp.<MethodDescription>make());
+                            this(handler, MethodAttributeAppender.ForInstrumentedMethod.INCLUDING_RECEIVER, Transformer.NoOp.<MethodDescription>make());
                         }
 
                         /**
@@ -6752,92 +5105,30 @@ public interface DynamicType extends ClassFileLocator {
                          * @param methodAttributeAppenderFactory The method attribute appender factory to apply onto the method that is currently being implemented.
                          * @param transformer                    The method transformer to apply onto the method that is currently being implemented.
                          */
-                        protected AnnotationAdapter(MethodRegistry.Handler handler,
-                                                    MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                                    Transformer<MethodDescription> transformer) {
+                        protected AnnotationAdapter(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer) {
                             super(handler, methodAttributeAppenderFactory, transformer);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> receiverType(TypeDescription.Generic receiverType) {
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                    token.getModifiers(),
-                                    token.getTypeVariableTokens(),
-                                    token.getReturnType(),
-                                    token.getParameterTokens(),
-                                    token.getExceptionTypes(),
-                                    token.getAnnotations(),
-                                    token.getDefaultValue(),
-                                    receiverType)).new AnnotationAdapter(handler, methodAttributeAppenderFactory, transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> annotateMethod(Collection<? extends AnnotationDescription> annotations) {
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                    token.getModifiers(),
-                                    token.getTypeVariableTokens(),
-                                    token.getReturnType(),
-                                    token.getParameterTokens(),
-                                    token.getExceptionTypes(),
-                                    CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations)),
-                                    token.getDefaultValue(),
-                                    token.getReceiverType())).new AnnotationAdapter(handler, methodAttributeAppenderFactory, transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> annotateParameter(int index, Collection<? extends AnnotationDescription> annotations) {
-                            List<ParameterDescription.Token> parameterTokens = new ArrayList<ParameterDescription.Token>(token.getParameterTokens());
-                            parameterTokens.set(index, new ParameterDescription.Token(token.getParameterTokens().get(index).getType(),
-                                    CompoundList.of(token.getParameterTokens().get(index).getAnnotations(), new ArrayList<AnnotationDescription>(annotations)),
-                                    token.getParameterTokens().get(index).getName(),
-                                    token.getParameterTokens().get(index).getModifiers()));
-                            return new MethodDefinitionAdapter(new MethodDescription.Token(token.getName(),
-                                    token.getModifiers(),
-                                    token.getTypeVariableTokens(),
-                                    token.getReturnType(),
-                                    parameterTokens,
-                                    token.getExceptionTypes(),
-                                    token.getAnnotations(),
-                                    token.getDefaultValue(),
-                                    token.getReceiverType())).new AnnotationAdapter(handler, methodAttributeAppenderFactory, transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
-                        protected MethodDefinition<U> materialize(MethodRegistry.Handler handler,
-                                                                  MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                                                  Transformer<MethodDescription> transformer) {
-                            return new AnnotationAdapter(handler, methodAttributeAppenderFactory, transformer);
+                        protected MethodDefinition<U> materialize(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected Builder<U> materialize() {
-                            return Builder.AbstractBase.Adapter.this.materialize(instrumentedType.withMethod(token),
-                                    fieldRegistry,
-                                    methodRegistry.prepend(new LatentMatcher.ForMethodToken(token),
-                                            handler,
-                                            methodAttributeAppenderFactory,
-                                            transformer),
-                                    recordComponentRegistry,
-                                    typeAttributeAppender,
-                                    asmVisitorWrapper,
-                                    classFileVersion,
-                                    auxiliaryTypeNamingStrategy,
-                                    annotationValueFilterFactory,
-                                    annotationRetention,
-                                    implementationContextFactory,
-                                    methodGraphCompiler,
-                                    typeValidation,
-                                    visibilityBridgeStrategy,
-                                    classReaderFactory,
-                                    classWriterFactory,
-                                    ignoredMethods,
-                                    auxiliaryTypes);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6862,25 +5153,16 @@ public interface DynamicType extends ClassFileLocator {
                         this.matcher = matcher;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> intercept(Implementation implementation) {
-                        return materialize(new MethodRegistry.Handler.ForImplementation(implementation));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> withoutCode() {
-                        return materialize(MethodRegistry.Handler.ForAbstractMethod.INSTANCE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                        return materialize(new MethodRegistry.Handler.ForAnnotationValue(annotationValue));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -6915,66 +5197,30 @@ public interface DynamicType extends ClassFileLocator {
                          * @param methodAttributeAppenderFactory The method attribute appender factory to apply onto the method that is currently being implemented.
                          * @param transformer                    The method transformer to apply onto the method that is currently being implemented.
                          */
-                        protected AnnotationAdapter(MethodRegistry.Handler handler,
-                                                    MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                                    Transformer<MethodDescription> transformer) {
+                        protected AnnotationAdapter(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer) {
                             super(handler, methodAttributeAppenderFactory, transformer);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> receiverType(TypeDescription.Generic receiverType) {
-                            return new AnnotationAdapter(handler,
-                                    new MethodAttributeAppender.Factory.Compound(methodAttributeAppenderFactory, new MethodAttributeAppender.ForReceiverType(receiverType)),
-                                    transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> annotateMethod(Collection<? extends AnnotationDescription> annotations) {
-                            return new AnnotationAdapter(handler,
-                                    new MethodAttributeAppender.Factory.Compound(methodAttributeAppenderFactory, new MethodAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations))),
-                                    transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public MethodDefinition<U> annotateParameter(int index, Collection<? extends AnnotationDescription> annotations) {
-                            return new AnnotationAdapter(handler,
-                                    new MethodAttributeAppender.Factory.Compound(methodAttributeAppenderFactory, new MethodAttributeAppender.Explicit(index, new ArrayList<AnnotationDescription>(annotations))),
-                                    transformer);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
-                        protected MethodDefinition<U> materialize(MethodRegistry.Handler handler,
-                                                                  MethodAttributeAppender.Factory methodAttributeAppenderFactory,
-                                                                  Transformer<MethodDescription> transformer) {
-                            return new AnnotationAdapter(handler, methodAttributeAppenderFactory, transformer);
+                        protected MethodDefinition<U> materialize(MethodRegistry.Handler handler, MethodAttributeAppender.Factory methodAttributeAppenderFactory, Transformer<MethodDescription> transformer) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected Builder<U> materialize() {
-                            return Builder.AbstractBase.Adapter.this.materialize(instrumentedType,
-                                    fieldRegistry,
-                                    methodRegistry.prepend(matcher, handler, methodAttributeAppenderFactory, transformer),
-                                    recordComponentRegistry,
-                                    typeAttributeAppender,
-                                    asmVisitorWrapper,
-                                    classFileVersion,
-                                    auxiliaryTypeNamingStrategy,
-                                    annotationValueFilterFactory,
-                                    annotationRetention,
-                                    implementationContextFactory,
-                                    methodGraphCompiler,
-                                    typeValidation,
-                                    visibilityBridgeStrategy,
-                                    classReaderFactory,
-                                    classWriterFactory,
-                                    ignoredMethods,
-                                    auxiliaryTypes);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -7001,52 +5247,23 @@ public interface DynamicType extends ClassFileLocator {
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Adapter.this.materialize(instrumentedType.withInterfaces(interfaces),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry,
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> intercept(Implementation implementation) {
-                        return interfaceType().intercept(implementation);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> withoutCode() {
-                        return interfaceType().withoutCode();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDefinition.ReceiverTypeDefinition<U> defaultValue(AnnotationValue<?, ?> annotationValue) {
-                        return interfaceType().defaultValue(annotationValue);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public <V> MethodDefinition.ReceiverTypeDefinition<U> defaultValue(V value, Class<? extends V> type) {
-                        return interfaceType().defaultValue(value, type);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -7090,9 +5307,7 @@ public interface DynamicType extends ClassFileLocator {
                      * @param token A token representing the defined record component.
                      */
                     protected RecordComponentDefinitionAdapter(RecordComponentDescription.Token token) {
-                        this(RecordComponentAttributeAppender.ForInstrumentedRecordComponent.INSTANCE,
-                                Transformer.NoOp.<RecordComponentDescription>make(),
-                                token);
+                        this(RecordComponentAttributeAppender.ForInstrumentedRecordComponent.INSTANCE, Transformer.NoOp.<RecordComponentDescription>make(), token);
                     }
 
                     /**
@@ -7102,63 +5317,29 @@ public interface DynamicType extends ClassFileLocator {
                      * @param transformer                             A transformer to apply on matched record component descriptions.
                      * @param token                                   A token representing the defined record component.
                      */
-                    protected RecordComponentDefinitionAdapter(RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory,
-                                                               Transformer<RecordComponentDescription> transformer,
-                                                               RecordComponentDescription.Token token) {
+                    protected RecordComponentDefinitionAdapter(RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory, Transformer<RecordComponentDescription> transformer, RecordComponentDescription.Token token) {
                         this.recordComponentAttributeAppenderFactory = recordComponentAttributeAppenderFactory;
                         this.transformer = transformer;
                         this.token = token;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateRecordComponent(Collection<? extends AnnotationDescription> annotations) {
-                        return new RecordComponentDefinitionAdapter(recordComponentAttributeAppenderFactory, transformer, new RecordComponentDescription.Token(token.getName(),
-                                token.getType(),
-                                CompoundList.of(token.getAnnotations(), new ArrayList<AnnotationDescription>(annotations))));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> attribute(RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory) {
-                        return new RecordComponentDefinitionAdapter(new RecordComponentAttributeAppender.Factory.Compound(this.recordComponentAttributeAppenderFactory,
-                                recordComponentAttributeAppenderFactory), transformer, token);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                    // In absence of @SafeVarargs
+                    @SuppressWarnings("unchecked")
                     public Optional<U> transform(Transformer<RecordComponentDescription> transformer) {
-                        return new RecordComponentDefinitionAdapter(recordComponentAttributeAppenderFactory,
-                                new Transformer.Compound<RecordComponentDescription>(this.transformer, transformer),
-                                token);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Builder.AbstractBase.Adapter.this.materialize(instrumentedType.withRecordComponent(token),
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry.prepend(new LatentMatcher.ForRecordComponentToken(token),
-                                        recordComponentAttributeAppenderFactory,
-                                        transformer),
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7198,59 +5379,29 @@ public interface DynamicType extends ClassFileLocator {
                      * @param recordComponentAttributeAppenderFactory The record component attribute appender factory to apply.
                      * @param transformer                             A transformer to apply on matched record component descriptions.
                      */
-                    protected RecordComponentMatchAdapter(LatentMatcher<? super RecordComponentDescription> matcher,
-                                                          RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory,
-                                                          Transformer<RecordComponentDescription> transformer) {
+                    protected RecordComponentMatchAdapter(LatentMatcher<? super RecordComponentDescription> matcher, RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory, Transformer<RecordComponentDescription> transformer) {
                         this.matcher = matcher;
                         this.recordComponentAttributeAppenderFactory = recordComponentAttributeAppenderFactory;
                         this.transformer = transformer;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> annotateRecordComponent(Collection<? extends AnnotationDescription> annotations) {
-                        return attribute(new RecordComponentAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations)));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Optional<U> attribute(RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory) {
-                        return new RecordComponentMatchAdapter(matcher, new RecordComponentAttributeAppender.Factory.Compound(this.recordComponentAttributeAppenderFactory,
-                                recordComponentAttributeAppenderFactory), transformer);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    @SuppressWarnings("unchecked")  // In absence of @SafeVarargs
+                    // In absence of @SafeVarargs
+                    @SuppressWarnings("unchecked")
                     public Optional<U> transform(Transformer<RecordComponentDescription> transformer) {
-                        return new RecordComponentMatchAdapter(matcher,
-                                recordComponentAttributeAppenderFactory,
-                                new Transformer.Compound<RecordComponentDescription>(this.transformer, transformer));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Builder<U> materialize() {
-                        return Builder.AbstractBase.Adapter.this.materialize(instrumentedType,
-                                fieldRegistry,
-                                methodRegistry,
-                                recordComponentRegistry.prepend(matcher, recordComponentAttributeAppenderFactory, transformer),
-                                typeAttributeAppender,
-                                asmVisitorWrapper,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                annotationValueFilterFactory,
-                                annotationRetention,
-                                implementationContextFactory,
-                                methodGraphCompiler,
-                                typeValidation,
-                                visibilityBridgeStrategy,
-                                classReaderFactory,
-                                classWriterFactory,
-                                ignoredMethods,
-                                auxiliaryTypes);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -7364,140 +5515,48 @@ public interface DynamicType extends ClassFileLocator {
          */
         private static final String TEMP_SUFFIX = "tmp";
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) throws IOException {
-            if (getTypeDescription().getName().equals(name)) {
-                return new Resolution.Explicit(getBytes());
-            }
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                Resolution resolution = auxiliaryType.locate(name);
-                if (resolution.isResolved()) {
-                    return resolution;
-                }
-            }
-            return new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void close() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<TypeDescription> getAuxiliaryTypeDescriptions() {
-            Set<TypeDescription> types = new LinkedHashSet<TypeDescription>();
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                types.addAll(auxiliaryType.getAllTypeDescriptions());
-            }
-            return types;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<TypeDescription> getAllTypeDescriptions() {
-            Set<TypeDescription> types = new LinkedHashSet<TypeDescription>();
-            types.add(getTypeDescription());
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                types.addAll(auxiliaryType.getAllTypeDescriptions());
-            }
-            return types;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, byte[]> getAllTypes() {
-            Map<TypeDescription, byte[]> allTypes = new LinkedHashMap<TypeDescription, byte[]>();
-            allTypes.put(getTypeDescription(), getBytes());
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                allTypes.putAll(auxiliaryType.getAllTypes());
-            }
-            return allTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, LoadedTypeInitializer> getLoadedTypeInitializers() {
-            Map<TypeDescription, LoadedTypeInitializer> classLoadingCallbacks = new HashMap<TypeDescription, LoadedTypeInitializer>();
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                classLoadingCallbacks.putAll(auxiliaryType.getLoadedTypeInitializers());
-            }
-            classLoadingCallbacks.put(getTypeDescription(), getLoadedTypeInitializer());
-            return classLoadingCallbacks;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasAliveLoadedTypeInitializers() {
-            if (getLoadedTypeInitializer().isAlive()) {
-                return true;
-            }
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                if (auxiliaryType.hasAliveLoadedTypeInitializers()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, byte[]> getAuxiliaryTypes() {
-            Map<TypeDescription, byte[]> auxiliaryTypes = new HashMap<TypeDescription, byte[]>();
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                auxiliaryTypes.put(auxiliaryType.getTypeDescription(), auxiliaryType.getBytes());
-                auxiliaryTypes.putAll(auxiliaryType.getAuxiliaryTypes());
-            }
-            return auxiliaryTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, File> saveIn(File folder) throws IOException {
-            Map<TypeDescription, File> files = new HashMap<TypeDescription, File>();
-            File target = FileSystem.validated(folder, new File(folder, getTypeDescription().getName().replace('.', File.separatorChar) + CLASS_FILE_EXTENSION));
-            if (target.getParentFile() != null && !target.getParentFile().isDirectory() && !target.getParentFile().mkdirs()) {
-                throw new IllegalArgumentException("Could not create directory: " + target.getParentFile());
-            }
-            OutputStream outputStream = new FileOutputStream(target);
-            try {
-                outputStream.write(getBytes());
-            } finally {
-                outputStream.close();
-            }
-            files.put(getTypeDescription(), target);
-            for (DynamicType auxiliaryType : getAuxiliaries()) {
-                files.putAll(auxiliaryType.saveIn(folder));
-            }
-            return files;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public File inject(File sourceJar, File targetJar) throws IOException {
-            return sourceJar.equals(targetJar)
-                    ? inject(sourceJar)
-                    : doInject(sourceJar, targetJar);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public File inject(File jar) throws IOException {
-            FileSystem.getInstance().move(doInject(jar, File.createTempFile(jar.getName(), TEMP_SUFFIX)), jar);
-            return jar;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -7519,9 +5578,7 @@ public interface DynamicType extends ClassFileLocator {
                 Manifest manifest = jarInputStream.getManifest();
                 OutputStream outputStream = new FileOutputStream(targetJar);
                 try {
-                    JarOutputStream jarOutputStream = manifest == null
-                            ? new JarOutputStream(outputStream)
-                            : new JarOutputStream(outputStream, manifest);
+                    JarOutputStream jarOutputStream = manifest == null ? new JarOutputStream(outputStream) : new JarOutputStream(outputStream, manifest);
                     Map<TypeDescription, byte[]> rawAuxiliaryTypes = getAuxiliaryTypes();
                     Map<String, byte[]> files = new HashMap<String, byte[]>();
                     for (Map.Entry<TypeDescription, byte[]> entry : rawAuxiliaryTypes.entrySet()) {
@@ -7561,39 +5618,13 @@ public interface DynamicType extends ClassFileLocator {
             return targetJar;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public File toJar(File file) throws IOException {
-            Manifest manifest = new Manifest();
-            manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, MANIFEST_VERSION);
-            return toJar(file, manifest);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "OS_OPEN_STREAM_EXCEPTION_PATH", justification = "Outer stream holds file handle and is closed")
         public File toJar(File file, Manifest manifest) throws IOException {
-            if (!file.isFile() && !file.createNewFile()) {
-                throw new IllegalArgumentException("Could not create file: " + file);
-            }
-            OutputStream outputStream = new FileOutputStream(file);
-            try {
-                JarOutputStream jarOutputStream = new JarOutputStream(outputStream, manifest);
-                for (Map.Entry<TypeDescription, byte[]> entry : getAuxiliaryTypes().entrySet()) {
-                    jarOutputStream.putNextEntry(new JarEntry(FileSystem.validated(entry.getKey().getInternalName() + CLASS_FILE_EXTENSION)));
-                    jarOutputStream.write(entry.getValue());
-                    jarOutputStream.closeEntry();
-                }
-                jarOutputStream.putNextEntry(new JarEntry(FileSystem.validated(getTypeDescription().getInternalName() + CLASS_FILE_EXTENSION)));
-                jarOutputStream.write(getBytes());
-                jarOutputStream.closeEntry();
-                jarOutputStream.close();
-            } finally {
-                outputStream.close();
-            }
-            return file;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -7632,43 +5663,28 @@ public interface DynamicType extends ClassFileLocator {
          * @param auxiliaryTypes        The auxiliary type required for this dynamic type.
          */
         @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "The array is not modified by class contract.")
-        public Default(TypeDescription typeDescription,
-                       byte[] binaryRepresentation,
-                       LoadedTypeInitializer loadedTypeInitializer,
-                       List<? extends DynamicType> auxiliaryTypes) {
+        public Default(TypeDescription typeDescription, byte[] binaryRepresentation, LoadedTypeInitializer loadedTypeInitializer, List<? extends DynamicType> auxiliaryTypes) {
             this.typeDescription = typeDescription;
             this.binaryRepresentation = binaryRepresentation;
             this.loadedTypeInitializer = loadedTypeInitializer;
             this.auxiliaryTypes = auxiliaryTypes;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getTypeDescription() {
-            return typeDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "The array is not modified by class contract.")
         public byte[] getBytes() {
-            return binaryRepresentation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public LoadedTypeInitializer getLoadedTypeInitializer() {
-            return loadedTypeInitializer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<? extends DynamicType> getAuxiliaries() {
-            return auxiliaryTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -7694,53 +5710,25 @@ public interface DynamicType extends ClassFileLocator {
              * @param auxiliaryTypes         The auxiliary types that are required for this dynamic type.
              * @param typeResolutionStrategy The type resolution strategy to use for initializing the dynamic type.
              */
-            public Unloaded(TypeDescription typeDescription,
-                            byte[] binaryRepresentation,
-                            LoadedTypeInitializer loadedTypeInitializer,
-                            List<? extends DynamicType> auxiliaryTypes,
-                            TypeResolutionStrategy.Resolved typeResolutionStrategy) {
+            public Unloaded(TypeDescription typeDescription, byte[] binaryRepresentation, LoadedTypeInitializer loadedTypeInitializer, List<? extends DynamicType> auxiliaryTypes, TypeResolutionStrategy.Resolved typeResolutionStrategy) {
                 super(typeDescription, binaryRepresentation, loadedTypeInitializer, auxiliaryTypes);
                 this.typeResolutionStrategy = typeResolutionStrategy;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DynamicType.Loaded<T> load(@MaybeNull ClassLoader classLoader) {
-                if (classLoader instanceof InjectionClassLoader && !((InjectionClassLoader) classLoader).isSealed()) {
-                    return load((InjectionClassLoader) classLoader, InjectionClassLoader.Strategy.INSTANCE);
-                } else {
-                    return load(classLoader, ClassLoadingStrategy.Default.WRAPPER);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public <S extends ClassLoader> DynamicType.Loaded<T> load(@MaybeNull S classLoader, ClassLoadingStrategy<? super S> classLoadingStrategy) {
-                return new Default.Loaded<T>(typeDescription,
-                        binaryRepresentation,
-                        loadedTypeInitializer,
-                        auxiliaryTypes,
-                        typeResolutionStrategy.initialize(this, classLoader, classLoadingStrategy));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DynamicType.Unloaded<T> include(DynamicType... dynamicType) {
-                return include(Arrays.asList(dynamicType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public DynamicType.Unloaded<T> include(List<? extends DynamicType> dynamicType) {
-                return new Default.Unloaded<T>(typeDescription,
-                        binaryRepresentation,
-                        loadedTypeInitializer,
-                        CompoundList.of(auxiliaryTypes, dynamicType),
-                        typeResolutionStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -7767,41 +5755,21 @@ public interface DynamicType extends ClassFileLocator {
              * @param auxiliaryTypes        The auxiliary types that are required for this dynamic type.
              * @param loadedTypes           A map of loaded types for this dynamic type and all its auxiliary types.
              */
-            protected Loaded(TypeDescription typeDescription,
-                             byte[] typeByte,
-                             LoadedTypeInitializer loadedTypeInitializer,
-                             List<? extends DynamicType> auxiliaryTypes,
-                             Map<TypeDescription, Class<?>> loadedTypes) {
+            protected Loaded(TypeDescription typeDescription, byte[] typeByte, LoadedTypeInitializer loadedTypeInitializer, List<? extends DynamicType> auxiliaryTypes, Map<TypeDescription, Class<?>> loadedTypes) {
                 super(typeDescription, typeByte, loadedTypeInitializer, auxiliaryTypes);
                 this.loadedTypes = loadedTypes;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<? extends T> getLoaded() {
-                @SuppressWarnings("unchecked")
-                Class<? extends T> type = (Class<? extends T>) loadedTypes.get(typeDescription);
-                if (type == null) {
-                    throw new IllegalStateException(typeDescription + " cannot be loaded explicitly");
-                }
-                return type;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<TypeDescription, Class<?>> getLoadedAuxiliaryTypes() {
-                Map<TypeDescription, Class<?>> loadedAuxiliaryTypes = new HashMap<TypeDescription, Class<?>>(loadedTypes);
-                loadedAuxiliaryTypes.remove(typeDescription);
-                return loadedAuxiliaryTypes;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<TypeDescription, Class<?>> getAllLoaded() {
-                return new HashMap<TypeDescription, Class<?>>(loadedTypes);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

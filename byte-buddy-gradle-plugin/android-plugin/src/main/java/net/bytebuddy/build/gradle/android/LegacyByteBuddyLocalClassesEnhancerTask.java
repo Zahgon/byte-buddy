@@ -39,7 +39,6 @@ import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.InputFiles;
 import org.gradle.api.tasks.OutputDirectory;
 import org.gradle.api.tasks.TaskAction;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -124,82 +123,9 @@ public abstract class LegacyByteBuddyLocalClassesEnhancerTask extends DefaultTas
         return url;
     }
 
-    /**
-     * Executes the plugin for transforming local classes.
-     */
     @TaskAction
     public void execute() {
-        try {
-            ClassFileVersion classFileVersion = ClassFileVersion.ofJavaVersionString(getJavaTargetCompatibilityVersion().get().toString());
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>();
-            for (File file : getRuntimeClasspath().plus(getAndroidBootClasspath()).plus(getByteBuddyClasspath()).getFiles()) {
-                classFileLocators.add(file.isFile()
-                        ? ClassFileLocator.ForJarFile.of(file, classFileVersion)
-                        : ClassFileLocator.ForFolder.of(file, classFileVersion));
-            }
-            classFileLocators.add(ClassFileLocator.ForClassLoader.of(ByteBuddy.class.getClassLoader()));
-            ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileLocators);
-            try {
-                Set<Plugin.Engine.Source> sources = new LinkedHashSet<Plugin.Engine.Source>();
-                for (Directory directory : getLocalClassesDirs().get()) {
-                    sources.add(new Plugin.Engine.Source.ForFolder(directory.getAsFile()));
-                }
-                ClassLoader classLoader = new URLClassLoader(
-                        toUrls(getByteBuddyClasspath().getFiles()),
-                        new URLClassLoader(toUrls(getAndroidBootClasspath().getFiles()), ByteBuddy.class.getClassLoader()));
-                try {
-                    List<Plugin.Factory> factories = new ArrayList<Plugin.Factory>();
-                    BuildLogger buildLogger;
-                    try {
-                        buildLogger = (BuildLogger) Class.forName("net.bytebuddy.build.gradle.GradleBuildLogger")
-                                .getConstructor(Logger.class)
-                                .newInstance(getProject().getLogger());
-                    } catch (Exception exception) {
-                        throw new GradleException("Failed to resolve Gradle build logger", exception);
-                    }
-                    for (String name : Plugin.Engine.Default.scan(classLoader)) {
-                        try {
-                            @SuppressWarnings("unchecked")
-                            Class<? extends Plugin> type = (Class<? extends Plugin>) Class.forName(name, false, classLoader);
-                            if (!Plugin.class.isAssignableFrom(type)) {
-                                throw new GradleException(type.getName() + " does not implement " + Plugin.class.getName());
-                            }
-                            factories.add(new Plugin.Factory.UsingReflection(type)
-                                    .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(AndroidDescriptor.class, AndroidDescriptor.Trivial.LOCAL))
-                                    .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(Logger.class, getProject().getLogger()))
-                                    .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(org.slf4j.Logger.class, getProject().getLogger()))
-                                    .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(BuildLogger.class, buildLogger)));
-                        } catch (Throwable throwable) {
-                            throw new IllegalStateException("Cannot resolve plugin: " + name, throwable);
-                        }
-                    }
-                    Plugin.Engine.Summary summary = Plugin.Engine.Default.of(new EntryPoint.Unvalidated(EntryPoint.Default.DECORATE),
-                                    classFileVersion,
-                                    MethodNameTransformer.Suffixing.withRandomSuffix())
-                            .with(classFileLocator)
-                            .with(classFileVersion)
-                            .apply(new Plugin.Engine.Source.Compound(sources), new Plugin.Engine.Target.ForFolder(getOutputDir().get().getAsFile()), factories);
-                    if (!summary.getFailed().isEmpty()) {
-                        throw new IllegalStateException(summary.getFailed() + " local type transformations have failed");
-                    } else if (summary.getTransformed().isEmpty()) {
-                        getLogger().info("No local types were transformed during plugin execution");
-                    } else {
-                        getLogger().info("Transformed {} local type(s)", summary.getTransformed().size());
-                    }
-                } finally {
-                    if (classLoader instanceof Closeable) {
-                        ((Closeable) classLoader).close();
-                    }
-                    if (classLoader.getParent() instanceof Closeable) {
-                        ((Closeable) classLoader.getParent()).close();
-                    }
-                }
-            } finally {
-                classFileLocator.close();
-            }
-        } catch (IOException exception) {
-            throw new GradleException("Failed to transform local classes", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,10 +161,7 @@ public abstract class LegacyByteBuddyLocalClassesEnhancerTask extends DefaultTas
 
         @Override
         public void execute(LegacyByteBuddyLocalClassesEnhancerTask task) {
-            task.getByteBuddyClasspath().from(byteBuddyConfiguration);
-            task.getAndroidBootClasspath().from(androidExtension.getBootClasspath());
-            task.getRuntimeClasspath().from(runtimeClasspath);
-            task.getJavaTargetCompatibilityVersion().set(androidExtension.getCompileOptions().getTargetCompatibility());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

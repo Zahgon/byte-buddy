@@ -25,7 +25,6 @@ import net.bytebuddy.utility.JavaModule;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -209,11 +208,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
      * @param packageDefinitionStrategy The package definer to be queried for package definitions.
      * @param persistenceHandler        The persistence handler of this class loader.
      */
-    public ByteArrayClassLoader(@MaybeNull ClassLoader parent,
-                                Map<String, byte[]> typeDefinitions,
-                                @MaybeNull ProtectionDomain protectionDomain,
-                                PersistenceHandler persistenceHandler,
-                                PackageDefinitionStrategy packageDefinitionStrategy) {
+    public ByteArrayClassLoader(@MaybeNull ClassLoader parent, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy) {
         this(parent, true, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy);
     }
 
@@ -227,12 +222,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
      * @param packageDefinitionStrategy The package definer to be queried for package definitions.
      * @param persistenceHandler        The persistence handler of this class loader.
      */
-    public ByteArrayClassLoader(@MaybeNull ClassLoader parent,
-                                boolean sealed,
-                                Map<String, byte[]> typeDefinitions,
-                                @MaybeNull ProtectionDomain protectionDomain,
-                                PersistenceHandler persistenceHandler,
-                                PackageDefinitionStrategy packageDefinitionStrategy) {
+    public ByteArrayClassLoader(@MaybeNull ClassLoader parent, boolean sealed, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy) {
         this(parent, sealed, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy, ClassFilePostProcessor.NoOp.INSTANCE);
     }
 
@@ -246,12 +236,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
      * @param persistenceHandler        The persistence handler of this class loader.
      * @param classFilePostProcessor    A post processor for class files to apply p
      */
-    public ByteArrayClassLoader(@MaybeNull ClassLoader parent,
-                                Map<String, byte[]> typeDefinitions,
-                                @MaybeNull ProtectionDomain protectionDomain,
-                                PersistenceHandler persistenceHandler,
-                                PackageDefinitionStrategy packageDefinitionStrategy,
-                                ClassFilePostProcessor classFilePostProcessor) {
+    public ByteArrayClassLoader(@MaybeNull ClassLoader parent, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassFilePostProcessor classFilePostProcessor) {
         this(parent, true, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy, classFilePostProcessor);
     }
 
@@ -266,13 +251,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
      * @param persistenceHandler        The persistence handler of this class loader.
      * @param classFilePostProcessor    A post processor for class files to apply p
      */
-    public ByteArrayClassLoader(@MaybeNull ClassLoader parent,
-                                boolean sealed,
-                                Map<String, byte[]> typeDefinitions,
-                                @MaybeNull ProtectionDomain protectionDomain,
-                                PersistenceHandler persistenceHandler,
-                                PackageDefinitionStrategy packageDefinitionStrategy,
-                                ClassFilePostProcessor classFilePostProcessor) {
+    public ByteArrayClassLoader(@MaybeNull ClassLoader parent, boolean sealed, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassFilePostProcessor classFilePostProcessor) {
         super(parent, sealed);
         this.typeDefinitions = new ConcurrentHashMap<String, byte[]>(typeDefinitions);
         this.protectionDomain = protectionDomain;
@@ -316,161 +295,35 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
         return Class.forName("java.lang.invoke.MethodHandles").getMethod("lookup").invoke(null);
     }
 
-    /**
-     * Loads a given set of class descriptions and their binary representations.
-     *
-     * @param classLoader The parent class loader.
-     * @param types       The unloaded types to be loaded.
-     * @return A map of the given type descriptions pointing to their loaded representations.
-     */
     public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-        return load(classLoader,
-                types,
-                ClassLoadingStrategy.NO_PROTECTION_DOMAIN,
-                PersistenceHandler.LATENT,
-                PackageDefinitionStrategy.Trivial.INSTANCE,
-                false,
-                true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a given set of class descriptions and their binary representations.
-     *
-     * @param classLoader               The parent class loader.
-     * @param types                     The unloaded types to be loaded.
-     * @param protectionDomain          The protection domain to apply where {@code null} references an implicit protection domain.
-     * @param persistenceHandler        The persistence handler of the created class loader.
-     * @param packageDefinitionStrategy The package definer to be queried for package definitions.
-     * @param forbidExisting            {@code true} if the class loading should throw an exception if a class was already loaded by a parent class loader.
-     * @param sealed                    {@code true} if the class loader should be sealed.
-     * @return A map of the given type descriptions pointing to their loaded representations.
-     */
-    public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader,
-                                                      Map<TypeDescription, byte[]> types,
-                                                      @MaybeNull ProtectionDomain protectionDomain,
-                                                      PersistenceHandler persistenceHandler,
-                                                      PackageDefinitionStrategy packageDefinitionStrategy,
-                                                      boolean forbidExisting,
-                                                      boolean sealed) {
-        return load(classLoader,
-                types,
-                protectionDomain,
-                persistenceHandler,
-                packageDefinitionStrategy,
-                ClassLoaderDecorator.Factory.NoOp.INSTANCE,
-                forbidExisting,
-                sealed);
+    public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, boolean forbidExisting, boolean sealed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a given set of class descriptions and their binary representations.
-     *
-     * @param classLoader                 The parent class loader.
-     * @param types                       The unloaded types to be loaded.
-     * @param protectionDomain            The protection domain to apply where {@code null} references an implicit protection domain.
-     * @param persistenceHandler          The persistence handler of the created class loader.
-     * @param packageDefinitionStrategy   The package definer to be queried for package definitions.
-     * @param classLoaderDecoratorFactory The class loader decorator factory to use.
-     * @param forbidExisting              {@code true} if the class loading should throw an exception if a class was already loaded by a parent class loader.
-     * @param sealed                      {@code true} if the class loader should be sealed.
-     * @return A map of the given type descriptions pointing to their loaded representations.
-     */
     @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
-    public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader,
-                                                      Map<TypeDescription, byte[]> types,
-                                                      @MaybeNull ProtectionDomain protectionDomain,
-                                                      PersistenceHandler persistenceHandler,
-                                                      PackageDefinitionStrategy packageDefinitionStrategy,
-                                                      ClassLoaderDecorator.Factory classLoaderDecoratorFactory,
-                                                      boolean forbidExisting,
-                                                      boolean sealed) {
-        Map<String, byte[]> typeDefinitions = new HashMap<String, byte[]>();
-        for (Map.Entry<TypeDescription, byte[]> entry : types.entrySet()) {
-            typeDefinitions.put(entry.getKey().getName(), entry.getValue());
-        }
-        classLoader = new ByteArrayClassLoader(classLoader,
-                sealed,
-                typeDefinitions,
-                protectionDomain,
-                persistenceHandler,
-                packageDefinitionStrategy,
-                ClassFilePostProcessor.NoOp.INSTANCE);
-        ClassLoaderDecorator classLoaderDecorator = classLoaderDecoratorFactory.make(classLoader, typeDefinitions);
-        Map<TypeDescription, Class<?>> result = new LinkedHashMap<TypeDescription, Class<?>>();
-        for (TypeDescription typeDescription : types.keySet()) {
-            if (classLoaderDecorator.isSkipped(typeDescription)) {
-                continue;
-            }
-            try {
-                ClassLoader currentClassLoader = classLoaderDecorator.apply(typeDescription);
-                Class<?> type = Class.forName(typeDescription.getName(), false, currentClassLoader);
-                if (!GraalImageCode.getCurrent().isNativeImageExecution() && forbidExisting && type.getClassLoader() != currentClassLoader) {
-                    throw new IllegalStateException("Class already loaded: " + type);
-                }
-                result.put(typeDescription, type);
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalStateException("Cannot load class " + typeDescription, exception);
-            }
-        }
-        return result;
+    public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassLoaderDecorator.Factory classLoaderDecoratorFactory, boolean forbidExisting, boolean sealed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Map<String, Class<?>> doDefineClasses(Map<String, byte[]> typeDefinitions) throws ClassNotFoundException {
-        Map<String, byte[]> previous = new HashMap<String, byte[]>();
-        for (Map.Entry<String, byte[]> entry : typeDefinitions.entrySet()) {
-            previous.put(entry.getKey(), this.typeDefinitions.putIfAbsent(entry.getKey(), entry.getValue()));
-        }
-        try {
-            Map<String, Class<?>> types = new LinkedHashMap<String, Class<?>>();
-            for (String name : typeDefinitions.keySet()) {
-                synchronized (SYNCHRONIZATION_STRATEGY.initialize().getClassLoadingLock(this, name)) {
-                    types.put(name, loadClass(name));
-                }
-            }
-            return types;
-        } finally {
-            for (Map.Entry<String, byte[]> entry : previous.entrySet()) {
-                if (entry.getValue() == null) {
-                    persistenceHandler.release(entry.getKey(), this.typeDefinitions);
-                } else {
-                    this.typeDefinitions.put(entry.getKey(), entry.getValue());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected Class<?> findClass(String name) throws ClassNotFoundException {
-        byte[] binaryRepresentation = persistenceHandler.lookup(name, typeDefinitions);
-        if (binaryRepresentation == null) {
-            throw new ClassNotFoundException(name);
-        } else {
-            return doPrivileged(new ClassDefinitionAction(name, classFilePostProcessor.transform(this,
-                    name,
-                    protectionDomain,
-                    binaryRepresentation)), accessControlContext);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @MaybeNull
     protected URL findResource(String name) {
-        return persistenceHandler.url(name, typeDefinitions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected Enumeration<URL> findResources(String name) {
-        URL url = persistenceHandler.url(name, typeDefinitions);
-        return url == null
-                ? EmptyEnumeration.INSTANCE
-                : new SingletonEnumeration(url);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -522,31 +375,9 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
             public Initializable run() {
-                try {
-                    try {
-                        Class<?> methodType = Class.forName("java.lang.invoke.MethodType"), methodHandle = Class.forName("java.lang.invoke.MethodHandle");
-                        return new ForJava8CapableVm(Class.forName("java.lang.invoke.MethodHandles$Lookup")
-                                .getMethod("findVirtual", Class.class, String.class, methodType)
-                                .invoke(ByteArrayClassLoader.methodHandle(), ClassLoader.class, "getClassLoadingLock", methodType.getMethod("methodType",
-                                        Class.class,
-                                        Class[].class).invoke(null, Object.class, new Class<?>[]{String.class})),
-                                methodHandle.getMethod("bindTo", Object.class),
-                                methodHandle.getMethod("invokeWithArguments", Object[].class));
-                    } catch (Exception ignored) {
-                        // On the bootstrap class loader, a lookup instance cannot be located reflectively. To avoid issuing a warning for accessing
-                        // a protected method from outside of a class that is caused if the module system does not offer accessing the method.
-                        return ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtLeast(ClassFileVersion.JAVA_V9) && ByteArrayClassLoader.class.getClassLoader() == null
-                                ? SynchronizationStrategy.ForLegacyVm.INSTANCE
-                                : new ForJava7CapableVm(ClassLoader.class.getDeclaredMethod("getClassLoadingLock", String.class));
-                    }
-                } catch (Exception ignored) {
-                    return SynchronizationStrategy.ForLegacyVm.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -560,18 +391,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Object getClassLoadingLock(ByteArrayClassLoader classLoader, String name) {
-                return classLoader;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SynchronizationStrategy initialize() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -595,30 +420,13 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                 this.method = method;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Object getClassLoadingLock(ByteArrayClassLoader classLoader, String name) {
-                try {
-                    return method.invoke(classLoader, name);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException(exception.getTargetException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "DP_DO_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
             public SynchronizationStrategy initialize() {
-                try {
-                    method.setAccessible(true);
-                    return this;
-                } catch (Exception ignored) {
-                    return ForLegacyVm.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -656,24 +464,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                 this.invokeWithArguments = invokeWithArguments;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SynchronizationStrategy initialize() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Object getClassLoadingLock(ByteArrayClassLoader classLoader, String name) {
-                try {
-                    return invokeWithArguments.invoke(bindTo.invoke(methodHandle, classLoader), (Object) new Object[]{name});
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException(exception.getTargetException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -705,31 +501,8 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
             this.binaryRepresentation = binaryRepresentation;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<?> run() {
-            int packageIndex = name.lastIndexOf('.');
-            if (packageIndex != -1) {
-                String packageName = name.substring(0, packageIndex);
-                PackageDefinitionStrategy.Definition definition = packageDefinitionStrategy.define(ByteArrayClassLoader.this, packageName, name);
-                if (definition.isDefined()) {
-                    Package definedPackage = PACKAGE_LOOKUP_STRATEGY.apply(ByteArrayClassLoader.this, packageName);
-                    if (definedPackage == null) {
-                        definePackage(packageName,
-                                definition.getSpecificationTitle(),
-                                definition.getSpecificationVersion(),
-                                definition.getSpecificationVendor(),
-                                definition.getImplementationTitle(),
-                                definition.getImplementationVersion(),
-                                definition.getImplementationVendor(),
-                                definition.getSealBase());
-                    } else if (!definition.isCompatibleTo(definedPackage)) {
-                        throw new SecurityException("Sealing violation for package " + packageName);
-                    }
-                }
-            }
-            return defineClass(name, binaryRepresentation, FROM_BEGINNING, binaryRepresentation.length, protectionDomain);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -758,20 +531,9 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
             public PackageLookupStrategy run() {
-                if (JavaModule.isSupported()) { // Avoid accidental lookup of method with same name in Java 8 J9 VM.
-                    try {
-                        return new PackageLookupStrategy.ForJava9CapableVm(ClassLoader.class.getMethod("getDefinedPackage", String.class));
-                    } catch (Exception ignored) {
-                        return PackageLookupStrategy.ForLegacyVm.INSTANCE;
-                    }
-                } else {
-                    return PackageLookupStrategy.ForLegacyVm.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -785,12 +547,9 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Package apply(ByteArrayClassLoader classLoader, String name) {
-                return classLoader.doGetPackage(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -814,18 +573,9 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                 this.getDefinedPackage = getDefinedPackage;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Package apply(ByteArrayClassLoader classLoader, String name) {
-                try {
-                    return (Package) getDefinedPackage.invoke(classLoader, name);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException(exception.getTargetException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -840,51 +590,45 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          * The manifest persistence handler retains all class file representations and makes them accessible.
          */
         MANIFEST(true) {
+
             @Override
             protected byte[] lookup(String name, ConcurrentMap<String, byte[]> typeDefinitions) {
-                return typeDefinitions.get(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected URL url(String resourceName, ConcurrentMap<String, byte[]> typeDefinitions) {
-                if (!resourceName.endsWith(CLASS_FILE_SUFFIX)) {
-                    return NO_URL;
-                } else if (resourceName.startsWith("/")) {
-                    resourceName = resourceName.substring(1);
-                }
-                String typeName = resourceName.replace('/', '.').substring(FROM_BEGINNING, resourceName.length() - CLASS_FILE_SUFFIX.length());
-                byte[] binaryRepresentation = typeDefinitions.get(typeName);
-                return binaryRepresentation == null
-                        ? NO_URL
-                        : doPrivileged(new UrlDefinitionAction(resourceName, binaryRepresentation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void release(String name, ConcurrentMap<String, byte[]> typeDefinitions) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * The latent persistence handler hides all class file representations and does not make them accessible
          * even before they are loaded.
          */
         LATENT(false) {
+
             @Override
             protected byte[] lookup(String name, ConcurrentMap<String, byte[]> typeDefinitions) {
-                return typeDefinitions.remove(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected URL url(String resourceName, ConcurrentMap<String, byte[]> typeDefinitions) {
-                return NO_URL;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void release(String name, ConcurrentMap<String, byte[]> typeDefinitions) {
-                typeDefinitions.remove(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * The suffix of files in the Java class file format.
@@ -905,13 +649,8 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
             this.manifest = manifest;
         }
 
-        /**
-         * Checks if this persistence handler represents manifest class file storage.
-         *
-         * @return {@code true} if this persistence handler represents manifest class file storage.
-         */
         public boolean isManifest() {
-            return manifest;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1001,22 +740,8 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                 return action.run();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public URL run() {
-                try {
-                    String path = URLEncoder.encode(typeName.replace('.', '/'), ENCODING);
-                    URLStreamHandler handler = new ByteArrayUrlStreamHandler(binaryRepresentation);
-                    URL url = DISPATCHER.of(URI.create(URL_SCHEMA + "://" + path), handler);
-                    return url == null
-                            ? DISPATCHER.make(URL_SCHEMA, path, NO_PORT, NO_FILE, handler)
-                            : url;
-                } catch (MalformedURLException exception) {
-                    throw new IllegalStateException("Cannot create URL for " + typeName, exception);
-                } catch (UnsupportedEncodingException exception) {
-                    throw new IllegalStateException("Could not find encoding: " + ENCODING, exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1039,11 +764,8 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                     this.binaryRepresentation = binaryRepresentation;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 protected URLConnection openConnection(URL url) {
-                    return new ByteArrayUrlConnection(url, new ByteArrayInputStream(binaryRepresentation));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1067,19 +789,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                         this.inputStream = inputStream;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void connect() {
-                        connected = true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public InputStream getInputStream() {
-                        connect(); // Mimics the semantics of an actual URL connection.
-                        return inputStream;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1211,11 +926,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          * @param persistenceHandler        The persistence handler of this class loader.
          * @param packageDefinitionStrategy The package definer to be queried for package definitions.
          */
-        public ChildFirst(@MaybeNull ClassLoader parent,
-                          Map<String, byte[]> typeDefinitions,
-                          @MaybeNull ProtectionDomain protectionDomain,
-                          PersistenceHandler persistenceHandler,
-                          PackageDefinitionStrategy packageDefinitionStrategy) {
+        public ChildFirst(@MaybeNull ClassLoader parent, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy) {
             super(parent, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy);
         }
 
@@ -1229,12 +940,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          * @param persistenceHandler        The persistence handler of this class loader.
          * @param packageDefinitionStrategy The package definer to be queried for package definitions.
          */
-        public ChildFirst(@MaybeNull ClassLoader parent,
-                          boolean sealed,
-                          Map<String, byte[]> typeDefinitions,
-                          @MaybeNull ProtectionDomain protectionDomain,
-                          PersistenceHandler persistenceHandler,
-                          PackageDefinitionStrategy packageDefinitionStrategy) {
+        public ChildFirst(@MaybeNull ClassLoader parent, boolean sealed, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy) {
             super(parent, sealed, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy);
         }
 
@@ -1248,12 +954,7 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          * @param packageDefinitionStrategy The package definer to be queried for package definitions.
          * @param classFilePostProcessor    A post processor for class files to apply p
          */
-        public ChildFirst(@MaybeNull ClassLoader parent,
-                          Map<String, byte[]> typeDefinitions,
-                          @MaybeNull ProtectionDomain protectionDomain,
-                          PersistenceHandler persistenceHandler,
-                          PackageDefinitionStrategy packageDefinitionStrategy,
-                          ClassFilePostProcessor classFilePostProcessor) {
+        public ChildFirst(@MaybeNull ClassLoader parent, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassFilePostProcessor classFilePostProcessor) {
             super(parent, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy, classFilePostProcessor);
         }
 
@@ -1268,160 +969,33 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          * @param packageDefinitionStrategy The package definer to be queried for package definitions.
          * @param classFilePostProcessor    A post processor for class files to apply p
          */
-        public ChildFirst(@MaybeNull ClassLoader parent,
-                          boolean sealed,
-                          Map<String, byte[]> typeDefinitions,
-                          @MaybeNull ProtectionDomain protectionDomain,
-                          PersistenceHandler persistenceHandler,
-                          PackageDefinitionStrategy packageDefinitionStrategy,
-                          ClassFilePostProcessor classFilePostProcessor) {
+        public ChildFirst(@MaybeNull ClassLoader parent, boolean sealed, Map<String, byte[]> typeDefinitions, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassFilePostProcessor classFilePostProcessor) {
             super(parent, sealed, typeDefinitions, protectionDomain, persistenceHandler, packageDefinitionStrategy, classFilePostProcessor);
         }
 
-        /**
-         * Loads a given set of class descriptions and their binary representations using a child-first class loader.
-         *
-         * @param classLoader The parent class loader.
-         * @param types       The unloaded types to be loaded.
-         * @return A map of the given type descriptions pointing to their loaded representations.
-         */
         public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            return load(classLoader,
-                    types,
-                    ClassLoadingStrategy.NO_PROTECTION_DOMAIN,
-                    PersistenceHandler.LATENT,
-                    PackageDefinitionStrategy.Trivial.INSTANCE,
-                    false,
-                    true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Loads a given set of class descriptions and their binary representations using a child-first class loader.
-         *
-         * @param classLoader               The parent class loader.
-         * @param types                     The unloaded types to be loaded.
-         * @param protectionDomain          The protection domain to apply where {@code null} references an implicit protection domain.
-         * @param persistenceHandler        The persistence handler of the created class loader.
-         * @param packageDefinitionStrategy The package definer to be queried for package definitions.
-         * @param forbidExisting            {@code true} if the class loading should throw an exception if a class was already loaded by a parent class loader.
-         * @param sealed                    {@code true} if the class loader should be sealed.
-         * @return A map of the given type descriptions pointing to their loaded representations.
-         */
-        public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader,
-                                                          Map<TypeDescription, byte[]> types,
-                                                          @MaybeNull ProtectionDomain protectionDomain,
-                                                          PersistenceHandler persistenceHandler,
-                                                          PackageDefinitionStrategy packageDefinitionStrategy,
-                                                          boolean forbidExisting,
-                                                          boolean sealed) {
-            return load(classLoader,
-                    types,
-                    protectionDomain,
-                    persistenceHandler,
-                    packageDefinitionStrategy,
-                    ClassLoaderDecorator.Factory.NoOp.INSTANCE,
-                    forbidExisting,
-                    sealed);
+        public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, boolean forbidExisting, boolean sealed) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Loads a given set of class descriptions and their binary representations using a child-first class loader.
-         *
-         * @param classLoader                 The parent class loader.
-         * @param types                       The unloaded types to be loaded.
-         * @param protectionDomain            The protection domain to apply where {@code null} references an implicit protection domain.
-         * @param persistenceHandler          The persistence handler of the created class loader.
-         * @param packageDefinitionStrategy   The package definer to be queried for package definitions.
-         * @param classLoaderDecoratorFactory The class loader decorator factory to use.
-         * @param forbidExisting              {@code true} if the class loading should throw an exception if a class was already loaded by a parent class loader.
-         * @param sealed                      {@code true} if the class loader should be sealed.
-         * @return A map of the given type descriptions pointing to their loaded representations.
-         */
         @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
-        public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader,
-                                                          Map<TypeDescription, byte[]> types,
-                                                          @MaybeNull ProtectionDomain protectionDomain,
-                                                          PersistenceHandler persistenceHandler,
-                                                          PackageDefinitionStrategy packageDefinitionStrategy,
-                                                          ClassLoaderDecorator.Factory classLoaderDecoratorFactory,
-                                                          boolean forbidExisting,
-                                                          boolean sealed) {
-            Map<String, byte[]> typeDefinitions = new HashMap<String, byte[]>();
-            for (Map.Entry<TypeDescription, byte[]> entry : types.entrySet()) {
-                typeDefinitions.put(entry.getKey().getName(), entry.getValue());
-            }
-            classLoader = new ChildFirst(classLoader,
-                    sealed,
-                    typeDefinitions,
-                    protectionDomain,
-                    persistenceHandler,
-                    packageDefinitionStrategy,
-                    ClassFilePostProcessor.NoOp.INSTANCE);
-            ClassLoaderDecorator decorator = classLoaderDecoratorFactory.make(classLoader, typeDefinitions);
-            Map<TypeDescription, Class<?>> result = new LinkedHashMap<TypeDescription, Class<?>>();
-            for (TypeDescription typeDescription : types.keySet()) {
-                if (decorator.isSkipped(typeDescription)) {
-                    continue;
-                }
-                ClassLoader currentClassLoader = decorator.apply(typeDescription);
-                try {
-                    Class<?> type = Class.forName(typeDescription.getName(), false, currentClassLoader);
-                    if (!GraalImageCode.getCurrent().isNativeImageExecution() && forbidExisting && type.getClassLoader() != currentClassLoader) {
-                        throw new IllegalStateException("Class already loaded: " + type);
-                    }
-                    result.put(typeDescription, type);
-                } catch (ClassNotFoundException exception) {
-                    throw new IllegalStateException("Cannot load class " + typeDescription, exception);
-                }
-            }
-            return result;
+        public static Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types, @MaybeNull ProtectionDomain protectionDomain, PersistenceHandler persistenceHandler, PackageDefinitionStrategy packageDefinitionStrategy, ClassLoaderDecorator.Factory classLoaderDecoratorFactory, boolean forbidExisting, boolean sealed) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            synchronized (SYNCHRONIZATION_STRATEGY.initialize().getClassLoadingLock(this, name)) {
-                Class<?> type = findLoadedClass(name);
-                if (type != null) {
-                    return type;
-                }
-                try {
-                    type = findClass(name);
-                    if (resolve) {
-                        resolveClass(type);
-                    }
-                    return type;
-                } catch (ClassNotFoundException exception) {
-                    // If an unknown class is loaded, this implementation causes the findClass method of this instance
-                    // to be triggered twice. This is however of minor importance because this would result in a
-                    // ClassNotFoundException what does not alter the outcome.
-                    return super.loadClass(name, resolve);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public URL getResource(String name) {
-            URL url = persistenceHandler.url(name, typeDefinitions);
-            // If a class resource is defined by this class loader but it is not defined in a manifest manner,
-            // the resource of the parent class loader should be shadowed by 'null'. Note that the delegation
-            // model causes a redundant query to the persistent handler but renders a correct result.
-            return url != null || isShadowed(name)
-                    ? url
-                    : super.getResource(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Enumeration<URL> getResources(String name) throws IOException {
-            URL url = persistenceHandler.url(name, typeDefinitions);
-            return url == null
-                    ? super.getResources(name)
-                    : new PrependingEnumeration(url, super.getResources(name));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1472,26 +1046,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
                 this.enumeration = enumeration;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean hasMoreElements() {
-                return nextElement != null && enumeration.hasMoreElements();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public URL nextElement() {
-                if (nextElement != null && enumeration.hasMoreElements()) {
-                    try {
-                        return nextElement;
-                    } finally {
-                        nextElement = enumeration.nextElement();
-                    }
-                } else {
-                    throw new NoSuchElementException();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1506,18 +1066,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasMoreElements() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public URL nextElement() {
-            throw new NoSuchElementException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1541,26 +1095,12 @@ public class ByteArrayClassLoader extends InjectionClassLoader {
             this.element = element;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasMoreElements() {
-            return element != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public URL nextElement() {
-            if (element == null) {
-                throw new NoSuchElementException();
-            } else {
-                try {
-                    return element;
-                } finally {
-                    element = null;
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

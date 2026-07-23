@@ -41,24 +41,11 @@ public class TypeCreation extends StackManipulation.AbstractBase {
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * Creates a type creation for the given type.
-     *
-     * @param typeDescription The type to be created.
-     * @return A stack manipulation that represents the creation of the given type.
-     */
     public static StackManipulation of(TypeDescription typeDescription) {
-        if (typeDescription.isArray() || typeDescription.isPrimitive() || typeDescription.isAbstract()) {
-            throw new IllegalArgumentException(typeDescription + " is not instantiable");
-        }
-        return new TypeCreation(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitTypeInsn(Opcodes.NEW, typeDescription.getInternalName());
-        return new Size(1, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

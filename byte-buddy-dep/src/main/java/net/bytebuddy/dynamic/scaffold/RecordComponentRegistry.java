@@ -23,7 +23,6 @@ import net.bytebuddy.implementation.attribute.RecordComponentAttributeAppender;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -50,9 +49,7 @@ public interface RecordComponentRegistry {
      * @param transformer                             The record component transformer to apply to any matched record component.
      * @return An adapted version of this method registry.
      */
-    RecordComponentRegistry prepend(LatentMatcher<? super RecordComponentDescription> matcher,
-                                    RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory,
-                                    Transformer<RecordComponentDescription> transformer);
+    RecordComponentRegistry prepend(LatentMatcher<? super RecordComponentDescription> matcher, RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory, Transformer<RecordComponentDescription> transformer);
 
     /**
      * Prepares the record component registry for a given instrumented type.
@@ -77,11 +74,8 @@ public interface RecordComponentRegistry {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(RecordComponentDescription recordComponentDescription) {
-                return new Record.ForImplicitRecordComponent(recordComponentDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -113,33 +107,12 @@ public interface RecordComponentRegistry {
             this.entries = entries;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public RecordComponentRegistry prepend(LatentMatcher<? super RecordComponentDescription> matcher,
-                                               RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory,
-                                               Transformer<RecordComponentDescription> transformer) {
-            List<Entry> entries = new ArrayList<Entry>(this.entries.size() + 1);
-            entries.add(new Entry(matcher, recordComponentAttributeAppenderFactory, transformer));
-            entries.addAll(this.entries);
-            return new Default(entries);
+        public RecordComponentRegistry prepend(LatentMatcher<? super RecordComponentDescription> matcher, RecordComponentAttributeAppender.Factory recordComponentAttributeAppenderFactory, Transformer<RecordComponentDescription> transformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentRegistry.Compiled compile(TypeDescription instrumentedType) {
-            List<Compiled.Entry> entries = new ArrayList<Compiled.Entry>(this.entries.size());
-            Map<RecordComponentAttributeAppender.Factory, RecordComponentAttributeAppender> recordComponentAttributeAppenders = new HashMap<RecordComponentAttributeAppender.Factory, RecordComponentAttributeAppender>();
-            for (Entry entry : this.entries) {
-                RecordComponentAttributeAppender recordComponentAttributeAppender = recordComponentAttributeAppenders.get(entry.getRecordComponentAttributeAppender());
-                if (recordComponentAttributeAppender == null) {
-                    recordComponentAttributeAppender = entry.getRecordComponentAttributeAppender().make(instrumentedType);
-                    recordComponentAttributeAppenders.put(entry.getRecordComponentAttributeAppender(), recordComponentAttributeAppender);
-                }
-                entries.add(new Compiled.Entry(entry.resolve(instrumentedType), recordComponentAttributeAppender, entry.getTransformer()));
-            }
-            return new Compiled(instrumentedType, entries);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -170,37 +143,22 @@ public interface RecordComponentRegistry {
              * @param recordComponentAttributeAppender The record component attribute appender factory to apply on any matched record component.
              * @param transformer                      The record component transformer to apply to any matched record component.
              */
-            protected Entry(LatentMatcher<? super RecordComponentDescription> matcher,
-                            RecordComponentAttributeAppender.Factory recordComponentAttributeAppender,
-                            Transformer<RecordComponentDescription> transformer) {
+            protected Entry(LatentMatcher<? super RecordComponentDescription> matcher, RecordComponentAttributeAppender.Factory recordComponentAttributeAppender, Transformer<RecordComponentDescription> transformer) {
                 this.matcher = matcher;
                 this.recordComponentAttributeAppender = recordComponentAttributeAppender;
                 this.transformer = transformer;
             }
 
-            /**
-             * Returns the record component attribute appender factory to apply on any matched record component.
-             *
-             * @return The record component attribute appender factory to apply on any matched record component.
-             */
             protected RecordComponentAttributeAppender.Factory getRecordComponentAttributeAppender() {
-                return recordComponentAttributeAppender;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the record component transformer to apply to any matched record component.
-             *
-             * @return The record component transformer to apply to any matched record component.
-             */
             protected Transformer<RecordComponentDescription> getTransformer() {
-                return transformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ElementMatcher<? super RecordComponentDescription> resolve(TypeDescription typeDescription) {
-                return matcher.resolve(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -231,16 +189,8 @@ public interface RecordComponentRegistry {
                 this.entries = entries;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(RecordComponentDescription recordComponentDescription) {
-                for (Entry entry : entries) {
-                    if (entry.matches(recordComponentDescription)) {
-                        return entry.bind(instrumentedType, recordComponentDescription);
-                    }
-                }
-                return new Record.ForImplicitRecordComponent(recordComponentDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -271,30 +221,18 @@ public interface RecordComponentRegistry {
                  * @param recordComponentAttributeAppender The record component attribute appender to apply on any matched record component.
                  * @param transformer                      The record component transformer to apply to any matched record component.
                  */
-                protected Entry(ElementMatcher<? super RecordComponentDescription> matcher,
-                                RecordComponentAttributeAppender recordComponentAttributeAppender,
-                                Transformer<RecordComponentDescription> transformer) {
+                protected Entry(ElementMatcher<? super RecordComponentDescription> matcher, RecordComponentAttributeAppender recordComponentAttributeAppender, Transformer<RecordComponentDescription> transformer) {
                     this.matcher = matcher;
                     this.recordComponentAttributeAppender = recordComponentAttributeAppender;
                     this.transformer = transformer;
                 }
 
-                /**
-                 * Binds this entry to the provided record component description.
-                 *
-                 * @param instrumentedType           The instrumented type for which this entry applies.
-                 * @param recordComponentDescription The record component description to be bound to this entry.
-                 * @return A record representing the binding of this entry to the provided record component.
-                 */
                 protected Record bind(TypeDescription instrumentedType, RecordComponentDescription recordComponentDescription) {
-                    return new Record.ForExplicitRecordComponent(recordComponentAttributeAppender, transformer.transform(instrumentedType, recordComponentDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(@MaybeNull RecordComponentDescription target) {
-                    return matcher.matches(target);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

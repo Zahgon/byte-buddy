@@ -20,7 +20,6 @@ import org.gradle.api.GradleException;
 import org.gradle.api.file.SourceDirectorySet;
 import org.gradle.api.tasks.SourceSet;
 import org.gradle.api.tasks.compile.AbstractCompile;
-
 import java.io.File;
 import java.lang.reflect.Method;
 
@@ -70,17 +69,6 @@ public class ByteBuddySimpleTaskConfiguration extends AbstractByteBuddyTaskConfi
     @Override
     @SuppressWarnings("deprecation")
     protected void configureDirectories(SourceDirectorySet source, AbstractCompile compileTask, ByteBuddySimpleTask byteBuddyTask) {
-        if (GET_DESTINATION_DIR == null || SET_DESTINATION_DIR == null) {
-            throw new GradleException("Cannot use simple configuration on Gradle version that does not support direct destination directory resolution");
-        }
-        try {
-            File raw = new File((File) GET_DESTINATION_DIR.invoke(compileTask), "../" + source.getName() + RAW_FOLDER_SUFFIX).getCanonicalFile(), processed = (File) GET_DESTINATION_DIR.invoke(compileTask);
-            SET_DESTINATION_DIR.invoke(compileTask, raw);
-            byteBuddyTask.setSource(raw);
-            byteBuddyTask.setTarget(processed);
-            byteBuddyTask.setClassPath(compileTask.getClasspath());
-        } catch (Exception exception) {
-            throw new GradleException("Could not resolve raw class folder", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

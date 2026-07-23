@@ -31,7 +31,6 @@ public enum LongConstant implements StackManipulation {
      * A {@code long} constant of value {@code 0L}.
      */
     ZERO(Opcodes.LCONST_0),
-
     /**
      * A {@code long} constant of value {@code 1L}.
      */
@@ -56,37 +55,16 @@ public enum LongConstant implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Creates a stack manipulation for loading a {@code long} value onto the operand stack.
-     * <p>&nbsp;</p>
-     * This is achieved either by invoking a specific opcode, if any, or by creating a constant pool entry.
-     *
-     * @param value The {@code long} value to load onto the stack.
-     * @return A stack manipulation for loading the given {@code long} value.
-     */
     public static StackManipulation forValue(long value) {
-        if (value == 0L) {
-            return ZERO;
-        } else if (value == 1L) {
-            return ONE;
-        } else {
-            return new ConstantPool(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,12 +87,8 @@ public enum LongConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitLdcInsn(value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

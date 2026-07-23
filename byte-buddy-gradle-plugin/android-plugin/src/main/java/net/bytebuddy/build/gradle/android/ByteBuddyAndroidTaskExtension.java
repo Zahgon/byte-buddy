@@ -21,7 +21,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.gradle.api.Action;
 import org.gradle.api.Project;
 import org.gradle.api.file.FileCollection;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -105,213 +104,92 @@ public class ByteBuddyAndroidTaskExtension {
         discovery = Discovery.EMPTY;
     }
 
-    /**
-     * Returns the transformations to apply.
-     *
-     * @return The transformations to apply.
-     */
     public List<Transformation> getTransformations() {
-        return transformations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an additional transformation.
-     *
-     * @param closure The closure to configure the transformation.
-     */
     public void transformation(Closure<Transformation> closure) {
-        transformations.add((Transformation) project.configure(new Transformation(project), closure));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an additional transformation.
-     *
-     * @param action The action to configure the transformation.
-     */
     public void transformation(Action<Transformation> action) {
-        Transformation transformation = new Transformation(project);
-        action.execute(transformation);
-        transformations.add(transformation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the entry point to use.
-     *
-     * @return The entry point to use.
-     */
     public EntryPoint getEntryPoint() {
-        return entryPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the entry point to use.
-     *
-     * @param entryPoint The entry point to use.
-     */
     public void setEntryPoint(EntryPoint entryPoint) {
-        this.entryPoint = entryPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the suffix to use for rebased methods or the empty string if a random suffix should be used.
-     *
-     * @return The suffix to use for rebased methods or the empty string if a random suffix should be used.
-     */
     public String getSuffix() {
-        return suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the suffix to use for rebased methods or the empty string if a random suffix should be used.
-     *
-     * @param suffix The suffix to use for rebased methods or the empty string if a random suffix should be used.
-     */
     public void setSuffix(String suffix) {
-        this.suffix = suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the transformation should fail if a live initializer is used.
-     *
-     * @return {@code true} if the transformation should fail if a live initializer is used.
-     */
     public boolean isFailOnLiveInitializer() {
-        return failOnLiveInitializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if the transformation should fail if a live initializer is used.
-     *
-     * @param failOnLiveInitializer {@code true} if the transformation should fail if a live initializer is used.
-     */
     public void setFailOnLiveInitializer(boolean failOnLiveInitializer) {
-        this.failOnLiveInitializer = failOnLiveInitializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a warning should be issued for an empty type set.
-     *
-     * @return {@code true} if a warning should be issued for an empty type set.
-     */
     public boolean isWarnOnEmptyTypeSet() {
-        return warnOnEmptyTypeSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a warning should be issued for an empty type set.
-     *
-     * @param warnOnEmptyTypeSet {@code true} if a warning should be issued for an empty type set.
-     */
     public void setWarnOnEmptyTypeSet(boolean warnOnEmptyTypeSet) {
-        this.warnOnEmptyTypeSet = warnOnEmptyTypeSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a warning should be issued for an empty type set.
-     *
-     * @return {@code true} if a warning should be issued for an empty type set.
-     */
     public boolean isFailFast() {
-        return failFast;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if a warning should be issued for an empty type set.
-     *
-     * @param failFast {@code true} if a warning should be issued for an empty type set.
-     */
     public void setFailFast(boolean failFast) {
-        this.failFast = failFast;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if extended parsing should be used.
-     *
-     * @return {@code true} if extended parsing should be used.
-     */
     public boolean isExtendedParsing() {
-        return extendedParsing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines if extended parsing should be used.
-     *
-     * @param extendedParsing {@code true} if extended parsing should be used.
-     */
     public void setExtendedParsing(boolean extendedParsing) {
-        this.extendedParsing = extendedParsing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines the discovery for finding plugins on the class path.
-     *
-     * @return The discovery for finding plugins on the class path.
-     */
     public Discovery getDiscovery() {
-        return discovery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines the discovery for finding plugins on the class path.
-     *
-     * @param discovery The discovery for finding plugins on the class path.
-     */
     public void setDiscovery(Discovery discovery) {
-        this.discovery = discovery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     *
-     * @return The number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     */
     public int getThreads() {
-        return threads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     *
-     * @param threads The number of threads to use for transforming or {@code 0} if the transformation should be applied in the main thread.
-     */
     public void setThreads(int threads) {
-        this.threads = threads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @return The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     @MaybeNull
     public FileCollection getDiscoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @param discoverySet The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     public void setDiscoverySet(@MaybeNull FileCollection discoverySet) {
-        this.discoverySet = discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies this extension's properties.
-     *
-     * @param task The task to configure.
-     */
     protected void configure(ByteBuddyLocalClassesEnhancerTask task) {
-        task.getTransformations().convention(getTransformations());
-        task.getEntryPoint().convention(getEntryPoint());
-        task.getSuffix().convention(getSuffix());
-        task.getFailOnLiveInitializer().convention(isFailOnLiveInitializer());
-        task.getWarnOnEmptyTypeSet().convention(isWarnOnEmptyTypeSet());
-        task.getFailFast().convention(isFailFast());
-        task.getExtendedParsing().convention(isExtendedParsing());
-        task.getDiscovery().convention(getDiscovery());
-        task.getThreads().convention(getThreads());
-        task.getDiscoverySet().setFrom(getDiscoverySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,7 +27,6 @@ import net.bytebuddy.implementation.bytecode.StackSize;
 import net.bytebuddy.implementation.bytecode.assign.TypeCasting;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,22 +39,18 @@ public enum MethodVariableAccess {
      * The accessor handler for a JVM-integer.
      */
     INTEGER(Opcodes.ILOAD, Opcodes.ISTORE, StackSize.SINGLE),
-
     /**
      * The accessor handler for a {@code long}.
      */
     LONG(Opcodes.LLOAD, Opcodes.LSTORE, StackSize.DOUBLE),
-
     /**
      * The accessor handler for a {@code float}.
      */
     FLOAT(Opcodes.FLOAD, Opcodes.FSTORE, StackSize.SINGLE),
-
     /**
      * The accessor handler for a {@code double}.
      */
     DOUBLE(Opcodes.DLOAD, Opcodes.DSTORE, StackSize.DOUBLE),
-
     /**
      * The accessor handler for a reference type.
      */
@@ -89,113 +84,41 @@ public enum MethodVariableAccess {
         this.storeOpcode = storeOpcode;
     }
 
-    /**
-     * Locates the correct accessor for a variable of a given type.
-     *
-     * @param typeDefinition The type of the variable to be loaded.
-     * @return An accessor for the given type.
-     */
     public static MethodVariableAccess of(TypeDefinition typeDefinition) {
-        if (typeDefinition.isPrimitive()) {
-            if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(void.class)) {
-                throw new IllegalArgumentException("Variable type cannot be void");
-            } else {
-                return INTEGER;
-            }
-        } else {
-            return REFERENCE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads all arguments of the provided method onto the operand stack.
-     *
-     * @param methodDescription The method for which all parameters are to be loaded onto the operand stack.
-     * @return A stack manipulation that loads all parameters of the provided method onto the operand stack.
-     */
     public static MethodLoading allArgumentsOf(MethodDescription methodDescription) {
-        return new MethodLoading(methodDescription, MethodLoading.TypeCastingHandler.NoOp.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a reference to the {@code this} reference what is only meaningful for a non-static method.
-     *
-     * @return A stack manipulation loading the {@code this} reference.
-     */
     @CachedReturnPlugin.Enhance("loadThis")
     public static StackManipulation loadThis() {
-        return MethodVariableAccess.REFERENCE.loadFrom(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack assignment for a reading given offset of the local variable array.
-     *
-     * @param offset The offset of the variable where {@code double} and {@code long} types count two slots.
-     * @return A stack manipulation representing the variable read.
-     */
     public StackManipulation loadFrom(int offset) {
-        return new OffsetLoading(offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack assignment for writing to a given offset of the local variable array.
-     *
-     * @param offset The offset of the variable where {@code double} and {@code long} types count two slots.
-     * @return A stack manipulation representing the variable write.
-     */
     public StackManipulation storeAt(int offset) {
-        return new OffsetWriting(offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack assignment for incrementing the given offset of the local variable array.
-     *
-     * @param offset The offset of the variable where {@code double} and {@code long} types count two slots.
-     * @param value  The incremented value.
-     * @return A stack manipulation representing the variable write.
-     */
     public StackManipulation increment(int offset, int value) {
-        if (this != INTEGER) {
-            throw new IllegalStateException("Cannot increment type: " + this);
-        }
-        return new OffsetIncrementing(offset, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a parameter's value onto the operand stack.
-     *
-     * @param parameterDescription The parameter which to load onto the operand stack.
-     * @return A stack manipulation loading a parameter onto the operand stack.
-     */
     public static StackManipulation load(ParameterDescription parameterDescription) {
-        return of(parameterDescription.getType()).loadFrom(parameterDescription.getOffset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Stores the top operand stack value at the supplied parameter.
-     *
-     * @param parameterDescription The parameter which to store a value for.
-     * @return A stack manipulation storing the top operand stack value at this parameter.
-     */
     public static StackManipulation store(ParameterDescription parameterDescription) {
-        return of(parameterDescription.getType()).storeAt(parameterDescription.getOffset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Increments the value of the supplied parameter.
-     *
-     * @param parameterDescription The parameter which to increment.
-     * @param value                The value to increment with.
-     * @return A stack manipulation incrementing the supplied parameter.
-     */
     public static StackManipulation increment(ParameterDescription parameterDescription, int value) {
-        return of(parameterDescription.getType()).increment(parameterDescription.getOffset(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,40 +148,16 @@ public enum MethodVariableAccess {
             this.typeCastingHandler = typeCastingHandler;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>();
-            for (ParameterDescription parameterDescription : methodDescription.getParameters()) {
-                TypeDescription parameterType = parameterDescription.getType().asErasure();
-                stackManipulations.add(of(parameterType).loadFrom(parameterDescription.getOffset()));
-                stackManipulations.add(typeCastingHandler.ofIndex(parameterType, parameterDescription.getIndex()));
-            }
-            return new Compound(stackManipulations).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Prepends a reference to the {@code this} instance to the loaded parameters if the represented method is non-static.
-         *
-         * @return A stack manipulation that loads all method parameters onto the operand stack while additionally loading a reference
-         * to {@code this} if the represented is non-static. Any potential parameter transformation is preserved.
-         */
         public StackManipulation prependThisReference() {
-            return methodDescription.isStatic()
-                    ? this
-                    : new Compound(MethodVariableAccess.loadThis(), this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Applies a transformation to all loaded arguments of the method being loaded to be casted to the corresponding parameter of
-         * the provided method. This way, the parameters can be used for invoking a bridge target method.
-         *
-         * @param bridgeTarget The method that is the target of the bridge method for which the parameters are being loaded.
-         * @return A stack manipulation that loads all parameters casted to the types of the supplied bridge target.
-         */
         public MethodLoading asBridgeOf(MethodDescription bridgeTarget) {
-            return new MethodLoading(methodDescription, new TypeCastingHandler.ForBridgeTarget(bridgeTarget));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -285,11 +184,8 @@ public enum MethodVariableAccess {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation ofIndex(TypeDescription parameterType, int index) {
-                    return Trivial.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -314,14 +210,8 @@ public enum MethodVariableAccess {
                     this.bridgeTarget = bridgeTarget;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation ofIndex(TypeDescription parameterType, int index) {
-                    TypeDescription targetType = bridgeTarget.getParameters().get(index).getType().asErasure();
-                    return parameterType.equals(targetType)
-                            ? Trivial.INSTANCE
-                            : TypeCasting.to(targetType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -347,12 +237,8 @@ public enum MethodVariableAccess {
             this.offset = offset;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitVarInsn(loadOpcode, offset);
-            return size.toIncreasingSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -376,12 +262,8 @@ public enum MethodVariableAccess {
             this.offset = offset;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitVarInsn(storeOpcode, offset);
-            return size.toDecreasingSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -412,13 +294,8 @@ public enum MethodVariableAccess {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitIincInsn(offset, value);
-            return Size.ZERO;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

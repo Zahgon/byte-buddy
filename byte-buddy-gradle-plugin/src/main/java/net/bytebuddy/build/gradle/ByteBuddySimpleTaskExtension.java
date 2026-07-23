@@ -21,7 +21,6 @@ import org.gradle.api.Project;
 import org.gradle.api.file.FileCollection;
 import org.gradle.api.tasks.InputFiles;
 import org.gradle.api.tasks.Optional;
-
 import javax.inject.Inject;
 import java.io.File;
 
@@ -46,44 +45,34 @@ public class ByteBuddySimpleTaskExtension extends AbstractByteBuddyTaskExtension
         super(project);
     }
 
-    /**
-     * Returns the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @return The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     @MaybeNull
     @InputFiles
     @Optional
     public Iterable<File> getDiscoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @param discoverySet The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     public void setDiscoverySet(@MaybeNull Iterable<File> discoverySet) {
-        this.discoverySet = discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isEmptyDiscovery() {
-        return discoverySet == null || !discoverySet.iterator().hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void doConfigure(ByteBuddySimpleTask task) {
-        task.setDiscoverySet(discoverySet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void discoverySet(FileCollection fileCollection) {
-        discoverySet = fileCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Class<ByteBuddySimpleTask> toType() {
-        return ByteBuddySimpleTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

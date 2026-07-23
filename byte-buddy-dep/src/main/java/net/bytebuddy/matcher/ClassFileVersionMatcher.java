@@ -50,12 +50,11 @@ public class ClassFileVersionMatcher<T extends TypeDescription> extends ElementM
 
     @Override
     protected boolean doMatch(T target) {
-        ClassFileVersion classFileVersion = target.getClassFileVersion();
-        return classFileVersion != null && (atMost ? classFileVersion.isAtMost(this.classFileVersion) : classFileVersion.isAtLeast(this.classFileVersion));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasClassFileVersion(at " + (atMost ? "most" : "least") + " " + classFileVersion + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

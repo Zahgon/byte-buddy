@@ -20,7 +20,6 @@ import net.bytebuddy.build.CachedReturnPlugin;
 import net.bytebuddy.utility.CompoundList;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.SoftReference;
@@ -93,124 +92,31 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
         cache = new ConcurrentHashMap<StorageKey, ConcurrentMap<T, Object>>();
     }
 
-    /**
-     * Finds a stored type or returns {@code null} if no type was stored.
-     *
-     * @param classLoader The class loader for which this type is stored or {@code null} for the bootstrap loader.
-     * @param key         The key for the type in question.
-     * @return The stored type or {@code null} if no type was stored.
-     */
     @MaybeNull
     @SuppressFBWarnings(value = "GC_UNRELATED_TYPES", justification = "Cross-comparison is intended.")
     public Class<?> find(@MaybeNull ClassLoader classLoader, T key) {
-        ConcurrentMap<T, Object> storage = cache.get(new LookupKey(classLoader));
-        if (storage == null) {
-            return NOT_FOUND;
-        } else {
-            Object value = storage.get(key);
-            if (value == null) {
-                return NOT_FOUND;
-            } else if (value instanceof Reference<?>) {
-                return (Class<?>) ((Reference<?>) value).get();
-            } else {
-                return (Class<?>) value;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inserts a new type into the cache. If a type with the same class loader and key was inserted previously, the cache is not updated.
-     *
-     * @param classLoader The class loader for which this type is stored or {@code null} for the bootstrap loader.
-     * @param key         The key for the type in question.
-     * @param type        The type to insert of no previous type was stored in the cache.
-     * @return The supplied type or a previously submitted type for the same class loader and key combination.
-     */
     @SuppressFBWarnings(value = "GC_UNRELATED_TYPES", justification = "Cross-comparison is intended.")
     public Class<?> insert(@MaybeNull ClassLoader classLoader, T key, Class<?> type) {
-        ConcurrentMap<T, Object> storage = cache.get(new LookupKey(classLoader));
-        if (storage == null) {
-            storage = new ConcurrentHashMap<T, Object>();
-            ConcurrentMap<T, Object> previous = cache.putIfAbsent(new StorageKey(classLoader, this), storage);
-            if (previous != null) {
-                storage = previous;
-            }
-        }
-        Object value = sort.wrap(type), previous = storage.putIfAbsent(key, value);
-        while (previous != null) {
-            Class<?> previousType = (Class<?>) (previous instanceof Reference<?>
-                    ? ((Reference<?>) previous).get()
-                    : previous);
-            if (previousType != null) {
-                return previousType;
-            } else if (storage.remove(key, previous)) {
-                previous = storage.putIfAbsent(key, value);
-            } else {
-                previous = storage.get(key);
-                if (previous == null) {
-                    previous = storage.putIfAbsent(key, value);
-                }
-            }
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds an existing type or inserts a new one if the previous type was not found.
-     *
-     * @param classLoader The class loader for which this type is stored or {@code null} for the bootstrap loader.
-     * @param key         The key for the type in question.
-     * @param lazy        A lazy creator for the type to insert of no previous type was stored in the cache.
-     * @return The lazily created type or a previously submitted type for the same class loader and key combination.
-     */
     public Class<?> findOrInsert(@MaybeNull ClassLoader classLoader, T key, Callable<Class<?>> lazy) {
-        Class<?> type = find(classLoader, key);
-        if (type != null) {
-            return type;
-        } else {
-            try {
-                return insert(classLoader, key, lazy.call());
-            } catch (Throwable throwable) {
-                throw new IllegalArgumentException("Could not create type", throwable);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds an existing type or inserts a new one if the previous type was not found.
-     *
-     * @param classLoader The class loader for which this type is stored or {@code null} for the bootstrap loader.
-     * @param key         The key for the type in question.
-     * @param lazy        A lazy creator for the type to insert of no previous type was stored in the cache.
-     * @param monitor     A monitor to lock before creating the lazy type.
-     * @return The lazily created type or a previously submitted type for the same class loader and key combination.
-     */
     public Class<?> findOrInsert(@MaybeNull ClassLoader classLoader, T key, Callable<Class<?>> lazy, Object monitor) {
-        Class<?> type = find(classLoader, key);
-        if (type != null) {
-            return type;
-        } else {
-            synchronized (monitor) {
-                return findOrInsert(classLoader, key, lazy);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes any stale class loader entries from the cache.
-     */
     public void expungeStaleEntries() {
-        Reference<?> reference;
-        while ((reference = poll()) != null) {
-            cache.remove(reference);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Clears the entire cache.
-     */
     public void clear() {
-        cache.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,31 +128,35 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
          * Creates a cache where cached types are wrapped by {@link WeakReference}s.
          */
         WEAK {
+
             @Override
             protected Reference<Class<?>> wrap(Class<?> type) {
-                return new WeakReference<Class<?>>(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Creates a cache where cached types are wrapped by {@link SoftReference}s.
          */
         SOFT {
+
             @Override
             protected Reference<Class<?>> wrap(Class<?> type) {
-                return new SoftReference<Class<?>>(type);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * Creates a cache where cached types are strongly referenced.
          */
         STRONG {
+
             @Override
             protected Class<?> wrap(Class<?> type) {
-                return type;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Wraps a type as a {@link Reference}.
@@ -285,22 +195,13 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
 
         @Override
         public int hashCode() {
-            return hashCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressFBWarnings(value = "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", justification = "Cross-comparison is intended.")
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other instanceof LookupKey) {
-                return classLoader == ((LookupKey) other).classLoader;
-            } else if (other instanceof StorageKey) {
-                StorageKey storageKey = (StorageKey) other;
-                return hashCode == storageKey.hashCode && classLoader == storageKey.get();
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -327,23 +228,13 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
 
         @Override
         public int hashCode() {
-            return hashCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressFBWarnings(value = "EQ_CHECK_FOR_OPERAND_NOT_COMPATIBLE_WITH_THIS", justification = "Cross-comparison is intended.")
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other instanceof LookupKey) {
-                LookupKey lookupKey = (LookupKey) other;
-                return hashCode == lookupKey.hashCode && get() == lookupKey.classLoader;
-            } else if (other instanceof StorageKey) {
-                StorageKey storageKey = (StorageKey) other;
-                return hashCode == storageKey.hashCode && get() == storageKey.get();
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -373,48 +264,20 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
             super(sort);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<?> find(@MaybeNull ClassLoader classLoader, S key) {
-            try {
-                return super.find(classLoader, key);
-            } finally {
-                expungeStaleEntries();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<?> insert(@MaybeNull ClassLoader classLoader, S key, Class<?> type) {
-            try {
-                return super.insert(classLoader, key, type);
-            } finally {
-                expungeStaleEntries();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<?> findOrInsert(@MaybeNull ClassLoader classLoader, S key, Callable<Class<?>> builder) {
-            try {
-                return super.findOrInsert(classLoader, key, builder);
-            } finally {
-                expungeStaleEntries();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<?> findOrInsert(@MaybeNull ClassLoader classLoader, S key, Callable<Class<?>> builder, Object monitor) {
-            try {
-                return super.findOrInsert(classLoader, key, builder, monitor);
-            } finally {
-                expungeStaleEntries();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -463,18 +326,12 @@ public class TypeCache<T> extends ReferenceQueue<ClassLoader> {
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            return types.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            SimpleKey simpleKey = (SimpleKey) other;
-            return types.equals(simpleKey.types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

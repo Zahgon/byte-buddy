@@ -52,12 +52,7 @@ public class HandleInvocation extends StackManipulation.AbstractBase {
         this.methodType = methodType;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL, METHOD_HANDLE_NAME, INVOKE_EXACT, methodType.getDescriptor(), false);
-        int size = methodType.getReturnType().getStackSize().getSize() - methodType.getParameterTypes().getStackSize();
-        return new Size(size, Math.max(size, 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,13 +25,11 @@ import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.NullConstant;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -78,39 +76,14 @@ public @interface This {
         /**
          * A description of the {@link Pipe#serializableProxy()} method.
          */
-        private static final MethodDescription.InDefinedShape OPTIONAL = TypeDescription.ForLoadedType.of(This.class)
-                .getDeclaredMethods()
-                .filter(named("optional"))
-                .getOnly();
+        private static final MethodDescription.InDefinedShape OPTIONAL = TypeDescription.ForLoadedType.of(This.class).getDeclaredMethods().filter(named("optional")).getOnly();
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<This> getHandledType() {
-            return This.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<This> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (target.getType().isPrimitive()) {
-                throw new IllegalStateException(target + " uses a primitive type with a @This annotation");
-            } else if (target.getType().isArray()) {
-                throw new IllegalStateException(target + " uses an array type with a @This annotation");
-            } else if (source.isStatic() && !annotation.getValue(OPTIONAL).resolve(Boolean.class)) {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(source.isStatic()
-                    ? NullConstant.INSTANCE
-                    : new StackManipulation.Compound(MethodVariableAccess.loadThis(),
-                    assigner.assign(implementationTarget.getInstrumentedType().asGenericType(), target.getType(), typing)));
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<This> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

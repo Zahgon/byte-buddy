@@ -16,7 +16,6 @@
 package net.bytebuddy.utility.privilege;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.security.PrivilegedAction;
 
 /**
@@ -39,10 +38,7 @@ public class GetSystemPropertyAction implements PrivilegedAction<String> {
         this.key = key;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String run() {
-        return System.getProperty(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

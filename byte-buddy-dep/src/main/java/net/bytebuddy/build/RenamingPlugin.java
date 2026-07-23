@@ -30,7 +30,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.commons.ClassRemapper;
 import org.objectweb.asm.commons.Remapper;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -38,7 +37,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.nameStartsWith;
 
@@ -99,46 +97,24 @@ public class RenamingPlugin extends AsmVisitorWrapper.AbstractBase implements Pl
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        return builder.visit(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull TypeDescription target) {
-        return matcher.matches(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ClassVisitor wrap(TypeDescription instrumentedType,
-                             ClassVisitor classVisitor,
-                             Implementation.Context implementationContext,
-                             TypePool typePool,
-                             FieldList<FieldDescription.InDefinedShape> fields,
-                             MethodList<?> methods,
-                             int writerFlags,
-                             int readerFlags) {
-        return new ClassRemapper(classVisitor, new RenamingRemapper(renaming));
+    public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,11 +140,8 @@ public class RenamingPlugin extends AsmVisitorWrapper.AbstractBase implements Pl
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public String apply(String name) {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -199,20 +172,8 @@ public class RenamingPlugin extends AsmVisitorWrapper.AbstractBase implements Pl
                 this.replacement = replacement;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String apply(String name) {
-                Matcher matcher = pattern.matcher(name);
-                if (matcher.find()) {
-                    StringBuffer buffer = new StringBuffer();
-                    do {
-                        matcher.appendReplacement(buffer, replacement);
-                    } while (matcher.find());
-                    return matcher.appendTail(buffer).toString();
-                } else {
-                    return name;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -252,14 +213,8 @@ public class RenamingPlugin extends AsmVisitorWrapper.AbstractBase implements Pl
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String apply(String name) {
-                for (Renaming remapping : renamings) {
-                    name = remapping.apply(name);
-                }
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -290,13 +245,7 @@ public class RenamingPlugin extends AsmVisitorWrapper.AbstractBase implements Pl
 
         @Override
         public String map(String internalName) {
-            String renamed = cache.get(internalName);
-            if (renamed != null) {
-                return renamed;
-            }
-            renamed = renaming.apply(internalName.replace('/', '.')).replace('.', '/');
-            cache.put(internalName, renamed);
-            return renamed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

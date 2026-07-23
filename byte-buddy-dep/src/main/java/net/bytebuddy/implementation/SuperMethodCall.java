@@ -42,32 +42,20 @@ public enum SuperMethodCall implements Implementation.Composable {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return new Appender(implementationTarget, Appender.TerminationHandler.RETURNING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Implementation andThen(Implementation implementation) {
-        return new Compound(WithoutReturn.INSTANCE, implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Composable andThen(Composable implementation) {
-        return new Compound.Composable(WithoutReturn.INSTANCE, implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,18 +68,12 @@ public enum SuperMethodCall implements Implementation.Composable {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget, Appender.TerminationHandler.DROPPING);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -122,22 +104,8 @@ public enum SuperMethodCall implements Implementation.Composable {
             this.terminationHandler = terminationHandler;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-            StackManipulation superMethodCall = implementationTarget
-                    .invokeDominant(instrumentedMethod.asSignatureToken())
-                    .withCheckedCompatibilityTo(instrumentedMethod.asTypeToken());
-            if (!superMethodCall.isValid()) {
-                throw new IllegalStateException("Cannot call super (or default) method for " + instrumentedMethod);
-            }
-            StackManipulation.Size size = new StackManipulation.Compound(
-                    MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                    superMethodCall,
-                    terminationHandler.of(instrumentedMethod)
-            ).apply(methodVisitor, implementationContext);
-            return new Size(size.getMaximalSize(), instrumentedMethod.getStackSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -149,21 +117,24 @@ public enum SuperMethodCall implements Implementation.Composable {
              * A termination handler that returns the value of the super method invocation.
              */
             RETURNING {
+
                 @Override
                 protected StackManipulation of(MethodDescription methodDescription) {
-                    return MethodReturn.of(methodDescription.getReturnType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A termination handler that simply pops the value of the super method invocation off the stack.
              */
             DROPPING {
+
                 @Override
                 protected StackManipulation of(MethodDescription methodDescription) {
-                    return Removal.of(methodDescription.getReturnType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Creates a stack manipulation that represents this handler's behavior.

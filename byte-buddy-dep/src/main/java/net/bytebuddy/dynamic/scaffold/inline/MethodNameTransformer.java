@@ -51,13 +51,8 @@ public interface MethodNameTransformer {
          */
         private final String suffix;
 
-        /**
-         * Creates a new suffixing method name transformer which adds a default suffix with a random name component.
-         *
-         * @return A method name transformer that adds a randomized suffix to the original method name.
-         */
         public static MethodNameTransformer withRandomSuffix() {
-            return new Suffixing(DEFAULT_SUFFIX + RandomString.make());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -69,11 +64,8 @@ public interface MethodNameTransformer {
             this.suffix = suffix;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String transform(MethodDescription methodDescription) {
-            return methodDescription.getInternalName() + "$" + suffix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -109,11 +101,8 @@ public interface MethodNameTransformer {
             this.prefix = prefix;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String transform(MethodDescription methodDescription) {
-            return prefix + methodDescription.getInternalName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

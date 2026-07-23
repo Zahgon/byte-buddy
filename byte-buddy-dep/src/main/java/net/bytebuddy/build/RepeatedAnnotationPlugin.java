@@ -25,14 +25,12 @@ import net.bytebuddy.implementation.attribute.TypeAttributeAppender;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.Type;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
@@ -47,10 +45,7 @@ public class RepeatedAnnotationPlugin extends Plugin.ForElementMatcher implement
     /**
      * A description of the {@link Enhance#value()} method.
      */
-    private static final MethodDescription.InDefinedShape VALUE = TypeDescription.ForLoadedType.of(Enhance.class)
-            .getDeclaredMethods()
-            .filter(named("value"))
-            .getOnly();
+    private static final MethodDescription.InDefinedShape VALUE = TypeDescription.ForLoadedType.of(Enhance.class).getDeclaredMethods().filter(named("value")).getOnly();
 
     /**
      * Creates a new plugin for creating repeated annotations.
@@ -59,38 +54,17 @@ public class RepeatedAnnotationPlugin extends Plugin.ForElementMatcher implement
         super(isAnnotatedWith(Enhance.class));
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        TypeDescription target = typeDescription.getDeclaredAnnotations()
-                .ofType(Enhance.class)
-                .getValue(VALUE)
-                .resolve(TypeDescription.class);
-        if (!target.isAnnotation()) {
-            throw new IllegalStateException("Expected " + target + " to be an annotation type");
-        } else if (target.getDeclaredMethods().size() != 1
-                || target.getDeclaredMethods().filter(named("value")).size() != 1
-                || !target.getDeclaredMethods().filter(named("value")).getOnly().getReturnType().isArray()
-                || !target.getDeclaredMethods().filter(named("value")).getOnly().getReturnType().getComponentType().asErasure().equals(typeDescription)) {
-            throw new IllegalStateException("Expected " + target + " to declare exactly one property named value of an array type");
-        }
-        return builder.attribute(new RepeatedAnnotationAppender(target));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,15 +103,8 @@ public class RepeatedAnnotationPlugin extends Plugin.ForElementMatcher implement
             this.target = target;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(ClassVisitor classVisitor, TypeDescription instrumentedType, AnnotationValueFilter annotationValueFilter) {
-            AnnotationVisitor visitor = classVisitor.visitAnnotation("Ljava/lang/annotation/Repeatable;", true);
-            if (visitor != null) {
-                visitor.visit("value", Type.getType(target.getDescriptor()));
-                visitor.visitEnd();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

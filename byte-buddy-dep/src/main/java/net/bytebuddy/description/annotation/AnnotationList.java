@@ -23,7 +23,6 @@ import net.bytebuddy.utility.AnnotationComparator;
 import net.bytebuddy.utility.GraalImageCode;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -108,108 +107,44 @@ public interface AnnotationList extends FilterableList<AnnotationDescription, An
      */
     abstract class AbstractBase extends FilterableList.AbstractBase<AnnotationDescription, AnnotationList> implements AnnotationList {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotationPresent(Class<? extends Annotation> annotationType) {
-            for (AnnotationDescription annotation : this) {
-                if (annotation.getAnnotationType().represents(annotationType)) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotationPresent(TypeDescription annotationType) {
-            for (AnnotationDescription annotation : this) {
-                if (annotation.getAnnotationType().equals(annotationType)) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         @MaybeNull
         public <T extends Annotation> AnnotationDescription.Loadable<T> ofType(Class<T> annotationType) {
-            for (AnnotationDescription annotation : this) {
-                if (annotation.getAnnotationType().represents(annotationType)) {
-                    return annotation.prepare(annotationType);
-                }
-            }
-            return (AnnotationDescription.Loadable<T>) AnnotationDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public AnnotationDescription ofType(TypeDescription annotationType) {
-            for (AnnotationDescription annotation : this) {
-                if (annotation.getAnnotationType().equals(annotationType)) {
-                    return annotation;
-                }
-            }
-            return AnnotationDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList inherited(Set<? extends TypeDescription> ignoredTypes) {
-            List<AnnotationDescription> inherited = new ArrayList<AnnotationDescription>(size());
-            for (AnnotationDescription annotation : this) {
-                if (!ignoredTypes.contains(annotation.getAnnotationType()) && annotation.isInherited()) {
-                    inherited.add(annotation);
-                }
-            }
-            return wrap(inherited);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList visibility(ElementMatcher<? super RetentionPolicy> matcher) {
-            List<AnnotationDescription> annotationDescriptions = new ArrayList<AnnotationDescription>(size());
-            for (AnnotationDescription annotation : this) {
-                if (matcher.matches(annotation.getRetention())) {
-                    annotationDescriptions.add(annotation);
-                }
-            }
-            return wrap(annotationDescriptions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList asTypeList() {
-            List<TypeDescription> annotationTypes = new ArrayList<TypeDescription>(size());
-            for (AnnotationDescription annotation : this) {
-                annotationTypes.add(annotation.getAnnotationType());
-            }
-            return new TypeList.Explicit(annotationTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<String> asTypeNames() {
-            List<String> typeNames = new ArrayList<String>(size());
-            for (AnnotationDescription annotation : this) {
-                typeNames.add(annotation.getAnnotationType().getName());
-            }
-            return typeNames;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected AnnotationList wrap(List<AnnotationDescription> values) {
-            return new Explicit(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -253,32 +188,16 @@ public interface AnnotationList extends FilterableList<AnnotationDescription, An
             this.annotations = resolved == null ? annotations : resolved;
         }
 
-        /**
-         * Creates a list of annotation lists representing the given loaded annotations.
-         *
-         * @param annotations The annotations to represent where each dimension is converted into a list.
-         * @return A list of annotation lists representing the given annotations.
-         */
         public static List<AnnotationList> asList(Annotation[][] annotations) {
-            List<AnnotationList> result = new ArrayList<AnnotationList>(annotations.length);
-            for (Annotation[] annotation : annotations) {
-                result.add(new ForLoadedAnnotations(annotation));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationDescription get(int index) {
-            return AnnotationDescription.ForLoadedAnnotation.of(annotations.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return annotations.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -310,32 +229,16 @@ public interface AnnotationList extends FilterableList<AnnotationDescription, An
             this.annotationDescriptions = annotationDescriptions;
         }
 
-        /**
-         * Creates a list of annotation lists for a given multidimensional list of annotation descriptions.
-         *
-         * @param annotations The list of annotations to represent as a list of annotation lists.
-         * @return The list of annotation lists.
-         */
         public static List<AnnotationList> asList(List<? extends List<? extends AnnotationDescription>> annotations) {
-            List<AnnotationList> result = new ArrayList<AnnotationList>(annotations.size());
-            for (List<? extends AnnotationDescription> annotation : annotations) {
-                result.add(new Explicit(annotation));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationDescription get(int index) {
-            return annotationDescriptions.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return annotationDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -344,77 +247,43 @@ public interface AnnotationList extends FilterableList<AnnotationDescription, An
      */
     class Empty extends FilterableList.Empty<AnnotationDescription, AnnotationList> implements AnnotationList {
 
-        /**
-         * Creates a list of empty annotation lists of the given dimension.
-         *
-         * @param length The length of the list.
-         * @return A list of empty annotation lists of the given length.
-         */
         public static List<AnnotationList> asList(int length) {
-            List<AnnotationList> result = new ArrayList<AnnotationList>(length);
-            for (int i = 0; i < length; i++) {
-                result.add(new AnnotationList.Empty());
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotationPresent(Class<? extends Annotation> annotationType) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotationPresent(TypeDescription annotationType) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         @AlwaysNull
         public <T extends Annotation> AnnotationDescription.Loadable<T> ofType(Class<T> annotationType) {
-            return (AnnotationDescription.Loadable<T>) AnnotationDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @AlwaysNull
         public AnnotationDescription ofType(TypeDescription annotationType) {
-            return AnnotationDescription.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList inherited(Set<? extends TypeDescription> ignoredTypes) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList visibility(ElementMatcher<? super RetentionPolicy> matcher) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList asTypeList() {
-            return new TypeList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<String> asTypeNames() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

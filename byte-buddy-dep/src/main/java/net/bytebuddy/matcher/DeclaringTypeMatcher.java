@@ -43,16 +43,12 @@ public class DeclaringTypeMatcher<T extends DeclaredByType> extends ElementMatch
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        TypeDefinition declaringType = target.getDeclaringType();
-        return declaringType != null && matcher.matches(declaringType.asGenericType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "declaredBy(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

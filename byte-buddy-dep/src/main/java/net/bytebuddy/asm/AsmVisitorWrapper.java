@@ -30,14 +30,12 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isMethod;
 
@@ -87,14 +85,7 @@ public interface AsmVisitorWrapper {
      * @param readerFlags           The ASM {@link org.objectweb.asm.ClassReader} flags to consider.
      * @return A new {@code ClassVisitor} that usually delegates to the {@code ClassVisitor} delivered in the argument.
      */
-    ClassVisitor wrap(TypeDescription instrumentedType,
-                      ClassVisitor classVisitor,
-                      Implementation.Context implementationContext,
-                      TypePool typePool,
-                      FieldList<FieldDescription.InDefinedShape> fields,
-                      MethodList<?> methods,
-                      int writerFlags,
-                      int readerFlags);
+    ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags);
 
     /**
      * A class visitor wrapper that does not apply any changes.
@@ -106,32 +97,16 @@ public interface AsmVisitorWrapper {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeWriter(int flags) {
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeReader(int flags) {
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public ClassVisitor wrap(TypeDescription instrumentedType,
-                                 ClassVisitor classVisitor,
-                                 Implementation.Context implementationContext,
-                                 TypePool typePool,
-                                 FieldList<FieldDescription.InDefinedShape> fields,
-                                 MethodList<?> methods,
-                                 int writerFlags,
-                                 int readerFlags) {
-            return classVisitor;
+        public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -140,18 +115,12 @@ public interface AsmVisitorWrapper {
      */
     abstract class AbstractBase implements AsmVisitorWrapper {
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeWriter(int flags) {
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeReader(int flags) {
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -182,46 +151,16 @@ public interface AsmVisitorWrapper {
             this.entries = entries;
         }
 
-        /**
-         * Defines a new field visitor wrapper to be applied if the given field matcher is matched. Previously defined
-         * entries are applied before the given matcher is applied.
-         *
-         * @param matcher             The matcher to identify fields to be wrapped.
-         * @param fieldVisitorWrapper The field visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given field visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredFields field(ElementMatcher<? super FieldDescription.InDefinedShape> matcher, FieldVisitorWrapper... fieldVisitorWrapper) {
-            return field(matcher, Arrays.asList(fieldVisitorWrapper));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new field visitor wrapper to be applied if the given field matcher is matched. Previously defined
-         * entries are applied before the given matcher is applied.
-         *
-         * @param matcher              The matcher to identify fields to be wrapped.
-         * @param fieldVisitorWrappers The field visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given field visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredFields field(ElementMatcher<? super FieldDescription.InDefinedShape> matcher, List<? extends FieldVisitorWrapper> fieldVisitorWrappers) {
-            return new ForDeclaredFields(CompoundList.of(entries, new Entry(matcher, fieldVisitorWrappers)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public ClassVisitor wrap(TypeDescription instrumentedType,
-                                 ClassVisitor classVisitor,
-                                 Implementation.Context implementationContext,
-                                 TypePool typePool,
-                                 FieldList<FieldDescription.InDefinedShape> fields,
-                                 MethodList<?> methods,
-                                 int writerFlags,
-                                 int readerFlags) {
-            Map<String, FieldDescription.InDefinedShape> mapped = new HashMap<String, FieldDescription.InDefinedShape>();
-            for (FieldDescription.InDefinedShape fieldDescription : fields) {
-                mapped.put(fieldDescription.getInternalName() + fieldDescription.getDescriptor(), fieldDescription);
-            }
-            return new DispatchingVisitor(classVisitor, instrumentedType, mapped);
+        public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -267,21 +206,12 @@ public interface AsmVisitorWrapper {
                 this.fieldVisitorWrappers = fieldVisitorWrappers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean matches(@MaybeNull FieldDescription.InDefinedShape target) {
-                return matcher.matches(target);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldVisitor wrap(TypeDescription instrumentedType, FieldDescription.InDefinedShape fieldDescription, FieldVisitor fieldVisitor) {
-                for (FieldVisitorWrapper fieldVisitorWrapper : fieldVisitorWrappers) {
-                    fieldVisitor = fieldVisitorWrapper.wrap(instrumentedType, fieldDescription, fieldVisitor);
-                }
-                return fieldVisitor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -316,16 +246,7 @@ public interface AsmVisitorWrapper {
             @Override
             @MaybeNull
             public FieldVisitor visitField(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-                FieldVisitor fieldVisitor = super.visitField(modifiers, internalName, descriptor, signature, value);
-                FieldDescription.InDefinedShape fieldDescription = fields.get(internalName + descriptor);
-                if (fieldVisitor != null && fieldDescription != null) {
-                    for (Entry entry : entries) {
-                        if (entry.matches(fieldDescription)) {
-                            fieldVisitor = entry.wrap(instrumentedType, fieldDescription, fieldVisitor);
-                        }
-                    }
-                }
-                return fieldVisitor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -376,134 +297,48 @@ public interface AsmVisitorWrapper {
             this.readerFlags = readerFlags;
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any method if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher              The matcher to identify methods to be wrapped.
-         * @param methodVisitorWrapper The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods method(ElementMatcher<? super MethodDescription> matcher, MethodVisitorWrapper... methodVisitorWrapper) {
-            return method(matcher, Arrays.asList(methodVisitorWrapper));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any method if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher               The matcher to identify methods to be wrapped.
-         * @param methodVisitorWrappers The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods method(ElementMatcher<? super MethodDescription> matcher, List<? extends MethodVisitorWrapper> methodVisitorWrappers) {
-            return invokable(isMethod().and(matcher), methodVisitorWrappers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any constructor if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher              The matcher to identify constructors to be wrapped.
-         * @param methodVisitorWrapper The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods constructor(ElementMatcher<? super MethodDescription> matcher, MethodVisitorWrapper... methodVisitorWrapper) {
-            return constructor(matcher, Arrays.asList(methodVisitorWrapper));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any constructor if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher               The matcher to identify constructors to be wrapped.
-         * @param methodVisitorWrappers The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods constructor(ElementMatcher<? super MethodDescription> matcher, List<? extends MethodVisitorWrapper> methodVisitorWrappers) {
-            return invokable(isConstructor().and(matcher), methodVisitorWrappers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any method or constructor if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher              The matcher to identify methods or constructors to be wrapped.
-         * @param methodVisitorWrapper The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods invokable(ElementMatcher<? super MethodDescription> matcher, MethodVisitorWrapper... methodVisitorWrapper) {
-            return invokable(matcher, Arrays.asList(methodVisitorWrapper));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines a new method visitor wrapper to be applied on any method or constructor if the given method matcher is matched.
-         * Previously defined entries are applied before the given matcher is applied.
-         *
-         * @param matcher               The matcher to identify methods or constructors to be wrapped.
-         * @param methodVisitorWrappers The method visitor wrapper to be applied if the given matcher is matched.
-         * @return A new ASM visitor wrapper that applied the given method visitor wrapper if the supplied matcher is matched.
-         */
         public ForDeclaredMethods invokable(ElementMatcher<? super MethodDescription> matcher, List<? extends MethodVisitorWrapper> methodVisitorWrappers) {
-            return new ForDeclaredMethods(CompoundList.of(entries, new Entry(matcher, methodVisitorWrappers)), writerFlags, readerFlags);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets flags for the {@link org.objectweb.asm.ClassWriter} this wrapper is applied to.
-         *
-         * @param flags The flags to set for the {@link org.objectweb.asm.ClassWriter}.
-         * @return A new ASM visitor wrapper that sets the supplied writer flags.
-         */
         public ForDeclaredMethods writerFlags(int flags) {
-            return new ForDeclaredMethods(entries, writerFlags | flags, readerFlags);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets flags for the {@link org.objectweb.asm.ClassReader} this wrapper is applied to.
-         *
-         * @param flags The flags to set for the {@link org.objectweb.asm.ClassReader}.
-         * @return A new ASM visitor wrapper that sets the supplied reader flags.
-         */
         public ForDeclaredMethods readerFlags(int flags) {
-            return new ForDeclaredMethods(entries, writerFlags, readerFlags | flags);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeWriter(int flags) {
-            return flags | writerFlags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeReader(int flags) {
-            return flags | readerFlags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public ClassVisitor wrap(TypeDescription instrumentedType,
-                                 ClassVisitor classVisitor,
-                                 Implementation.Context implementationContext,
-                                 TypePool typePool,
-                                 FieldList<FieldDescription.InDefinedShape> fields,
-                                 MethodList<?> methods,
-                                 int writerFlags,
-                                 int readerFlags) {
-            Map<String, MethodDescription> mapped = new HashMap<String, MethodDescription>();
-            for (MethodDescription methodDescription : CompoundList.<MethodDescription>of(methods, new MethodDescription.Latent.TypeInitializer(instrumentedType))) {
-                mapped.put(methodDescription.getInternalName() + methodDescription.getDescriptor(), methodDescription);
-            }
-            return new DispatchingVisitor(classVisitor,
-                    instrumentedType,
-                    implementationContext,
-                    typePool,
-                    mapped,
-                    writerFlags,
-                    readerFlags);
+        public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -523,13 +358,7 @@ public interface AsmVisitorWrapper {
              * @param readerFlags           The ASM {@link org.objectweb.asm.ClassReader} reader flags to consider.
              * @return The wrapped method visitor.
              */
-            MethodVisitor wrap(TypeDescription instrumentedType,
-                               MethodDescription instrumentedMethod,
-                               MethodVisitor methodVisitor,
-                               Implementation.Context implementationContext,
-                               TypePool typePool,
-                               int writerFlags,
-                               int readerFlags);
+            MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags);
         }
 
         /**
@@ -559,33 +388,12 @@ public interface AsmVisitorWrapper {
                 this.methodVisitorWrappers = methodVisitorWrappers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean matches(@MaybeNull MethodDescription target) {
-                return matcher.matches(target);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public MethodVisitor wrap(TypeDescription instrumentedType,
-                                      MethodDescription instrumentedMethod,
-                                      MethodVisitor methodVisitor,
-                                      Implementation.Context implementationContext,
-                                      TypePool typePool,
-                                      int writerFlags,
-                                      int readerFlags) {
-                for (MethodVisitorWrapper methodVisitorWrapper : methodVisitorWrappers) {
-                    methodVisitor = methodVisitorWrapper.wrap(instrumentedType,
-                            instrumentedMethod,
-                            methodVisitor,
-                            implementationContext,
-                            typePool,
-                            writerFlags,
-                            readerFlags);
-                }
-                return methodVisitor;
+            public MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -635,13 +443,7 @@ public interface AsmVisitorWrapper {
              * @param writerFlags           The ASM {@link org.objectweb.asm.ClassWriter} flags to consider.
              * @param readerFlags           The ASM {@link org.objectweb.asm.ClassReader} flags to consider.
              */
-            protected DispatchingVisitor(ClassVisitor classVisitor,
-                                         TypeDescription instrumentedType,
-                                         Implementation.Context implementationContext,
-                                         TypePool typePool,
-                                         Map<String, MethodDescription> methods,
-                                         int writerFlags,
-                                         int readerFlags) {
+            protected DispatchingVisitor(ClassVisitor classVisitor, TypeDescription instrumentedType, Implementation.Context implementationContext, TypePool typePool, Map<String, MethodDescription> methods, int writerFlags, int readerFlags) {
                 super(OpenedClassReader.ASM_API, classVisitor);
                 this.instrumentedType = instrumentedType;
                 this.implementationContext = implementationContext;
@@ -654,22 +456,7 @@ public interface AsmVisitorWrapper {
             @Override
             @MaybeNull
             public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exceptions) {
-                MethodVisitor methodVisitor = super.visitMethod(modifiers, internalName, descriptor, signature, exceptions);
-                MethodDescription methodDescription = methods.get(internalName + descriptor);
-                if (methodVisitor != null && methodDescription != null) {
-                    for (Entry entry : entries) {
-                        if (entry.matches(methodDescription)) {
-                            methodVisitor = entry.wrap(instrumentedType,
-                                    methodDescription,
-                                    methodVisitor,
-                                    implementationContext,
-                                    typePool,
-                                    writerFlags,
-                                    readerFlags);
-                        }
-                    }
-                }
-                return methodVisitor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -716,48 +503,16 @@ public interface AsmVisitorWrapper {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeWriter(int flags) {
-            for (AsmVisitorWrapper asmVisitorWrapper : asmVisitorWrappers) {
-                flags = asmVisitorWrapper.mergeWriter(flags);
-            }
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int mergeReader(int flags) {
-            for (AsmVisitorWrapper asmVisitorWrapper : asmVisitorWrappers) {
-                flags = asmVisitorWrapper.mergeReader(flags);
-            }
-            return flags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public ClassVisitor wrap(TypeDescription instrumentedType,
-                                 ClassVisitor classVisitor,
-                                 Implementation.Context implementationContext,
-                                 TypePool typePool,
-                                 FieldList<FieldDescription.InDefinedShape> fields,
-                                 MethodList<?> methods,
-                                 int writerFlags,
-                                 int readerFlags) {
-            for (AsmVisitorWrapper asmVisitorWrapper : asmVisitorWrappers) {
-                classVisitor = asmVisitorWrapper.wrap(instrumentedType,
-                        classVisitor,
-                        implementationContext,
-                        typePool,
-                        fields,
-                        methods,
-                        writerFlags,
-                        readerFlags);
-            }
-            return classVisitor;
+        public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

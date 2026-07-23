@@ -30,7 +30,6 @@ import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.work.Incremental;
 import org.gradle.work.InputChanges;
-
 import javax.inject.Inject;
 import java.io.File;
 import java.io.IOException;
@@ -90,97 +89,51 @@ public abstract class ByteBuddyTask extends AbstractByteBuddyTask {
     @Classpath
     public abstract ConfigurableFileCollection getClassPath();
 
-    /**
-     * Returns the incremental builder to apply or {@code null} if no incremental build should be applied.
-     *
-     * @return The incremental builder to apply or {@code null} if no incremental build should be applied.
-     */
     @Internal
     @MaybeNull
     public IncrementalResolver getIncrementalResolver() {
-        return incrementalResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the incremental builder to apply or {@code null} if no incremental build should be applied.
-     *
-     * @param incrementalResolver The incremental builder to apply or {@code null} if no incremental build should be applied.
-     */
     public void setIncrementalResolver(@MaybeNull IncrementalResolver incrementalResolver) {
-        this.incrementalResolver = incrementalResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @return The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     @MaybeNull
     @InputFiles
     @Optional
     public FileCollection getDiscoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines the source set to resolve plugin names from or {@code null} if no such source set is used.
-     *
-     * @param discoverySet The source set to resolve plugin names from or {@code null} if no such source set is used.
-     */
     public void setDiscoverySet(@MaybeNull FileCollection discoverySet) {
-        this.discoverySet = discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected File source() {
-        return getSource().getAsFile().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected File target() {
-        return getTarget().getAsFile().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterable<File> classPath() {
-        return getClassPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @MaybeNull
     protected Iterable<File> discoverySet() {
-        return discoverySet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies this task.
-     *
-     * @param inputChanges The input changes to consider.
-     * @throws IOException If an I/O exception occurs.
-     */
     @TaskAction
     public void apply(InputChanges inputChanges) throws IOException {
-        Plugin.Engine.Source source;
-        if (inputChanges.isIncremental() && getIncrementalResolver() != null) {
-            getLogger().debug("Applying incremental build");
-            List<File> files = getIncrementalResolver().apply(getLogger(),
-                    inputChanges.getFileChanges(getSource()),
-                    source(),
-                    target(),
-                    classPath());
-            source = files.isEmpty() || !source().exists()
-                    ? Plugin.Engine.Source.Empty.INSTANCE
-                    : new IncrementalSource(source(), files);
-        } else {
-            getLogger().debug("Applying non-incremental build");
-            if (deleteRecursively(getTarget().getAsFileTree().getFiles())) {
-                getLogger().debug("Deleted target {} to prepare new non-incremental build", getTarget());
-            }
-            source = source().exists()
-                    ? new Plugin.Engine.Source.ForFolder(source())
-                    : Plugin.Engine.Source.Empty.INSTANCE;
-        }
-        doApply(source, new Plugin.Engine.Target.ForFolder(target()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,7 +165,7 @@ public abstract class ByteBuddyTask extends AbstractByteBuddyTask {
 
         @Override
         public Iterator<Element> iterator() {
-            return new DelegationIterator(root, files.iterator());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -241,25 +194,16 @@ public abstract class ByteBuddyTask extends AbstractByteBuddyTask {
                 this.delegate = delegate;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean hasNext() {
-                return delegate.hasNext();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Element next() {
-                return new Element.ForFile(root, delegate.next());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void remove() {
-                throw new UnsupportedOperationException("remove");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

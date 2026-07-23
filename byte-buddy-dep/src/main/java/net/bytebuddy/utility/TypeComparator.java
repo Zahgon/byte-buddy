@@ -16,7 +16,6 @@
 package net.bytebuddy.utility;
 
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.Comparator;
 
 /**
@@ -29,17 +28,7 @@ public enum TypeComparator implements Comparator<Class<?>> {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public int compare(@MaybeNull Class<?> left, @MaybeNull Class<?> right) {
-        if (left == right) {
-            return 0;
-        } else if (left == null) {
-            return 1;
-        } else if (right == null) {
-            return -1;
-        }
-        return left.getName().compareTo(right.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

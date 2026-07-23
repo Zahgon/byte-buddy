@@ -48,12 +48,8 @@ public class JavaConstantValue extends StackManipulation.AbstractBase {
         this.constant = constant;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitLdcInsn(constant.accept(Visitor.INSTANCE));
-        return constant.getTypeDescription().getStackSize().toIncreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,54 +62,24 @@ public class JavaConstantValue extends StackManipulation.AbstractBase {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Object onValue(JavaConstant.Simple<?> constant) {
-            return constant.getValue();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Type onType(JavaConstant.Simple<TypeDescription> constant) {
-            return Type.getType(constant.getValue().getDescriptor());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Type onMethodType(JavaConstant.MethodType constant) {
-            StringBuilder stringBuilder = new StringBuilder().append('(');
-            for (TypeDescription parameterType : constant.getParameterTypes()) {
-                stringBuilder.append(parameterType.getDescriptor());
-            }
-            return Type.getMethodType(stringBuilder.append(')').append(constant.getReturnType().getDescriptor()).toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Handle onMethodHandle(JavaConstant.MethodHandle constant) {
-            return new Handle(constant.getHandleType().getIdentifier(),
-                    constant.getOwnerType().getInternalName(),
-                    constant.getName(),
-                    constant.getDescriptor(),
-                    constant.getOwnerType().isInterface());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ConstantDynamic onDynamic(JavaConstant.Dynamic constant) {
-            Object[] argument = new Object[constant.getArguments().size()];
-            for (int index = 0; index < argument.length; index++) {
-                argument[index] = constant.getArguments().get(index).accept(this);
-            }
-            return new ConstantDynamic(constant.getName(),
-                    constant.getTypeDescription().getDescriptor(),
-                    onMethodHandle(constant.getBootstrap()),
-                    argument);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

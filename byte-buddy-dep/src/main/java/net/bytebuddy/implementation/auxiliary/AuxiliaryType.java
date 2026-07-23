@@ -24,7 +24,6 @@ import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.dynamic.DynamicType;
 import net.bytebuddy.implementation.MethodAccessorFactory;
 import net.bytebuddy.utility.RandomString;
-
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -40,8 +39,8 @@ public interface AuxiliaryType {
     /**
      * The default type access of an auxiliary type. <b>This array must not be mutated</b>.
      */
-    @SuppressFBWarnings(value = {"MS_MUTABLE_ARRAY", "MS_OOI_PKGPROTECT"}, justification = "The array is not modified by class contract.")
-    ModifierContributor.ForType[] DEFAULT_TYPE_MODIFIER = {SyntheticState.SYNTHETIC};
+    @SuppressFBWarnings(value = { "MS_MUTABLE_ARRAY", "MS_OOI_PKGPROTECT" }, justification = "The array is not modified by class contract.")
+    ModifierContributor.ForType[] DEFAULT_TYPE_MODIFIER = { SyntheticState.SYNTHETIC };
 
     /**
      * Creates a new auxiliary type.
@@ -96,11 +95,8 @@ public interface AuxiliaryType {
                 this.suffix = suffix;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String name(TypeDescription instrumentedType, AuxiliaryType auxiliaryType) {
-                return instrumentedType.getName() + "$" + suffix + "$" + RandomString.hashOf(auxiliaryType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -123,11 +119,8 @@ public interface AuxiliaryType {
                 this.suffix = suffix;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String name(TypeDescription instrumentedType, AuxiliaryType auxiliaryType) {
-                return instrumentedType.getName() + "$" + suffix + "$" + auxiliaryType.getSuffix();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -159,11 +152,8 @@ public interface AuxiliaryType {
                 randomString = new RandomString();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String name(TypeDescription instrumentedType, AuxiliaryType auxiliaryType) {
-                return instrumentedType.getName() + "$" + suffix + "$" + randomString.nextString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -175,6 +165,5 @@ public interface AuxiliaryType {
     @Retention(RetentionPolicy.CLASS)
     @Target(ElementType.TYPE)
     @interface SignatureRelevant {
-        /* empty */
     }
 }

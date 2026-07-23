@@ -34,7 +34,6 @@ public enum TypeValidation {
      * Enables Byte Buddy's validation.
      */
     ENABLED(true),
-
     /**
      * Disables Byte Buddy's validation.
      */
@@ -54,24 +53,11 @@ public enum TypeValidation {
         this.enabled = enabled;
     }
 
-    /**
-     * Returns {@link TypeValidation#ENABLED} if the supplied argument is {@code true}.
-     *
-     * @param enabled {@code true} if type validation should be enabled.
-     * @return A suitable type validation representation.
-     */
     public static TypeValidation of(boolean enabled) {
-        return enabled
-                ? ENABLED
-                : DISABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if type validation is enabled.
-     *
-     * @return {@code true} if type validation is enabled.
-     */
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

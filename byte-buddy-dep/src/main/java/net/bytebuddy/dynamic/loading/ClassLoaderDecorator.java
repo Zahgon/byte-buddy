@@ -18,7 +18,6 @@ package net.bytebuddy.dynamic.loading;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.Map;
 
 /**
@@ -67,19 +66,13 @@ public interface ClassLoaderDecorator {
             this.classLoader = classLoader;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSkipped(TypeDescription typeDescription) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public ClassLoader apply(TypeDescription typeDescription) {
-            return classLoader;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -107,11 +100,8 @@ public interface ClassLoaderDecorator {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ClassLoaderDecorator make(@MaybeNull ClassLoader classLoader, Map<String, byte[]> typeDefinitions) {
-                return new ClassLoaderDecorator.NoOp(classLoader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

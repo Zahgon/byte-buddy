@@ -18,7 +18,6 @@ package net.bytebuddy.implementation.bytecode;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.implementation.Implementation;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -54,18 +53,12 @@ public interface StackManipulation {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            throw new IllegalStateException("An illegal stack manipulation must not be applied");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -79,18 +72,12 @@ public interface StackManipulation {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return StackSize.ZERO.toIncreasingSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -131,33 +118,16 @@ public interface StackManipulation {
             this.maximalSize = maximalSize;
         }
 
-        /**
-         * Returns the size change on the operand stack that is represented by this instance.
-         *
-         * @return The size change on the operand stack that is represented by this instance.
-         */
         public int getSizeImpact() {
-            return sizeImpact;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the maximal interim size of the operand stack that is represented by this instance.
-         *
-         * @return The maximal interim size of the operand stack that is represented by this instance.
-         */
         public int getMaximalSize() {
-            return maximalSize;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Concatenates this size representation with another size representation in order to represent the size
-         * change that is represented by both alterations of the operand stack size.
-         *
-         * @param other The other size representation.
-         * @return A new size representation representing both stack size requirements.
-         */
         public Size aggregate(Size other) {
-            return aggregate(other.sizeImpact, other.maximalSize);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -178,11 +148,8 @@ public interface StackManipulation {
      */
     abstract class AbstractBase implements StackManipulation {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -222,27 +189,12 @@ public interface StackManipulation {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            for (StackManipulation stackManipulation : stackManipulations) {
-                if (!stackManipulation.isValid()) {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            Size size = Size.ZERO;
-            for (StackManipulation stackManipulation : stackManipulations) {
-                size = size.aggregate(stackManipulation.apply(methodVisitor, implementationContext));
-            }
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -266,11 +218,8 @@ public interface StackManipulation {
             this.dispatcher = dispatcher;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return dispatcher.apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

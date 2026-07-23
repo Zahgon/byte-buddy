@@ -25,7 +25,6 @@ import net.bytebuddy.implementation.bytecode.TypeCreation;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -59,49 +58,11 @@ public class SerializedConstant extends StackManipulation.AbstractBase {
         this.serialization = serialization;
     }
 
-    /**
-     * Creates a new stack manipulation to load the supplied value onto the stack.
-     *
-     * @param value The value to serialize or {@code null}.
-     * @return A stack manipulation to serialize the supplied value.
-     */
     public static StackManipulation of(@MaybeNull Serializable value) {
-        if (value == null) {
-            return NullConstant.INSTANCE;
-        }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
-            try {
-                objectOutputStream.writeObject(value);
-            } finally {
-                objectOutputStream.close();
-            }
-            return new SerializedConstant(byteArrayOutputStream.toString(CHARSET));
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot serialize " + value, exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        try {
-            return new StackManipulation.Compound(
-                    TypeCreation.of(TypeDescription.ForLoadedType.of(ObjectInputStream.class)),
-                    Duplication.SINGLE,
-                    TypeCreation.of(TypeDescription.ForLoadedType.of(ByteArrayInputStream.class)),
-                    Duplication.SINGLE,
-                    new TextConstant(serialization),
-                    new TextConstant(CHARSET),
-                    MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(String.class.getMethod("getBytes", String.class))),
-                    MethodInvocation.invoke(new MethodDescription.ForLoadedConstructor(ByteArrayInputStream.class.getConstructor(byte[].class))),
-                    MethodInvocation.invoke(new MethodDescription.ForLoadedConstructor(ObjectInputStream.class.getConstructor(InputStream.class))),
-                    MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(ObjectInputStream.class.getMethod("readObject")))
-            ).apply(methodVisitor, implementationContext);
-        } catch (NoSuchMethodException exception) {
-            throw new IllegalStateException("Could not locate Java API method", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

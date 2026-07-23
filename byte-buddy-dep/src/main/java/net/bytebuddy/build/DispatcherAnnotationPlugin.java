@@ -26,7 +26,6 @@ import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Type;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 import static net.bytebuddy.matcher.ElementMatchers.not;
@@ -46,44 +45,23 @@ public class DispatcherAnnotationPlugin extends Plugin.ForElementMatcher impleme
         super(isAnnotatedWith(JavaDispatcher.Proxied.class));
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        return builder.visit(new MemberAttributeExtension.ForMethod()
-                .attribute(this)
-                .on(not(isAnnotatedWith(JavaDispatcher.Proxied.class)).<MethodDescription>and(isAbstract())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public MethodAttributeAppender make(TypeDescription typeDescription) {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-        AnnotationVisitor visitor = methodVisitor.visitAnnotation(Type.getDescriptor(JavaDispatcher.Proxied.class), true);
-        if (visitor != null) {
-            visitor.visit("value", methodDescription.getName());
-            visitor.visitEnd();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

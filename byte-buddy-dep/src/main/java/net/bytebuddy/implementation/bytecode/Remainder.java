@@ -28,17 +28,14 @@ public enum Remainder implements StackManipulation {
      * Computes the remainder of two integers or integer-compatible values.
      */
     INTEGER(Opcodes.IREM, StackSize.SINGLE),
-
     /**
      * Computes the remainder of two longs.
      */
     LONG(Opcodes.LREM, StackSize.DOUBLE),
-
     /**
      * Computes the remainder of two floats.
      */
     FLOAT(Opcodes.FREM, StackSize.SINGLE),
-
     /**
      * Computes the remainder of two doubles.
      */
@@ -65,18 +62,11 @@ public enum Remainder implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

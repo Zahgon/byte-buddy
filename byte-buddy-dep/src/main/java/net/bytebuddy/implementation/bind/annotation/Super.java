@@ -28,7 +28,6 @@ import net.bytebuddy.implementation.auxiliary.TypeProxy;
 import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -37,7 +36,6 @@ import java.lang.annotation.Target;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isPrivate;
 import static net.bytebuddy.matcher.ElementMatchers.named;
@@ -151,23 +149,8 @@ public @interface Super {
          */
         class Default implements ConstructorResolver {
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape resolve(TypeDescription proxiedType, List<TypeDescription> constructorParameters) {
-                if (proxiedType.isInterface()) {
-                    return TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods()
-                            .filter(isConstructor())
-                            .getOnly();
-                }
-                MethodList<MethodDescription.InDefinedShape> candidates = proxiedType.getDeclaredMethods().filter(isConstructor()
-                        .and(not(isPrivate()))
-                        .and(takesArguments(constructorParameters)));
-                if (candidates.size() == 1) {
-                    return candidates.getOnly();
-                } else {
-                    throw new IllegalStateException("Did not discover exactly one constructor on " + proxiedType + " with parameters " + constructorParameters);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -184,53 +167,25 @@ public @interface Super {
          * values are used. The constructor can be identified by setting {@link Super#constructorParameters()}.
          */
         CONSTRUCTOR {
-            @Override
-            protected StackManipulation proxyFor(TypeDescription proxyType,
-                                                 Implementation.Target implementationTarget,
-                                                 AnnotationDescription.Loadable<Super> annotation) {
-                MethodDescription.InDefinedShape constructor;
-                try {
-                    @SuppressWarnings("unchecked")
-                    ConstructorResolver constructorResolver = (ConstructorResolver) annotation.getValue(CONSTRUCTOR_RESOLVER)
-                            .load(ConstructorResolver.class.getClassLoader())
-                            .resolve(Class.class)
-                            .getConstructor()
-                            .newInstance();
-                    constructor = constructorResolver.resolve(
-                            proxyType,
-                            Arrays.asList(annotation.getValue(CONSTRUCTOR_PARAMETERS).resolve(TypeDescription[].class)));
-                } catch (NoSuchMethodException exception) {
-                    throw new IllegalStateException("No default constructor specified by " + annotation.getValue(CONSTRUCTOR_RESOLVER)
-                            .resolve(TypeDescription.class)
-                            .getName(), exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException("Failed to resolve constructor specified by " + annotation, exception.getTargetException());
-                } catch (Exception exception) {
-                    throw new IllegalStateException("Failed to resolve constructor specified by " + annotation, exception);
-                }
-                return new TypeProxy.ForSuperMethodByConstructor(proxyType,
-                        constructor,
-                        implementationTarget,
-                        annotation.getValue(IGNORE_FINALIZER).resolve(Boolean.class),
-                        annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class));
-            }
-        },
 
+            @Override
+            protected StackManipulation proxyFor(TypeDescription proxyType, Implementation.Target implementationTarget, AnnotationDescription.Loadable<Super> annotation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * A proxy is instantiated by calling JVM internal methods and without calling a constructor. This strategy
          * might fail on exotic JVM implementations.
          */
         UNSAFE {
+
             @Override
-            protected StackManipulation proxyFor(TypeDescription proxyType,
-                                                 Implementation.Target implementationTarget,
-                                                 AnnotationDescription.Loadable<Super> annotation) {
-                return new TypeProxy.ForSuperMethodByReflectionFactory(proxyType,
-                        implementationTarget,
-                        annotation.getValue(IGNORE_FINALIZER).resolve(Boolean.class),
-                        annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class));
+            protected StackManipulation proxyFor(TypeDescription proxyType, Implementation.Target implementationTarget, AnnotationDescription.Loadable<Super> annotation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * A reference to the ignore finalizer method.
@@ -272,9 +227,7 @@ public @interface Super {
          * @param annotation           The annotation that caused this method call.
          * @return A stack manipulation representing this instance's instantiation strategy.
          */
-        protected abstract StackManipulation proxyFor(TypeDescription proxyType,
-                                                      Implementation.Target implementationTarget,
-                                                      AnnotationDescription.Loadable<Super> annotation);
+        protected abstract StackManipulation proxyFor(TypeDescription proxyType, Implementation.Target implementationTarget, AnnotationDescription.Loadable<Super> annotation);
     }
 
     /**
@@ -310,37 +263,12 @@ public @interface Super {
             PROXY_TYPE = annotationProperties.filter(named("proxyType")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Super> getHandledType() {
-            return Super.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Super> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (target.getType().isPrimitive() || target.getType().isArray()) {
-                throw new IllegalStateException(target + " uses the @Super annotation on an invalid type");
-            }
-            TypeDescription proxyType = TypeLocator.ForType
-                    .of(annotation.getValue(PROXY_TYPE).resolve(TypeDescription.class))
-                    .resolve(implementationTarget.getInstrumentedType(), target.getType());
-            if (proxyType.isFinal()) {
-                throw new IllegalStateException("Cannot extend final type as @Super proxy: " + proxyType);
-            } else if (source.isStatic() || !implementationTarget.getInstrumentedType().isAssignableTo(proxyType)) {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            } else {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(annotation
-                        .getValue(STRATEGY).resolve(EnumerationDescription.class).load(Instantiation.class)
-                        .proxyFor(proxyType, implementationTarget, annotation));
-            }
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Super> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -367,11 +295,8 @@ public @interface Super {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve(TypeDescription instrumentedType, TypeDescription.Generic parameterType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -385,14 +310,8 @@ public @interface Super {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve(TypeDescription instrumentedType, TypeDescription.Generic parameterType) {
-                    TypeDescription erasure = parameterType.asErasure();
-                    return erasure.equals(instrumentedType)
-                            ? instrumentedType
-                            : erasure;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -416,32 +335,12 @@ public @interface Super {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * Resolves a type locator based upon an annotation value.
-                 *
-                 * @param typeDescription The annotation's value.
-                 * @return The appropriate type locator.
-                 */
                 protected static TypeLocator of(TypeDescription typeDescription) {
-                    if (typeDescription.represents(void.class)) {
-                        return ForParameterType.INSTANCE;
-                    } else if (typeDescription.represents(TargetType.class)) {
-                        return ForInstrumentedType.INSTANCE;
-                    } else if (typeDescription.isPrimitive() || typeDescription.isArray()) {
-                        throw new IllegalStateException("Cannot assign proxy to " + typeDescription);
-                    } else {
-                        return new ForType(typeDescription);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve(TypeDescription instrumentedType, TypeDescription.Generic parameterType) {
-                    if (!typeDescription.isAssignableTo(parameterType.asErasure())) {
-                        throw new IllegalStateException("Impossible to assign " + typeDescription + " to parameter of type " + parameterType);
-                    }
-                    return typeDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

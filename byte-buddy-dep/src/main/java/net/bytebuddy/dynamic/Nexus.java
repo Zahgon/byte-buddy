@@ -17,7 +17,6 @@ package net.bytebuddy.dynamic;
 
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
@@ -98,9 +97,7 @@ public class Nexus extends WeakReference<ClassLoader> {
      * @param identification An identification for the initializer to run.
      */
     private Nexus(String name, @MaybeNull ClassLoader classLoader, @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue, int identification) {
-        super(classLoader, classLoader == null
-                ? null
-                : referenceQueue);
+        super(classLoader, classLoader == null ? null : referenceQueue);
         this.name = name;
         classLoaderHashCode = System.identityHashCode(classLoader);
         this.identification = identification;
@@ -114,106 +111,34 @@ public class Nexus extends WeakReference<ClassLoader> {
      */
     private static String nonAnonymous(String typeName) {
         int anonymousLoaderIndex = typeName.indexOf('/');
-        return anonymousLoaderIndex == -1
-                ? typeName
-                : typeName.substring(0, anonymousLoaderIndex);
+        return anonymousLoaderIndex == -1 ? typeName : typeName.substring(0, anonymousLoaderIndex);
     }
 
-    /**
-     * <p>
-     * Initializes a loaded type. This method must only be invoked via the system class loader.
-     * </p>
-     * <p>
-     * <b>Important</b>: This method must never be called directly but only by using a {@link NexusAccessor.InitializationAppender} which enforces to
-     * access this class for the system class loader to assure a VM global singleton. This avoids a duplication of the class if this nexus is loaded
-     * by different class loaders. For this reason, the last parameter must not use a Byte Buddy specific type as those types can be loaded by
-     * different class loaders, too. Any access of the instance is done using Java reflection instead.
-     * </p>
-     *
-     * @param type           The loaded type to initialize.
-     * @param identification An identification for the initializer to run.
-     * @throws Exception If an exception occurs.
-     */
     @SuppressWarnings("unused")
     public static void initialize(Class<?> type, int identification) throws Exception {
-        Object typeInitializer = TYPE_INITIALIZERS.remove(new Nexus(type, identification));
-        if (typeInitializer != null) {
-            Class.forName("net.bytebuddy.implementation.LoadedTypeInitializer",
-                    true,
-                    typeInitializer.getClass().getClassLoader()).getMethod("onLoad", Class.class).invoke(typeInitializer, type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Registers a new loaded type initializer.
-     * </p>
-     * <p>
-     * <b>Important</b>: This method must never be called directly but only by using a {@link NexusAccessor} which enforces to access this class
-     * for the system class loader to assure a VM global singleton. This avoids a duplication of the class if this nexus is loaded by different class
-     * loaders. For this reason, the last parameter must not use a Byte Buddy specific type as those types can be loaded by different class loaders,
-     * too. Any access of the instance is done using Java reflection instead.
-     * </p>
-     *
-     * @param name            The name of the type for the loaded type initializer.
-     * @param classLoader     The class loader of the type for the loaded type initializer.
-     * @param referenceQueue  The reference queue to notify upon the class loader's collection which will be enqueued a reference which can be
-     *                        handed to {@link Nexus#clean(Reference)} or {@code null} if no reference queue should be notified.
-     * @param identification  An identification for the initializer to run.
-     * @param typeInitializer The type initializer to register. The initializer must be an instance
-     *                        of {@link net.bytebuddy.implementation.LoadedTypeInitializer} where
-     *                        it does however not matter which class loader loaded this latter type.
-     */
     public static void register(String name, @MaybeNull ClassLoader classLoader, @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue, int identification, Object typeInitializer) {
-        TYPE_INITIALIZERS.put(new Nexus(name, classLoader, referenceQueue, identification), typeInitializer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Cleans any stale entries from this nexus. Entries are considered stale if their class loader was collected before a class was initialized.
-     * </p>
-     * <p>
-     * <b>Important</b>: This method must never be called directly but only by using a {@link NexusAccessor} which enforces to access this class
-     * for the system class loader to assure a VM global singleton. This avoids a duplication of the class if this nexus is loaded by different class
-     * loaders. For this reason, the last parameter must not use a Byte Buddy specific type as those types can be loaded by different class loaders,
-     * too. Any access of the instance is done using Java reflection instead.
-     * </p>
-     *
-     * @param reference The stale reference to clean.
-     */
     public static void clean(Reference<? super ClassLoader> reference) {
-        TYPE_INITIALIZERS.remove(reference);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = name.hashCode();
-        result = 31 * result + classLoaderHashCode;
-        result = 31 * result + identification;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object other) {
-        if (this == other) {
-            return true;
-        } else if (other == null || getClass() != other.getClass()) {
-            return false;
-        }
-        Nexus nexus = (Nexus) other;
-        return classLoaderHashCode == nexus.classLoaderHashCode
-                && identification == nexus.identification
-                && name.equals(nexus.name)
-                && get() == nexus.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Nexus{" +
-                "name='" + name + '\'' +
-                ", classLoaderHashCode=" + classLoaderHashCode +
-                ", identification=" + identification +
-                ", classLoader=" + get() +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

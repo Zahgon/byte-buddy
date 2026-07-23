@@ -45,7 +45,6 @@ import org.gradle.api.tasks.Nested;
 import org.gradle.api.tasks.OutputFile;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.api.tasks.Optional;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -220,89 +219,9 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
         return url;
     }
 
-    /**
-     * Executes the plugin for transforming all project's classes.
-     *
-     * @throws IOException If an I/O exception occurs.
-     */
     @TaskAction
     public void execute() throws IOException {
-        List<Object> transformations = new ArrayList<Object>(getTransformations().get().size());
-        for (Transformation transformation : getTransformations().get()) {
-            transformations.add(transformation.resolve());
-        }
-        Set<Plugin.Engine.Source> sources = new LinkedHashSet<Plugin.Engine.Source>();
-        Set<File> localClasspath = new HashSet<>();
-        for (Directory directory : getLocalClassesDirs().get()) {
-            File file = directory.getAsFile();
-            localClasspath.add(file);
-            sources.add(new Plugin.Engine.Source.ForFolder(file));
-        }
-        for (RegularFile jarFile : getInputJars().get()) {
-            sources.add(new Plugin.Engine.Source.ForJarFile(jarFile.getAsFile()));
-        }
-        ClassFileVersion classFileVersion = ClassFileVersion.ofJavaVersionString(getJavaTargetCompatibilityVersion().get().toString());
-        AndroidDescriptor androidDescriptor = DefaultAndroidDescriptor.ofClassPath(localClasspath);
-        ClassLoader classLoader = new URLClassLoader(
-                toUrls(getByteBuddyClasspath().getFiles()),
-                new URLClassLoader(toUrls(getAndroidBootClasspath().getFiles()), ByteBuddy.class.getClassLoader()));
-        try {
-            Class<?> discovery = Class.forName("net.bytebuddy.build.gradle.Discovery");
-            Class.forName("net.bytebuddy.build.gradle.AbstractByteBuddyTask").getMethod("apply",
-                Logger.class,
-                ClassLoader.class,
-                List.class,
-                discovery,
-                ClassFileLocator.class,
-                Iterable.class,
-                Iterable.class,
-                EntryPoint.class,
-                ClassFileVersion.class,
-                ClassFileVersion.class,
-                Plugin.Factory.UsingReflection.ArgumentResolver.class,
-                String.class,
-                int.class,
-                boolean.class,
-                boolean.class,
-                boolean.class,
-                boolean.class,
-                Plugin.Engine.Source.class,
-                Plugin.Engine.Target.class).invoke(null,
-                    getLogger(),
-                    classLoader,
-                    transformations,
-                    discovery.getMethod("valueOf", String.class).invoke(null, getDiscovery().get().name()),
-                    ClassFileLocator.ForClassLoader.of(ByteBuddy.class.getClassLoader()),
-                    getAndroidBootClasspath().plus(getByteBuddyClasspath()).getFiles(),
-                    getDiscoverySet().getFiles(),
-                    getEntryPoint().get(),
-                    classFileVersion,
-                    classFileVersion,
-                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(AndroidDescriptor.class, androidDescriptor),
-                    getSuffix().get(),
-                    getThreads().get(),
-                    getExtendedParsing().get(),
-                    getFailFast().get(),
-                    getFailOnLiveInitializer().get(),
-                    getWarnOnEmptyTypeSet().get(),
-                    new Plugin.Engine.Source.Compound(sources),
-                    new TargetForAndroidAppJarFile(getOutputFile().get().getAsFile()));
-        } catch (InvocationTargetException exception) {
-            Throwable cause = exception.getCause();
-            if (cause instanceof IOException) {
-                throw (IOException) cause;
-            } else if (cause instanceof RuntimeException){
-                throw (RuntimeException) cause;
-            } else {
-                throw new GradleException("Unexpected transformation error", cause);
-            }
-        } catch (Throwable throwable) {
-            throw new GradleException("Unexpected transformation error", throwable);
-        } finally {
-            if (classLoader instanceof Closeable) {
-                ((Closeable) classLoader).close();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,10 +255,7 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
          * @param androidComponentsExtension The Android components extension.
          * @param byteBuddyExtension         The Byte Buddy task extension.
          */
-        protected ConfigurationAction(FileCollection byteBuddyClassPath,
-                                      CommonExtension<?, ?, ?, ?> commonExtension,
-                                      AndroidComponentsExtension<?, ?, ?> androidComponentsExtension,
-                                      ByteBuddyAndroidTaskExtension byteBuddyExtension) {
+        protected ConfigurationAction(FileCollection byteBuddyClassPath, CommonExtension<?, ?, ?, ?> commonExtension, AndroidComponentsExtension<?, ?, ?> androidComponentsExtension, ByteBuddyAndroidTaskExtension byteBuddyExtension) {
             this.byteBuddyClassPath = byteBuddyClassPath;
             this.commonExtension = commonExtension;
             this.androidComponentsExtension = androidComponentsExtension;
@@ -348,10 +264,7 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
 
         @Override
         public void execute(ByteBuddyLocalClassesEnhancerTask task) {
-            task.getByteBuddyClasspath().from(byteBuddyClassPath);
-            task.getAndroidBootClasspath().from(androidComponentsExtension.getSdkComponents().getBootClasspath());
-            task.getJavaTargetCompatibilityVersion().set(commonExtension.getCompileOptions().getTargetCompatibility());
-            byteBuddyExtension.configure(task);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -374,39 +287,12 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
             this.names = names;
         }
 
-        /**
-         * Resolves class names of a set of class files from the class path.
-         *
-         * @param roots The class path roots to resolve.
-         * @return A suitable Android descriptor.
-         */
         protected static AndroidDescriptor ofClassPath(Set<File> roots) {
-            Set<String> names = new HashSet<String>();
-            for (File root : roots) {
-                Queue<File> queue = QueueFactory.make(Collections.singleton(root));
-                while (!queue.isEmpty()) {
-                    File file = queue.remove();
-                    if (file.isDirectory()) {
-                        File[] value = file.listFiles();
-                        if (value != null) {
-                            queue.addAll(Arrays.asList(value));
-                        }
-                    } else if (file.getName().endsWith(ClassFileLocator.CLASS_FILE_EXTENSION)) {
-                        String path = root.getAbsoluteFile().toURI().relativize(file.getAbsoluteFile().toURI()).getPath();
-                        names.add(path.substring(0, path.length() - ClassFileLocator.CLASS_FILE_EXTENSION.length()).replace('/', '.'));
-                    }
-                }
-            }
-            return new DefaultAndroidDescriptor(names);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeScope getTypeScope(TypeDescription typeDescription) {
-            return names.contains(typeDescription.getName())
-                    ? TypeScope.LOCAL
-                    : TypeScope.EXTERNAL;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -430,25 +316,8 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
             this.file = file;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Sink write(@MaybeNull Manifest manifest) throws IOException {
-            OutputStream outputStream = new FileOutputStream(file);
-            try {
-                return manifest == null
-                        ? new ForAndroidAppOutputStream(new JarOutputStream(outputStream))
-                        : new ForAndroidAppOutputStream(new JarOutputStream(outputStream, manifest));
-            } catch (IOException exception) {
-                outputStream.close();
-                throw exception;
-            } catch (RuntimeException exception) {
-                outputStream.close();
-                throw exception;
-            } catch (Error error) {
-                outputStream.close();
-                throw error;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -471,35 +340,8 @@ public abstract class ByteBuddyLocalClassesEnhancerTask extends DefaultTask {
                 this.outputStream = outputStream;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void retain(Plugin.Engine.Source.Element element) throws IOException {
-                JarEntry entry = element.resolveAs(JarEntry.class);
-                if (entry != null && entry.isDirectory()) {
-                    return;
-                }
-                String name = element.getName();
-                try {
-                    outputStream.putNextEntry(new JarEntry(name));
-                    if (!name.endsWith("/")) {
-                        InputStream inputStream = element.getInputStream();
-                        try {
-                            byte[] buffer = new byte[1024];
-                            int length;
-                            while ((length = inputStream.read(buffer)) != -1) {
-                                outputStream.write(buffer, 0, length);
-                            }
-                        } finally {
-                            inputStream.close();
-                        }
-                    }
-                    outputStream.closeEntry();
-                } catch (ZipException exception) {
-                    if (!name.startsWith("META-INF") && !name.endsWith("-info.class") && name.endsWith(".class")) {
-                        throw exception;
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

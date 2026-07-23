@@ -39,7 +39,6 @@ import org.gradle.api.services.BuildService;
 import org.gradle.api.services.BuildServiceParameters;
 import org.gradle.api.services.BuildServiceSpec;
 import org.objectweb.asm.ClassVisitor;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -85,159 +84,20 @@ public abstract class ByteBuddyAndroidService implements BuildService<ByteBuddyA
         return url;
     }
 
-    /**
-     * Initializes the service.
-     *
-     * @param parameters The Byte Buddy instrumentation parameters.
-     */
     public void initialize(ByteBuddyInstrumentationParameters parameters) {
-        if (state != null) {
-            return;
-        }
-        synchronized (this) {
-            if (state != null) {
-                return;
-            }
-            try {
-                ClassFileVersion classFileVersion = ClassFileVersion.ofJavaVersionString(getParameters()
-                        .getJavaTargetCompatibilityVersion()
-                        .get()
-                        .toString());
-                List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>();
-                classFileLocators.add(ClassFileLocator.ForClassLoader.of(ByteBuddy.class.getClassLoader()));
-                for (File artifact : parameters.getRuntimeClasspath()
-                        .plus(parameters.getAndroidBootClasspath())
-                        .plus(parameters.getByteBuddyClasspath())
-                        .getFiles()) {
-                    classFileLocators.add(artifact.isFile()
-                            ? ClassFileLocator.ForJarFile.of(artifact, classFileVersion)
-                            : ClassFileLocator.ForFolder.of(artifact, classFileVersion));
-                }
-                ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileLocators);
-                TypePool typePool = Plugin.Engine.PoolStrategy.Default.FAST.typePool(classFileLocator);
-                ClassLoader classLoader = new URLClassLoader(
-                        toUrls(parameters.getByteBuddyClasspath().getFiles()),
-                        new URLClassLoader(toUrls(parameters.getAndroidBootClasspath().getFiles()), ByteBuddy.class.getClassLoader()));
-                ArrayList<Plugin.Factory> factories = new ArrayList<Plugin.Factory>();
-                Logger logger = Logging.getLogger(ByteBuddyAndroidService.class);
-                BuildLogger buildLogger;
-                try {
-                    buildLogger = (BuildLogger) Class.forName("net.bytebuddy.build.gradle.GradleBuildLogger")
-                            .getConstructor(Logger.class)
-                            .newInstance(logger);
-                } catch (Exception exception) {
-                    throw new GradleException("Failed to resolve Gradle build logger", exception);
-                }
-                for (String name : Plugin.Engine.Default.scan(classLoader)) {
-                    try {
-                        @SuppressWarnings("unchecked")
-                        Class<? extends Plugin> type = (Class<? extends Plugin>) Class.forName(name, false, classLoader);
-                        if (!Plugin.class.isAssignableFrom(type)) {
-                            throw new GradleException(type.getName() + " does not implement " + Plugin.class.getName());
-                        }
-                        factories.add(new Plugin.Factory.UsingReflection(type)
-                                .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(AndroidDescriptor.class, AndroidDescriptor.Trivial.EXTERNAL))
-                                .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(Logger.class, logger))
-                                .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(org.slf4j.Logger.class, logger))
-                                .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(BuildLogger.class, buildLogger)));
-                    } catch (Throwable throwable) {
-                        throw new IllegalStateException("Cannot resolve plugin: " + name, throwable);
-                    }
-                }
-                List<Plugin> plugins = new ArrayList<Plugin>(factories.size());
-                for (Plugin.Factory factory : factories) {
-                    Plugin plugin = factory.make();
-                    if (plugin instanceof Plugin.WithInitialization) {
-                        ((Plugin.WithInitialization) plugin).initialize(classFileLocator);
-                    }
-                    plugins.add(plugin);
-                }
-                EntryPoint entryPoint = new EntryPoint.Unvalidated(EntryPoint.Default.DECORATE);
-                ByteBuddy byteBuddy = entryPoint.byteBuddy(classFileVersion);
-                state = new State(plugins,
-                        new Plugin.Engine.TypeStrategy.ForEntryPoint(entryPoint, MethodNameTransformer.Suffixing.withRandomSuffix()),
-                        byteBuddy,
-                        typePool,
-                        classFileLocator,
-                        classLoader,
-                        AndroidDescriptor.Trivial.EXTERNAL);
-            } catch (IOException exception) {
-                throw new IllegalStateException(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Matches a type name for being instrumented.
-     *
-     * @param name The name of the matched type.
-     * @return {@code true} if the type with the given name should be instrumented.
-     */
     public boolean matches(String name) {
-        State state = this.state;
-        if (state == null) {
-            throw new IllegalStateException("Byte Buddy Android service was not initialized");
-        }
-        TypePool.Resolution resolution = state.getTypePool().describe(name);
-        if (!resolution.isResolved()) {
-            return false;
-        }
-        TypeDescription typeDescription = resolution.resolve();
-        for (Plugin plugin : state.getPlugins()) {
-            if (plugin instanceof Plugin.WithPreprocessor) {
-                ((Plugin.WithPreprocessor) plugin).onPreprocess(typeDescription, state.getClassFileLocator());
-            }
-        }
-        for (Plugin plugin : state.getPlugins()) {
-            if (plugin.matches(typeDescription)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies an instrumentation for a given type.
-     *
-     * @param name         The name of the type being matched.
-     * @param classVisitor The class visitor to wrap the instrumentation around.
-     * @return A class visitor that includes the applied instrumentation.
-     */
     public ClassVisitor apply(String name, ClassVisitor classVisitor) {
-        State state = this.state;
-        if (state == null) {
-            throw new IllegalStateException("Byte Buddy Android service was not initialized");
-        }
-        TypeDescription typeDescription = state.getTypePool().describe(name).resolve();
-        DynamicType.Builder<?> builder = state.getTypeStrategy().builder(state.getByteBuddy(), typeDescription, state.getClassFileLocator());
-        for (Plugin plugin : state.getPlugins()) {
-            if (plugin.matches(typeDescription)) {
-                builder = plugin.apply(builder, typeDescription, state.getClassFileLocator());
-            }
-        }
-        return classVisitorFactory.wrap(builder.wrap(classVisitorFactory.unwrap(classVisitor)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public synchronized void close() throws IOException {
-        State state = this.state;
-        if (state == null) {
-            return;
-        }
-        for (Plugin plugin : state.getPlugins()) {
-            plugin.close();
-        }
-        state.getTypePool().clear();
-        state.getClassFileLocator().close();
-        if (state.getClassLoader() instanceof Closeable) {
-            ((Closeable) state.getClassLoader()).close();
-        }
-        if (state.getClassLoader().getParent() instanceof Closeable) {
-            ((Closeable) state.getClassLoader().getParent()).close();
-        }
-        this.state = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,13 +151,7 @@ public abstract class ByteBuddyAndroidService implements BuildService<ByteBuddyA
          * @param classLoader       The class loader to use.
          * @param androidDescriptor The Android descriptor to use.
          */
-        protected State(List<Plugin> plugins,
-                        Plugin.Engine.TypeStrategy typeStrategy,
-                        ByteBuddy byteBuddy,
-                        TypePool typePool,
-                        ClassFileLocator classFileLocator,
-                        ClassLoader classLoader,
-                        AndroidDescriptor androidDescriptor) {
+        protected State(List<Plugin> plugins, Plugin.Engine.TypeStrategy typeStrategy, ByteBuddy byteBuddy, TypePool typePool, ClassFileLocator classFileLocator, ClassLoader classLoader, AndroidDescriptor androidDescriptor) {
             this.plugins = plugins;
             this.typeStrategy = typeStrategy;
             this.byteBuddy = byteBuddy;
@@ -307,67 +161,32 @@ public abstract class ByteBuddyAndroidService implements BuildService<ByteBuddyA
             this.androidDescriptor = androidDescriptor;
         }
 
-        /**
-         * Returns the plugins being applied.
-         *
-         * @return The plugins being applied.
-         */
         protected List<Plugin> getPlugins() {
-            return plugins;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the type strategy to use.
-         *
-         * @return The type strategy to use.
-         */
         protected Plugin.Engine.TypeStrategy getTypeStrategy() {
-            return typeStrategy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the Byte Buddy instance to use.
-         *
-         * @return The Byte Buddy instance to use.
-         */
         protected ByteBuddy getByteBuddy() {
-            return byteBuddy;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the type pool to use.
-         *
-         * @return The type pool to use.
-         */
         protected TypePool getTypePool() {
-            return typePool;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the class file locator to use.
-         *
-         * @return The class file locator to use.
-         */
         protected ClassFileLocator getClassFileLocator() {
-            return classFileLocator;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the class loader to use.
-         *
-         * @return The class loader to use.
-         */
         protected ClassLoader getClassLoader() {
-            return classLoader;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns The Android context information provider.
-         *
-         * @return The Android context information provider.
-         */
         protected AndroidDescriptor getAndroidDescriptor() {
-            return androidDescriptor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -390,13 +209,8 @@ public abstract class ByteBuddyAndroidService implements BuildService<ByteBuddyA
             this.extension = extension;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(BuildServiceSpec<Parameters> spec) {
-            spec.getParameters()
-                    .getJavaTargetCompatibilityVersion()
-                    .set(extension.getCompileOptions().getTargetCompatibility());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

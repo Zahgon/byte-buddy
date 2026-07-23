@@ -89,7 +89,6 @@ import org.objectweb.asm.TypePath;
 import org.objectweb.asm.commons.ClassRemapper;
 import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.commons.SimpleRemapper;
-
 import javax.annotation.Nonnull;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -105,7 +104,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static net.bytebuddy.matcher.ElementMatchers.isSubTypeOf;
 import static net.bytebuddy.matcher.ElementMatchers.not;
@@ -228,56 +226,28 @@ public interface TypeWriter<T> {
                     this.fieldDescription = fieldDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isImplicit() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDescription getField() {
-                    return fieldDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldAttributeAppender getFieldAppender() {
-                    throw new IllegalStateException("An implicit field record does not expose a field appender: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Object resolveDefault(@MaybeNull Object defaultValue) {
-                    throw new IllegalStateException("An implicit field record does not expose a default value: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    FieldVisitor fieldVisitor = classVisitor.visitField(fieldDescription.getActualModifiers(),
-                            fieldDescription.getInternalName(),
-                            fieldDescription.getDescriptor(),
-                            fieldDescription.getGenericSignature(),
-                            FieldDescription.NO_DEFAULT_VALUE);
-                    if (fieldVisitor != null) {
-                        FieldAttributeAppender.ForInstrumentedField.INSTANCE.apply(fieldVisitor,
-                                fieldDescription,
-                                annotationValueFilterFactory.on(fieldDescription));
-                        fieldVisitor.visitEnd();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(FieldVisitor fieldVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    throw new IllegalStateException("An implicit field record is not intended for partial application: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -311,65 +281,35 @@ public interface TypeWriter<T> {
                  * @param defaultValue      The field's default value.
                  * @param fieldDescription  The implemented field.
                  */
-                public ForExplicitField(FieldAttributeAppender attributeAppender,
-                                        @MaybeNull Object defaultValue,
-                                        FieldDescription fieldDescription) {
+                public ForExplicitField(FieldAttributeAppender attributeAppender, @MaybeNull Object defaultValue, FieldDescription fieldDescription) {
                     this.attributeAppender = attributeAppender;
                     this.defaultValue = defaultValue;
                     this.fieldDescription = fieldDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isImplicit() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDescription getField() {
-                    return fieldDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldAttributeAppender getFieldAppender() {
-                    return attributeAppender;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Object resolveDefault(@MaybeNull Object defaultValue) {
-                    return this.defaultValue == null
-                            ? defaultValue
-                            : this.defaultValue;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    FieldVisitor fieldVisitor = classVisitor.visitField(fieldDescription.getActualModifiers(),
-                            fieldDescription.getInternalName(),
-                            fieldDescription.getDescriptor(),
-                            fieldDescription.getGenericSignature(),
-                            resolveDefault(FieldDescription.NO_DEFAULT_VALUE));
-                    if (fieldVisitor != null) {
-                        attributeAppender.apply(fieldVisitor, fieldDescription, annotationValueFilterFactory.on(fieldDescription));
-                        fieldVisitor.visitEnd();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(FieldVisitor fieldVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    attributeAppender.apply(fieldVisitor, fieldDescription, annotationValueFilterFactory.on(fieldDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -384,11 +324,8 @@ public interface TypeWriter<T> {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(FieldDescription fieldDescription) {
-                throw new IllegalStateException("Cannot look up field from disabled pool");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -498,12 +435,10 @@ public interface TypeWriter<T> {
                  * Describes a method that should not be implemented or retained in its original state.
                  */
                 SKIPPED(false, false),
-
                 /**
                  * Describes a method that should be defined but is abstract or native, i.e. does not define any byte code.
                  */
                 DEFINED(true, false),
-
                 /**
                  * Describes a method that is implemented in byte code.
                  */
@@ -530,22 +465,12 @@ public interface TypeWriter<T> {
                     this.implement = implement;
                 }
 
-                /**
-                 * Indicates if this sort defines a method, with or without byte code.
-                 *
-                 * @return {@code true} if this sort defines a method, with or without byte code.
-                 */
                 public boolean isDefined() {
-                    return define;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Indicates if this sort defines byte code.
-                 *
-                 * @return {@code true} if this sort defines byte code.
-                 */
                 public boolean isImplemented() {
-                    return implement;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -569,68 +494,40 @@ public interface TypeWriter<T> {
                     this.methodDescription = methodDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    throw new IllegalStateException("Cannot apply body for non-implemented method on " + methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender.Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                    throw new IllegalStateException("Cannot apply code for non-implemented method on " + methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyHead(MethodVisitor methodVisitor) {
-                    throw new IllegalStateException("Cannot apply head for non-implemented method on " + methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription getMethod() {
-                    return methodDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Visibility getVisibility() {
-                    return methodDescription.getVisibility();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sort getSort() {
-                    return Sort.SKIPPED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Record prepend(ByteCodeAppender byteCodeAppender) {
-                    return new ForDefinedMethod.WithBody(methodDescription, new ByteCodeAppender.Compound(byteCodeAppender,
-                            new ByteCodeAppender.Simple(DefaultValue.of(methodDescription.getReturnType()), MethodReturn.of(methodDescription.getReturnType()))));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -639,26 +536,8 @@ public interface TypeWriter<T> {
              */
             abstract class ForDefinedMethod implements Record {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    MethodVisitor methodVisitor = classVisitor.visitMethod(getMethod().getActualModifiers(getSort().isImplemented(), getVisibility()),
-                            getMethod().getInternalName(),
-                            getMethod().getDescriptor(),
-                            getMethod().getGenericSignature(),
-                            getMethod().getExceptionTypes().asErasures().toInternalNames());
-                    if (methodVisitor != null) {
-                        ParameterList<?> parameterList = getMethod().getParameters();
-                        if (parameterList.hasExplicitMetaData()) {
-                            for (ParameterDescription parameterDescription : parameterList) {
-                                methodVisitor.visitParameter(parameterDescription.getName(), parameterDescription.getModifiers());
-                            }
-                        }
-                        applyHead(methodVisitor);
-                        applyBody(methodVisitor, implementationContext, annotationValueFilterFactory);
-                        methodVisitor.visitEnd();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -705,76 +584,43 @@ public interface TypeWriter<T> {
                      * @param methodAttributeAppender The method attribute appender to apply.
                      * @param visibility              The represented method's minimum visibility.
                      */
-                    public WithBody(MethodDescription methodDescription,
-                                    ByteCodeAppender byteCodeAppender,
-                                    MethodAttributeAppender methodAttributeAppender,
-                                    Visibility visibility) {
+                    public WithBody(MethodDescription methodDescription, ByteCodeAppender byteCodeAppender, MethodAttributeAppender methodAttributeAppender, Visibility visibility) {
                         this.methodDescription = methodDescription;
                         this.byteCodeAppender = byteCodeAppender;
                         this.methodAttributeAppender = methodAttributeAppender;
                         this.visibility = visibility;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription getMethod() {
-                        return methodDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.IMPLEMENTED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Visibility getVisibility() {
-                        return visibility;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyHead(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        applyAttributes(methodVisitor, annotationValueFilterFactory);
-                        methodVisitor.visitCode();
-                        ByteCodeAppender.Size size = applyCode(methodVisitor, implementationContext);
-                        methodVisitor.visitMaxs(size.getOperandStackSize(), size.getLocalVariableSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        methodAttributeAppender.apply(methodVisitor, methodDescription, annotationValueFilterFactory.on(methodDescription));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ByteCodeAppender.Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                        return byteCodeAppender.apply(methodVisitor, implementationContext, methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Record prepend(ByteCodeAppender byteCodeAppender) {
-                        return new WithBody(methodDescription,
-                                new ByteCodeAppender.Compound(byteCodeAppender, this.byteCodeAppender),
-                                methodAttributeAppender,
-                                visibility);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -812,60 +658,36 @@ public interface TypeWriter<T> {
                         this.visibility = visibility;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription getMethod() {
-                        return methodDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.DEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Visibility getVisibility() {
-                        return visibility;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyHead(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        applyAttributes(methodVisitor, annotationValueFilterFactory);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        methodAttributeAppender.apply(methodVisitor, methodDescription, annotationValueFilterFactory.on(methodDescription));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ByteCodeAppender.Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                        throw new IllegalStateException("Cannot apply code for abstract method on " + methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Record prepend(ByteCodeAppender byteCodeAppender) {
-                        throw new IllegalStateException("Cannot prepend code for abstract method on " + methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -897,76 +719,42 @@ public interface TypeWriter<T> {
                      * @param annotationValue         The annotation value to define.
                      * @param methodAttributeAppender The method attribute appender to apply.
                      */
-                    public WithAnnotationDefaultValue(MethodDescription methodDescription,
-                                                      AnnotationValue<?, ?> annotationValue,
-                                                      MethodAttributeAppender methodAttributeAppender) {
+                    public WithAnnotationDefaultValue(MethodDescription methodDescription, AnnotationValue<?, ?> annotationValue, MethodAttributeAppender methodAttributeAppender) {
                         this.methodDescription = methodDescription;
                         this.annotationValue = annotationValue;
                         this.methodAttributeAppender = methodAttributeAppender;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription getMethod() {
-                        return methodDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.DEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Visibility getVisibility() {
-                        return methodDescription.getVisibility();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyHead(MethodVisitor methodVisitor) {
-                        if (!methodDescription.isDefaultValue(annotationValue)) {
-                            throw new IllegalStateException("Cannot set " + annotationValue + " as default for " + methodDescription);
-                        }
-                        AnnotationVisitor annotationVisitor = methodVisitor.visitAnnotationDefault();
-                        AnnotationAppender.Default.apply(annotationVisitor,
-                                methodDescription.getReturnType().asErasure(),
-                                AnnotationAppender.NO_NAME,
-                                annotationValue.resolve());
-                        annotationVisitor.visitEnd();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        methodAttributeAppender.apply(methodVisitor, methodDescription, annotationValueFilterFactory.on(methodDescription));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        throw new IllegalStateException("Cannot apply attributes for default value on " + methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ByteCodeAppender.Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                        throw new IllegalStateException("Cannot apply code for default value on " + methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Record prepend(ByteCodeAppender byteCodeAppender) {
-                        throw new IllegalStateException("Cannot prepend code for default value on " + methodDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1004,119 +792,51 @@ public interface TypeWriter<T> {
                      * @param bridgeType        The type of the instrumented type.
                      * @param attributeAppender The attribute appender to apply to the visibility bridge.
                      */
-                    protected OfVisibilityBridge(MethodDescription visibilityBridge,
-                                                 MethodDescription bridgeTarget,
-                                                 TypeDescription bridgeType,
-                                                 MethodAttributeAppender attributeAppender) {
+                    protected OfVisibilityBridge(MethodDescription visibilityBridge, MethodDescription bridgeTarget, TypeDescription bridgeType, MethodAttributeAppender attributeAppender) {
                         this.visibilityBridge = visibilityBridge;
                         this.bridgeTarget = bridgeTarget;
                         this.bridgeType = bridgeType;
                         this.attributeAppender = attributeAppender;
                     }
 
-                    /**
-                     * Creates a record for a visibility bridge.
-                     *
-                     * @param instrumentedType  The instrumented type.
-                     * @param bridgeTarget      The target method of the visibility bridge.
-                     * @param attributeAppender The attribute appender to apply to the visibility bridge.
-                     * @return A record describing the visibility bridge.
-                     */
                     public static Record of(TypeDescription instrumentedType, MethodDescription bridgeTarget, MethodAttributeAppender attributeAppender) {
-                        // Default method bridges must be dispatched on an implemented interface type, not considering the declaring type.
-                        TypeDefinition bridgeType = null;
-                        if (bridgeTarget.isDefaultMethod()) {
-                            TypeDescription declaringType = bridgeTarget.getDeclaringType().asErasure();
-                            for (TypeDescription interfaceType : instrumentedType.getInterfaces().asErasures().filter(isSubTypeOf(declaringType))) {
-                                if (bridgeType == null || declaringType.isAssignableTo(bridgeType.asErasure())) {
-                                    bridgeType = interfaceType;
-                                }
-                            }
-                        }
-                        // Non-default method or default method that is inherited by a super class.
-                        if (bridgeType == null) {
-                            bridgeType = instrumentedType.getSuperClass();
-                            if (bridgeType == null) {
-                                bridgeType = TypeDescription.ForLoadedType.of(Object.class);
-                            }
-                        }
-                        return new OfVisibilityBridge(new VisibilityBridge(instrumentedType, bridgeTarget),
-                                bridgeTarget,
-                                bridgeType.asErasure(),
-                                attributeAppender);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription getMethod() {
-                        return visibilityBridge;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.IMPLEMENTED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Visibility getVisibility() {
-                        return bridgeTarget.getVisibility();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Record prepend(ByteCodeAppender byteCodeAppender) {
-                        return new ForDefinedMethod.WithBody(visibilityBridge,
-                                new ByteCodeAppender.Compound(this, byteCodeAppender),
-                                attributeAppender,
-                                bridgeTarget.getVisibility());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyHead(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        applyAttributes(methodVisitor, annotationValueFilterFactory);
-                        methodVisitor.visitCode();
-                        ByteCodeAppender.Size size = applyCode(methodVisitor, implementationContext);
-                        methodVisitor.visitMaxs(size.getOperandStackSize(), size.getLocalVariableSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                        attributeAppender.apply(methodVisitor, visibilityBridge, annotationValueFilterFactory.on(visibilityBridge));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                        return apply(methodVisitor, implementationContext, visibilityBridge);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-                        return new ByteCodeAppender.Simple(
-                                MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                                MethodInvocation.invoke(bridgeTarget).special(bridgeType),
-                                MethodReturn.of(instrumentedMethod.getReturnType())
-                        ).apply(methodVisitor, implementationContext, instrumentedMethod);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -1145,69 +865,42 @@ public interface TypeWriter<T> {
                             this.bridgeTarget = bridgeTarget;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @Nonnull
                         public TypeDescription getDeclaringType() {
-                            return instrumentedType;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                            return new ParameterList.Explicit.ForTypes(this, bridgeTarget.getParameters().asTypeList().asRawTypes());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription.Generic getReturnType() {
-                            return bridgeTarget.getReturnType().asRawType();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getExceptionTypes() {
-                            return bridgeTarget.getExceptionTypes().asRawTypes();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @MaybeNull
                         public AnnotationValue<?, ?> getDefaultValue() {
-                            return AnnotationValue.UNDEFINED;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getTypeVariables() {
-                            return new TypeList.Generic.Empty();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return bridgeTarget.getDeclaredAnnotations();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int getModifiers() {
-                            return (bridgeTarget.getModifiers() | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE) & ~Opcodes.ACC_NATIVE;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public String getInternalName() {
-                            return bridgeTarget.getName();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -1255,11 +948,7 @@ public interface TypeWriter<T> {
                  * @param bridgeTypes       A collection of all tokens representing all bridge methods.
                  * @param attributeAppender The attribute appender being applied for the bridge target.
                  */
-                protected AccessBridgeWrapper(Record delegate,
-                                              TypeDescription instrumentedType,
-                                              MethodDescription bridgeTarget,
-                                              Set<MethodDescription.TypeToken> bridgeTypes,
-                                              MethodAttributeAppender attributeAppender) {
+                protected AccessBridgeWrapper(Record delegate, TypeDescription instrumentedType, MethodDescription bridgeTarget, Set<MethodDescription.TypeToken> bridgeTypes, MethodAttributeAppender attributeAppender) {
                     this.delegate = delegate;
                     this.instrumentedType = instrumentedType;
                     this.bridgeTarget = bridgeTarget;
@@ -1267,120 +956,44 @@ public interface TypeWriter<T> {
                     this.attributeAppender = attributeAppender;
                 }
 
-                /**
-                 * Wraps the given record in an accessor bridge wrapper if necessary.
-                 *
-                 * @param delegate          The delegate for implementing the bridge's target.
-                 * @param instrumentedType  The instrumented type that defines the bridge methods and the bridge target.
-                 * @param bridgeTarget      The bridge methods' target methods.
-                 * @param bridgeTypes       A collection of all tokens representing all bridge methods.
-                 * @param attributeAppender The attribute appender being applied for the bridge target.
-                 * @return The given record wrapped by a bridge method wrapper if necessary.
-                 */
-                public static Record of(Record delegate,
-                                        TypeDescription instrumentedType,
-                                        MethodDescription bridgeTarget,
-                                        Set<MethodDescription.TypeToken> bridgeTypes,
-                                        MethodAttributeAppender attributeAppender) {
-                    Set<MethodDescription.TypeToken> compatibleBridgeTypes = new HashSet<MethodDescription.TypeToken>();
-                    for (MethodDescription.TypeToken bridgeType : bridgeTypes) {
-                        if (bridgeTarget.isBridgeCompatible(bridgeType)) {
-                            compatibleBridgeTypes.add(bridgeType);
-                        }
-                    }
-                    return compatibleBridgeTypes.isEmpty() || (instrumentedType.isInterface() && !delegate.getSort().isImplemented())
-                            ? delegate
-                            : new AccessBridgeWrapper(delegate, instrumentedType, bridgeTarget, compatibleBridgeTypes, attributeAppender);
+                public static Record of(Record delegate, TypeDescription instrumentedType, MethodDescription bridgeTarget, Set<MethodDescription.TypeToken> bridgeTypes, MethodAttributeAppender attributeAppender) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sort getSort() {
-                    return delegate.getSort();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription getMethod() {
-                    return bridgeTarget;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Visibility getVisibility() {
-                    return delegate.getVisibility();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Record prepend(ByteCodeAppender byteCodeAppender) {
-                    return new AccessBridgeWrapper(delegate.prepend(byteCodeAppender), instrumentedType, bridgeTarget, bridgeTypes, attributeAppender);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void apply(ClassVisitor classVisitor,
-                                  Implementation.Context implementationContext,
-                                  AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    delegate.apply(classVisitor, implementationContext, annotationValueFilterFactory);
-                    for (MethodDescription.TypeToken bridgeType : bridgeTypes) {
-                        MethodDescription.InDefinedShape bridgeMethod = new AccessorBridge(bridgeTarget, bridgeType, instrumentedType);
-                        MethodDescription.InDefinedShape bridgeTarget = new BridgeTarget(this.bridgeTarget, instrumentedType);
-                        MethodVisitor methodVisitor = classVisitor.visitMethod(bridgeMethod.getActualModifiers(true, getVisibility()),
-                                bridgeMethod.getInternalName(),
-                                bridgeMethod.getDescriptor(),
-                                MethodDescription.NON_GENERIC_SIGNATURE,
-                                bridgeMethod.getExceptionTypes().asErasures().toInternalNames());
-                        if (methodVisitor != null) {
-                            attributeAppender.apply(methodVisitor, bridgeMethod, annotationValueFilterFactory.on(instrumentedType));
-                            methodVisitor.visitCode();
-                            ByteCodeAppender.Size size = new ByteCodeAppender.Simple(
-                                    MethodVariableAccess.allArgumentsOf(bridgeMethod).asBridgeOf(bridgeTarget).prependThisReference(),
-                                    MethodInvocation.invoke(bridgeTarget).virtual(instrumentedType),
-                                    bridgeTarget.getReturnType().asErasure().isAssignableTo(bridgeMethod.getReturnType().asErasure())
-                                            ? StackManipulation.Trivial.INSTANCE
-                                            : TypeCasting.to(bridgeMethod.getReturnType().asErasure()),
-                                    MethodReturn.of(bridgeMethod.getReturnType())
-                            ).apply(methodVisitor, implementationContext, bridgeMethod);
-                            methodVisitor.visitMaxs(size.getOperandStackSize(), size.getLocalVariableSize());
-                            methodVisitor.visitEnd();
-                        }
-                    }
+                public void apply(ClassVisitor classVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyHead(MethodVisitor methodVisitor) {
-                    delegate.applyHead(methodVisitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void applyBody(MethodVisitor methodVisitor,
-                                      Implementation.Context implementationContext,
-                                      AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    delegate.applyBody(methodVisitor, implementationContext, annotationValueFilterFactory);
+                public void applyBody(MethodVisitor methodVisitor, Implementation.Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    delegate.applyAttributes(methodVisitor, annotationValueFilterFactory);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender.Size applyCode(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                    return delegate.applyCode(methodVisitor, implementationContext);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1416,69 +1029,42 @@ public interface TypeWriter<T> {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @Nonnull
                     public TypeDescription getDeclaringType() {
-                        return instrumentedType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                        return new ParameterList.Explicit.ForTypes(this, bridgeType.getParameterTypes());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription.Generic getReturnType() {
-                        return bridgeType.getReturnType().asGenericType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getExceptionTypes() {
-                        return bridgeTarget.getExceptionTypes().accept(TypeDescription.Generic.Visitor.TypeErasing.INSTANCE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public AnnotationValue<?, ?> getDefaultValue() {
-                        return AnnotationValue.UNDEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getTypeVariables() {
-                        return new TypeList.Generic.Empty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return new AnnotationList.Empty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getModifiers() {
-                        return (bridgeTarget.getModifiers() | Opcodes.ACC_BRIDGE | Opcodes.ACC_SYNTHETIC) & ~(Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getInternalName() {
-                        return bridgeTarget.getInternalName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1508,69 +1094,42 @@ public interface TypeWriter<T> {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @Nonnull
                     public TypeDescription getDeclaringType() {
-                        return instrumentedType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                        return new ParameterList.ForTokens(this, bridgeTarget.getParameters().asTokenList(is(instrumentedType)));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription.Generic getReturnType() {
-                        return bridgeTarget.getReturnType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getExceptionTypes() {
-                        return bridgeTarget.getExceptionTypes();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public AnnotationValue<?, ?> getDefaultValue() {
-                        return bridgeTarget.getDefaultValue();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getTypeVariables() {
-                        return bridgeTarget.getTypeVariables();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return bridgeTarget.getDeclaredAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getModifiers() {
-                        return bridgeTarget.getModifiers();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getInternalName() {
-                        return bridgeTarget.getInternalName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1654,47 +1213,24 @@ public interface TypeWriter<T> {
                     this.recordComponentDescription = recordComponentDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isImplicit() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDescription getRecordComponent() {
-                    return recordComponentDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentAttributeAppender getRecordComponentAppender() {
-                    throw new IllegalStateException("An implicit field record does not expose a field appender: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    RecordComponentVisitor recordComponentVisitor = classVisitor.visitRecordComponent(recordComponentDescription.getActualName(),
-                            recordComponentDescription.getDescriptor(),
-                            recordComponentDescription.getGenericSignature());
-                    if (recordComponentVisitor != null) {
-                        RecordComponentAttributeAppender.ForInstrumentedRecordComponent.INSTANCE.apply(recordComponentVisitor,
-                                recordComponentDescription,
-                                annotationValueFilterFactory.on(recordComponentDescription));
-                        recordComponentVisitor.visitEnd();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(RecordComponentVisitor recordComponentVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    throw new IllegalStateException("An implicit field record is not intended for partial application: " + this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1725,45 +1261,24 @@ public interface TypeWriter<T> {
                     this.recordComponentDescription = recordComponentDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isImplicit() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDescription getRecordComponent() {
-                    return recordComponentDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentAttributeAppender getRecordComponentAppender() {
-                    return attributeAppender;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    RecordComponentVisitor recordComponentVisitor = classVisitor.visitRecordComponent(recordComponentDescription.getActualName(),
-                            recordComponentDescription.getDescriptor(),
-                            recordComponentDescription.getGenericSignature());
-                    if (recordComponentVisitor != null) {
-                        attributeAppender.apply(recordComponentVisitor, recordComponentDescription, annotationValueFilterFactory.on(recordComponentDescription));
-                        recordComponentVisitor.visitEnd();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void apply(RecordComponentVisitor recordComponentVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    attributeAppender.apply(recordComponentVisitor, recordComponentDescription, annotationValueFilterFactory.on(recordComponentDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1778,11 +1293,8 @@ public interface TypeWriter<T> {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(RecordComponentDescription recordComponentDescription) {
-                throw new IllegalStateException("Cannot look up record component from disabled pool");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1950,27 +1462,7 @@ public interface TypeWriter<T> {
          * @param classWriterFactory           The class writer factory to use.
          * @param typePool                     The type pool to use for computing stack map frames, if required.
          */
-        protected Default(TypeDescription instrumentedType,
-                          ClassFileVersion classFileVersion,
-                          FieldPool fieldPool,
-                          RecordComponentPool recordComponentPool,
-                          List<? extends DynamicType> auxiliaryTypes,
-                          FieldList<FieldDescription.InDefinedShape> fields,
-                          MethodList<?> methods,
-                          MethodList<?> instrumentedMethods,
-                          RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents,
-                          LoadedTypeInitializer loadedTypeInitializer,
-                          TypeInitializer typeInitializer,
-                          TypeAttributeAppender typeAttributeAppender,
-                          AsmVisitorWrapper asmVisitorWrapper,
-                          AnnotationValueFilter.Factory annotationValueFilterFactory,
-                          AnnotationRetention annotationRetention,
-                          AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                          Implementation.Context.Factory implementationContextFactory,
-                          TypeValidation typeValidation,
-                          AsmClassReader.Factory classReaderFactory,
-                          AsmClassWriter.Factory classWriterFactory,
-                          TypePool typePool) {
+        protected Default(TypeDescription instrumentedType, ClassFileVersion classFileVersion, FieldPool fieldPool, RecordComponentPool recordComponentPool, List<? extends DynamicType> auxiliaryTypes, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, MethodList<?> instrumentedMethods, RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool) {
             this.instrumentedType = instrumentedType;
             this.classFileVersion = classFileVersion;
             this.fieldPool = fieldPool;
@@ -2019,268 +1511,25 @@ public interface TypeWriter<T> {
             return action.run();
         }
 
-        /**
-         * Creates a type writer for creating a new type.
-         *
-         * @param methodRegistry               The compiled method registry to use.
-         * @param auxiliaryTypes               A list of explicitly required auxiliary types.
-         * @param fieldPool                    The field pool to use.
-         * @param recordComponentPool          The record component pool to use.
-         * @param typeAttributeAppender        The type attribute appender to apply onto the instrumented type.
-         * @param asmVisitorWrapper            The ASM visitor wrapper to apply onto the class writer.
-         * @param classFileVersion             The class file version to use when no explicit class file version is applied.
-         * @param annotationValueFilterFactory The annotation value filter factory to apply.
-         * @param annotationRetention          The annotation retention to apply.
-         * @param auxiliaryTypeNamingStrategy  The naming strategy for auxiliary types to apply.
-         * @param implementationContextFactory The implementation context factory to apply.
-         * @param typeValidation               Determines if a type should be explicitly validated.
-         * @param classReaderFactory           The class reader factory to use.
-         * @param classWriterFactory           The class writer factory to use.
-         * @param typePool                     The type pool to use for computing stack map frames, if required.
-         * @param <U>                          A loaded type that the instrumented type guarantees to subclass.
-         * @return A suitable type writer.
-         */
-        public static <U> TypeWriter<U> forCreation(MethodRegistry.Compiled methodRegistry,
-                                                    List<? extends DynamicType> auxiliaryTypes,
-                                                    FieldPool fieldPool,
-                                                    RecordComponentPool recordComponentPool,
-                                                    TypeAttributeAppender typeAttributeAppender,
-                                                    AsmVisitorWrapper asmVisitorWrapper,
-                                                    ClassFileVersion classFileVersion,
-                                                    AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                    AnnotationRetention annotationRetention,
-                                                    AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                    Implementation.Context.Factory implementationContextFactory,
-                                                    TypeValidation typeValidation,
-                                                    AsmClassReader.Factory classReaderFactory,
-                                                    AsmClassWriter.Factory classWriterFactory,
-                                                    TypePool typePool) {
-            return new ForCreation<U>(methodRegistry.getInstrumentedType(),
-                    classFileVersion,
-                    fieldPool,
-                    methodRegistry,
-                    recordComponentPool,
-                    auxiliaryTypes,
-                    methodRegistry.getInstrumentedType().getDeclaredFields(),
-                    methodRegistry.getMethods(),
-                    methodRegistry.getInstrumentedMethods(),
-                    methodRegistry.getInstrumentedType().getRecordComponents(),
-                    methodRegistry.getLoadedTypeInitializer(),
-                    methodRegistry.getTypeInitializer(),
-                    typeAttributeAppender,
-                    asmVisitorWrapper,
-                    annotationValueFilterFactory,
-                    annotationRetention,
-                    auxiliaryTypeNamingStrategy,
-                    implementationContextFactory,
-                    typeValidation,
-                    classReaderFactory,
-                    classWriterFactory,
-                    typePool);
+        public static <U> TypeWriter<U> forCreation(MethodRegistry.Compiled methodRegistry, List<? extends DynamicType> auxiliaryTypes, FieldPool fieldPool, RecordComponentPool recordComponentPool, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type writer for redefining a type.
-         *
-         * @param methodRegistry               The compiled method registry to use.
-         * @param auxiliaryTypes               A list of explicitly required auxiliary types.
-         * @param fieldPool                    The field pool to use.
-         * @param recordComponentPool          The record component pool to use.
-         * @param typeAttributeAppender        The type attribute appender to apply onto the instrumented type.
-         * @param asmVisitorWrapper            The ASM visitor wrapper to apply onto the class writer.
-         * @param classFileVersion             The class file version to use when no explicit class file version is applied.
-         * @param annotationValueFilterFactory The annotation value filter factory to apply.
-         * @param annotationRetention          The annotation retention to apply.
-         * @param auxiliaryTypeNamingStrategy  The naming strategy for auxiliary types to apply.
-         * @param implementationContextFactory The implementation context factory to apply.
-         * @param typeValidation               Determines if a type should be explicitly validated.
-         * @param classReaderFactory           The class reader factory to use.
-         * @param classWriterFactory           The class writer factory to use.
-         * @param typePool                     The type pool to use for computing stack map frames, if required.
-         * @param originalType                 The original type that is being redefined or rebased.
-         * @param classFileLocator             The class file locator for locating the original type's class file.
-         * @param <U>                          A loaded type that the instrumented type guarantees to subclass.
-         * @return A suitable type writer.
-         */
-        public static <U> TypeWriter<U> forRedefinition(MethodRegistry.Prepared methodRegistry,
-                                                        List<? extends DynamicType> auxiliaryTypes,
-                                                        FieldPool fieldPool,
-                                                        RecordComponentPool recordComponentPool,
-                                                        TypeAttributeAppender typeAttributeAppender,
-                                                        AsmVisitorWrapper asmVisitorWrapper,
-                                                        ClassFileVersion classFileVersion,
-                                                        AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                        AnnotationRetention annotationRetention,
-                                                        AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                        Implementation.Context.Factory implementationContextFactory,
-                                                        TypeValidation typeValidation,
-                                                        AsmClassReader.Factory classReaderFactory,
-                                                        AsmClassWriter.Factory classWriterFactory,
-                                                        TypePool typePool,
-                                                        TypeDescription originalType,
-                                                        ClassFileLocator classFileLocator) {
-            return new ForInlining.WithFullProcessing<U>(methodRegistry.getInstrumentedType(),
-                    classFileVersion,
-                    fieldPool,
-                    recordComponentPool,
-                    auxiliaryTypes,
-                    methodRegistry.getInstrumentedType().getDeclaredFields(),
-                    methodRegistry.getMethods(),
-                    methodRegistry.getInstrumentedMethods(),
-                    methodRegistry.getInstrumentedType().getRecordComponents(),
-                    methodRegistry.getLoadedTypeInitializer(),
-                    methodRegistry.getTypeInitializer(),
-                    typeAttributeAppender,
-                    asmVisitorWrapper,
-                    annotationValueFilterFactory,
-                    annotationRetention,
-                    auxiliaryTypeNamingStrategy,
-                    implementationContextFactory,
-                    typeValidation,
-                    classReaderFactory,
-                    classWriterFactory,
-                    typePool,
-                    originalType,
-                    classFileLocator,
-                    methodRegistry,
-                    SubclassImplementationTarget.Factory.LEVEL_TYPE,
-                    MethodRebaseResolver.Disabled.INSTANCE);
+        public static <U> TypeWriter<U> forRedefinition(MethodRegistry.Prepared methodRegistry, List<? extends DynamicType> auxiliaryTypes, FieldPool fieldPool, RecordComponentPool recordComponentPool, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, TypeDescription originalType, ClassFileLocator classFileLocator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type writer for rebasing a type.
-         *
-         * @param methodRegistry               The compiled method registry to use.
-         * @param auxiliaryTypes               A list of explicitly required auxiliary types.
-         * @param fieldPool                    The field pool to use.
-         * @param recordComponentPool          The record component pool to use.
-         * @param typeAttributeAppender        The type attribute appender to apply onto the instrumented type.
-         * @param asmVisitorWrapper            The ASM visitor wrapper to apply onto the class writer.
-         * @param classFileVersion             The class file version to use when no explicit class file version is applied.
-         * @param annotationValueFilterFactory The annotation value filter factory to apply.
-         * @param annotationRetention          The annotation retention to apply.
-         * @param auxiliaryTypeNamingStrategy  The naming strategy for auxiliary types to apply.
-         * @param implementationContextFactory The implementation context factory to apply.
-         * @param typeValidation               Determines if a type should be explicitly validated.
-         * @param classReaderFactory           The class reader factory to use.
-         * @param classWriterFactory           The class writer factory to use.
-         * @param typePool                     The type pool to use for computing stack map frames, if required.
-         * @param originalType                 The original type that is being redefined or rebased.
-         * @param classFileLocator             The class file locator for locating the original type's class file.
-         * @param methodRebaseResolver         The method rebase resolver to use for rebasing names.
-         * @param <U>                          A loaded type that the instrumented type guarantees to subclass.
-         * @return A suitable type writer.
-         */
-        public static <U> TypeWriter<U> forRebasing(MethodRegistry.Prepared methodRegistry,
-                                                    List<? extends DynamicType> auxiliaryTypes,
-                                                    FieldPool fieldPool,
-                                                    RecordComponentPool recordComponentPool,
-                                                    TypeAttributeAppender typeAttributeAppender,
-                                                    AsmVisitorWrapper asmVisitorWrapper,
-                                                    ClassFileVersion classFileVersion,
-                                                    AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                    AnnotationRetention annotationRetention,
-                                                    AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                    Implementation.Context.Factory implementationContextFactory,
-                                                    TypeValidation typeValidation,
-                                                    AsmClassReader.Factory classReaderFactory,
-                                                    AsmClassWriter.Factory classWriterFactory,
-                                                    TypePool typePool,
-                                                    TypeDescription originalType,
-                                                    ClassFileLocator classFileLocator,
-                                                    MethodRebaseResolver methodRebaseResolver) {
-            return new ForInlining.WithFullProcessing<U>(methodRegistry.getInstrumentedType(),
-                    classFileVersion,
-                    fieldPool,
-                    recordComponentPool,
-                    CompoundList.of(auxiliaryTypes, methodRebaseResolver.getAuxiliaryTypes()),
-                    methodRegistry.getInstrumentedType().getDeclaredFields(),
-                    methodRegistry.getMethods(),
-                    methodRegistry.getInstrumentedMethods(),
-                    methodRegistry.getInstrumentedType().getRecordComponents(),
-                    methodRegistry.getLoadedTypeInitializer(),
-                    methodRegistry.getTypeInitializer(),
-                    typeAttributeAppender,
-                    asmVisitorWrapper,
-                    annotationValueFilterFactory,
-                    annotationRetention,
-                    auxiliaryTypeNamingStrategy,
-                    implementationContextFactory,
-                    typeValidation,
-                    classReaderFactory,
-                    classWriterFactory,
-                    typePool,
-                    originalType,
-                    classFileLocator,
-                    methodRegistry,
-                    new RebaseImplementationTarget.Factory(methodRebaseResolver),
-                    methodRebaseResolver);
+        public static <U> TypeWriter<U> forRebasing(MethodRegistry.Prepared methodRegistry, List<? extends DynamicType> auxiliaryTypes, FieldPool fieldPool, RecordComponentPool recordComponentPool, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, TypeDescription originalType, ClassFileLocator classFileLocator, MethodRebaseResolver methodRebaseResolver) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a type writer for decorating a type.
-         *
-         * @param instrumentedType             The instrumented type.
-         * @param classFileVersion             The class file version to use when no explicit class file version is applied.
-         * @param auxiliaryTypes               A list of explicitly required auxiliary types.
-         * @param methods                      The methods to instrument.
-         * @param typeAttributeAppender        The type attribute appender to apply onto the instrumented type.
-         * @param asmVisitorWrapper            The ASM visitor wrapper to apply onto the class writer.
-         * @param annotationValueFilterFactory The annotation value filter factory to apply.
-         * @param annotationRetention          The annotation retention to apply.
-         * @param auxiliaryTypeNamingStrategy  The naming strategy for auxiliary types to apply.
-         * @param implementationContextFactory The implementation context factory to apply.
-         * @param typeValidation               Determines if a type should be explicitly validated.
-         * @param classReaderFactory           The class reader factory to use.
-         * @param classWriterFactory           The class writer factory to use.
-         * @param typePool                     The type pool to use for computing stack map frames, if required.
-         * @param classFileLocator             The class file locator for locating the original type's class file.
-         * @param <U>                          A loaded type that the instrumented type guarantees to subclass.
-         * @return A suitable type writer.
-         */
-        public static <U> TypeWriter<U> forDecoration(TypeDescription instrumentedType,
-                                                      ClassFileVersion classFileVersion,
-                                                      List<? extends DynamicType> auxiliaryTypes,
-                                                      List<? extends MethodDescription> methods,
-                                                      TypeAttributeAppender typeAttributeAppender,
-                                                      AsmVisitorWrapper asmVisitorWrapper,
-                                                      AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                      AnnotationRetention annotationRetention,
-                                                      AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                      Implementation.Context.Factory implementationContextFactory,
-                                                      TypeValidation typeValidation,
-                                                      AsmClassReader.Factory classReaderFactory,
-                                                      AsmClassWriter.Factory classWriterFactory,
-                                                      TypePool typePool,
-                                                      ClassFileLocator classFileLocator) {
-            return new ForInlining.WithDecorationOnly<U>(instrumentedType,
-                    classFileVersion,
-                    auxiliaryTypes,
-                    new MethodList.Explicit<MethodDescription>(methods),
-                    typeAttributeAppender,
-                    asmVisitorWrapper,
-                    annotationValueFilterFactory,
-                    annotationRetention,
-                    auxiliaryTypeNamingStrategy,
-                    implementationContextFactory,
-                    typeValidation,
-                    classReaderFactory,
-                    classWriterFactory,
-                    typePool,
-                    classFileLocator);
+        public static <U> TypeWriter<U> forDecoration(TypeDescription instrumentedType, ClassFileVersion classFileVersion, List<? extends DynamicType> auxiliaryTypes, List<? extends MethodDescription> methods, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, ClassFileLocator classFileLocator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Setting a debugging property should never change the program outcome.")
         public DynamicType.Unloaded<S> make(TypeResolutionStrategy.Resolved typeResolutionStrategy) {
-            ClassDumpAction.Dispatcher dispatcher = DUMP_FOLDER == null
-                    ? ClassDumpAction.Dispatcher.Disabled.INSTANCE
-                    : new ClassDumpAction.Dispatcher.Enabled(DUMP_FOLDER, System.currentTimeMillis());
-            UnresolvedType unresolvedType = create(typeResolutionStrategy.injectedInto(typeInitializer), dispatcher);
-            dispatcher.dump(instrumentedType, false, unresolvedType.getBinaryRepresentation());
-            return unresolvedType.toDynamicType(typeResolutionStrategy);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2319,27 +1568,12 @@ public interface TypeWriter<T> {
                 this.auxiliaryTypes = auxiliaryTypes;
             }
 
-            /**
-             * Resolves this type to a dynamic type.
-             *
-             * @param typeResolutionStrategy The type resolution strategy to apply.
-             * @return A dynamic type representing the inlined type.
-             */
             protected DynamicType.Unloaded<S> toDynamicType(TypeResolutionStrategy.Resolved typeResolutionStrategy) {
-                return new DynamicType.Default.Unloaded<S>(instrumentedType,
-                        binaryRepresentation,
-                        loadedTypeInitializer,
-                        CompoundList.of(Default.this.auxiliaryTypes, auxiliaryTypes),
-                        typeResolutionStrategy);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the binary representation of this unresolved type.
-             *
-             * @return The binary representation of this unresolved type.
-             */
             protected byte[] getBinaryRepresentation() {
-                return binaryRepresentation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2371,15 +1605,12 @@ public interface TypeWriter<T> {
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) return true;
-                if (other == null || getClass() != other.getClass()) return false;
-                SignatureKey that = (SignatureKey) other;
-                return internalName.equals(that.internalName) && descriptor.equals(that.descriptor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                return 17 + internalName.hashCode() + 31 * descriptor.hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2430,176 +1661,52 @@ public interface TypeWriter<T> {
                 super(OpenedClassReader.ASM_API, classVisitor);
             }
 
-            /**
-             * Adds a validating visitor if type validation is enabled.
-             *
-             * @param classVisitor   The original class visitor.
-             * @param typeValidation The type validation state.
-             * @return A class visitor that applies type validation if this is required.
-             */
             protected static ClassVisitor of(ClassVisitor classVisitor, TypeValidation typeValidation) {
-                return typeValidation.isEnabled()
-                        ? new ValidatingClassVisitor(classVisitor)
-                        : classVisitor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visit(int version, int modifiers, String name, @MaybeNull String signature, @MaybeNull String superName, @MaybeNull String[] interfaceInternalName) {
-                ClassFileVersion classFileVersion = ClassFileVersion.ofMinorMajor(version);
-                List<Constraint> constraints = new ArrayList<Constraint>();
-                constraints.add(new Constraint.ForClassFileVersion(classFileVersion));
-                if (name.equals(ModuleDescription.MODULE_CLASS_NAME)) {
-                    constraints.add(Constraint.ForModuleType.INSTANCE);
-                } else if (name.endsWith('/' + PackageDescription.PACKAGE_CLASS_NAME)) {
-                    constraints.add(Constraint.ForPackageType.INSTANCE);
-                } else if ((modifiers & Opcodes.ACC_ANNOTATION) != 0) {
-                    if (!classFileVersion.isAtLeast(ClassFileVersion.JAVA_V5)) {
-                        throw new IllegalStateException("Cannot define an annotation type for class file version " + classFileVersion);
-                    }
-                    constraints.add(classFileVersion.isAtLeast(ClassFileVersion.JAVA_V8)
-                            ? Constraint.ForAnnotation.JAVA_8
-                            : Constraint.ForAnnotation.CLASSIC);
-                } else if ((modifiers & Opcodes.ACC_INTERFACE) != 0) {
-                    constraints.add(classFileVersion.isAtLeast(ClassFileVersion.JAVA_V8)
-                            ? Constraint.ForInterface.JAVA_8
-                            : Constraint.ForInterface.CLASSIC);
-                } else if ((modifiers & Opcodes.ACC_ABSTRACT) != 0) {
-                    constraints.add(Constraint.ForClass.ABSTRACT);
-                } else {
-                    constraints.add(Constraint.ForClass.MANIFEST);
-                }
-                boolean record;
-                if ((modifiers & Opcodes.ACC_RECORD) != 0) {
-                    constraints.add(Constraint.ForRecord.INSTANCE);
-                    record = true;
-                } else {
-                    record = false;
-                }
-                constraint = new Constraint.Compound(constraints);
-                constraint.assertType(modifiers,
-                        superName,
-                        interfaceInternalName != null,
-                        signature != null);
-                if (record) {
-                    constraint.assertRecord();
-                }
-                super.visit(version, modifiers, name, signature, superName, interfaceInternalName);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitPermittedSubclass(String permittedSubclass) {
-                constraint.assertPermittedSubclass();
-                super.visitPermittedSubclass(permittedSubclass);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                constraint.assertAnnotation();
-                return super.visitAnnotation(descriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                constraint.assertTypeAnnotation();
-                return super.visitTypeAnnotation(typeReference, typePath, descriptor, visible);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitNestHost(String nestHost) {
-                constraint.assertNestMate();
-                super.visitNestHost(nestHost);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitNestMember(String nestMember) {
-                constraint.assertNestMate();
-                super.visitNestMember(nestMember);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public FieldVisitor visitField(int modifiers, String name, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-                if (value != null) {
-                    Class<?> type;
-                    switch (descriptor.charAt(0)) {
-                        case 'Z':
-                        case 'B':
-                        case 'C':
-                        case 'S':
-                        case 'I':
-                            type = Integer.class;
-                            break;
-                        case 'J':
-                            type = Long.class;
-                            break;
-                        case 'F':
-                            type = Float.class;
-                            break;
-                        case 'D':
-                            type = Double.class;
-                            break;
-                        default:
-                            if (!descriptor.equals(STRING_DESCRIPTOR)) {
-                                throw new IllegalStateException("Cannot define a default value for type of field " + name);
-                            }
-                            type = String.class;
-                    }
-                    if (!type.isInstance(value)) {
-                        throw new IllegalStateException("Field " + name + " defines an incompatible default value " + value + " (" + value.getClass().getName() + ")");
-                    } else if (type == Integer.class) {
-                        boolean outOfRange;
-                        switch (descriptor.charAt(0)) {
-                            case 'Z':
-                                outOfRange = (Integer) value < 0 || (Integer) value > 1;
-                                break;
-                            case 'B':
-                                outOfRange = (Integer) value < Byte.MIN_VALUE || (Integer) value > Byte.MAX_VALUE;
-                                break;
-                            case 'S':
-                                outOfRange = (Integer) value < Short.MIN_VALUE || (Integer) value > Short.MAX_VALUE;
-                                break;
-                            case 'C':
-                                outOfRange = (Integer) value < Character.MIN_VALUE || (Integer) value > Character.MAX_VALUE;
-                                break;
-                            default:
-                                outOfRange = false;
-                        }
-                        if (outOfRange) {
-                            throw new IllegalStateException("Field " + name + " defines an incompatible default value " + value);
-                        }
-                    }
-                }
-                constraint.assertField(name,
-                        (modifiers & Opcodes.ACC_PUBLIC) != 0,
-                        (modifiers & Opcodes.ACC_STATIC) != 0,
-                        (modifiers & Opcodes.ACC_FINAL) != 0,
-                        signature != null);
-                FieldVisitor fieldVisitor = super.visitField(modifiers, name, descriptor, signature, value);
-                return fieldVisitor == null
-                        ? IGNORE_FIELD
-                        : new ValidatingFieldVisitor(fieldVisitor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public MethodVisitor visitMethod(int modifiers, String name, String descriptor, @MaybeNull String signature, @MaybeNull String[] exceptionInternalName) {
-                constraint.assertMethod(name,
-                        (modifiers & Opcodes.ACC_ABSTRACT) != 0,
-                        (modifiers & Opcodes.ACC_PUBLIC) != 0,
-                        (modifiers & Opcodes.ACC_PRIVATE) != 0,
-                        (modifiers & Opcodes.ACC_STATIC) != 0,
-                        !name.equals(MethodDescription.CONSTRUCTOR_INTERNAL_NAME)
-                                && !name.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)
-                                && (modifiers & (Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC)) == 0,
-                        name.equals(MethodDescription.CONSTRUCTOR_INTERNAL_NAME),
-                        !descriptor.startsWith(NO_PARAMETERS) || descriptor.endsWith(RETURNS_VOID),
-                        signature != null);
-                MethodVisitor methodVisitor = super.visitMethod(modifiers, name, descriptor, signature, exceptionInternalName);
-                return methodVisitor == null
-                        ? IGNORE_METHOD
-                        : new ValidatingMethodVisitor(methodVisitor, name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2641,15 +1748,7 @@ public interface TypeWriter<T> {
                  * @param isDefaultValueIncompatible {@code true} if a method's signature cannot describe an annotation property method.
                  * @param isGeneric                  {@code true} if this method defines a generic signature.
                  */
-                void assertMethod(String name,
-                                  boolean isAbstract,
-                                  boolean isPublic,
-                                  boolean isPrivate,
-                                  boolean isStatic,
-                                  boolean isVirtual,
-                                  boolean isConstructor,
-                                  boolean isDefaultValueIncompatible,
-                                  boolean isGeneric);
+                void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric);
 
                 /**
                  * Asserts the legitimacy of an annotation for the instrumented type.
@@ -2727,7 +1826,6 @@ public interface TypeWriter<T> {
                      * Represents the constraints of a non-abstract class.
                      */
                     MANIFEST(true),
-
                     /**
                      * Represents the constraints of an abstract class.
                      */
@@ -2747,126 +1845,68 @@ public interface TypeWriter<T> {
                         this.manifestType = manifestType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        if (isAbstract && manifestType) {
-                            throw new IllegalStateException("Cannot define abstract method '" + name + "' for non-abstract class");
-                        }
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        throw new IllegalStateException("Cannot define default value for '" + name + "' for non-annotation type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2880,111 +1920,68 @@ public interface TypeWriter<T> {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if (modifier != Opcodes.ACC_MODULE) {
-                            throw new IllegalStateException("Module must only define module modifier");
-                        } else if (superClassInternalName != null) {
-                            throw new IllegalStateException("A module cannot define a super class");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        throw new IllegalStateException("Cannot define a field for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
-                        throw new IllegalStateException("Cannot define a method for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        throw new IllegalStateException("Cannot define a type annotation for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        throw new IllegalStateException("Cannot define a nest mate for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        throw new IllegalStateException("Cannot define a record entry for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        throw new IllegalStateException("Cannot permitt a subclass for a module description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2998,130 +1995,68 @@ public interface TypeWriter<T> {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        throw new IllegalStateException("Cannot define a field for a package description type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isNoDefaultValue,
-                                             boolean isGeneric) {
-                        throw new IllegalStateException("Cannot define a method for a package description type");
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isNoDefaultValue, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        /* do nothing, implicit by forbidding methods */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if (modifier != PackageDescription.PACKAGE_MODIFIERS) {
-                            throw new IllegalStateException("A package description type must define " + PackageDescription.PACKAGE_MODIFIERS + " as modifier");
-                        } else if (!Type.getInternalName(Object.class).equals(superClassInternalName)) {
-                            throw new IllegalStateException("A package class must inherit from java.lang.Object");
-                        } else if (definesInterfaces) {
-                            throw new IllegalStateException("Cannot implement interface for package type");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3134,7 +2069,6 @@ public interface TypeWriter<T> {
                      * An interface type with the constraints for the Java versions 5 to 7.
                      */
                     CLASSIC(true),
-
                     /**
                      * An interface type with the constraints for the Java versions 8+.
                      */
@@ -3154,138 +2088,68 @@ public interface TypeWriter<T> {
                         this.classic = classic;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        if (!isStatic || !isPublic || !isFinal) {
-                            throw new IllegalStateException("Cannot only define public, static, final field '" + name + "' for interface type");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        if (!name.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)) {
-                            if (isConstructor) {
-                                throw new IllegalStateException("Cannot define constructor for interface type");
-                            } else if (classic && !isPublic) {
-                                throw new IllegalStateException("Cannot define non-public method '" + name + "' for interface type");
-                            } else if (classic && !isVirtual) {
-                                throw new IllegalStateException("Cannot define non-virtual method '" + name + "' for a pre-Java 8 interface type");
-                            } else if (classic && !isAbstract) {
-                                throw new IllegalStateException("Cannot define default method '" + name + "' for pre-Java 8 interface type");
-                            }
-                        }
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        throw new IllegalStateException("Cannot define default value for '" + name + "' for non-annotation type");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if (!Type.getInternalName(Object.class).equals(superClassInternalName)) {
-                            throw new IllegalStateException("An interface must inherit from java.lang.Object");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3299,128 +2163,68 @@ public interface TypeWriter<T> {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        /* do nothing */
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if ((modifier & Opcodes.ACC_ABSTRACT) != 0) {
-                            throw new IllegalStateException("Cannot define a record class as abstract");
-                        } else if (!"java/lang/Record".equals(superClassInternalName)) {
-                            throw new IllegalStateException("A record must inherit from java.lang.Record");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3433,7 +2237,6 @@ public interface TypeWriter<T> {
                      * An annotation type with the constraints for the Java versions 5 to 7.
                      */
                     CLASSIC(true),
-
                     /**
                      * An annotation type with the constraints for the Java versions 8+.
                      */
@@ -3453,136 +2256,68 @@ public interface TypeWriter<T> {
                         this.classic = classic;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        if (!isStatic || !isPublic || !isFinal) {
-                            throw new IllegalStateException("Cannot only define public, static, final field '" + name + "' for interface type");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        if (!name.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)) {
-                            if (isConstructor) {
-                                throw new IllegalStateException("Cannot define constructor for interface type");
-                            } else if (classic && !isVirtual) {
-                                throw new IllegalStateException("Cannot define non-virtual method '" + name + "' for a pre-Java 8 annotation type");
-                            } else if (!isStatic && isDefaultValueIncompatible) {
-                                throw new IllegalStateException("Cannot define method '" + name + "' with the given signature as an annotation type method");
-                            }
-                        }
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if ((modifier & Opcodes.ACC_INTERFACE) == 0) {
-                            throw new IllegalStateException("Cannot define annotation type without interface modifier");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3606,158 +2341,68 @@ public interface TypeWriter<T> {
                         this.classFileVersion = classFileVersion;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifiers, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        if ((modifiers & Opcodes.ACC_ANNOTATION) != 0 && !classFileVersion.isAtLeast(ClassFileVersion.JAVA_V5)) {
-                            throw new IllegalStateException("Cannot define annotation type for class file version " + classFileVersion);
-                        } else if (isGeneric && !classFileVersion.isAtLeast(ClassFileVersion.JAVA_V4)) { // JSR14 allows for generic 1.4 classes.
-                            throw new IllegalStateException("Cannot define a generic type for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        if (isGeneric && !classFileVersion.isAtLeast(ClassFileVersion.JAVA_V4)) { // JSR14 allows for generic 1.4 classes.
-                            throw new IllegalStateException("Cannot define generic field '" + name + "' for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        if (isGeneric && !classFileVersion.isAtLeast(ClassFileVersion.JAVA_V4)) { // JSR14 allows for generic 1.4 classes.
-                            throw new IllegalStateException("Cannot define generic method '" + name + "' for class file version " + classFileVersion);
-                        } else if (!isVirtual && isAbstract) {
-                            throw new IllegalStateException("Cannot define static or non-virtual method '" + name + "' to be abstract");
-                        }
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V5)) {
-                            throw new IllegalStateException("Cannot write annotations for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V5)) {
-                            throw new IllegalStateException("Cannot write type annotations for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        /* do nothing, implicitly checked by type assertion */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V8)) {
-                            throw new IllegalStateException("Cannot invoke default method for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V5)) {
-                            throw new IllegalStateException("Cannot write type to constant pool for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V7)) {
-                            throw new IllegalStateException("Cannot write method type to constant pool for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V7)) {
-                            throw new IllegalStateException("Cannot write method handle to constant pool for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V7)) {
-                            throw new IllegalStateException("Cannot write invoke dynamic instruction for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        if (classFileVersion.isGreaterThan(ClassFileVersion.JAVA_V5)) {
-                            throw new IllegalStateException("Cannot write subroutine for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V11)) {
-                            throw new IllegalStateException("Cannot write dynamic constant for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V11)) {
-                            throw new IllegalStateException("Cannot define nest mate for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V14)) {
-                            throw new IllegalStateException("Cannot define record for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        if (classFileVersion.isLessThan(ClassFileVersion.JAVA_V17)) {
-                            throw new IllegalStateException("Cannot define permitted subclasses for class file version " + classFileVersion);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3788,164 +2433,68 @@ public interface TypeWriter<T> {
                         }
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertType(int modifier, @MaybeNull String superClassInternalName, boolean definesInterfaces, boolean isGeneric) {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertType(modifier, superClassInternalName, definesInterfaces, isGeneric);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertField(String name, boolean isPublic, boolean isStatic, boolean isFinal, boolean isGeneric) {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertField(name, isPublic, isStatic, isFinal, isGeneric);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void assertMethod(String name,
-                                             boolean isAbstract,
-                                             boolean isPublic,
-                                             boolean isPrivate,
-                                             boolean isStatic,
-                                             boolean isVirtual,
-                                             boolean isConstructor,
-                                             boolean isDefaultValueIncompatible,
-                                             boolean isGeneric) {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertMethod(name,
-                                    isAbstract,
-                                    isPublic,
-                                    isPrivate,
-                                    isStatic,
-                                    isVirtual,
-                                    isConstructor,
-                                    isDefaultValueIncompatible,
-                                    isGeneric);
-                        }
+                    public void assertMethod(String name, boolean isAbstract, boolean isPublic, boolean isPrivate, boolean isStatic, boolean isVirtual, boolean isConstructor, boolean isDefaultValueIncompatible, boolean isGeneric) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultValue(String name) {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertDefaultValue(name);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDefaultMethodCall() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertDefaultMethodCall();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertAnnotation() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertAnnotation();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeAnnotation() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertTypeAnnotation();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertTypeInConstantPool() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertTypeInConstantPool();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertMethodTypeInConstantPool() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertMethodTypeInConstantPool();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertHandleInConstantPool() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertHandleInConstantPool();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertInvokeDynamic() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertInvokeDynamic();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertSubRoutine() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertSubRoutine();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertDynamicValueInConstantPool() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertDynamicValueInConstantPool();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertNestMate() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertNestMate();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertRecord() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertRecord();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void assertPermittedSubclass() {
-                        for (Constraint constraint : constraints) {
-                            constraint.assertPermittedSubclass();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3966,8 +2515,7 @@ public interface TypeWriter<T> {
 
                 @Override
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    constraint.assertAnnotation();
-                    return super.visitAnnotation(descriptor, visible);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3995,64 +2543,34 @@ public interface TypeWriter<T> {
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    constraint.assertAnnotation();
-                    return super.visitAnnotation(descriptor, visible);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitAnnotationDefault() {
-                    constraint.assertDefaultValue(name);
-                    return super.visitAnnotationDefault();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @SuppressFBWarnings(value = "SF_SWITCH_NO_DEFAULT", justification = "Fall through to default case is intentional.")
                 public void visitLdcInsn(Object value) {
-                    if (value instanceof Type) {
-                        Type type = (Type) value;
-                        switch (type.getSort()) {
-                            case Type.OBJECT:
-                            case Type.ARRAY:
-                                constraint.assertTypeInConstantPool();
-                                break;
-                            case Type.METHOD:
-                                constraint.assertMethodTypeInConstantPool();
-                                break;
-                        }
-                    } else if (value instanceof Handle) {
-                        constraint.assertHandleInConstantPool();
-                    } else if (value instanceof ConstantDynamic) {
-                        constraint.assertDynamicValueInConstantPool();
-                    }
-                    super.visitLdcInsn(value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean isInterface) {
-                    if (isInterface && opcode == Opcodes.INVOKESPECIAL) {
-                        constraint.assertDefaultMethodCall();
-                    }
-                    super.visitMethodInsn(opcode, owner, name, descriptor, isInterface);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitInvokeDynamicInsn(String name, String descriptor, Handle bootstrapMethod, Object... bootstrapArgument) {
-                    constraint.assertInvokeDynamic();
-                    for (Object constant : bootstrapArgument) {
-                        if (constant instanceof ConstantDynamic) {
-                            constraint.assertDynamicValueInConstantPool();
-                        }
-                    }
-                    super.visitInvokeDynamicInsn(name, descriptor, bootstrapMethod, bootstrapArgument);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitJumpInsn(int opcode, Label label) {
-                    if (opcode == Opcodes.JSR) {
-                        constraint.assertSubRoutine();
-                    }
-                    super.visitJumpInsn(opcode, label);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4126,85 +2644,19 @@ public interface TypeWriter<T> {
              * @param originalType                 The original type's description.
              * @param classFileLocator             The class file locator for locating the original type's class file.
              */
-            protected ForInlining(TypeDescription instrumentedType,
-                                  ClassFileVersion classFileVersion,
-                                  FieldPool fieldPool,
-                                  RecordComponentPool recordComponentPool,
-                                  List<? extends DynamicType> auxiliaryTypes,
-                                  FieldList<FieldDescription.InDefinedShape> fields,
-                                  MethodList<?> methods,
-                                  MethodList<?> instrumentedMethods,
-                                  RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents,
-                                  LoadedTypeInitializer loadedTypeInitializer,
-                                  TypeInitializer typeInitializer,
-                                  TypeAttributeAppender typeAttributeAppender,
-                                  AsmVisitorWrapper asmVisitorWrapper,
-                                  AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                  AnnotationRetention annotationRetention,
-                                  AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                  Implementation.Context.Factory implementationContextFactory,
-                                  TypeValidation typeValidation,
-                                  AsmClassReader.Factory classReaderFactory,
-                                  AsmClassWriter.Factory classWriterFactory,
-                                  TypePool typePool,
-                                  TypeDescription originalType,
-                                  ClassFileLocator classFileLocator) {
-                super(instrumentedType,
-                        classFileVersion,
-                        fieldPool,
-                        recordComponentPool,
-                        auxiliaryTypes,
-                        fields,
-                        methods,
-                        instrumentedMethods,
-                        recordComponents,
-                        loadedTypeInitializer,
-                        typeInitializer,
-                        typeAttributeAppender,
-                        asmVisitorWrapper,
-                        annotationValueFilterFactory,
-                        annotationRetention,
-                        auxiliaryTypeNamingStrategy,
-                        implementationContextFactory,
-                        typeValidation,
-                        classReaderFactory,
-                        classWriterFactory,
-                        typePool);
+            protected ForInlining(TypeDescription instrumentedType, ClassFileVersion classFileVersion, FieldPool fieldPool, RecordComponentPool recordComponentPool, List<? extends DynamicType> auxiliaryTypes, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, MethodList<?> instrumentedMethods, RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, TypeDescription originalType, ClassFileLocator classFileLocator) {
+                super(instrumentedType, classFileVersion, fieldPool, recordComponentPool, auxiliaryTypes, fields, methods, instrumentedMethods, recordComponents, loadedTypeInitializer, typeInitializer, typeAttributeAppender, asmVisitorWrapper, annotationValueFilterFactory, annotationRetention, auxiliaryTypeNamingStrategy, implementationContextFactory, typeValidation, classReaderFactory, classWriterFactory, typePool);
                 this.originalType = originalType;
                 this.classFileLocator = classFileLocator;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ContextClassVisitor wrap(ClassVisitor classVisitor, int writerFlags, int readerFlags) {
-                ContextRegistry contextRegistry = new ContextRegistry();
-                return new RegistryContextClassVisitor(writeTo(ValidatingClassVisitor.of(classVisitor, typeValidation),
-                        typeInitializer,
-                        contextRegistry,
-                        asmVisitorWrapper.mergeWriter(writerFlags),
-                        asmVisitorWrapper.mergeReader(readerFlags)), contextRegistry);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected UnresolvedType create(TypeInitializer typeInitializer, ClassDumpAction.Dispatcher dispatcher) {
-                try {
-                    int writerFlags = asmVisitorWrapper.mergeWriter(AsmVisitorWrapper.NO_FLAGS);
-                    int readerFlags = asmVisitorWrapper.mergeReader(AsmVisitorWrapper.NO_FLAGS);
-                    byte[] binaryRepresentation = classFileLocator.locate(originalType.getName()).resolve();
-                    dispatcher.dump(instrumentedType, true, binaryRepresentation);
-                    AsmClassReader classReader = classReaderFactory.make(binaryRepresentation);
-                    AsmClassWriter classWriter = classWriterFactory.make(writerFlags, classReader, typePool);
-                    ContextRegistry contextRegistry = new ContextRegistry();
-                    classReader.accept(writeTo(ValidatingClassVisitor.of(classWriter.getVisitor(), typeValidation),
-                            typeInitializer,
-                            contextRegistry,
-                            writerFlags,
-                            readerFlags), readerFlags);
-                    return new UnresolvedType(classWriter.getBinaryRepresentation(), contextRegistry.getAuxiliaryTypes());
-                } catch (IOException exception) {
-                    throw new RuntimeException("The class file could not be written", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4217,11 +2669,7 @@ public interface TypeWriter<T> {
              * @param readerFlags     The reader flags being used.
              * @return A class visitor which is capable of applying the changes.
              */
-            protected abstract ClassVisitor writeTo(ClassVisitor classVisitor,
-                                                    TypeInitializer typeInitializer,
-                                                    ContextRegistry contextRegistry,
-                                                    int writerFlags,
-                                                    int readerFlags);
+            protected abstract ClassVisitor writeTo(ClassVisitor classVisitor, TypeInitializer typeInitializer, ContextRegistry contextRegistry, int writerFlags, int readerFlags);
 
             /**
              * A context class visitor based on a {@link ContextRegistry}.
@@ -4246,12 +2694,12 @@ public interface TypeWriter<T> {
 
                 @Override
                 public List<DynamicType> getAuxiliaryTypes() {
-                    return CompoundList.of(auxiliaryTypes, contextRegistry.getAuxiliaryTypes());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public LoadedTypeInitializer getLoadedTypeInitializer() {
-                    return loadedTypeInitializer;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4266,24 +2714,13 @@ public interface TypeWriter<T> {
                 @UnknownNull
                 private Implementation.Context.ExtractableView implementationContext;
 
-                /**
-                 * Registers the implementation context.
-                 *
-                 * @param implementationContext The implementation context.
-                 */
                 public void setImplementationContext(Implementation.Context.ExtractableView implementationContext) {
-                    this.implementationContext = implementationContext;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the auxiliary types that were registered during class creation. This method must only be called after
-                 * a class was created.
-                 *
-                 * @return The auxiliary types that were registered during class creation
-                 */
                 @SuppressFBWarnings(value = "UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR", justification = "Lazy value definition is intended.")
                 public List<DynamicType> getAuxiliaryTypes() {
-                    return implementationContext.getAuxiliaryTypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4345,67 +2782,15 @@ public interface TypeWriter<T> {
                  * @param implementationTargetFactory  The implementation target factory to use.
                  * @param methodRebaseResolver         The method rebase resolver to use for rebasing methods.
                  */
-                protected WithFullProcessing(TypeDescription instrumentedType,
-                                             ClassFileVersion classFileVersion,
-                                             FieldPool fieldPool,
-                                             RecordComponentPool recordComponentPool,
-                                             List<? extends DynamicType> auxiliaryTypes,
-                                             FieldList<FieldDescription.InDefinedShape> fields,
-                                             MethodList<?> methods, MethodList<?> instrumentedMethods,
-                                             RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents,
-                                             LoadedTypeInitializer loadedTypeInitializer,
-                                             TypeInitializer typeInitializer,
-                                             TypeAttributeAppender typeAttributeAppender,
-                                             AsmVisitorWrapper asmVisitorWrapper,
-                                             AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                             AnnotationRetention annotationRetention,
-                                             AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                             Implementation.Context.Factory implementationContextFactory,
-                                             TypeValidation typeValidation,
-                                             AsmClassReader.Factory classReaderFactory,
-                                             AsmClassWriter.Factory classWriterFactory,
-                                             TypePool typePool,
-                                             TypeDescription originalType,
-                                             ClassFileLocator classFileLocator,
-                                             MethodRegistry.Prepared methodRegistry,
-                                             Implementation.Target.Factory implementationTargetFactory,
-                                             MethodRebaseResolver methodRebaseResolver) {
-                    super(instrumentedType,
-                            classFileVersion,
-                            fieldPool,
-                            recordComponentPool,
-                            auxiliaryTypes,
-                            fields,
-                            methods,
-                            instrumentedMethods,
-                            recordComponents,
-                            loadedTypeInitializer,
-                            typeInitializer,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            auxiliaryTypeNamingStrategy,
-                            implementationContextFactory,
-                            typeValidation,
-                            classReaderFactory,
-                            classWriterFactory,
-                            typePool,
-                            originalType,
-                            classFileLocator);
+                protected WithFullProcessing(TypeDescription instrumentedType, ClassFileVersion classFileVersion, FieldPool fieldPool, RecordComponentPool recordComponentPool, List<? extends DynamicType> auxiliaryTypes, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, MethodList<?> instrumentedMethods, RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, TypeDescription originalType, ClassFileLocator classFileLocator, MethodRegistry.Prepared methodRegistry, Implementation.Target.Factory implementationTargetFactory, MethodRebaseResolver methodRebaseResolver) {
+                    super(instrumentedType, classFileVersion, fieldPool, recordComponentPool, auxiliaryTypes, fields, methods, instrumentedMethods, recordComponents, loadedTypeInitializer, typeInitializer, typeAttributeAppender, asmVisitorWrapper, annotationValueFilterFactory, annotationRetention, auxiliaryTypeNamingStrategy, implementationContextFactory, typeValidation, classReaderFactory, classWriterFactory, typePool, originalType, classFileLocator);
                     this.methodRegistry = methodRegistry;
                     this.implementationTargetFactory = implementationTargetFactory;
                     this.methodRebaseResolver = methodRebaseResolver;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 protected ClassVisitor writeTo(ClassVisitor classVisitor, TypeInitializer typeInitializer, ContextRegistry contextRegistry, int writerFlags, int readerFlags) {
-                    classVisitor = new RedefinitionClassVisitor(classVisitor, typeInitializer, contextRegistry, writerFlags, readerFlags);
-                    return originalType.getName().equals(instrumentedType.getName())
-                            ? classVisitor
-                            : new OpenedClassRemapper(classVisitor, new SimpleRemapper(OpenedClassReader.ASM_API, originalType.getInternalName(), instrumentedType.getInternalName()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -4449,17 +2834,12 @@ public interface TypeWriter<T> {
                          * @param methodPool                   The method pool to use.
                          * @param annotationValueFilterFactory The annotation value filter factory to use.
                          */
-                        protected Creating(TypeDescription instrumentedType,
-                                           MethodPool methodPool,
-                                           AnnotationValueFilter.Factory annotationValueFilterFactory) {
+                        protected Creating(TypeDescription instrumentedType, MethodPool methodPool, AnnotationValueFilter.Factory annotationValueFilterFactory) {
                             super(instrumentedType, methodPool, annotationValueFilterFactory);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void complete(ClassVisitor classVisitor, Implementation.Context.ExtractableView implementationContext) {
-                            implementationContext.drain(this, classVisitor, annotationValueFilterFactory);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -4508,12 +2888,7 @@ public interface TypeWriter<T> {
                          * @param requireFrames                {@code true} if the visitor is required to add frames.
                          * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                          */
-                        protected Appending(MethodVisitor methodVisitor,
-                                            TypeDescription instrumentedType,
-                                            MethodPool.Record record,
-                                            AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                            boolean requireFrames,
-                                            boolean expandFrames) {
+                        protected Appending(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                             super(OpenedClassReader.ASM_API, methodVisitor);
                             this.instrumentedType = instrumentedType;
                             this.record = record;
@@ -4527,28 +2902,8 @@ public interface TypeWriter<T> {
                             }
                         }
 
-                        /**
-                         * Resolves an initialization handler.
-                         *
-                         * @param enabled                      {@code true} if the implementation context is enabled, i.e. any {@link TypeInitializer} might be active.
-                         * @param methodVisitor                The delegation method visitor.
-                         * @param instrumentedType             The instrumented type.
-                         * @param methodPool                   The method pool to use.
-                         * @param annotationValueFilterFactory The annotation value filter factory to use.
-                         * @param requireFrames                {@code true} if frames must be computed.
-                         * @param expandFrames                 {@code true} if frames must be expanded.
-                         * @return An initialization handler which is also guaranteed to be a {@link MethodVisitor}.
-                         */
-                        protected static InitializationHandler of(boolean enabled,
-                                                                  MethodVisitor methodVisitor,
-                                                                  TypeDescription instrumentedType,
-                                                                  MethodPool methodPool,
-                                                                  AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                                  boolean requireFrames,
-                                                                  boolean expandFrames) {
-                            return enabled
-                                    ? withDrain(methodVisitor, instrumentedType, methodPool, annotationValueFilterFactory, requireFrames, expandFrames)
-                                    : withoutDrain(methodVisitor, instrumentedType, methodPool, annotationValueFilterFactory, requireFrames, expandFrames);
+                        protected static InitializationHandler of(boolean enabled, MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool methodPool, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -4562,16 +2917,9 @@ public interface TypeWriter<T> {
                          * @param expandFrames                 {@code true} if frames must be expanded.
                          * @return An initialization handler which is also guaranteed to be a {@link MethodVisitor}.
                          */
-                        private static WithDrain withDrain(MethodVisitor methodVisitor,
-                                                           TypeDescription instrumentedType,
-                                                           MethodPool methodPool,
-                                                           AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                           boolean requireFrames,
-                                                           boolean expandFrames) {
+                        private static WithDrain withDrain(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool methodPool, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                             MethodPool.Record record = methodPool.target(new MethodDescription.Latent.TypeInitializer(instrumentedType));
-                            return record.getSort().isImplemented()
-                                    ? new WithDrain.WithActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames)
-                                    : new WithDrain.WithoutActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
+                            return record.getSort().isImplemented() ? new WithDrain.WithActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames) : new WithDrain.WithoutActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                         }
 
                         /**
@@ -4585,27 +2933,19 @@ public interface TypeWriter<T> {
                          * @param expandFrames                 {@code true} if frames must be expanded.
                          * @return An initialization handler which is also guaranteed to be a {@link MethodVisitor}.
                          */
-                        private static WithoutDrain withoutDrain(MethodVisitor methodVisitor,
-                                                                 TypeDescription instrumentedType,
-                                                                 MethodPool methodPool,
-                                                                 AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                                 boolean requireFrames,
-                                                                 boolean expandFrames) {
+                        private static WithoutDrain withoutDrain(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool methodPool, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                             MethodPool.Record record = methodPool.target(new MethodDescription.Latent.TypeInitializer(instrumentedType));
-                            return record.getSort().isImplemented()
-                                    ? new WithoutDrain.WithActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames)
-                                    : new WithoutDrain.WithoutActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory);
+                            return record.getSort().isImplemented() ? new WithoutDrain.WithActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames) : new WithoutDrain.WithoutActiveRecord(methodVisitor, instrumentedType, record, annotationValueFilterFactory);
                         }
 
                         @Override
                         public void visitCode() {
-                            record.applyAttributes(mv, annotationValueFilterFactory);
-                            super.visitCode();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected void onAfterExceptionTable() {
-                            onStart();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -4615,27 +2955,19 @@ public interface TypeWriter<T> {
 
                         @Override
                         protected void onVisitFrame(int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
-                            super.onVisitFrame(type, localVariableLength, localVariable, stackSize, stack);
-                            frameWriter.onFrame(type, localVariableLength);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitMaxs(int stackSize, int localVariableLength) {
-                            this.stackSize = stackSize;
-                            this.localVariableLength = localVariableLength;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public abstract void visitEnd();
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void apply(ClassVisitor classVisitor, TypeInitializer typeInitializer, Implementation.Context implementationContext) {
-                            ByteCodeAppender.Size size = typeInitializer.apply(mv, implementationContext, new MethodDescription.Latent.TypeInitializer(instrumentedType));
-                            stackSize = Math.max(stackSize, size.getOperandStackSize());
-                            localVariableLength = Math.max(localVariableLength, size.getLocalVariableSize());
-                            onComplete(implementationContext);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -4645,13 +2977,8 @@ public interface TypeWriter<T> {
                          */
                         protected abstract void onComplete(Implementation.Context implementationContext);
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void complete(ClassVisitor classVisitor, Implementation.Context.ExtractableView implementationContext) {
-                            implementationContext.drain(this, classVisitor, annotationValueFilterFactory);
-                            mv.visitMaxs(stackSize, localVariableLength);
-                            mv.visitEnd();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -4689,18 +3016,12 @@ public interface TypeWriter<T> {
                                  */
                                 INSTANCE;
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void onFrame(int type, int localVariableLength) {
-                                    /* do nothing */
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void emitFrame(MethodVisitor methodVisitor) {
-                                    /* do nothing */
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4714,19 +3035,12 @@ public interface TypeWriter<T> {
                                  */
                                 INSTANCE;
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void onFrame(int type, int localVariableLength) {
-                                    /* do nothing */
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void emitFrame(MethodVisitor methodVisitor) {
-                                    methodVisitor.visitFrame(Opcodes.F_NEW, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                                    methodVisitor.visitInsn(Opcodes.NOP);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4740,42 +3054,12 @@ public interface TypeWriter<T> {
                                  */
                                 private int currentLocalVariableLength;
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void onFrame(int type, int localVariableLength) {
-                                    switch (type) {
-                                        case Opcodes.F_SAME:
-                                        case Opcodes.F_SAME1:
-                                            break;
-                                        case Opcodes.F_APPEND:
-                                            currentLocalVariableLength += localVariableLength;
-                                            break;
-                                        case Opcodes.F_CHOP:
-                                            currentLocalVariableLength -= localVariableLength;
-                                            break;
-                                        case Opcodes.F_NEW:
-                                        case Opcodes.F_FULL:
-                                            currentLocalVariableLength = localVariableLength;
-                                            break;
-                                        default:
-                                            throw new IllegalStateException("Unexpected frame type: " + type);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public void emitFrame(MethodVisitor methodVisitor) {
-                                    if (currentLocalVariableLength == 0) {
-                                        methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                                    } else if (currentLocalVariableLength > 3) {
-                                        methodVisitor.visitFrame(Opcodes.F_FULL, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                                    } else {
-                                        methodVisitor.visitFrame(Opcodes.F_CHOP, currentLocalVariableLength, EMPTY, EMPTY.length, EMPTY);
-                                    }
-                                    methodVisitor.visitInsn(Opcodes.NOP);
-                                    currentLocalVariableLength = 0;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4796,23 +3080,18 @@ public interface TypeWriter<T> {
                              * @param requireFrames                {@code true} if the visitor is required to add frames.
                              * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                              */
-                            protected WithoutDrain(MethodVisitor methodVisitor,
-                                                   TypeDescription instrumentedType,
-                                                   MethodPool.Record record,
-                                                   AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                   boolean requireFrames,
-                                                   boolean expandFrames) {
+                            protected WithoutDrain(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                                 super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                             }
 
                             @Override
                             protected void onStart() {
-                                /* do nothing */
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             @Override
                             public void visitEnd() {
-                                /* do nothing */
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4829,16 +3108,13 @@ public interface TypeWriter<T> {
                                  * @param record                       The method pool record for the type initializer.
                                  * @param annotationValueFilterFactory The used annotation value filter factory.
                                  */
-                                protected WithoutActiveRecord(MethodVisitor methodVisitor,
-                                                              TypeDescription instrumentedType,
-                                                              MethodPool.Record record,
-                                                              AnnotationValueFilter.Factory annotationValueFilterFactory) {
+                                protected WithoutActiveRecord(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory) {
                                     super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, false, false);
                                 }
 
                                 @Override
                                 protected void onComplete(Implementation.Context implementationContext) {
-                                    /* do nothing */
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -4863,34 +3139,20 @@ public interface TypeWriter<T> {
                                  * @param requireFrames                {@code true} if the visitor is required to add frames.
                                  * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                                  */
-                                protected WithActiveRecord(MethodVisitor methodVisitor,
-                                                           TypeDescription instrumentedType,
-                                                           MethodPool.Record record,
-                                                           AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                           boolean requireFrames,
-                                                           boolean expandFrames) {
+                                protected WithActiveRecord(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                                     super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                                     label = new Label();
                                 }
 
                                 @Override
                                 protected void onVisitInsn(int opcode) {
-                                    if (opcode == Opcodes.RETURN) {
-                                        mv.visitJumpInsn(Opcodes.GOTO, label);
-                                    } else {
-                                        super.onVisitInsn(opcode);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected void onComplete(Implementation.Context implementationContext) {
-                                    mv.visitLabel(label);
-                                    frameWriter.emitFrame(mv);
-                                    ByteCodeAppender.Size size = record.applyCode(mv, implementationContext);
-                                    stackSize = Math.max(stackSize, size.getOperandStackSize());
-                                    localVariableLength = Math.max(localVariableLength, size.getLocalVariableSize());
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
-
                             }
                         }
 
@@ -4920,12 +3182,7 @@ public interface TypeWriter<T> {
                              * @param requireFrames                {@code true} if the visitor is required to add frames.
                              * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                              */
-                            protected WithDrain(MethodVisitor methodVisitor,
-                                                TypeDescription instrumentedType,
-                                                MethodPool.Record record,
-                                                AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                boolean requireFrames,
-                                                boolean expandFrames) {
+                            protected WithDrain(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                                 super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                                 appended = new Label();
                                 original = new Label();
@@ -4933,21 +3190,17 @@ public interface TypeWriter<T> {
 
                             @Override
                             protected void onStart() {
-                                mv.visitJumpInsn(Opcodes.GOTO, appended);
-                                mv.visitLabel(original);
-                                frameWriter.emitFrame(mv);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             @Override
                             public void visitEnd() {
-                                mv.visitLabel(appended);
-                                frameWriter.emitFrame(mv);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             @Override
                             protected void onComplete(Implementation.Context implementationContext) {
-                                mv.visitJumpInsn(Opcodes.GOTO, original);
-                                onAfterComplete(implementationContext);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4972,18 +3225,13 @@ public interface TypeWriter<T> {
                                  * @param requireFrames                {@code true} if the visitor is required to add frames.
                                  * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                                  */
-                                protected WithoutActiveRecord(MethodVisitor methodVisitor,
-                                                              TypeDescription instrumentedType,
-                                                              MethodPool.Record record,
-                                                              AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                              boolean requireFrames,
-                                                              boolean expandFrames) {
+                                protected WithoutActiveRecord(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                                     super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                                 }
 
                                 @Override
                                 protected void onAfterComplete(Implementation.Context implementationContext) {
-                                    /* do nothing */
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
 
@@ -5007,32 +3255,19 @@ public interface TypeWriter<T> {
                                  * @param requireFrames                {@code true} if the visitor is required to add frames.
                                  * @param expandFrames                 {@code true} if the visitor is required to expand any added frame.
                                  */
-                                protected WithActiveRecord(MethodVisitor methodVisitor,
-                                                           TypeDescription instrumentedType,
-                                                           MethodPool.Record record,
-                                                           AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                           boolean requireFrames,
-                                                           boolean expandFrames) {
+                                protected WithActiveRecord(MethodVisitor methodVisitor, TypeDescription instrumentedType, MethodPool.Record record, AnnotationValueFilter.Factory annotationValueFilterFactory, boolean requireFrames, boolean expandFrames) {
                                     super(methodVisitor, instrumentedType, record, annotationValueFilterFactory, requireFrames, expandFrames);
                                     label = new Label();
                                 }
 
                                 @Override
                                 protected void onVisitInsn(int opcode) {
-                                    if (opcode == Opcodes.RETURN) {
-                                        mv.visitJumpInsn(Opcodes.GOTO, label);
-                                    } else {
-                                        super.onVisitInsn(opcode);
-                                    }
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
                                 @Override
                                 protected void onAfterComplete(Implementation.Context implementationContext) {
-                                    mv.visitLabel(label);
-                                    frameWriter.emitFrame(mv);
-                                    ByteCodeAppender.Size size = record.applyCode(mv, implementationContext);
-                                    stackSize = Math.max(stackSize, size.getOperandStackSize());
-                                    localVariableLength = Math.max(localVariableLength, size.getLocalVariableSize());
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -5138,11 +3373,7 @@ public interface TypeWriter<T> {
                      * @param writerFlags     The writer flags being used.
                      * @param readerFlags     The reader flags being used.
                      */
-                    protected RedefinitionClassVisitor(ClassVisitor classVisitor,
-                                                       TypeInitializer typeInitializer,
-                                                       ContextRegistry contextRegistry,
-                                                       int writerFlags,
-                                                       int readerFlags) {
+                    protected RedefinitionClassVisitor(ClassVisitor classVisitor, TypeInitializer typeInitializer, ContextRegistry contextRegistry, int writerFlags, int readerFlags) {
                         super(OpenedClassReader.ASM_API, classVisitor);
                         this.typeInitializer = typeInitializer;
                         this.contextRegistry = contextRegistry;
@@ -5184,364 +3415,110 @@ public interface TypeWriter<T> {
 
                     @Override
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Relying on correlated type properties.")
-                    public void visit(int classFileVersionNumber,
-                                      int modifiers,
-                                      String internalName,
-                                      String genericSignature,
-                                      String superClassInternalName,
-                                      String[] interfaceTypeInternalName) {
-                        ClassFileVersion classFileVersion = ClassFileVersion.ofMinorMajor(classFileVersionNumber);
-                        methodPool = methodRegistry.compile(implementationTargetFactory, classFileVersion);
-                        initializationHandler = new InitializationHandler.Creating(instrumentedType, methodPool, annotationValueFilterFactory);
-                        implementationContext = implementationContextFactory.make(instrumentedType,
-                                auxiliaryTypeNamingStrategy,
-                                typeInitializer,
-                                classFileVersion,
-                                WithFullProcessing.this.classFileVersion,
-                                (writerFlags & ClassWriter.COMPUTE_FRAMES) == 0 && classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                        ? ((readerFlags & ClassReader.EXPAND_FRAMES) == 0 ? Implementation.Context.FrameGeneration.GENERATE : Implementation.Context.FrameGeneration.EXPAND)
-                                        : Implementation.Context.FrameGeneration.DISABLED);
-                        retainDeprecationModifiers = classFileVersion.isLessThan(ClassFileVersion.JAVA_V5);
-                        contextRegistry.setImplementationContext(implementationContext);
-                        cv = asmVisitorWrapper.wrap(instrumentedType,
-                                cv,
-                                implementationContext,
-                                typePool,
-                                fields,
-                                methods,
-                                writerFlags,
-                                readerFlags);
-                        cv.visit(classFileVersionNumber,
-                                instrumentedType.getActualModifiers((modifiers & Opcodes.ACC_SUPER) != 0 && !instrumentedType.isInterface())
-                                        | resolveDeprecationModifiers(modifiers)
-                                        // Anonymous types might not preserve their class file's final modifier via their inner class modifier.
-                                        | (((modifiers & Opcodes.ACC_FINAL) != 0 && instrumentedType.isAnonymousType()) ? Opcodes.ACC_FINAL : ModifierContributor.EMPTY_MASK)
-                                        | (instrumentedType.isModuleType() ? Opcodes.ACC_MODULE : ModifierContributor.EMPTY_MASK),
-                                instrumentedType.getInternalName(),
-                                TypeDescription.AbstractBase.RAW_TYPES
-                                        ? genericSignature
-                                        : instrumentedType.getGenericSignature(),
-                                instrumentedType.getSuperClass() == null
-                                        ? (instrumentedType.isInterface() ? TypeDescription.ForLoadedType.of(Object.class).getInternalName() : NO_REFERENCE)
-                                        : instrumentedType.getSuperClass().asErasure().getInternalName(),
-                                instrumentedType.getInterfaces().asErasures().toInternalNames());
+                    public void visit(int classFileVersionNumber, int modifiers, String internalName, String genericSignature, String superClassInternalName, String[] interfaceTypeInternalName) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected ModuleVisitor onVisitModule(String name, int modifiers, @MaybeNull String version) {
-                        onModule();
-                        return null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onModule() {
-                        ModuleDescription moduleDescription = instrumentedType.toModuleDescription();
-                        if (moduleDescription != null) {
-                            moduleDescription.accept(cv);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitNestHost(String nestHost) {
-                        onNestHost();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onNestHost() {
-                        if (!instrumentedType.isNestHost()) {
-                            cv.visitNestHost(instrumentedType.getNestHost().getInternalName());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitPermittedSubclass(String permittedSubclass) {
-                        if (permittedSubclasses != null && permittedSubclasses.remove(permittedSubclass)) {
-                            cv.visitPermittedSubclass(permittedSubclass);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitOuterClass(String owner, @MaybeNull String name, @MaybeNull String descriptor) {
-                        try { // The Groovy compiler often gets this attribute wrong such that this safety just retains it.
-                            onOuterType();
-                        } catch (Throwable ignored) {
-                            cv.visitOuterClass(owner, name, descriptor);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH", justification = "Relying on correlated type properties.")
                     protected void onOuterType() {
-                        MethodDescription.InDefinedShape enclosingMethod = instrumentedType.getEnclosingMethod();
-                        if (enclosingMethod != null) {
-                            cv.visitOuterClass(enclosingMethod.getDeclaringType().getInternalName(),
-                                    enclosingMethod.getInternalName(),
-                                    enclosingMethod.getDescriptor());
-                        } else if (instrumentedType.isLocalType() || instrumentedType.isAnonymousType()) {
-                            cv.visitOuterClass(instrumentedType.getEnclosingType().getInternalName(), NO_REFERENCE, NO_REFERENCE);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onAfterAttributes() {
-                        typeAttributeAppender.apply(cv, instrumentedType, annotationValueFilterFactory.on(instrumentedType));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected AnnotationVisitor onVisitTypeAnnotation(int typeReference, TypePath typePath, String descriptor, boolean visible) {
-                        return annotationRetention.isEnabled()
-                                ? cv.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                : IGNORE_ANNOTATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected AnnotationVisitor onVisitAnnotation(String descriptor, boolean visible) {
-                        return annotationRetention.isEnabled()
-                                ? cv.visitAnnotation(descriptor, visible)
-                                : IGNORE_ANNOTATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected RecordComponentVisitor onVisitRecordComponent(String name, String descriptor, @MaybeNull String genericSignature) {
-                        RecordComponentDescription recordComponentDescription = declarableRecordComponents.remove(name);
-                        if (recordComponentDescription != null) {
-                            RecordComponentPool.Record record = recordComponentPool.target(recordComponentDescription);
-                            if (!record.isImplicit()) {
-                                return redefine(record, genericSignature);
-                            }
-                        }
-                        return cv.visitRecordComponent(name, descriptor, genericSignature);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Redefines a record component using the given explicit record component pool record.
-                     *
-                     * @param record           The record component pool record to apply during visitation of the existing record.
-                     * @param genericSignature The record component's original generic signature which can be {@code null}.
-                     * @return A record component visitor for visiting the existing record component definition.
-                     */
                     @MaybeNull
                     protected RecordComponentVisitor redefine(RecordComponentPool.Record record, @MaybeNull String genericSignature) {
-                        RecordComponentDescription recordComponentDescription = record.getRecordComponent();
-                        RecordComponentVisitor recordComponentVisitor = cv.visitRecordComponent(recordComponentDescription.getActualName(),
-                                recordComponentDescription.getDescriptor(),
-                                TypeDescription.AbstractBase.RAW_TYPES
-                                        ? genericSignature
-                                        : recordComponentDescription.getGenericSignature());
-                        return recordComponentVisitor == null
-                                ? IGNORE_RECORD_COMPONENT
-                                : new AttributeObtainingRecordComponentVisitor(recordComponentVisitor, record);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
-                    protected FieldVisitor onVisitField(int modifiers,
-                                                        String internalName,
-                                                        String descriptor,
-                                                        @MaybeNull String genericSignature,
-                                                        @MaybeNull Object value) {
-                        SignatureKey key = new SignatureKey(internalName, descriptor);
-                        fieldKeys.add(key);
-                        FieldDescription fieldDescription = declarableFields.remove(key);
-                        if (fieldDescription != null) {
-                            FieldPool.Record record = fieldPool.target(fieldDescription);
-                            if (!record.isImplicit()) {
-                                return redefine(record, value, modifiers, genericSignature);
-                            }
-                        }
-                        return cv.visitField(modifiers, internalName, descriptor, genericSignature, value);
+                    protected FieldVisitor onVisitField(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature, @MaybeNull Object value) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Redefines a field using the given explicit field pool record and default value.
-                     *
-                     * @param record           The field pool value to apply during visitation of the existing field.
-                     * @param value            The default value to write onto the field which might be {@code null}.
-                     * @param modifiers        The original modifiers of the transformed field.
-                     * @param genericSignature The field's original generic signature which can be {@code null}.
-                     * @return A field visitor for visiting the existing field definition.
-                     */
                     @MaybeNull
                     protected FieldVisitor redefine(FieldPool.Record record, @MaybeNull Object value, int modifiers, @MaybeNull String genericSignature) {
-                        FieldDescription instrumentedField = record.getField();
-                        FieldVisitor fieldVisitor = cv.visitField(instrumentedField.getActualModifiers() | resolveDeprecationModifiers(modifiers),
-                                instrumentedField.getInternalName(),
-                                instrumentedField.getDescriptor(),
-                                TypeDescription.AbstractBase.RAW_TYPES
-                                        ? genericSignature
-                                        : instrumentedField.getGenericSignature(),
-                                record.resolveDefault(value));
-                        return fieldVisitor == null
-                                ? IGNORE_FIELD
-                                : new AttributeObtainingFieldVisitor(fieldVisitor, record);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
-                    protected MethodVisitor onVisitMethod(int modifiers,
-                                                          String internalName,
-                                                          String descriptor,
-                                                          @MaybeNull String genericSignature,
-                                                          @MaybeNull String[] exceptionName) {
-                        if (internalName.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)) {
-                            MethodVisitor methodVisitor = cv.visitMethod(modifiers, internalName, descriptor, genericSignature, exceptionName);
-                            return methodVisitor == null
-                                    ? IGNORE_METHOD
-                                    : (MethodVisitor) (initializationHandler = InitializationHandler.Appending.of(implementationContext.isEnabled(),
-                                    methodVisitor,
-                                    instrumentedType,
-                                    methodPool,
-                                    annotationValueFilterFactory,
-                                    (writerFlags & ClassWriter.COMPUTE_FRAMES) == 0 && implementationContext.getClassFileVersion().isAtLeast(ClassFileVersion.JAVA_V6),
-                                    (readerFlags & ClassReader.EXPAND_FRAMES) != 0));
-                        } else {
-                            SignatureKey key = new SignatureKey(internalName, descriptor);
-                            methodsKeys.add(key);
-                            MethodDescription methodDescription = declarableMethods.remove(key);
-                            return methodDescription == null
-                                    ? cv.visitMethod(modifiers, internalName, descriptor, genericSignature, exceptionName)
-                                    : redefine(methodDescription, (modifiers & Opcodes.ACC_ABSTRACT) != 0, modifiers, genericSignature);
-                        }
+                    protected MethodVisitor onVisitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature, @MaybeNull String[] exceptionName) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Redefines a given method if this is required by looking up a potential implementation from the
-                     * {@link net.bytebuddy.dynamic.scaffold.TypeWriter.MethodPool}.
-                     *
-                     * @param methodDescription The method being considered for redefinition.
-                     * @param abstractOrigin    {@code true} if the original method is abstract, i.e. there is no implementation to preserve.
-                     * @param modifiers         The original modifiers of the transformed method.
-                     * @param genericSignature  The method's original generic signature which can be {@code null}.
-                     * @return A method visitor which is capable of consuming the original method.
-                     */
                     @MaybeNull
                     protected MethodVisitor redefine(MethodDescription methodDescription, boolean abstractOrigin, int modifiers, @MaybeNull String genericSignature) {
-                        MethodPool.Record record = methodPool.target(methodDescription);
-                        if (!record.getSort().isDefined()) {
-                            return cv.visitMethod(methodDescription.getActualModifiers() | resolveDeprecationModifiers(modifiers),
-                                    methodDescription.getInternalName(),
-                                    methodDescription.getDescriptor(),
-                                    TypeDescription.AbstractBase.RAW_TYPES
-                                            ? genericSignature
-                                            : methodDescription.getGenericSignature(),
-                                    methodDescription.getExceptionTypes().asErasures().toInternalNames());
-                        }
-                        MethodDescription implementedMethod = record.getMethod();
-                        MethodVisitor methodVisitor = cv.visitMethod(ModifierContributor.Resolver
-                                        .of(Collections.singleton(record.getVisibility()))
-                                        .resolve(implementedMethod.getActualModifiers(record.getSort().isImplemented())) | resolveDeprecationModifiers(modifiers),
-                                implementedMethod.getInternalName(),
-                                implementedMethod.getDescriptor(),
-                                TypeDescription.AbstractBase.RAW_TYPES
-                                        ? genericSignature
-                                        : implementedMethod.getGenericSignature(),
-                                implementedMethod.getExceptionTypes().asErasures().toInternalNames());
-                        if (methodVisitor == null) {
-                            return IGNORE_METHOD;
-                        } else if (abstractOrigin) {
-                            return new AttributeObtainingMethodVisitor(methodVisitor, record);
-                        } else if (methodDescription.isNative()) {
-                            MethodRebaseResolver.Resolution resolution = methodRebaseResolver.resolve(implementedMethod.asDefined());
-                            if (resolution.isRebased()) {
-                                MethodVisitor rebasedMethodVisitor = super.visitMethod(resolution.getResolvedMethod().getActualModifiers()
-                                                | resolveDeprecationModifiers(modifiers),
-                                        resolution.getResolvedMethod().getInternalName(),
-                                        resolution.getResolvedMethod().getDescriptor(),
-                                        TypeDescription.AbstractBase.RAW_TYPES
-                                                ? genericSignature
-                                                : implementedMethod.getGenericSignature(),
-                                        resolution.getResolvedMethod().getExceptionTypes().asErasures().toInternalNames());
-                                if (rebasedMethodVisitor != null) {
-                                    rebasedMethodVisitor.visitEnd();
-                                }
-                            }
-                            return new AttributeObtainingMethodVisitor(methodVisitor, record);
-                        } else {
-                            return new CodePreservingMethodVisitor(methodVisitor, record, methodRebaseResolver.resolve(implementedMethod.asDefined()));
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitInnerClass(String internalName, @MaybeNull String outerName, @MaybeNull String innerName, int modifiers) {
-                        if (!internalName.equals(instrumentedType.getInternalName())) {
-                            TypeDescription declaredType = declaredTypes.remove(internalName);
-                            if (declaredType == null) {
-                                cv.visitInnerClass(internalName, outerName, innerName, modifiers);
-                            } else {
-                                cv.visitInnerClass(internalName,
-                                        // The second condition is added to retain the structure of some Java 6 compiled classes
-                                        declaredType.isMemberType() || outerName != null && innerName == null && declaredType.isAnonymousType()
-                                                ? instrumentedType.getInternalName()
-                                                : NO_REFERENCE,
-                                        declaredType.isAnonymousType()
-                                                ? NO_REFERENCE
-                                                : declaredType.getSimpleName(),
-                                        declaredType.getModifiers());
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitNestMember(String nestMember) {
-                        if (instrumentedType.isNestHost() && nestMembers.remove(nestMember)) {
-                            cv.visitNestMember(nestMember);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitEnd() {
-                        for (String nestMember : nestMembers) {
-                            cv.visitNestMember(nestMember);
-                        }
-                        if (permittedSubclasses != null) {
-                            for (String permittedSubclass : permittedSubclasses) {
-                                cv.visitPermittedSubclass(permittedSubclass);
-                            }
-                        }
-                        TypeDescription declaringType = instrumentedType.getDeclaringType();
-                        if (declaringType != null) {
-                            cv.visitInnerClass(instrumentedType.getInternalName(),
-                                    declaringType.getInternalName(),
-                                    instrumentedType.getSimpleName(),
-                                    instrumentedType.getModifiers());
-                        } else if (instrumentedType.isLocalType()) {
-                            cv.visitInnerClass(instrumentedType.getInternalName(),
-                                    NO_REFERENCE,
-                                    instrumentedType.getSimpleName(),
-                                    instrumentedType.getModifiers());
-                        } else if (instrumentedType.isAnonymousType()) {
-                            cv.visitInnerClass(instrumentedType.getInternalName(),
-                                    NO_REFERENCE,
-                                    NO_REFERENCE,
-                                    instrumentedType.getModifiers());
-                        }
-                        for (TypeDescription typeDescription : declaredTypes.values()) {
-                            cv.visitInnerClass(typeDescription.getInternalName(),
-                                    typeDescription.isMemberType()
-                                            ? instrumentedType.getInternalName()
-                                            : NO_REFERENCE,
-                                    typeDescription.isAnonymousType()
-                                            ? NO_REFERENCE
-                                            : typeDescription.getSimpleName(),
-                                    typeDescription.getModifiers());
-                        }
-                        for (RecordComponentDescription recordComponent : declarableRecordComponents.values()) {
-                            recordComponentPool.target(recordComponent).apply(cv, annotationValueFilterFactory);
-                        }
-                        for (FieldDescription fieldDescription : declarableFields.values()) {
-                            fieldPool.target(fieldDescription).apply(new DeduplicatingClassVisitor(cv), annotationValueFilterFactory);
-                        }
-                        for (MethodDescription methodDescription : declarableMethods.values()) {
-                            methodPool.target(methodDescription).apply(new DeduplicatingClassVisitor(cv),
-                                    implementationContext,
-                                    annotationValueFilterFactory);
-                        }
-                        initializationHandler.complete(cv, implementationContext);
-                        cv.visitEnd();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5553,9 +3530,7 @@ public interface TypeWriter<T> {
                      * @return {@link Opcodes#ACC_DEPRECATED} if the supplied modifiers imply deprecation.
                      */
                     private int resolveDeprecationModifiers(int modifiers) {
-                        return retainDeprecationModifiers && (modifiers & Opcodes.ACC_DEPRECATED) != 0
-                                ? Opcodes.ACC_DEPRECATED
-                                : ModifierContributor.EMPTY_MASK;
+                        return retainDeprecationModifiers && (modifiers & Opcodes.ACC_DEPRECATED) != 0 ? Opcodes.ACC_DEPRECATED : ModifierContributor.EMPTY_MASK;
                     }
 
                     /**
@@ -5575,32 +3550,14 @@ public interface TypeWriter<T> {
 
                         @Override
                         @MaybeNull
-                        public FieldVisitor visitField(int access,
-                                                       String internalName,
-                                                       String descriptor,
-                                                       @MaybeNull String signature,
-                                                       @MaybeNull Object value) {
-                            if (fieldKeys.contains(new SignatureKey(internalName, descriptor))) {
-                                throw new IllegalStateException("Field already defined: " + internalName + descriptor);
-                            }
-                            return super.visitField(access, internalName, descriptor, signature, value);
+                        public FieldVisitor visitField(int access, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
-                        public MethodVisitor visitMethod(int access,
-                                                         String internalName,
-                                                         String descriptor,
-                                                         @MaybeNull String signature,
-                                                         @MaybeNull String[] exception) {
-                            if (methodsKeys.contains(new SignatureKey(internalName, descriptor))) {
-                                if ((access & Opcodes.ACC_BRIDGE) != 0) {
-                                    return null;
-                                } else {
-                                    throw new IllegalStateException("Method already defined: " + internalName + descriptor);
-                                }
-                            }
-                            return super.visitMethod(access, internalName, descriptor, signature, exception);
+                        public MethodVisitor visitMethod(int access, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5629,23 +3586,18 @@ public interface TypeWriter<T> {
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitAnnotation(descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitEnd() {
-                            record.apply(fv, annotationValueFilterFactory);
-                            super.visitEnd();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5673,22 +3625,17 @@ public interface TypeWriter<T> {
 
                         @Override
                         public AnnotationVisitor visitTypeAnnotation(int typeReference, TypePath typePath, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitAnnotation(descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitEnd() {
-                            record.apply(getDelegate(), annotationValueFilterFactory);
-                            super.visitEnd();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5720,9 +3667,7 @@ public interface TypeWriter<T> {
                          * @param record              The method pool entry to apply.
                          * @param resolution          The resolution of the method rebase resolver in use.
                          */
-                        protected CodePreservingMethodVisitor(MethodVisitor actualMethodVisitor,
-                                                              MethodPool.Record record,
-                                                              MethodRebaseResolver.Resolution resolution) {
+                        protected CodePreservingMethodVisitor(MethodVisitor actualMethodVisitor, MethodPool.Record record, MethodRebaseResolver.Resolution resolution) {
                             super(OpenedClassReader.ASM_API, actualMethodVisitor);
                             this.actualMethodVisitor = actualMethodVisitor;
                             this.record = record;
@@ -5733,95 +3678,40 @@ public interface TypeWriter<T> {
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitAnnotationDefault() {
-                            return IGNORE_ANNOTATION; // Annotation types can never be rebased.
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitAnnotation(descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitAnnotableParameterCount(int count, boolean visible) {
-                            if (annotationRetention.isEnabled()) {
-                                super.visitAnnotableParameterCount(count, visible);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitParameterAnnotation(int index, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitParameterAnnotation(index, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitCode() {
-                            record.applyBody(actualMethodVisitor, implementationContext, annotationValueFilterFactory);
-                            actualMethodVisitor.visitEnd();
-                            if (resolution.isRebased()) {
-                                mv = cv.visitMethod(resolution.getResolvedMethod().getActualModifiers(),
-                                        resolution.getResolvedMethod().getInternalName(),
-                                        resolution.getResolvedMethod().getDescriptor(),
-                                        resolution.getResolvedMethod().getGenericSignature(),
-                                        resolution.getResolvedMethod().getExceptionTypes().asErasures().toInternalNames());
-                                super.visitCode();
-                                if (!resolution.getAppendedParameters().isEmpty() && implementationContext.getFrameGeneration().isActive()) {
-                                    if (implementationContext.getFrameGeneration() == Implementation.Context.FrameGeneration.GENERATE && resolution.getAppendedParameters().size() < 4) {
-                                        super.visitFrame(Opcodes.F_CHOP, resolution.getAppendedParameters().size(), EMPTY, EMPTY.length, EMPTY);
-                                    } else {
-                                        Object[] frame = new Object[resolution.getResolvedMethod().getParameters().size()
-                                                - resolution.getAppendedParameters().size()
-                                                + 1];
-                                        frame[0] = Opcodes.UNINITIALIZED_THIS;
-                                        for (int index = 1; index < frame.length; index++) {
-                                            TypeDefinition typeDefinition = resolution.getResolvedMethod()
-                                                    .getParameters()
-                                                    .get(index - 1)
-                                                    .getType();
-                                            if (typeDefinition.represents(boolean.class)
-                                                    || typeDefinition.represents(byte.class)
-                                                    || typeDefinition.represents(short.class)
-                                                    || typeDefinition.represents(char.class)
-                                                    || typeDefinition.represents(int.class)) {
-                                                frame[index] = Opcodes.INTEGER;
-                                            } else if (typeDefinition.represents(long.class)) {
-                                                frame[index] = Opcodes.LONG;
-                                            } else if (typeDefinition.represents(float.class)) {
-                                                frame[index] = Opcodes.FLOAT;
-                                            } else if (typeDefinition.represents(double.class)) {
-                                                frame[index] = Opcodes.DOUBLE;
-                                            } else {
-                                                frame[index] = typeDefinition.asErasure().getInternalName();
-                                            }
-                                        }
-                                        super.visitFrame((readerFlags & ClassReader.EXPAND_FRAMES) == 0
-                                                ? Opcodes.F_FULL
-                                                : Opcodes.F_NEW, frame.length, frame, EMPTY.length, EMPTY);
-                                    }
-                                    super.visitInsn(Opcodes.NOP);
-                                }
-                            } else {
-                                mv = IGNORE_METHOD;
-                                super.visitCode();
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitMaxs(int stackSize, int localVariableLength) {
-                            super.visitMaxs(stackSize, Math.max(localVariableLength, resolution.getResolvedMethod().getStackSize()));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5857,49 +3747,40 @@ public interface TypeWriter<T> {
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitAnnotationDefault() {
-                            return IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitAnnotation(descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitAnnotableParameterCount(int count, boolean visible) {
-                            if (annotationRetention.isEnabled()) {
-                                super.visitAnnotableParameterCount(count, visible);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitParameterAnnotation(int index, String descriptor, boolean visible) {
-                            return annotationRetention.isEnabled()
-                                    ? super.visitParameterAnnotation(index, descriptor, visible)
-                                    : IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitCode() {
-                            mv = IGNORE_METHOD;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitEnd() {
-                            record.applyBody(actualMethodVisitor, implementationContext, annotationValueFilterFactory);
-                            actualMethodVisitor.visitEnd();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -5931,58 +3812,12 @@ public interface TypeWriter<T> {
                  * @param typePool                     The type pool to use for computing stack map frames, if required.
                  * @param classFileLocator             The class file locator for locating the original type's class file.
                  */
-                protected WithDecorationOnly(TypeDescription instrumentedType,
-                                             ClassFileVersion classFileVersion,
-                                             List<? extends DynamicType> auxiliaryTypes,
-                                             MethodList<?> methods,
-                                             TypeAttributeAppender typeAttributeAppender,
-                                             AsmVisitorWrapper asmVisitorWrapper,
-                                             AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                             AnnotationRetention annotationRetention,
-                                             AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                             Implementation.Context.Factory implementationContextFactory,
-                                             TypeValidation typeValidation,
-                                             AsmClassReader.Factory classReaderFactory,
-                                             AsmClassWriter.Factory classWriterFactory,
-                                             TypePool typePool,
-                                             ClassFileLocator classFileLocator) {
-                    super(instrumentedType,
-                            classFileVersion,
-                            FieldPool.Disabled.INSTANCE,
-                            RecordComponentPool.Disabled.INSTANCE,
-                            auxiliaryTypes,
-                            new LazyFieldList(instrumentedType),
-                            methods,
-                            new MethodList.Empty<MethodDescription>(),
-                            new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>(),
-                            LoadedTypeInitializer.NoOp.INSTANCE,
-                            TypeInitializer.None.INSTANCE,
-                            typeAttributeAppender,
-                            asmVisitorWrapper,
-                            annotationValueFilterFactory,
-                            annotationRetention,
-                            auxiliaryTypeNamingStrategy,
-                            implementationContextFactory,
-                            typeValidation,
-                            classReaderFactory,
-                            classWriterFactory,
-                            typePool,
-                            instrumentedType,
-                            classFileLocator);
+                protected WithDecorationOnly(TypeDescription instrumentedType, ClassFileVersion classFileVersion, List<? extends DynamicType> auxiliaryTypes, MethodList<?> methods, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool, ClassFileLocator classFileLocator) {
+                    super(instrumentedType, classFileVersion, FieldPool.Disabled.INSTANCE, RecordComponentPool.Disabled.INSTANCE, auxiliaryTypes, new LazyFieldList(instrumentedType), methods, new MethodList.Empty<MethodDescription>(), new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>(), LoadedTypeInitializer.NoOp.INSTANCE, TypeInitializer.None.INSTANCE, typeAttributeAppender, asmVisitorWrapper, annotationValueFilterFactory, annotationRetention, auxiliaryTypeNamingStrategy, implementationContextFactory, typeValidation, classReaderFactory, classWriterFactory, typePool, instrumentedType, classFileLocator);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                protected ClassVisitor writeTo(ClassVisitor classVisitor,
-                                               TypeInitializer typeInitializer,
-                                               ContextRegistry contextRegistry,
-                                               int writerFlags,
-                                               int readerFlags) {
-                    if (typeInitializer.isDefined()) {
-                        throw new UnsupportedOperationException("Cannot apply a type initializer for a decoration");
-                    }
-                    return new DecorationClassVisitor(classVisitor, contextRegistry, writerFlags, readerFlags);
+                protected ClassVisitor writeTo(ClassVisitor classVisitor, TypeInitializer typeInitializer, ContextRegistry contextRegistry, int writerFlags, int readerFlags) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6004,18 +3839,12 @@ public interface TypeWriter<T> {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldDescription.InDefinedShape get(int index) {
-                        return instrumentedType.getDeclaredFields().get(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return instrumentedType.getDeclaredFields().size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6062,65 +3891,34 @@ public interface TypeWriter<T> {
                     }
 
                     @Override
-                    public void visit(int classFileVersionNumber,
-                                      int modifiers,
-                                      String internalName,
-                                      String genericSignature,
-                                      String superClassInternalName,
-                                      String[] interfaceTypeInternalName) {
-                        ClassFileVersion classFileVersion = ClassFileVersion.ofMinorMajor(classFileVersionNumber);
-                        implementationContext = implementationContextFactory.make(instrumentedType,
-                                auxiliaryTypeNamingStrategy,
-                                typeInitializer,
-                                classFileVersion,
-                                WithDecorationOnly.this.classFileVersion,
-                                (writerFlags & ClassWriter.COMPUTE_FRAMES) == 0 && classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                        ? ((readerFlags & ClassReader.EXPAND_FRAMES) == 0 ? Implementation.Context.FrameGeneration.GENERATE : Implementation.Context.FrameGeneration.EXPAND)
-                                        : Implementation.Context.FrameGeneration.DISABLED);
-                        contextRegistry.setImplementationContext(implementationContext);
-                        cv = asmVisitorWrapper.wrap(instrumentedType,
-                                cv,
-                                implementationContext,
-                                typePool,
-                                fields,
-                                methods,
-                                writerFlags,
-                                readerFlags);
-                        cv.visit(classFileVersionNumber, modifiers, internalName, genericSignature, superClassInternalName, interfaceTypeInternalName);
+                    public void visit(int classFileVersionNumber, int modifiers, String internalName, String genericSignature, String superClassInternalName, String[] interfaceTypeInternalName) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected AnnotationVisitor onVisitTypeAnnotation(int typeReference, TypePath typePath, String descriptor, boolean visible) {
-                        return annotationRetention.isEnabled()
-                                ? cv.visitTypeAnnotation(typeReference, typePath, descriptor, visible)
-                                : IGNORE_ANNOTATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     protected AnnotationVisitor onVisitAnnotation(String descriptor, boolean visible) {
-                        return annotationRetention.isEnabled()
-                                ? cv.visitAnnotation(descriptor, visible)
-                                : IGNORE_ANNOTATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onAfterAttributes() {
-                        typeAttributeAppender.apply(cv, instrumentedType, annotationValueFilterFactory.on(instrumentedType));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected void onVisitEnd() {
-                        implementationContext.drain(this, cv, annotationValueFilterFactory);
-                        cv.visitEnd();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(ClassVisitor classVisitor, TypeInitializer typeInitializer, Implementation.Context implementationContext) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6165,168 +3963,19 @@ public interface TypeWriter<T> {
              * @param classWriterFactory           The class writer factory to use.
              * @param typePool                     The type pool to use for computing stack map frames, if required.
              */
-            protected ForCreation(TypeDescription instrumentedType,
-                                  ClassFileVersion classFileVersion,
-                                  FieldPool fieldPool,
-                                  MethodPool methodPool,
-                                  RecordComponentPool recordComponentPool,
-                                  List<? extends DynamicType> auxiliaryTypes,
-                                  FieldList<FieldDescription.InDefinedShape> fields,
-                                  MethodList<?> methods,
-                                  MethodList<?> instrumentedMethods,
-                                  RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents,
-                                  LoadedTypeInitializer loadedTypeInitializer,
-                                  TypeInitializer typeInitializer,
-                                  TypeAttributeAppender typeAttributeAppender,
-                                  AsmVisitorWrapper asmVisitorWrapper,
-                                  AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                  AnnotationRetention annotationRetention,
-                                  AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                  Implementation.Context.Factory implementationContextFactory,
-                                  TypeValidation typeValidation,
-                                  AsmClassReader.Factory classReaderFactory,
-                                  AsmClassWriter.Factory classWriterFactory,
-                                  TypePool typePool) {
-                super(instrumentedType,
-                        classFileVersion,
-                        fieldPool,
-                        recordComponentPool,
-                        auxiliaryTypes,
-                        fields,
-                        methods,
-                        instrumentedMethods,
-                        recordComponents,
-                        loadedTypeInitializer,
-                        typeInitializer,
-                        typeAttributeAppender,
-                        asmVisitorWrapper,
-                        annotationValueFilterFactory,
-                        annotationRetention,
-                        auxiliaryTypeNamingStrategy,
-                        implementationContextFactory,
-                        typeValidation,
-                        classReaderFactory,
-                        classWriterFactory,
-                        typePool);
+            protected ForCreation(TypeDescription instrumentedType, ClassFileVersion classFileVersion, FieldPool fieldPool, MethodPool methodPool, RecordComponentPool recordComponentPool, List<? extends DynamicType> auxiliaryTypes, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, MethodList<?> instrumentedMethods, RecordComponentList<RecordComponentDescription.InDefinedShape> recordComponents, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, Implementation.Context.Factory implementationContextFactory, TypeValidation typeValidation, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, TypePool typePool) {
+                super(instrumentedType, classFileVersion, fieldPool, recordComponentPool, auxiliaryTypes, fields, methods, instrumentedMethods, recordComponents, loadedTypeInitializer, typeInitializer, typeAttributeAppender, asmVisitorWrapper, annotationValueFilterFactory, annotationRetention, auxiliaryTypeNamingStrategy, implementationContextFactory, typeValidation, classReaderFactory, classWriterFactory, typePool);
                 this.methodPool = methodPool;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ContextClassVisitor wrap(ClassVisitor classVisitor, int writerFlags, int readerFlags) {
-                Implementation.Context.ExtractableView implementationContext = implementationContextFactory.make(instrumentedType,
-                        auxiliaryTypeNamingStrategy,
-                        typeInitializer,
-                        classFileVersion,
-                        classFileVersion,
-                        (writerFlags & ClassWriter.COMPUTE_FRAMES) == 0 && classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                ? ((readerFlags & ClassReader.EXPAND_FRAMES) == 0 ? Implementation.Context.FrameGeneration.GENERATE : Implementation.Context.FrameGeneration.EXPAND)
-                                : Implementation.Context.FrameGeneration.DISABLED);
-                return new ImplementationContextClassVisitor(new CreationClassVisitor(asmVisitorWrapper.wrap(instrumentedType,
-                        ValidatingClassVisitor.of(classVisitor, typeValidation),
-                        implementationContext,
-                        typePool,
-                        fields,
-                        methods,
-                        asmVisitorWrapper.mergeWriter(writerFlags),
-                        asmVisitorWrapper.mergeReader(readerFlags)), implementationContext, instrumentedType.toModuleDescription()), implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Relying on correlated type properties.")
             protected UnresolvedType create(TypeInitializer typeInitializer, ClassDumpAction.Dispatcher dispatcher) {
-                int writerFlags = asmVisitorWrapper.mergeWriter(AsmVisitorWrapper.NO_FLAGS), readerFlags = asmVisitorWrapper.mergeReader(AsmVisitorWrapper.NO_FLAGS);
-                AsmClassWriter classWriter = classWriterFactory.make(writerFlags, typePool);
-                Implementation.Context.ExtractableView implementationContext = implementationContextFactory.make(instrumentedType,
-                        auxiliaryTypeNamingStrategy,
-                        typeInitializer,
-                        classFileVersion,
-                        classFileVersion,
-                        (writerFlags & ClassWriter.COMPUTE_FRAMES) == 0 && classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                ? ((readerFlags & ClassReader.EXPAND_FRAMES) == 0 ? Implementation.Context.FrameGeneration.GENERATE : Implementation.Context.FrameGeneration.EXPAND)
-                                : Implementation.Context.FrameGeneration.DISABLED);
-                ClassVisitor classVisitor = asmVisitorWrapper.wrap(instrumentedType,
-                        ValidatingClassVisitor.of(classWriter.getVisitor(), typeValidation),
-                        implementationContext,
-                        typePool,
-                        fields,
-                        methods,
-                        writerFlags,
-                        readerFlags);
-                classVisitor.visit(classFileVersion.getMinorMajorVersion(),
-                        instrumentedType.getActualModifiers(!instrumentedType.isInterface()),
-                        instrumentedType.getInternalName(),
-                        instrumentedType.getGenericSignature(),
-                        instrumentedType.getName().equals(ModuleDescription.MODULE_CLASS_NAME) ? null : (instrumentedType.getSuperClass() == null
-                                ? TypeDescription.ForLoadedType.of(Object.class)
-                                : instrumentedType.getSuperClass().asErasure()).getInternalName(),
-                        instrumentedType.getInterfaces().asErasures().toInternalNames());
-                ModuleDescription moduleDescription = instrumentedType.toModuleDescription();
-                if (moduleDescription != null) {
-                    moduleDescription.accept(classVisitor);
-                }
-                if (!instrumentedType.isNestHost()) {
-                    classVisitor.visitNestHost(instrumentedType.getNestHost().getInternalName());
-                }
-                MethodDescription.InDefinedShape enclosingMethod = instrumentedType.getEnclosingMethod();
-                if (enclosingMethod != null) {
-                    classVisitor.visitOuterClass(enclosingMethod.getDeclaringType().getInternalName(),
-                            enclosingMethod.getInternalName(),
-                            enclosingMethod.getDescriptor());
-                } else if (instrumentedType.isLocalType() || instrumentedType.isAnonymousType()) {
-                    classVisitor.visitOuterClass(instrumentedType.getEnclosingType().getInternalName(), NO_REFERENCE, NO_REFERENCE);
-                }
-                typeAttributeAppender.apply(classVisitor, instrumentedType, annotationValueFilterFactory.on(instrumentedType));
-                if (instrumentedType.isNestHost()) {
-                    for (TypeDescription typeDescription : instrumentedType.getNestMembers().filter(not(is(instrumentedType)))) {
-                        classVisitor.visitNestMember(typeDescription.getInternalName());
-                    }
-                }
-                for (TypeDescription typeDescription : instrumentedType.getPermittedSubtypes()) {
-                    classVisitor.visitPermittedSubclass(typeDescription.getInternalName());
-                }
-                TypeDescription declaringType = instrumentedType.getDeclaringType();
-                if (declaringType != null) {
-                    classVisitor.visitInnerClass(instrumentedType.getInternalName(),
-                            declaringType.getInternalName(),
-                            instrumentedType.getSimpleName(),
-                            instrumentedType.getModifiers());
-                } else if (instrumentedType.isLocalType()) {
-                    classVisitor.visitInnerClass(instrumentedType.getInternalName(),
-                            NO_REFERENCE,
-                            instrumentedType.getSimpleName(),
-                            instrumentedType.getModifiers());
-                } else if (instrumentedType.isAnonymousType()) {
-                    classVisitor.visitInnerClass(instrumentedType.getInternalName(),
-                            NO_REFERENCE,
-                            NO_REFERENCE,
-                            instrumentedType.getModifiers());
-                }
-                for (TypeDescription typeDescription : instrumentedType.getDeclaredTypes()) {
-                    classVisitor.visitInnerClass(typeDescription.getInternalName(),
-                            typeDescription.isMemberType()
-                                    ? instrumentedType.getInternalName()
-                                    : NO_REFERENCE,
-                            typeDescription.isAnonymousType()
-                                    ? NO_REFERENCE
-                                    : typeDescription.getSimpleName(),
-                            typeDescription.getModifiers());
-                }
-                for (RecordComponentDescription recordComponentDescription : recordComponents) {
-                    recordComponentPool.target(recordComponentDescription).apply(classVisitor, annotationValueFilterFactory);
-                }
-                for (FieldDescription fieldDescription : fields) {
-                    fieldPool.target(fieldDescription).apply(classVisitor, annotationValueFilterFactory);
-                }
-                for (MethodDescription methodDescription : instrumentedMethods) {
-                    methodPool.target(methodDescription).apply(classVisitor, implementationContext, annotationValueFilterFactory);
-                }
-                implementationContext.drain(new TypeInitializer.Drain.Default(instrumentedType,
-                        methodPool,
-                        annotationValueFilterFactory), classVisitor, annotationValueFilterFactory);
-                classVisitor.visitEnd();
-                return new UnresolvedType(classWriter.getBinaryRepresentation(), implementationContext.getAuxiliaryTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6367,9 +4016,7 @@ public interface TypeWriter<T> {
                  * @param implementationContext The implementation context to apply.
                  * @param moduleDescription     The underlying module information or {@code null} if no such information is provided.
                  */
-                protected CreationClassVisitor(ClassVisitor classVisitor,
-                                               Implementation.Context.ExtractableView implementationContext,
-                                               @MaybeNull ModuleDescription moduleDescription) {
+                protected CreationClassVisitor(ClassVisitor classVisitor, Implementation.Context.ExtractableView implementationContext, @MaybeNull ModuleDescription moduleDescription) {
                     super(OpenedClassReader.ASM_API, classVisitor);
                     this.implementationContext = implementationContext;
                     this.moduleDescription = moduleDescription;
@@ -6377,72 +4024,40 @@ public interface TypeWriter<T> {
 
                 @Override
                 protected void onModule() {
-                    if (moduleDescription != null) {
-                        moduleDescription.accept(cv);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 protected ModuleVisitor onVisitModule(String name, int modifiers, @MaybeNull String version) {
-                    return moduleDescription == null ? null : new PatchingModuleVisitor(cv.visitModule(moduleDescription.getActualName(),
-                            moduleDescription.getModifiers(),
-                            moduleDescription.getVersion()), moduleDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onAfterAttributes() {
-                    typeAttributeAppender.apply(cv, instrumentedType, annotationValueFilterFactory.on(instrumentedType));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onVisitInnerClass(String internalName, @MaybeNull String outerName, @MaybeNull String innerName, int modifiers) {
-                    declaredTypes.add(internalName);
-                    super.onVisitInnerClass(internalName, outerName, innerName, modifiers);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 protected FieldVisitor onVisitField(int modifiers, String name, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-                    visitedFields.add(new SignatureKey(name, descriptor));
-                    return super.onVisitField(modifiers, name, descriptor, signature, value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 protected MethodVisitor onVisitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-                    visitedMethods.add(new SignatureKey(internalName, descriptor));
-                    return super.onVisitMethod(modifiers, internalName, descriptor, signature, exception);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onVisitEnd() {
-                    for (TypeDescription typeDescription : instrumentedType.getDeclaredTypes()) {
-                        if (!declaredTypes.contains(typeDescription.getInternalName())) {
-                            cv.visitInnerClass(typeDescription.getInternalName(),
-                                    typeDescription.isMemberType()
-                                            ? instrumentedType.getInternalName()
-                                            : NO_REFERENCE,
-                                    typeDescription.isAnonymousType()
-                                            ? NO_REFERENCE
-                                            : typeDescription.getSimpleName(),
-                                    typeDescription.getModifiers());
-                        }
-                    }
-                    for (FieldDescription fieldDescription : fields) {
-                        if (!visitedFields.contains(new SignatureKey(fieldDescription.getName(), fieldDescription.getDescriptor()))) {
-                            fieldPool.target(fieldDescription).apply(cv, annotationValueFilterFactory);
-                        }
-                    }
-                    for (MethodDescription methodDescription : instrumentedMethods) {
-                        if (!visitedMethods.contains(new SignatureKey(methodDescription.getInternalName(), methodDescription.getDescriptor()))) {
-                            methodPool.target(methodDescription).apply(cv, implementationContext, annotationValueFilterFactory);
-                        }
-                    }
-                    implementationContext.drain(new TypeInitializer.Drain.Default(instrumentedType,
-                            methodPool,
-                            annotationValueFilterFactory), cv, annotationValueFilterFactory);
-                    super.onVisitEnd();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6528,96 +4143,42 @@ public interface TypeWriter<T> {
 
                 @Override
                 public void visitMainClass(String mainClass) {
-                    if (this.mainClass != null) {
-                        super.visitMainClass(this.mainClass);
-                        this.mainClass = null;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitPackage(String aPackage) {
-                    super.visitPackage(aPackage);
-                    packages.remove(aPackage);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitRequire(String module, int modifiers, @MaybeNull String version) {
-                    ModuleDescription.Requires requires = this.requires.remove(module);
-                    if (requires != null) {
-                        super.visitRequire(module, requires.getModifiers(), requires.getVersion());
-                    } else {
-                        super.visitRequire(module, modifiers, version);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitExport(String aPackage, int modifiers, @MaybeNull String... module) {
-                    ModuleDescription.Exports exports = this.exports.remove(aPackage);
-                    if (exports != null) {
-                        super.visitExport(aPackage, exports.getModifiers(), exports.getTargets().isEmpty()
-                                ? null
-                                : exports.getTargets().toArray(new String[0]));
-                    } else {
-                        super.visitExport(aPackage, modifiers, module);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitOpen(String aPackage, int modifiers, @MaybeNull String... module) {
-                    ModuleDescription.Opens opens = this.opens.remove(aPackage);
-                    if (opens != null) {
-                        super.visitOpen(aPackage, opens.getModifiers(), opens.getTargets().isEmpty()
-                                ? null
-                                : opens.getTargets().toArray(new String[0]));
-                    } else {
-                        super.visitOpen(aPackage, modifiers, module);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitUse(String service) {
-                    uses.remove(service);
-                    super.visitUse(service);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitProvide(String service, String... provider) {
-                    Set<String> providers = this.provides.remove(service);
-                    if (providers != null) {
-                        super.visitProvide(service, providers.toArray(new String[0]));
-                    } else {
-                        super.visitProvide(service, provider);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    if (mainClass != null) {
-                        super.visitMainClass(mainClass);
-                    }
-                    for (String aPackage : packages) {
-                        super.visitPackage(aPackage);
-                    }
-                    for (Map.Entry<String, ModuleDescription.Requires> entry : requires.entrySet()) {
-                        super.visitRequire(entry.getKey(), entry.getValue().getModifiers(), entry.getValue().getVersion());
-                    }
-                    for (Map.Entry<String, ModuleDescription.Exports> entry : exports.entrySet()) {
-                        super.visitExport(entry.getKey(),
-                                entry.getValue().getModifiers(),
-                                entry.getValue().getTargets().isEmpty() ? null : entry.getValue().getTargets().toArray(new String[0]));
-                    }
-                    for (Map.Entry<String, ModuleDescription.Opens> entry : opens.entrySet()) {
-                        super.visitOpen(entry.getKey(),
-                                entry.getValue().getModifiers(),
-                                entry.getValue().getTargets().isEmpty() ? null : entry.getValue().getTargets().toArray(new String[0]));
-                    }
-                    for (String use : uses) {
-                        super.visitUse(use);
-                    }
-                    for (Map.Entry<String, Set<String>> entry : provides.entrySet()) {
-                        super.visitProvide(entry.getKey(), entry.getValue().isEmpty() ? null : entry.getValue().toArray(new String[0]));
-                    }
-                    super.visitEnd();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6644,12 +4205,12 @@ public interface TypeWriter<T> {
 
                 @Override
                 public List<DynamicType> getAuxiliaryTypes() {
-                    return CompoundList.of(auxiliaryTypes, implementationContext.getAuxiliaryTypes());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public LoadedTypeInitializer getLoadedTypeInitializer() {
-                    return loadedTypeInitializer;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6708,20 +4269,8 @@ public interface TypeWriter<T> {
                 this.binaryRepresentation = binaryRepresentation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Void run() throws Exception {
-                OutputStream outputStream = new FileOutputStream(new File(target, instrumentedType.getName()
-                        + (original ? "-original." : ".")
-                        + suffix
-                        + ClassFileLocator.CLASS_FILE_EXTENSION));
-                try {
-                    outputStream.write(binaryRepresentation);
-                    return NOTHING;
-                } finally {
-                    outputStream.close();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6748,11 +4297,8 @@ public interface TypeWriter<T> {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void dump(TypeDescription instrumentedType, boolean original, byte[] binaryRepresentation) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6783,15 +4329,8 @@ public interface TypeWriter<T> {
                         this.timestamp = timestamp;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void dump(TypeDescription instrumentedType, boolean original, byte[] binaryRepresentation) {
-                        try {
-                            doPrivileged(new ClassDumpAction(folder, instrumentedType, original, timestamp, binaryRepresentation));
-                        } catch (Exception exception) {
-                            exception.printStackTrace();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }

@@ -17,7 +17,6 @@ package net.bytebuddy.matcher;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.annotation.AnnotationDescription;
-
 import java.lang.annotation.ElementType;
 
 /**
@@ -42,15 +41,12 @@ public class AnnotationTargetMatcher<T extends AnnotationDescription> extends El
         this.elementType = elementType;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isSupportedOn(elementType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "targetsElement(" + elementType + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

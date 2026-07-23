@@ -24,7 +24,6 @@ import net.bytebuddy.implementation.bytecode.StackSize;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.nullability.UnknownNull;
-
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.ParameterizedType;
@@ -195,27 +194,22 @@ public interface TypeDefinition extends NamedElement, ModifierReviewable.ForType
          * Represents a non-generic type.
          */
         NON_GENERIC,
-
         /**
          * Represents a generic array type.
          */
         GENERIC_ARRAY,
-
         /**
          * Represents a parameterized type.
          */
         PARAMETERIZED,
-
         /**
          * Represents a wildcard type.
          */
         WILDCARD,
-
         /**
          * Represents a type variable that is attached to a {@link net.bytebuddy.description.TypeVariableSource}.
          */
         VARIABLE,
-
         /**
          * Represents a type variable that is merely symbolic and is not attached to a {@link net.bytebuddy.description.TypeVariableSource}
          * and does not defined bounds.
@@ -239,112 +233,40 @@ public interface TypeDefinition extends NamedElement, ModifierReviewable.ForType
             return action.run();
         }
 
-        /**
-         * Describes a loaded generic type as a {@link TypeDescription.Generic}.
-         *
-         * @param type The type to describe.
-         * @return A description of the provided generic type.
-         */
         public static TypeDescription.Generic describe(Type type) {
-            return describe(type, TypeDescription.Generic.AnnotationReader.NoOp.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Describes a loaded {@code java.lang.reflect.AnnotatedType} as a {@link TypeDescription.Generic}.
-         *
-         * @param annotatedType The {@code java.lang.reflect.AnnotatedType} to describe.
-         * @return A description of the provided generic type.
-         */
         public static TypeDescription.Generic describeAnnotated(AnnotatedElement annotatedType) {
-            if (!ANNOTATED_TYPE.isInstance(annotatedType)) {
-                throw new IllegalArgumentException("Not an instance of AnnotatedType: " + annotatedType);
-            }
-            return describe(ANNOTATED_TYPE.getType(annotatedType), new TypeDescription.Generic.AnnotationReader.Delegator.Simple(annotatedType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Describes the generic type while using the supplied annotation reader for resolving type annotations if this
-         * language feature is available on the current JVM.
-         *
-         * @param type             The type to describe.
-         * @param annotationReader The annotation reader for extracting type annotations.
-         * @return A description of the provided generic annotated type.
-         */
         protected static TypeDescription.Generic describe(Type type, TypeDescription.Generic.AnnotationReader annotationReader) {
-            if (type instanceof Class<?>) {
-                return new TypeDescription.Generic.OfNonGenericType.ForLoadedType((Class<?>) type, annotationReader);
-            } else if (type instanceof GenericArrayType) {
-                return new TypeDescription.Generic.OfGenericArray.ForLoadedType((GenericArrayType) type, annotationReader);
-            } else if (type instanceof ParameterizedType) {
-                return new TypeDescription.Generic.OfParameterizedType.ForLoadedType((ParameterizedType) type, annotationReader);
-            } else if (type instanceof TypeVariable) {
-                return new TypeDescription.Generic.OfTypeVariable.ForLoadedType((TypeVariable<?>) type, annotationReader);
-            } else if (type instanceof WildcardType) {
-                return new TypeDescription.Generic.OfWildcardType.ForLoadedType((WildcardType) type, annotationReader);
-            } else {
-                throw new IllegalArgumentException("Unknown type: " + type);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Describes the generic type while using the supplied annotation reader for resolving type annotations if this
-         * language feature is available on the current JVM. This method applies a check for null values as malformed signatures
-         * might cause incorrectly formatted results. This might also be caused by obfuscation tools.
-         *
-         * @param type             The type to describe.
-         * @param annotationReader The annotation reader for extracting type annotations.
-         * @return A description of the provided generic annotated type.
-         */
         protected static TypeDescription.Generic describeOrNull(@MaybeNull Type type, TypeDescription.Generic.AnnotationReader annotationReader) {
-            if (type == null) {
-                throw new TypeNotPresentException("<unknown>", null);
-            }
-            return describe(type, annotationReader);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this type sort represents a non-generic type.
-         *
-         * @return {@code true} if this sort form represents a non-generic.
-         */
         public boolean isNonGeneric() {
-            return this == NON_GENERIC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this type sort represents a parameterized type.
-         *
-         * @return {@code true} if this sort form represents a parameterized type.
-         */
         public boolean isParameterized() {
-            return this == PARAMETERIZED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this type sort represents a generic array.
-         *
-         * @return {@code true} if this type sort represents a generic array.
-         */
         public boolean isGenericArray() {
-            return this == GENERIC_ARRAY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this type sort represents a wildcard.
-         *
-         * @return {@code true} if this type sort represents a wildcard.
-         */
         public boolean isWildcard() {
-            return this == WILDCARD;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if this type sort represents a type variable of any form.
-         *
-         * @return {@code true} if this type sort represents an attached type variable.
-         */
         public boolean isTypeVariable() {
-            return this == VARIABLE || this == VARIABLE_SYMBOLIC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -392,32 +314,16 @@ public interface TypeDefinition extends NamedElement, ModifierReviewable.ForType
             nextClass = initialType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasNext() {
-            return nextClass != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDefinition next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException("End of type hierarchy");
-            }
-            try {
-                return nextClass;
-            } finally {
-                nextClass = nextClass.getSuperClass();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void remove() {
-            throw new UnsupportedOperationException("remove");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

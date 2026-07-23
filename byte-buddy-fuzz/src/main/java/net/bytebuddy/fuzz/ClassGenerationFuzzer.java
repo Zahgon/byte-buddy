@@ -27,7 +27,6 @@ import net.bytebuddy.implementation.FixedValue;
 import net.bytebuddy.implementation.Implementation;
 import net.bytebuddy.implementation.StubMethod;
 import net.bytebuddy.implementation.SuperMethodCall;
-
 import java.lang.reflect.Type;
 
 /**
@@ -54,37 +53,8 @@ public final class ClassGenerationFuzzer {
         throw new UnsupportedOperationException("This class is not supposed to be instantiated");
     }
 
-    /**
-     * The libFuzzer-style entry point that is invoked once per generated input.
-     *
-     * @param data A provider for pseudo-random, coverage-guided input values.
-     */
     public static void fuzzerTestOneInput(FuzzedDataProvider data) {
-        ClassFileVersion classFileVersion;
-        try {
-            classFileVersion = ClassFileVersion.ofJavaVersion(data.consumeInt(5, ClassFileVersion.latest().getJavaVersion()));
-        } catch (IllegalArgumentException ignored) {
-            return; // An unsupported class file version is a legitimate, well-defined rejection.
-        }
-        DynamicType.Builder<?> builder = new ByteBuddy(classFileVersion)
-                .subclass(Object.class)
-                .name("net.bytebuddy.fuzz.Generated$" + Integer.toHexString(data.consumeInt()));
-        int methods = data.consumeInt(0, 16);
-        try {
-            for (int index = 0; index < methods; index++) {
-                builder = builder
-                        .defineMethod("method" + index, returnType(data), modifiers(data))
-                        .intercept(implementation(data));
-            }
-            DynamicType.Unloaded<?> unloaded = builder.make(); // The generation step.
-            // Loading the type triggers the JVM's byte code verifier, the actual oracle of this harness.
-            unloaded.load(ClassGenerationFuzzer.class.getClassLoader(), ClassLoadingStrategy.Default.WRAPPER).getLoaded();
-        } catch (IllegalArgumentException ignored) {
-            // Byte Buddy rejecting an invalid request is correct behavior, not a defect.
-        } catch (IllegalStateException ignored) {
-            // An illegal combination of definition and implementation is rejected during creation.
-        }
-        // A VerifyError, ClassFormatError or NoClassDefFoundError escaping this method indicates a defect.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +64,7 @@ public final class ClassGenerationFuzzer {
      * @return A return type for a generated method.
      */
     private static Type returnType(FuzzedDataProvider data) {
-        switch (data.consumeInt(0, 4)) {
+        switch(data.consumeInt(0, 4)) {
             case 0:
                 return void.class;
             case 1:
@@ -116,7 +86,7 @@ public final class ClassGenerationFuzzer {
      */
     private static ModifierContributor.ForMethod[] modifiers(FuzzedDataProvider data) {
         Visibility visibility;
-        switch (data.consumeInt(0, 2)) {
+        switch(data.consumeInt(0, 2)) {
             case 0:
                 visibility = Visibility.PUBLIC;
                 break;
@@ -127,7 +97,7 @@ public final class ClassGenerationFuzzer {
                 visibility = Visibility.PACKAGE_PRIVATE;
                 break;
         }
-        return new ModifierContributor.ForMethod[]{visibility, data.consumeBoolean() ? Ownership.STATIC : Ownership.MEMBER};
+        return new ModifierContributor.ForMethod[] { visibility, data.consumeBoolean() ? Ownership.STATIC : Ownership.MEMBER };
     }
 
     /**
@@ -139,7 +109,7 @@ public final class ClassGenerationFuzzer {
      * @return An implementation for a generated method.
      */
     private static Implementation implementation(FuzzedDataProvider data) {
-        switch (data.consumeInt(0, 2)) {
+        switch(data.consumeInt(0, 2)) {
             case 0:
                 return StubMethod.INSTANCE;
             case 1:

@@ -30,18 +30,11 @@ public enum ArrayLength implements StackManipulation {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-        methodVisitor.visitInsn(Opcodes.ARRAYLENGTH);
-        return Size.ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

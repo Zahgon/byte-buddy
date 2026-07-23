@@ -18,7 +18,6 @@ package net.bytebuddy.dynamic.loading;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.instrument.ClassFileTransformer;
 import java.lang.instrument.IllegalClassFormatException;
 import java.security.AllPermission;
@@ -54,11 +53,8 @@ public interface ClassFilePostProcessor {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public byte[] transform(@MaybeNull ClassLoader classLoader, String name, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
-            return binaryRepresentation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -93,21 +89,8 @@ public interface ClassFilePostProcessor {
             this.classFileTransformer = classFileTransformer;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public byte[] transform(@MaybeNull ClassLoader classLoader, String name, @MaybeNull ProtectionDomain protectionDomain, byte[] binaryRepresentation) {
-            try {
-                byte[] transformed = classFileTransformer.transform(classLoader, name.replace('.', '/'),
-                        UNLOADED_TYPE,
-                        protectionDomain == null
-                                ? ALL_PRIVILEGES
-                                : protectionDomain,
-                        binaryRepresentation);
-                return transformed == null ? binaryRepresentation : transformed;
-            } catch (IllegalClassFormatException exception) {
-                throw new IllegalStateException("Failed to transform " + name, exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -123,17 +106,17 @@ public interface ClassFilePostProcessor {
 
             @Override
             public void add(Permission permission) {
-                throw new UnsupportedOperationException("add");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean implies(Permission permission) {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public Enumeration<Permission> elements() {
-                return Collections.enumeration(Collections.<Permission>singleton(new AllPermission()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

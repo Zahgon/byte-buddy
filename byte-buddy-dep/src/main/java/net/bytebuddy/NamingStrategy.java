@@ -69,11 +69,8 @@ public interface NamingStrategy {
      */
     abstract class AbstractBase implements NamingStrategy {
 
-        /**
-         * {@inheritDoc}
-         */
         public String subclass(TypeDescription.Generic superClass) {
-            return name(superClass.asErasure());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -84,18 +81,12 @@ public interface NamingStrategy {
          */
         protected abstract String name(TypeDescription superClass);
 
-        /**
-         * {@inheritDoc}
-         */
         public String redefine(TypeDescription typeDescription) {
-            return typeDescription.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String rebase(TypeDescription typeDescription) {
-            return typeDescription.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -179,11 +170,7 @@ public interface NamingStrategy {
 
         @Override
         protected String name(TypeDescription superClass) {
-            String baseName = baseNameResolver.resolve(superClass);
-            if (baseName.startsWith(JAVA_PACKAGE) && !javaLangPackagePrefix.equals("")) {
-                baseName = javaLangPackagePrefix + "." + baseName;
-            }
-            return baseName + "$" + suffix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -209,11 +196,8 @@ public interface NamingStrategy {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve(TypeDescription typeDescription) {
-                    return typeDescription.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -237,11 +221,8 @@ public interface NamingStrategy {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve(TypeDescription typeDescription) {
-                    return this.typeDescription.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -265,11 +246,8 @@ public interface NamingStrategy {
                     this.name = name;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve(TypeDescription typeDescription) {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -294,24 +272,8 @@ public interface NamingStrategy {
                     this.delegate = delegate;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve(TypeDescription typeDescription) {
-                    boolean matched = false;
-                    String caller = null;
-                    for (StackTraceElement stackTraceElement : new Throwable().getStackTrace()) {
-                        if (stackTraceElement.getClassName().equals(ByteBuddy.class.getName())) {
-                            matched = true;
-                        } else if (matched) {
-                            caller = stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName();
-                            break;
-                        }
-                    }
-                    if (caller == null) {
-                        throw new IllegalStateException("Base name resolver not invoked via " + ByteBuddy.class);
-                    }
-                    return delegate.resolve(typeDescription) + "$" + caller.replace('.', '$');
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -451,7 +413,7 @@ public interface NamingStrategy {
 
         @Override
         protected String name(TypeDescription superClass) {
-            return super.name(superClass) + "$" + randomString.nextString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -475,11 +437,8 @@ public interface NamingStrategy {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve(TypeDescription typeDescription) {
-                    return typeDescription.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -553,7 +512,7 @@ public interface NamingStrategy {
 
         @Override
         protected String name(TypeDescription superClass) {
-            return prefix + "." + superClass.getName() + "$" + randomString.nextString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

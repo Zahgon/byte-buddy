@@ -18,7 +18,6 @@ package net.bytebuddy.description.type;
 import net.bytebuddy.description.ByteCodeElement;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.FilterableList;
-
 import java.lang.reflect.AnnotatedElement;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,42 +60,21 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
      */
     abstract class AbstractBase<S extends RecordComponentDescription> extends FilterableList.AbstractBase<S, RecordComponentList<S>> implements RecordComponentList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<RecordComponentDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            List<RecordComponentDescription.Token> tokens = new ArrayList<RecordComponentDescription.Token>(size());
-            for (RecordComponentDescription recordComponentDescription : this) {
-                tokens.add(recordComponentDescription.asToken(matcher));
-            }
-            return new ByteCodeElement.Token.TokenList<RecordComponentDescription.Token>(tokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic asTypeList() {
-            List<TypeDescription.Generic> typeDescriptions = new ArrayList<TypeDescription.Generic>(size());
-            for (RecordComponentDescription recordComponentDescription : this) {
-                typeDescriptions.add(recordComponentDescription.getType());
-            }
-            return new TypeList.Generic.Explicit(typeDescriptions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> asDefined() {
-            List<RecordComponentDescription.InDefinedShape> recordComponents = new ArrayList<RecordComponentDescription.InDefinedShape>(size());
-            for (RecordComponentDescription recordComponentDescription : this) {
-                recordComponents.add(recordComponentDescription.asDefined());
-            }
-            return new Explicit<RecordComponentDescription.InDefinedShape>(recordComponents);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected RecordComponentList<S> wrap(List<S> values) {
-            return new Explicit<S>(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -128,18 +106,12 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
             this.recordComponents = recordComponents;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentDescription.InDefinedShape get(int index) {
-            return new RecordComponentDescription.ForLoadedRecordComponent((AnnotatedElement) recordComponents.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return recordComponents.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -174,18 +146,12 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
             this.recordComponents = recordComponents;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S get(int index) {
-            return recordComponents.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return recordComponents.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -227,12 +193,12 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
 
         @Override
         public RecordComponentDescription.InDefinedShape get(int index) {
-            return new RecordComponentDescription.Latent(typeDescription, tokens.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return tokens.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -263,26 +229,18 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
          * @param recordComponentDescriptions The untransformed record components that are represented by this list.
          * @param visitor                     The visitor to apply to the parameter types before returning them.
          */
-        public TypeSubstituting(TypeDescription.Generic declaringType,
-                                List<? extends RecordComponentDescription> recordComponentDescriptions,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(TypeDescription.Generic declaringType, List<? extends RecordComponentDescription> recordComponentDescriptions, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringType = declaringType;
             this.recordComponentDescriptions = recordComponentDescriptions;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentDescription.InGenericShape get(int index) {
-            return new RecordComponentDescription.TypeSubstituting(declaringType, recordComponentDescriptions.get(index), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return recordComponentDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -293,25 +251,16 @@ public interface RecordComponentList<T extends RecordComponentDescription> exten
      */
     class Empty<S extends RecordComponentDescription> extends FilterableList.Empty<S, RecordComponentList<S>> implements RecordComponentList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public RecordComponentList<RecordComponentDescription.InDefinedShape> asDefined() {
-            return new RecordComponentList.Empty<RecordComponentDescription.InDefinedShape>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<RecordComponentDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            return new ByteCodeElement.Token.TokenList<RecordComponentDescription.Token>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic asTypeList() {
-            return new TypeList.Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,7 +16,6 @@
 package net.bytebuddy.matcher;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.util.Set;
 
 /**
@@ -39,25 +38,12 @@ public class StringSetMatcher extends ElementMatcher.Junction.ForNonNullValues<S
         this.values = values;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(String target) {
-        return values.contains(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder stringBuilder = new StringBuilder().append("in(");
-        boolean first = true;
-        for (String value : values) {
-            if (first) {
-                first = false;
-            } else {
-                stringBuilder.append(", ");
-            }
-            stringBuilder.append(value);
-        }
-        return stringBuilder.append(")").toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

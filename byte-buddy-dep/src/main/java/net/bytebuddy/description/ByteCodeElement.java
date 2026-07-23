@@ -19,7 +19,6 @@ import net.bytebuddy.description.annotation.AnnotationSource;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.FilterableList;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -27,11 +26,7 @@ import java.util.List;
 /**
  * Implementations describe an element represented in byte code, i.e. a type, a field or a method or a constructor.
  */
-public interface ByteCodeElement extends NamedElement.WithRuntimeName,
-        NamedElement.WithDescriptor,
-        ModifierReviewable.OfByteCodeElement,
-        DeclaredByType,
-        AnnotationSource {
+public interface ByteCodeElement extends NamedElement.WithRuntimeName, NamedElement.WithDescriptor, ModifierReviewable.OfByteCodeElement, DeclaredByType, AnnotationSource {
 
     /**
      * <p>
@@ -105,9 +100,7 @@ public interface ByteCodeElement extends NamedElement.WithRuntimeName,
     /**
      * A byte code element that is declared by a type.
      */
-    interface Member extends DeclaredByType.WithMandatoryDeclaration,
-            ByteCodeElement,
-            NamedElement.WithGenericName {
+    interface Member extends DeclaredByType.WithMandatoryDeclaration, ByteCodeElement, NamedElement.WithGenericName {
         /* empty */
     }
 
@@ -157,37 +150,21 @@ public interface ByteCodeElement extends NamedElement.WithRuntimeName,
                 this.tokens = tokens;
             }
 
-            /**
-             * Transforms all tokens that are represented by this list.
-             *
-             * @param visitor The visitor to apply to all tokens.
-             * @return A list containing the transformed tokens.
-             */
             public TokenList<S> accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-                List<S> tokens = new ArrayList<S>(this.tokens.size());
-                for (S token : this.tokens) {
-                    tokens.add(token.accept(visitor));
-                }
-                return new TokenList<S>(tokens);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected TokenList<S> wrap(List<S> values) {
-                return new TokenList<S>(values);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public S get(int index) {
-                return tokens.get(index);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return tokens.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

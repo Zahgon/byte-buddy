@@ -17,7 +17,6 @@ package net.bytebuddy.description.modifier;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import org.objectweb.asm.Opcodes;
-
 import java.util.Arrays;
 import java.util.Collection;
 
@@ -66,9 +65,8 @@ public interface ModifierContributor {
         /**
          * A mask for all legal modifiers of a Java type.
          */
-        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE | Opcodes.ACC_SYNTHETIC
-                | Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE | Opcodes.ACC_ANNOTATION | Opcodes.ACC_DEPRECATED
-                | Opcodes.ACC_ENUM | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC | Opcodes.ACC_STRICT | 0x00000020; // ACC_IDENTITY.
+        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE | Opcodes.ACC_ANNOTATION | Opcodes.ACC_DEPRECATED | Opcodes.ACC_ENUM | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC | Opcodes.ACC_STRICT | // ACC_IDENTITY.
+        0x00000020;
     }
 
     /**
@@ -123,9 +121,7 @@ public interface ModifierContributor {
         /**
          * A mask for all legal modifiers of a Java field.
          */
-        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE
-                | Opcodes.ACC_DEPRECATED | Opcodes.ACC_ENUM | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC
-                | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_TRANSIENT | Opcodes.ACC_VOLATILE;
+        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE | Opcodes.ACC_DEPRECATED | Opcodes.ACC_ENUM | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_TRANSIENT | Opcodes.ACC_VOLATILE;
     }
 
     /**
@@ -136,10 +132,7 @@ public interface ModifierContributor {
         /**
          * A mask for all legal modifiers of a Java method.
          */
-        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE | Opcodes.ACC_SYNTHETIC
-                | Opcodes.ACC_BRIDGE | Opcodes.ACC_FINAL | Opcodes.ACC_NATIVE | Opcodes.ACC_ABSTRACT
-                | Opcodes.ACC_STATIC | Opcodes.ACC_STRICT | Opcodes.ACC_SYNCHRONIZED
-                | Opcodes.ACC_VARARGS;
+        int MASK = Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE | Opcodes.ACC_FINAL | Opcodes.ACC_NATIVE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_STATIC | Opcodes.ACC_STRICT | Opcodes.ACC_SYNCHRONIZED | Opcodes.ACC_VARARGS;
     }
 
     /**
@@ -175,117 +168,48 @@ public interface ModifierContributor {
             this.modifierContributors = modifierContributors;
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a type.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForType> of(ForType... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a module.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForModule> of(ForModule... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a module requirement.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForModule.OfRequire> of(ForModule.OfRequire... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a module export.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForModule.OfExport> of(ForModule.OfExport... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a module opening.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForModule.OfOpen> of(ForModule.OfOpen... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a field.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForField> of(ForField... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a method.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForMethod> of(ForMethod... modifierContributor) {
-            return of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for modifier contributors to a parameter.
-         *
-         * @param modifierContributor The modifier contributors to resolve.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static Resolver<ForParameter> of(ForParameter... modifierContributor) {
-            return Resolver.of(Arrays.asList(modifierContributor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new resolver for any modifier contributor of a given type.
-         *
-         * @param modifierContributors The modifier contributors to resolve.
-         * @param <S>                  The modifier contributors type.
-         * @return A resolver for the provided modifier contributors.
-         */
         public static <S extends ModifierContributor> Resolver<S> of(Collection<? extends S> modifierContributors) {
-            return new Resolver<S>(modifierContributors);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves the modifier contributors based on a zero modifier.
-         *
-         * @return The resolved modifiers.
-         */
         public int resolve() {
-            return resolve(EMPTY_MASK);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves the modifier contributors based on a given modifier.
-         *
-         * @param modifiers The base modifiers.
-         * @return The resolved modifiers.
-         */
         public int resolve(int modifiers) {
-            for (T modifierContributor : modifierContributors) {
-                modifiers = (modifiers & ~modifierContributor.getRange()) | modifierContributor.getMask();
-            }
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

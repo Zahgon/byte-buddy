@@ -42,24 +42,11 @@ public class InstanceCheck extends StackManipulation.AbstractBase {
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * Creates a new instance check.
-     *
-     * @param typeDescription The type to apply the instance check against.
-     * @return An appropriate stack manipulation.
-     */
     public static StackManipulation of(TypeDescription typeDescription) {
-        if (typeDescription.isPrimitive()) {
-            throw new IllegalArgumentException("Cannot check an instance against a primitive type: " + typeDescription);
-        }
-        return new InstanceCheck(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitTypeInsn(Opcodes.INSTANCEOF, typeDescription.getInternalName());
-        return Size.ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

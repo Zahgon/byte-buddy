@@ -17,7 +17,6 @@ package net.bytebuddy.matcher;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.util.Collection;
 
 /**
@@ -42,24 +41,13 @@ public class CollectionSizeMatcher<T extends Iterable<?>> extends ElementMatcher
         this.size = size;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "DLS_DEAD_LOCAL_STORE", justification = "Iteration required to count size of an iterable.")
     protected boolean doMatch(T target) {
-        if (target instanceof Collection) {
-            return ((Collection<?>) target).size() == size;
-        } else {
-            int size = 0;
-            for (Object ignored : target) {
-                size++;
-            }
-            return size == this.size;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ofSize(" + size + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

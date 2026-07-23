@@ -47,7 +47,6 @@ import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.matcher.ElementMatchers;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
-
 import java.io.Serializable;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -56,7 +55,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
@@ -103,10 +101,7 @@ public @interface Pipe {
         /**
          * A description of the {@link Pipe#serializableProxy()} method.
          */
-        private static final MethodDescription.InDefinedShape SERIALIZABLE_PROXY = TypeDescription.ForLoadedType.of(Pipe.class)
-                .getDeclaredMethods()
-                .filter(named("serializableProxy"))
-                .getOnly();
+        private static final MethodDescription.InDefinedShape SERIALIZABLE_PROXY = TypeDescription.ForLoadedType.of(Pipe.class).getDeclaredMethods().filter(named("serializableProxy")).getOnly();
 
         /**
          * The method which implements the behavior of forwarding a method invocation. This method needs to define
@@ -128,32 +123,12 @@ public @interface Pipe {
             this.forwardingMethod = forwardingMethod;
         }
 
-        /**
-         * Installs a given type for use on a {@link net.bytebuddy.implementation.bind.annotation.Pipe}
-         * annotation. The given type must be an interface without any super interfaces and a single method which
-         * maps an {@link java.lang.Object} type to another {@link java.lang.Object} type. The use of generics is
-         * permitted.
-         *
-         * @param type The type to install.
-         * @return A binder for the {@link net.bytebuddy.implementation.bind.annotation.Pipe}
-         * annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<Pipe> install(Class<?> type) {
-            return install(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Installs a given type for use on a {@link net.bytebuddy.implementation.bind.annotation.Pipe}
-         * annotation. The given type must be an interface without any super interfaces and a single method which
-         * maps an {@link java.lang.Object} type to another {@link java.lang.Object} type. The use of generics is
-         * permitted.
-         *
-         * @param typeDescription The type to install.
-         * @return A binder for the {@link net.bytebuddy.implementation.bind.annotation.Pipe}
-         * annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<Pipe> install(TypeDescription typeDescription) {
-            return new Binder(onlyMethod(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,31 +158,12 @@ public @interface Pipe {
             return methodDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Pipe> getHandledType() {
-            return Pipe.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Pipe> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (!target.getType().asErasure().equals(forwardingMethod.getDeclaringType())) {
-                throw new IllegalStateException("Illegal use of @Pipe for " + target + " which was installed for " + forwardingMethod.getDeclaringType());
-            } else if (source.isStatic()) {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(new RedirectionProxy(forwardingMethod.getDeclaringType().asErasure(),
-                    source,
-                    assigner,
-                    annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class)));
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Pipe> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -250,10 +206,7 @@ public @interface Pipe {
              * @param assigner          The assigner to use.
              * @param serializableProxy Determines if the generated proxy should be {@link java.io.Serializable}.
              */
-            protected RedirectionProxy(TypeDescription forwardingType,
-                                       MethodDescription sourceMethod,
-                                       Assigner assigner,
-                                       boolean serializableProxy) {
+            protected RedirectionProxy(TypeDescription forwardingType, MethodDescription sourceMethod, Assigner assigner, boolean serializableProxy) {
                 this.forwardingType = forwardingType;
                 this.sourceMethod = sourceMethod;
                 this.assigner = assigner;
@@ -287,49 +240,16 @@ public @interface Pipe {
                 return FIELD_NAME_PREFIX + index;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSuffix() {
-                return RandomString.hashOf(forwardingType.hashCode())
-                        + RandomString.hashOf(sourceMethod.hashCode())
-                        + (serializableProxy ? "S" : "0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType make(String auxiliaryTypeName,
-                                    ClassFileVersion classFileVersion,
-                                    MethodAccessorFactory methodAccessorFactory) {
-                LinkedHashMap<String, TypeDescription> parameterFields = extractFields(sourceMethod);
-                DynamicType.Builder<?> builder = new ByteBuddy(classFileVersion)
-                        .with(TypeValidation.DISABLED)
-                        .subclass(forwardingType, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                        .name(auxiliaryTypeName)
-                        .modifiers(DEFAULT_TYPE_MODIFIER)
-                        .implement(serializableProxy ? new Class<?>[]{Serializable.class} : new Class<?>[0])
-                        .method(ElementMatchers.<MethodDescription>isAbstract().and(isDeclaredBy(forwardingType)))
-                        .intercept(new MethodCall(sourceMethod, assigner))
-                        .defineConstructor().withParameters(parameterFields.values())
-                        .intercept(ConstructorCall.INSTANCE);
-                for (Map.Entry<String, TypeDescription> field : parameterFields.entrySet()) {
-                    builder = builder.defineField(field.getKey(), field.getValue(), Visibility.PRIVATE);
-                }
-                return builder.make();
+            public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                TypeDescription forwardingType = implementationContext.register(this);
-                return new Compound(
-                        TypeCreation.of(forwardingType),
-                        Duplication.SINGLE,
-                        MethodVariableAccess.allArgumentsOf(sourceMethod),
-                        MethodInvocation.invoke(forwardingType.getDeclaredMethods().filter(isConstructor()).getOnly())
-                ).apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -354,18 +274,12 @@ public @interface Pipe {
                     objectTypeDefaultConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    return new Appender(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -388,28 +302,8 @@ public @interface Pipe {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                        FieldList<?> fieldList = instrumentedType.getDeclaredFields();
-                        StackManipulation[] fieldLoading = new StackManipulation[fieldList.size()];
-                        int index = 0;
-                        for (FieldDescription fieldDescription : fieldList) {
-                            fieldLoading[index] = new StackManipulation.Compound(
-                                    MethodVariableAccess.loadThis(),
-                                    MethodVariableAccess.load(instrumentedMethod.getParameters().get(index)),
-                                    FieldAccess.forField(fieldDescription).write()
-                            );
-                            index++;
-                        }
-                        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                                MethodVariableAccess.loadThis(),
-                                MethodInvocation.invoke(ConstructorCall.INSTANCE.objectTypeDefaultConstructor),
-                                new StackManipulation.Compound(fieldLoading),
-                                MethodReturn.VOID
-                        ).apply(methodVisitor, implementationContext);
-                        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -441,21 +335,12 @@ public @interface Pipe {
                     this.assigner = assigner;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ByteCodeAppender appender(Target implementationTarget) {
-                    if (!redirectedMethod.isAccessibleTo(implementationTarget.getInstrumentedType())) {
-                        throw new IllegalStateException("Cannot invoke " + redirectedMethod + " from outside of class via @Pipe proxy");
-                    }
-                    return new Appender(implementationTarget.getInstrumentedType());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -478,27 +363,8 @@ public @interface Pipe {
                         this.instrumentedType = instrumentedType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Size apply(MethodVisitor methodVisitor,
-                                      Context implementationContext,
-                                      MethodDescription instrumentedMethod) {
-                        FieldList<?> fieldList = instrumentedType.getDeclaredFields();
-                        StackManipulation[] fieldLoading = new StackManipulation[fieldList.size()];
-                        int index = 0;
-                        for (FieldDescription fieldDescription : fieldList) {
-                            fieldLoading[index++] = new StackManipulation.Compound(MethodVariableAccess.loadThis(), FieldAccess.forField(fieldDescription).read());
-                        }
-                        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                                MethodVariableAccess.REFERENCE.loadFrom(1),
-                                assigner.assign(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), redirectedMethod.getDeclaringType().asGenericType(), Assigner.Typing.DYNAMIC),
-                                new StackManipulation.Compound(fieldLoading),
-                                MethodInvocation.invoke(redirectedMethod),
-                                assigner.assign(redirectedMethod.getReturnType(), instrumentedMethod.getReturnType(), Assigner.Typing.DYNAMIC),
-                                MethodReturn.REFERENCE
-                        ).apply(methodVisitor, implementationContext);
-                        return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }

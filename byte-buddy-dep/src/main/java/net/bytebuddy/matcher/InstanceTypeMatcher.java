@@ -40,15 +40,12 @@ public class InstanceTypeMatcher<T> extends ElementMatcher.Junction.ForNonNullVa
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(TypeDescription.ForLoadedType.of(target.getClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ofType(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

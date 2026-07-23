@@ -124,88 +124,52 @@ public interface BuildLogger {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDebugEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInfoEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isWarnEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isErrorEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -214,88 +178,52 @@ public interface BuildLogger {
      */
     abstract class Adapter implements BuildLogger {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDebugEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInfoEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isWarnEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isErrorEnabled() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message, Throwable throwable) {
-            /* empty */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -319,118 +247,60 @@ public interface BuildLogger {
             this.printStream = printStream;
         }
 
-        /**
-         * Creates a build logger that writes to {@link System#out}.
-         *
-         * @return A build logger that writes to {@link System#out}.
-         */
         public static BuildLogger toSystemOut() {
-            return new StreamWriting(System.out);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a build logger that writes to {@link System#err}.
-         *
-         * @return A build logger that writes to {@link System#err}.
-         */
         public static BuildLogger toSystemError() {
-            return new StreamWriting(System.err);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDebugEnabled() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message) {
-            printStream.print(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message, Throwable throwable) {
-            synchronized (printStream) {
-                printStream.print(message);
-                throwable.printStackTrace(printStream);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInfoEnabled() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message) {
-            printStream.print(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message, Throwable throwable) {
-            synchronized (printStream) {
-                printStream.print(message);
-                throwable.printStackTrace(printStream);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isWarnEnabled() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message) {
-            printStream.print(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message, Throwable throwable) {
-            synchronized (printStream) {
-                printStream.print(message);
-                throwable.printStackTrace(printStream);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isErrorEnabled() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message) {
-            printStream.print(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message, Throwable throwable) {
-            synchronized (printStream) {
-                printStream.print(message);
-                throwable.printStackTrace(printStream);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -470,140 +340,52 @@ public interface BuildLogger {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDebugEnabled() {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isDebugEnabled()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isDebugEnabled()) {
-                    buildLogger.debug(message);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message, Throwable throwable) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isDebugEnabled()) {
-                    buildLogger.debug(message, throwable);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInfoEnabled() {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isInfoEnabled()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isInfoEnabled()) {
-                    buildLogger.info(message);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message, Throwable throwable) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isInfoEnabled()) {
-                    buildLogger.info(message, throwable);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isWarnEnabled() {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isWarnEnabled()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isWarnEnabled()) {
-                    buildLogger.warn(message);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message, Throwable throwable) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isWarnEnabled()) {
-                    buildLogger.warn(message, throwable);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isErrorEnabled() {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isErrorEnabled()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isErrorEnabled()) {
-                    buildLogger.error(message);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message, Throwable throwable) {
-            for (BuildLogger buildLogger : buildLoggers) {
-                if (buildLogger.isErrorEnabled()) {
-                    buildLogger.error(message, throwable);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

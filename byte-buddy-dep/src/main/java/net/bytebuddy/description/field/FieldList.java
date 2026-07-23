@@ -19,7 +19,6 @@ import net.bytebuddy.description.ByteCodeElement;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.FilterableList;
-
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -55,31 +54,17 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
      */
     abstract class AbstractBase<S extends FieldDescription> extends FilterableList.AbstractBase<S, FieldList<S>> implements FieldList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<FieldDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            List<FieldDescription.Token> tokens = new ArrayList<FieldDescription.Token>(size());
-            for (FieldDescription fieldDescription : this) {
-                tokens.add(fieldDescription.asToken(matcher));
-            }
-            return new ByteCodeElement.Token.TokenList<FieldDescription.Token>(tokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldList<FieldDescription.InDefinedShape> asDefined() {
-            List<FieldDescription.InDefinedShape> declaredForms = new ArrayList<FieldDescription.InDefinedShape>(size());
-            for (FieldDescription fieldDescription : this) {
-                declaredForms.add(fieldDescription.asDefined());
-            }
-            return new Explicit<FieldDescription.InDefinedShape>(declaredForms);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected FieldList<S> wrap(List<S> values) {
-            return new Explicit<S>(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -111,18 +96,12 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
             this.fields = fields;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldDescription.InDefinedShape get(int index) {
-            return new FieldDescription.ForLoadedField(fields.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return fields.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -157,18 +136,12 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
             this.fieldDescriptions = fieldDescriptions;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S get(int index) {
-            return fieldDescriptions.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return fieldDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -208,18 +181,12 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
             this.tokens = tokens;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldDescription.InDefinedShape get(int index) {
-            return new FieldDescription.Latent(declaringType, tokens.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return tokens.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -250,26 +217,18 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
          * @param fieldDescriptions The field descriptions to be transformed.
          * @param visitor           The visitor to apply to a field description.
          */
-        public TypeSubstituting(TypeDescription.Generic declaringType,
-                                List<? extends FieldDescription> fieldDescriptions,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(TypeDescription.Generic declaringType, List<? extends FieldDescription> fieldDescriptions, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringType = declaringType;
             this.fieldDescriptions = fieldDescriptions;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldDescription.InGenericShape get(int index) {
-            return new FieldDescription.TypeSubstituting(declaringType, fieldDescriptions.get(index), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return fieldDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -280,19 +239,13 @@ public interface FieldList<T extends FieldDescription> extends FilterableList<T,
      */
     class Empty<S extends FieldDescription> extends FilterableList.Empty<S, FieldList<S>> implements FieldList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<FieldDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            return new ByteCodeElement.Token.TokenList<FieldDescription.Token>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public FieldList<FieldDescription.InDefinedShape> asDefined() {
-            return (FieldList<FieldDescription.InDefinedShape>) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

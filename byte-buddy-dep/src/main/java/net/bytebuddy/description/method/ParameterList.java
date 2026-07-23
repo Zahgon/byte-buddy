@@ -23,7 +23,6 @@ import net.bytebuddy.description.type.TypeList;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.FilterableList;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.security.PrivilegedAction;
@@ -75,59 +74,25 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
      */
     abstract class AbstractBase<S extends ParameterDescription> extends FilterableList.AbstractBase<S, ParameterList<S>> implements ParameterList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasExplicitMetaData() {
-            int size = size();
-            for (int index = 0; index < size; index++) { // Avoid iterator on potential hot path.
-                ParameterDescription parameterDescription = get(index);
-                if (!parameterDescription.isNamed() || !parameterDescription.hasModifiers()) {
-                    return false;
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<ParameterDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            int size = size();
-            List<ParameterDescription.Token> tokens = new ArrayList<ParameterDescription.Token>(size);
-            for (int index = 0; index < size; index++) {  // Avoid iterator on potential hot path.
-                tokens.add(get(index).asToken(matcher));
-            }
-            return new ByteCodeElement.Token.TokenList<ParameterDescription.Token>(tokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic asTypeList() {
-            int size = size();
-            List<TypeDescription.Generic> types = new ArrayList<TypeDescription.Generic>(size);
-            for (int index = 0; index < size; index++) { // Avoid iterator on potential hot path.
-                types.add(get(index).getType());
-            }
-            return new TypeList.Generic.Explicit(types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterList<ParameterDescription.InDefinedShape> asDefined() {
-            int size = size();
-            List<ParameterDescription.InDefinedShape> declaredForms = new ArrayList<ParameterDescription.InDefinedShape>(size);
-            for (int index = 0; index < size; index++) { // Avoid iterator on potential hot path.
-                declaredForms.add(get(index).asDefined());
-            }
-            return new Explicit<ParameterDescription.InDefinedShape>(declaredForms);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected ParameterList<S> wrap(List<S> values) {
-            return new Explicit<S>(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -183,64 +148,24 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
             return action.run();
         }
 
-        /**
-         * Creates a new list that describes the parameters of the given {@link Constructor}.
-         *
-         * @param constructor The constructor for which the parameters should be described.
-         * @return A list describing the constructor's parameters.
-         */
         public static ParameterList<ParameterDescription.InDefinedShape> of(Constructor<?> constructor) {
-            return of(constructor, new ParameterDescription.ForLoadedParameter.ParameterAnnotationSource.ForLoadedConstructor(constructor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new list that describes the parameters of the given {@link Constructor}.
-         *
-         * @param constructor               The constructor for which the parameters should be described.
-         * @param parameterAnnotationSource The parameter annotation source to query.
-         * @return A list describing the constructor's parameters.
-         */
-        public static ParameterList<ParameterDescription.InDefinedShape> of(Constructor<?> constructor,
-                                                                            ParameterDescription.ForLoadedParameter.ParameterAnnotationSource parameterAnnotationSource) {
-            return EXECUTABLE.isInstance(constructor)
-                    ? new OfConstructor(constructor, parameterAnnotationSource)
-                    : new OfLegacyVmConstructor(constructor, parameterAnnotationSource);
+        public static ParameterList<ParameterDescription.InDefinedShape> of(Constructor<?> constructor, ParameterDescription.ForLoadedParameter.ParameterAnnotationSource parameterAnnotationSource) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new list that describes the parameters of the given {@link Method}.
-         *
-         * @param method The method for which the parameters should be described.
-         * @return A list describing the method's parameters.
-         */
         public static ParameterList<ParameterDescription.InDefinedShape> of(Method method) {
-            return of(method, new ParameterDescription.ForLoadedParameter.ParameterAnnotationSource.ForLoadedMethod(method));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a new list that describes the parameters of the given {@link Method}.
-         *
-         * @param method                    The method for which the parameters should be described.
-         * @param parameterAnnotationSource The parameter annotation source to query.
-         * @return A list describing the method's parameters.
-         */
-        public static ParameterList<ParameterDescription.InDefinedShape> of(Method method,
-                                                                            ParameterDescription.ForLoadedParameter.ParameterAnnotationSource parameterAnnotationSource) {
-            return EXECUTABLE.isInstance(method)
-                    ? new OfMethod(method, parameterAnnotationSource)
-                    : new OfLegacyVmMethod(method, parameterAnnotationSource);
+        public static ParameterList<ParameterDescription.InDefinedShape> of(Method method, ParameterDescription.ForLoadedParameter.ParameterAnnotationSource parameterAnnotationSource) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            int size = this.size;
-            if (size == 0) {
-                int actual = EXECUTABLE.getParameterCount(executable);
-                this.size = size = actual == 0 ? -1 : actual;
-            }
-            return size == -1 ? 0 : size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -290,11 +215,8 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
                 super(constructor, parameterAnnotationSource);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterDescription.InDefinedShape get(int index) {
-                return new ParameterDescription.ForLoadedParameter.OfConstructor(executable, index, parameterAnnotationSource);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -313,11 +235,8 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
                 super(method, parameterAnnotationSource);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterDescription.InDefinedShape get(int index) {
-                return new ParameterDescription.ForLoadedParameter.OfMethod(executable, index, parameterAnnotationSource);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -354,18 +273,12 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
                 this.parameterAnnotationSource = parameterAnnotationSource;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterDescription.InDefinedShape get(int index) {
-                return new ParameterDescription.ForLoadedParameter.OfLegacyVmConstructor(constructor, index, parameterType, parameterAnnotationSource);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return parameterType.length;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -402,18 +315,12 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
                 this.parameterAnnotationSource = parameterAnnotationSource;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterDescription.InDefinedShape get(int index) {
-                return new ParameterDescription.ForLoadedParameter.OfLegacyVmMethod(method, index, parameterType, parameterAnnotationSource);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return parameterType.length;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -449,18 +356,12 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
             this.parameterDescriptions = parameterDescriptions;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public S get(int index) {
-            return parameterDescriptions.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return parameterDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -499,22 +400,12 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
                 this.typeDefinitions = typeDefinitions;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterDescription.InDefinedShape get(int index) {
-                int offset = methodDescription.isStatic() ? 0 : 1;
-                for (int previous = 0; previous < index; previous++) {
-                    offset += typeDefinitions.get(previous).getStackSize().getSize();
-                }
-                return new ParameterDescription.Latent(methodDescription, typeDefinitions.get(index).asGenericType(), index, offset);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return typeDefinitions.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -545,22 +436,12 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
             this.tokens = tokens;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterDescription.InDefinedShape get(int index) {
-            int offset = declaringMethod.isStatic() ? 0 : 1;
-            for (ParameterDescription.Token token : tokens.subList(0, index)) {
-                offset += token.getType().getStackSize().getSize();
-            }
-            return new ParameterDescription.Latent(declaringMethod, tokens.get(index), index, offset);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return tokens.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -598,31 +479,18 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
          * @param parameterDescriptions The untransformed parameters that are represented by this list.
          * @param visitor               The visitor to apply to the parameter types before returning them.
          */
-        public TypeSubstituting(MethodDescription.InGenericShape declaringMethod,
-                                List<? extends ParameterDescription> parameterDescriptions,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(MethodDescription.InGenericShape declaringMethod, List<? extends ParameterDescription> parameterDescriptions, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringMethod = declaringMethod;
             this.parameterDescriptions = parameterDescriptions;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterDescription.InGenericShape get(int index) {
-            return new ParameterDescription.TypeSubstituting(declaringMethod, parameterDescriptions.get(index), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            int size = this.size;
-            if (size == 0) {
-                int actual = parameterDescriptions.size();
-                this.size = size = actual == 0 ? -1 : actual;
-            }
-            return size == -1 ? 0 : size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -633,33 +501,21 @@ public interface ParameterList<T extends ParameterDescription> extends Filterabl
      */
     class Empty<S extends ParameterDescription> extends FilterableList.Empty<S, ParameterList<S>> implements ParameterList<S> {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean hasExplicitMetaData() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic asTypeList() {
-            return new TypeList.Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeElement.Token.TokenList<ParameterDescription.Token> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-            return new ByteCodeElement.Token.TokenList<ParameterDescription.Token>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public ParameterList<ParameterDescription.InDefinedShape> asDefined() {
-            return (ParameterList<ParameterDescription.InDefinedShape>) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

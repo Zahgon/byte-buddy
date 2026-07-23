@@ -22,7 +22,6 @@ import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.JavaModule;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.privilege.SetAccessibleAction;
-
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -64,18 +63,12 @@ public interface LoadedTypeInitializer {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void onLoad(Class<?> type) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -154,32 +147,13 @@ public interface LoadedTypeInitializer {
             return new ForStaticField(fieldName, value);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Modules are assumed available when module system is supported")
         public void onLoad(Class<?> type) {
-            try {
-                Field field = type.getDeclaredField(fieldName);
-                if (!Modifier.isPublic(field.getModifiers())
-                        || !Modifier.isPublic(field.getDeclaringClass().getModifiers())
-                        || JavaModule.isSupported()
-                        && !JavaModule.ofType(type).isExported(TypeDescription.ForLoadedType.of(type).getPackage(), JavaModule.ofType(ForStaticField.class))) {
-                    doPrivileged(new SetAccessibleAction<Field>(field), accessControlContext);
-                }
-                field.set(null, value);
-            } catch (IllegalAccessException exception) {
-                throw new IllegalArgumentException("Cannot access " + fieldName + " from " + type, exception);
-            } catch (NoSuchFieldException exception) {
-                throw new IllegalStateException("There is no field " + fieldName + " defined on " + type, exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -226,25 +200,12 @@ public interface LoadedTypeInitializer {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void onLoad(Class<?> type) {
-            for (LoadedTypeInitializer loadedTypeInitializer : loadedTypeInitializers) {
-                loadedTypeInitializer.onLoad(type);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            for (LoadedTypeInitializer loadedTypeInitializer : loadedTypeInitializers) {
-                if (loadedTypeInitializer.isAlive()) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

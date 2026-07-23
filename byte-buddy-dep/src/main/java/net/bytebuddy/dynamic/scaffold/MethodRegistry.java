@@ -32,7 +32,6 @@ import net.bytebuddy.implementation.bytecode.ByteCodeAppender;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.utility.CompoundList;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -41,7 +40,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.anyOf;
 import static net.bytebuddy.matcher.ElementMatchers.failSafe;
 import static net.bytebuddy.matcher.ElementMatchers.hasParameters;
@@ -67,10 +65,7 @@ public interface MethodRegistry {
      * @param transformer              The method transformer to be applied to implemented methods.
      * @return An adapted version of this method registry.
      */
-    MethodRegistry prepend(LatentMatcher<? super MethodDescription> methodMatcher,
-                           Handler handler,
-                           MethodAttributeAppender.Factory attributeAppenderFactory,
-                           Transformer<MethodDescription> transformer);
+    MethodRegistry prepend(LatentMatcher<? super MethodDescription> methodMatcher, Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, Transformer<MethodDescription> transformer);
 
     /**
      * Appends the given method definition to this method registry, i.e. this configuration is applied last.
@@ -81,10 +76,7 @@ public interface MethodRegistry {
      * @param transformer              The method transformer to be applied to implemented methods.
      * @return An adapted version of this method registry.
      */
-    MethodRegistry append(LatentMatcher<? super MethodDescription> methodMatcher,
-                          Handler handler,
-                          MethodAttributeAppender.Factory attributeAppenderFactory,
-                          Transformer<MethodDescription> transformer);
+    MethodRegistry append(LatentMatcher<? super MethodDescription> methodMatcher, Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, Transformer<MethodDescription> transformer);
 
     /**
      * Prepares this method registry.
@@ -96,11 +88,7 @@ public interface MethodRegistry {
      * @param ignoredMethods           A filter that only matches methods that should be instrumented.
      * @return A prepared version of this method registry.
      */
-    Prepared prepare(InstrumentedType instrumentedType,
-                     MethodGraph.Compiler methodGraphCompiler,
-                     TypeValidation typeValidation,
-                     VisibilityBridgeStrategy visibilityBridgeStrategy,
-                     LatentMatcher<? super MethodDescription> ignoredMethods);
+    Prepared prepare(InstrumentedType instrumentedType, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, LatentMatcher<? super MethodDescription> ignoredMethods);
 
     /**
      * A handler for implementing a method.
@@ -125,25 +113,16 @@ public interface MethodRegistry {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(Implementation.Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeWriter.MethodPool.Record assemble(MethodDescription methodDescription, MethodAttributeAppender attributeAppender, Visibility visibility) {
-                return new TypeWriter.MethodPool.Record.ForDefinedMethod.WithoutBody(methodDescription, attributeAppender, visibility);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -157,18 +136,12 @@ public interface MethodRegistry {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                throw new IllegalStateException("A visibility bridge handler must not apply any preparations");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(Implementation.Target implementationTarget) {
-                return new Compiled(implementationTarget.getInstrumentedType());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -191,11 +164,8 @@ public interface MethodRegistry {
                     this.instrumentedType = instrumentedType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeWriter.MethodPool.Record assemble(MethodDescription methodDescription, MethodAttributeAppender attributeAppender, Visibility visibility) {
-                    return TypeWriter.MethodPool.Record.ForDefinedMethod.OfVisibilityBridge.of(instrumentedType, methodDescription, attributeAppender);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -236,18 +206,12 @@ public interface MethodRegistry {
                 this.implementation = implementation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return implementation.prepare(instrumentedType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(Implementation.Target implementationTarget) {
-                return new Compiled(implementation.appender(implementationTarget));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -270,11 +234,8 @@ public interface MethodRegistry {
                     this.byteCodeAppender = byteCodeAppender;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeWriter.MethodPool.Record assemble(MethodDescription methodDescription, MethodAttributeAppender attributeAppender, Visibility visibility) {
-                    return new TypeWriter.MethodPool.Record.ForDefinedMethod.WithBody(methodDescription, byteCodeAppender, attributeAppender, visibility);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -299,25 +260,16 @@ public interface MethodRegistry {
                 this.annotationValue = annotationValue;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Compiled compile(Implementation.Target implementationTarget) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeWriter.MethodPool.Record assemble(MethodDescription methodDescription, MethodAttributeAppender attributeAppender, Visibility visibility) {
-                return new TypeWriter.MethodPool.Record.ForDefinedMethod.WithAnnotationDefaultValue(methodDescription, annotationValue, attributeAppender);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -440,102 +392,16 @@ public interface MethodRegistry {
             this.entries = entries;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodRegistry prepend(LatentMatcher<? super MethodDescription> matcher,
-                                      Handler handler,
-                                      MethodAttributeAppender.Factory attributeAppenderFactory,
-                                      Transformer<MethodDescription> transformer) {
-            return new Default(CompoundList.of(new Entry(matcher, handler, attributeAppenderFactory, transformer), entries));
+        public MethodRegistry prepend(LatentMatcher<? super MethodDescription> matcher, Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, Transformer<MethodDescription> transformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodRegistry append(LatentMatcher<? super MethodDescription> matcher,
-                                     Handler handler,
-                                     MethodAttributeAppender.Factory attributeAppenderFactory,
-                                     Transformer<MethodDescription> transformer) {
-            return new Default(CompoundList.of(entries, new Entry(matcher, handler, attributeAppenderFactory, transformer)));
+        public MethodRegistry append(LatentMatcher<? super MethodDescription> matcher, Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, Transformer<MethodDescription> transformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodRegistry.Prepared prepare(InstrumentedType instrumentedType,
-                                               MethodGraph.Compiler methodGraphCompiler,
-                                               TypeValidation typeValidation,
-                                               VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                               LatentMatcher<? super MethodDescription> ignoredMethods) {
-            LinkedHashMap<MethodDescription, Prepared.Entry> implementations = new LinkedHashMap<MethodDescription, Prepared.Entry>();
-            Set<Handler> handlers = new HashSet<Handler>();
-            Set<MethodDescription> declaredMethods = new HashSet<MethodDescription>(instrumentedType.getDeclaredMethods());
-            for (Entry entry : entries) {
-                if (handlers.add(entry.getHandler())) {
-                    InstrumentedType typeDescription = entry.getHandler().prepare(instrumentedType);
-                    if (instrumentedType != typeDescription) { // Avoid unnecessary scanning for helper methods if instrumented type was not changed.
-                        for (MethodDescription methodDescription : typeDescription.getDeclaredMethods()) {
-                            if (!declaredMethods.contains(methodDescription)) {
-                                implementations.put(methodDescription, entry.asSupplementaryEntry(methodDescription));
-                                declaredMethods.add(methodDescription);
-                            }
-                        }
-                        instrumentedType = typeDescription;
-                    }
-                }
-            }
-            MethodGraph.Linked methodGraph = methodGraphCompiler.compile((TypeDefinition) instrumentedType);
-            // Casting required for Java 6 compiler.
-            ElementMatcher<? super MethodDescription> relevanceMatcher = (ElementMatcher<? super MethodDescription>) failSafe(not(anyOf(implementations.keySet()))
-                    .and(returns(isVisibleTo(instrumentedType)))
-                    .and(hasParameters(whereNone(hasType(not(isVisibleTo(instrumentedType))))))).and(ignoredMethods.resolve(instrumentedType));
-            List<MethodDescription> methods = new ArrayList<MethodDescription>();
-            for (MethodGraph.Node node : methodGraph.listNodes()) {
-                MethodDescription methodDescription = node.getRepresentative();
-                boolean visibilityBridge = instrumentedType.isPublic() && !instrumentedType.isInterface();
-                if (relevanceMatcher.matches(methodDescription)) {
-                    for (Entry entry : entries) {
-                        if (entry.resolve(instrumentedType).matches(methodDescription)) {
-                            implementations.put(methodDescription, entry.asPreparedEntry(instrumentedType,
-                                    methodDescription,
-                                    node.getMethodTypes(),
-                                    node.getVisibility()));
-                            visibilityBridge = false;
-                            break;
-                        }
-                    }
-                }
-                if (visibilityBridge
-                        && !node.getSort().isMadeVisible()
-                        && methodDescription.isPublic()
-                        && !(methodDescription.isAbstract() || methodDescription.isFinal())
-                        && methodDescription.getDeclaringType().isPackagePrivate()
-                        && visibilityBridgeStrategy.generateVisibilityBridge(methodDescription)) {
-                    // Visibility bridges are required for public classes that inherit a public method from a package-private class.
-                    implementations.put(methodDescription, Prepared.Entry.forVisibilityBridge(methodDescription, node.getVisibility()));
-                }
-                methods.add(methodDescription);
-            }
-            for (MethodDescription methodDescription : CompoundList.of(
-                    instrumentedType.getDeclaredMethods().filter(not(isVirtual()).and(relevanceMatcher)),
-                    new MethodDescription.Latent.TypeInitializer(instrumentedType))) {
-                for (Entry entry : entries) {
-                    if (entry.resolve(instrumentedType).matches(methodDescription)) {
-                        implementations.put(methodDescription, entry.asPreparedEntry(instrumentedType, methodDescription, methodDescription.getVisibility()));
-                        break;
-                    }
-                }
-                methods.add(methodDescription);
-            }
-            return new Prepared(implementations,
-                    instrumentedType.getLoadedTypeInitializer(),
-                    instrumentedType.getTypeInitializer(),
-                    typeValidation.isEnabled()
-                            ? instrumentedType.validated()
-                            : instrumentedType,
-                    methodGraph,
-                    new MethodList.Explicit<MethodDescription>(methods));
+        public MethodRegistry.Prepared prepare(InstrumentedType instrumentedType, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, LatentMatcher<? super MethodDescription> ignoredMethods) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -572,78 +438,31 @@ public interface MethodRegistry {
              * @param attributeAppenderFactory A method attribute appender factory to apply to all entries.
              * @param transformer              The method transformer to be applied to implemented methods.
              */
-            protected Entry(LatentMatcher<? super MethodDescription> matcher,
-                            Handler handler,
-                            MethodAttributeAppender.Factory attributeAppenderFactory,
-                            Transformer<MethodDescription> transformer) {
+            protected Entry(LatentMatcher<? super MethodDescription> matcher, Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, Transformer<MethodDescription> transformer) {
                 this.matcher = matcher;
                 this.handler = handler;
                 this.attributeAppenderFactory = attributeAppenderFactory;
                 this.transformer = transformer;
             }
 
-            /**
-             * Transforms this entry into a prepared state.
-             *
-             * @param instrumentedType  The instrumented type.
-             * @param methodDescription The non-transformed method to be implemented.
-             * @param visibility        The represented method's minimum visibility.
-             * @return A prepared version of this entry.
-             */
             protected Prepared.Entry asPreparedEntry(TypeDescription instrumentedType, MethodDescription methodDescription, Visibility visibility) {
-                return asPreparedEntry(instrumentedType, methodDescription, Collections.<MethodDescription.TypeToken>emptySet(), visibility);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Transforms this entry into a prepared state.
-             *
-             * @param instrumentedType  The instrumented type.
-             * @param methodDescription The non-transformed method to be implemented.
-             * @param methodTypes       The method types this method represents.
-             * @param visibility        The represented method's minimum visibility.
-             * @return A prepared version of this entry.
-             */
-            protected Prepared.Entry asPreparedEntry(TypeDescription instrumentedType,
-                                                     MethodDescription methodDescription,
-                                                     Set<MethodDescription.TypeToken> methodTypes,
-                                                     Visibility visibility) {
-                return new Prepared.Entry(handler,
-                        attributeAppenderFactory,
-                        transformer.transform(instrumentedType, methodDescription),
-                        methodTypes,
-                        visibility,
-                        false);
+            protected Prepared.Entry asPreparedEntry(TypeDescription instrumentedType, MethodDescription methodDescription, Set<MethodDescription.TypeToken> methodTypes, Visibility visibility) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a prepared entry for a supplementary method.
-             *
-             * @param methodDescription The method to be implemented.
-             * @return An entry for a supplementary entry that is defined by a method implementation instance.
-             */
             protected Prepared.Entry asSupplementaryEntry(MethodDescription methodDescription) {
-                return new Prepared.Entry(handler,
-                        MethodAttributeAppender.Explicit.of(methodDescription),
-                        methodDescription,
-                        Collections.<MethodDescription.TypeToken>emptySet(),
-                        methodDescription.getVisibility(),
-                        false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns this entry's handler.
-             *
-             * @return The handler of this entry.
-             */
             protected Handler getHandler() {
-                return handler;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ElementMatcher<? super MethodDescription> resolve(TypeDescription typeDescription) {
-                return matcher.resolve(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -693,12 +512,7 @@ public interface MethodRegistry {
              * @param methodGraph           A method graph describing the instrumented type.
              * @param methods               The declared or virtually inherited methods of this type.
              */
-            protected Prepared(LinkedHashMap<MethodDescription, Entry> implementations,
-                               LoadedTypeInitializer loadedTypeInitializer,
-                               TypeInitializer typeInitializer,
-                               TypeDescription instrumentedType,
-                               MethodGraph.Linked methodGraph,
-                               MethodList<?> methods) {
+            protected Prepared(LinkedHashMap<MethodDescription, Entry> implementations, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, TypeDescription instrumentedType, MethodGraph.Linked methodGraph, MethodList<?> methods) {
                 this.implementations = implementations;
                 this.loadedTypeInitializer = loadedTypeInitializer;
                 this.typeInitializer = typeInitializer;
@@ -707,73 +521,28 @@ public interface MethodRegistry {
                 this.methods = methods;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getInstrumentedType() {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public LoadedTypeInitializer getLoadedTypeInitializer() {
-                return loadedTypeInitializer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeInitializer getTypeInitializer() {
-                return typeInitializer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<?> getMethods() {
-                return methods;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<?> getInstrumentedMethods() {
-                return new MethodList.Explicit<MethodDescription>(new ArrayList<MethodDescription>(implementations.keySet())).filter(not(isTypeInitializer()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodRegistry.Compiled compile(Implementation.Target.Factory implementationTargetFactory, ClassFileVersion classFileVersion) {
-                Map<Handler, Handler.Compiled> compilationCache = new HashMap<Handler, Handler.Compiled>();
-                Map<MethodAttributeAppender.Factory, MethodAttributeAppender> attributeAppenderCache = new HashMap<MethodAttributeAppender.Factory, MethodAttributeAppender>();
-                LinkedHashMap<MethodDescription, Compiled.Entry> entries = new LinkedHashMap<MethodDescription, Compiled.Entry>();
-                Implementation.Target implementationTarget = implementationTargetFactory.make(instrumentedType, methodGraph, classFileVersion);
-                for (Map.Entry<MethodDescription, Entry> entry : implementations.entrySet()) {
-                    Handler.Compiled cachedHandler = compilationCache.get(entry.getValue().getHandler());
-                    if (cachedHandler == null) {
-                        cachedHandler = entry.getValue().getHandler().compile(implementationTarget);
-                        compilationCache.put(entry.getValue().getHandler(), cachedHandler);
-                    }
-                    MethodAttributeAppender cachedAttributeAppender = attributeAppenderCache.get(entry.getValue().getAppenderFactory());
-                    if (cachedAttributeAppender == null) {
-                        cachedAttributeAppender = entry.getValue().getAppenderFactory().make(instrumentedType);
-                        attributeAppenderCache.put(entry.getValue().getAppenderFactory(), cachedAttributeAppender);
-                    }
-                    entries.put(entry.getKey(), new Compiled.Entry(cachedHandler,
-                            cachedAttributeAppender,
-                            entry.getValue().getMethodDescription(),
-                            entry.getValue().resolveBridgeTypes(),
-                            entry.getValue().getVisibility(),
-                            entry.getValue().isBridgeMethod()));
-                }
-                return new Compiled(instrumentedType,
-                        loadedTypeInitializer,
-                        typeInitializer,
-                        methods,
-                        entries,
-                        classFileVersion.isAtLeast(ClassFileVersion.JAVA_V5));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -822,12 +591,7 @@ public interface MethodRegistry {
                  * @param visibility               The minimum required visibility of this method.
                  * @param bridgeMethod             {@code true} if this entry represents a bridge method.
                  */
-                protected Entry(Handler handler,
-                                MethodAttributeAppender.Factory attributeAppenderFactory,
-                                MethodDescription methodDescription,
-                                Set<MethodDescription.TypeToken> typeTokens,
-                                Visibility visibility,
-                                boolean bridgeMethod) {
+                protected Entry(Handler handler, MethodAttributeAppender.Factory attributeAppenderFactory, MethodDescription methodDescription, Set<MethodDescription.TypeToken> typeTokens, Visibility visibility, boolean bridgeMethod) {
                     this.handler = handler;
                     this.attributeAppenderFactory = attributeAppenderFactory;
                     this.methodDescription = methodDescription;
@@ -836,76 +600,32 @@ public interface MethodRegistry {
                     this.bridgeMethod = bridgeMethod;
                 }
 
-                /**
-                 * Creates an entry for a visibility bridge.
-                 *
-                 * @param bridgeTarget The bridge method's target.
-                 * @param visibility   The represented method's minimum visibility.
-                 * @return An entry representing a visibility bridge.
-                 */
                 protected static Entry forVisibilityBridge(MethodDescription bridgeTarget, Visibility visibility) {
-                    return new Entry(Handler.ForVisibilityBridge.INSTANCE,
-                            MethodAttributeAppender.Explicit.of(bridgeTarget),
-                            bridgeTarget,
-                            Collections.<MethodDescription.TypeToken>emptySet(),
-                            visibility,
-                            true);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns this entry's handler.
-                 *
-                 * @return The entry's handler.
-                 */
                 protected Handler getHandler() {
-                    return handler;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns this entry's attribute appender factory.
-                 *
-                 * @return This entry's attribute appender factory.
-                 */
                 protected MethodAttributeAppender.Factory getAppenderFactory() {
-                    return attributeAppenderFactory;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the method description this entry represents.
-                 *
-                 * @return The method description this entry represents.
-                 */
                 protected MethodDescription getMethodDescription() {
-                    return methodDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Resolves the type tokens of all bridge methods that are required to be implemented for this entry.
-                 *
-                 * @return A set of type tokens representing the bridge methods required for implementing this type.
-                 */
                 protected Set<MethodDescription.TypeToken> resolveBridgeTypes() {
-                    HashSet<MethodDescription.TypeToken> typeTokens = new HashSet<MethodDescription.TypeToken>(this.typeTokens);
-                    typeTokens.remove(methodDescription.asTypeToken());
-                    return typeTokens;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the represented method's minimum visibility.
-                 *
-                 * @return The represented method's minimum visibility.
-                 */
                 protected Visibility getVisibility() {
-                    return visibility;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns {@code true} if this entry represents a bridge method.
-                 *
-                 * @return {@code true} if this entry represents a bridge method.
-                 */
                 protected boolean isBridgeMethod() {
-                    return bridgeMethod;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -956,12 +676,7 @@ public interface MethodRegistry {
              * @param implementations       A map of all method descriptions mapped to their handling entries.
              * @param supportsBridges       {@code true} if the created type supports bridge methods.
              */
-            protected Compiled(TypeDescription instrumentedType,
-                               LoadedTypeInitializer loadedTypeInitializer,
-                               TypeInitializer typeInitializer,
-                               MethodList<?> methods,
-                               LinkedHashMap<MethodDescription, Entry> implementations,
-                               boolean supportsBridges) {
+            protected Compiled(TypeDescription instrumentedType, LoadedTypeInitializer loadedTypeInitializer, TypeInitializer typeInitializer, MethodList<?> methods, LinkedHashMap<MethodDescription, Entry> implementations, boolean supportsBridges) {
                 this.instrumentedType = instrumentedType;
                 this.loadedTypeInitializer = loadedTypeInitializer;
                 this.typeInitializer = typeInitializer;
@@ -970,49 +685,28 @@ public interface MethodRegistry {
                 this.supportsBridges = supportsBridges;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getInstrumentedType() {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public LoadedTypeInitializer getLoadedTypeInitializer() {
-                return loadedTypeInitializer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeInitializer getTypeInitializer() {
-                return typeInitializer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<?> getMethods() {
-                return methods;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<?> getInstrumentedMethods() {
-                return new MethodList.Explicit<MethodDescription>(new ArrayList<MethodDescription>(implementations.keySet())).filter(not(isTypeInitializer()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(MethodDescription methodDescription) {
-                Entry entry = implementations.get(methodDescription);
-                return entry == null
-                        ? new Record.ForNonImplementedMethod(methodDescription)
-                        : entry.bind(instrumentedType, supportsBridges);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1061,12 +755,7 @@ public interface MethodRegistry {
                  * @param visibility        The represented method's minimum visibility.
                  * @param bridgeMethod      {@code true} if this entry represents a bridge method.
                  */
-                protected Entry(Handler.Compiled handler,
-                                MethodAttributeAppender attributeAppender,
-                                MethodDescription methodDescription,
-                                Set<MethodDescription.TypeToken> bridgeTypes,
-                                Visibility visibility,
-                                boolean bridgeMethod) {
+                protected Entry(Handler.Compiled handler, MethodAttributeAppender attributeAppender, MethodDescription methodDescription, Set<MethodDescription.TypeToken> bridgeTypes, Visibility visibility, boolean bridgeMethod) {
                     this.handler = handler;
                     this.attributeAppender = attributeAppender;
                     this.methodDescription = methodDescription;
@@ -1075,21 +764,8 @@ public interface MethodRegistry {
                     this.bridgeMethod = bridgeMethod;
                 }
 
-                /**
-                 * Transforms this entry into a method record.
-                 *
-                 * @param instrumentedType The instrumented type to bind.
-                 * @param supportsBridges  {@code true} if the record should support bridge methods.
-                 * @return A record representing this entry's properties.
-                 */
                 protected Record bind(TypeDescription instrumentedType, boolean supportsBridges) {
-                    if (bridgeMethod && !supportsBridges) {
-                        return new Record.ForNonImplementedMethod(methodDescription);
-                    }
-                    Record record = handler.assemble(methodDescription, attributeAppender, visibility);
-                    return supportsBridges
-                            ? TypeWriter.MethodPool.Record.AccessBridgeWrapper.of(record, instrumentedType, methodDescription, bridgeTypes, attributeAppender)
-                            : record;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

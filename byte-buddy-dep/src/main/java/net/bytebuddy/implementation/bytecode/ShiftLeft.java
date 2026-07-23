@@ -28,7 +28,6 @@ public enum ShiftLeft implements StackManipulation {
      * Shifts left two integers or integer-compatible values.
      */
     INTEGER(Opcodes.ISHL, StackSize.SINGLE),
-
     /**
      * Shifts left two longs.
      */
@@ -55,18 +54,11 @@ public enum ShiftLeft implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

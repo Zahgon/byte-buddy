@@ -41,13 +41,11 @@ import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.declaresMethod;
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
@@ -74,10 +72,7 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
     /**
      * A description of the {@link Enhance#value()} method.
      */
-    private static final MethodDescription.InDefinedShape ENHANCE_VALUE = TypeDescription.ForLoadedType.of(Enhance.class)
-            .getDeclaredMethods()
-            .filter(named("value"))
-            .getOnly();
+    private static final MethodDescription.InDefinedShape ENHANCE_VALUE = TypeDescription.ForLoadedType.of(Enhance.class).getDeclaredMethods().filter(named("value")).getOnly();
 
     /**
      * {@code true} if existing fields should be ignored if the field name was explicitly given.
@@ -108,53 +103,17 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
         randomString = new RandomString();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Annotation presence is required by matcher.")
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        for (MethodDescription.InDefinedShape methodDescription : typeDescription.getDeclaredMethods()
-                .filter(not(isBridge()).<MethodDescription>and(isAnnotatedWith(Enhance.class)))) {
-            if (methodDescription.isAbstract()) {
-                throw new IllegalStateException("Cannot cache the value of an abstract method: " + methodDescription);
-            } else if (!methodDescription.getParameters().isEmpty()) {
-                throw new IllegalStateException("Cannot cache the value of a method with parameters: " + methodDescription);
-            } else if (methodDescription.getReturnType().represents(void.class)) {
-                throw new IllegalStateException("Cannot cache void result for " + methodDescription);
-            }
-            String name = methodDescription.getDeclaredAnnotations().ofType(Enhance.class)
-                    .getValue(ENHANCE_VALUE)
-                    .resolve(String.class);
-            if (name.length() == 0) {
-                name = methodDescription.getName() + NAME_INFIX + randomString.nextString();
-            } else if (ignoreExistingFields && !typeDescription.getDeclaredFields().filter(named(name)).isEmpty()) {
-                return builder;
-            }
-            builder = builder
-                    .defineField(name, methodDescription.getReturnType().asErasure(), methodDescription.isStatic()
-                            ? Ownership.STATIC
-                            : Ownership.MEMBER, methodDescription.isStatic()
-                            ? FieldPersistence.PLAIN
-                            : FieldPersistence.TRANSIENT, Visibility.PRIVATE, SyntheticState.SYNTHETIC)
-                    .visit(AdviceResolver
-                            .of(methodDescription.getReturnType())
-                            .toAdvice(name).on(is(methodDescription)));
-        }
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +140,6 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
     @Target(ElementType.PARAMETER)
     @Retention(RetentionPolicy.RUNTIME)
     protected @interface CacheField {
-        /* empty */
     }
 
     /**
@@ -193,42 +151,34 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
          * A resolver for a {@code boolean} type.
          */
         BOOLEAN(boolean.class, Opcodes.ILOAD, Opcodes.ISTORE, Opcodes.NOP, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code byte} type.
          */
         BYTE(byte.class, Opcodes.ILOAD, Opcodes.ISTORE, Opcodes.NOP, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code short} type.
          */
         SHORT(short.class, Opcodes.ILOAD, Opcodes.ISTORE, Opcodes.NOP, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code char} type.
          */
         CHARACTER(char.class, Opcodes.ILOAD, Opcodes.ISTORE, Opcodes.NOP, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code int} type.
          */
         INTEGER(int.class, Opcodes.ILOAD, Opcodes.ISTORE, Opcodes.NOP, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code long} type.
          */
         LONG(long.class, Opcodes.LLOAD, Opcodes.LSTORE, Opcodes.L2I, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code float} type.
          */
         FLOAT(float.class, Opcodes.FLOAD, Opcodes.FSTORE, Opcodes.F2I, Opcodes.IFNE),
-
         /**
          * A resolver for a {@code double} type.
          */
         DOUBLE(double.class, Opcodes.DLOAD, Opcodes.DSTORE, Opcodes.D2I, Opcodes.IFNE),
-
         /**
          * A resolver for a reference type.
          */
@@ -249,73 +199,15 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
          * @param branch  A jump instruction that checks if the cached value is already set.
          */
         AdviceResolver(Class<?> type, int load, int store, int convert, int branch) {
-            dynamicType = new ByteBuddy(ClassFileVersion.JAVA_V6)
-                    .with(TypeValidation.DISABLED)
-                    .subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                    .name(CachedReturnPlugin.class.getName() + "$Advice$" + this)
-                    .defineMethod("enter", type, Ownership.STATIC)
-                    .withParameter(type)
-                    .annotateParameter(AnnotationDescription.Builder.ofType(CachedReturnPlugin.CacheField.class).build())
-                    .intercept(new Implementation.Simple(
-                            MethodVariableAccess.of(TypeDescription.ForLoadedType.of(type)).loadFrom(0),
-                            MethodReturn.of(TypeDescription.ForLoadedType.of(type))
-                    ))
-                    .annotateMethod(AnnotationDescription.Builder.ofType(Advice.OnMethodEnter.class)
-                            .define("skipOn", Advice.OnNonDefaultValue.class)
-                            .build())
-                    .defineMethod("exit", void.class, Ownership.STATIC)
-                    .withParameter(type)
-                    .annotateParameter(AnnotationDescription.Builder.ofType(Advice.Return.class)
-                            .define("readOnly", false)
-                            .define("typing", Assigner.Typing.DYNAMIC)
-                            .build())
-                    .withParameter(type)
-                    .annotateParameter(AnnotationDescription.Builder.ofType(CachedReturnPlugin.CacheField.class).build())
-                    .intercept(new Implementation.Simple(new ExitAdviceByteCodeAppender(load, store, convert, branch, StackSize.of(type).getSize())))
-                    .annotateMethod(AnnotationDescription.Builder.ofType(Advice.OnMethodExit.class).build())
-                    .make();
+            dynamicType = new ByteBuddy(ClassFileVersion.JAVA_V6).with(TypeValidation.DISABLED).subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS).name(CachedReturnPlugin.class.getName() + "$Advice$" + this).defineMethod("enter", type, Ownership.STATIC).withParameter(type).annotateParameter(AnnotationDescription.Builder.ofType(CachedReturnPlugin.CacheField.class).build()).intercept(new Implementation.Simple(MethodVariableAccess.of(TypeDescription.ForLoadedType.of(type)).loadFrom(0), MethodReturn.of(TypeDescription.ForLoadedType.of(type)))).annotateMethod(AnnotationDescription.Builder.ofType(Advice.OnMethodEnter.class).define("skipOn", Advice.OnNonDefaultValue.class).build()).defineMethod("exit", void.class, Ownership.STATIC).withParameter(type).annotateParameter(AnnotationDescription.Builder.ofType(Advice.Return.class).define("readOnly", false).define("typing", Assigner.Typing.DYNAMIC).build()).withParameter(type).annotateParameter(AnnotationDescription.Builder.ofType(CachedReturnPlugin.CacheField.class).build()).intercept(new Implementation.Simple(new ExitAdviceByteCodeAppender(load, store, convert, branch, StackSize.of(type).getSize()))).annotateMethod(AnnotationDescription.Builder.ofType(Advice.OnMethodExit.class).build()).make();
         }
 
-        /**
-         * Creates an advice resolver for a given type definition.
-         *
-         * @param typeDefinition The type definition for which advice is to be created.
-         * @return An appropriate advice resolver.
-         */
         protected static AdviceResolver of(TypeDefinition typeDefinition) {
-            if (typeDefinition.represents(boolean.class)) {
-                return BOOLEAN;
-            } else if (typeDefinition.represents(byte.class)) {
-                return BYTE;
-            } else if (typeDefinition.represents(short.class)) {
-                return SHORT;
-            } else if (typeDefinition.represents(char.class)) {
-                return CHARACTER;
-            } else if (typeDefinition.represents(int.class)) {
-                return INTEGER;
-            } else if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.isPrimitive()) {
-                throw new IllegalArgumentException("Unexpected advice type: " + typeDefinition);
-            } else {
-                return REFERENCE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolve advice for a given field name.
-         *
-         * @param name The name of the field to resolve the advice for.
-         * @return An appropriate advice.
-         */
         protected Advice toAdvice(String name) {
-            return Advice.withCustomMapping()
-                    .bind(CacheField.class, new CacheFieldOffsetMapping(name))
-                    .to(dynamicType.getTypeDescription(), dynamicType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -366,27 +258,8 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
                 this.size = size;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-                Label complete = new Label(), uncached = new Label();
-                methodVisitor.visitVarInsn(load, 0);
-                if (convert != Opcodes.NOP) {
-                    methodVisitor.visitInsn(convert);
-                }
-                methodVisitor.visitJumpInsn(branch, uncached);
-                methodVisitor.visitVarInsn(load, size);
-                methodVisitor.visitVarInsn(store, 0);
-                methodVisitor.visitJumpInsn(Opcodes.GOTO, complete);
-                methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-                methodVisitor.visitLabel(uncached);
-                methodVisitor.visitVarInsn(load, 0);
-                methodVisitor.visitVarInsn(store, size);
-                methodVisitor.visitLabel(complete);
-                methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
-                methodVisitor.visitInsn(Opcodes.RETURN);
-                return new Size(size * 2, instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -411,15 +284,8 @@ public class CachedReturnPlugin extends Plugin.ForElementMatcher implements Plug
             this.name = name;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Target resolve(TypeDescription instrumentedType,
-                              MethodDescription instrumentedMethod,
-                              Assigner assigner,
-                              Advice.ArgumentHandler argumentHandler,
-                              Sort sort) {
-            return new Target.ForField.ReadWrite(instrumentedType.getDeclaredFields().filter(named(name)).getOnly());
+        public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, Advice.ArgumentHandler argumentHandler, Sort sort) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

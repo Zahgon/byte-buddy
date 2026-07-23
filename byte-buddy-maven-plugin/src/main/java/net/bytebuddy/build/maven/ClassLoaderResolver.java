@@ -30,7 +30,6 @@ import org.eclipse.aether.repository.RemoteRepository;
 import org.eclipse.aether.resolution.DependencyRequest;
 import org.eclipse.aether.resolution.DependencyResolutionException;
 import org.eclipse.aether.util.graph.visitor.PreorderNodeListGenerator;
-
 import java.io.Closeable;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -87,23 +86,8 @@ public class ClassLoaderResolver implements Closeable {
         classLoaders = new HashMap<MavenCoordinate, ClassLoader>();
     }
 
-
-    /**
-     * Resolves a Maven coordinate to a class loader that can load all of the coordinates classes. If a Maven coordinate was resolved previously,
-     * the previously created class loader is returned.
-     *
-     * @param mavenCoordinate The Maven coordinate to resolve.
-     * @return A class loader that references all the class loader's dependencies and which is a child of this class's class loader.
-     * @throws MojoExecutionException If the user configuration results in an error.
-     * @throws MojoFailureException   If the plugin application raises an error.
-     */
     public ClassLoader resolve(MavenCoordinate mavenCoordinate) throws MojoFailureException, MojoExecutionException {
-        ClassLoader classLoader = classLoaders.get(mavenCoordinate);
-        if (classLoader == null) {
-            classLoader = doResolve(mavenCoordinate);
-            classLoaders.put(mavenCoordinate, classLoader);
-        }
-        return classLoader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,14 +119,7 @@ public class ClassLoaderResolver implements Closeable {
         return new URLClassLoader(urls.toArray(new URL[0]), ByteBuddy.class.getClassLoader());
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() throws IOException {
-        for (ClassLoader classLoader : classLoaders.values()) {
-            if (classLoader instanceof Closeable) { // URLClassLoaders are only closeable since Java 1.7.
-                ((Closeable) classLoader).close();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

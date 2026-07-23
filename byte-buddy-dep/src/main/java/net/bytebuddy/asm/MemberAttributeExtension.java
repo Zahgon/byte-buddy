@@ -30,7 +30,6 @@ import net.bytebuddy.pool.TypePool;
 import net.bytebuddy.utility.OpenedClassReader;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.annotation.Annotation;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -97,74 +96,32 @@ public abstract class MemberAttributeExtension<T> {
             super(annotationValueFilterFactory, attributeAppenderFactory);
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotation The annotations to append.
-         * @return A new field attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForField annotate(Annotation... annotation) {
-            return annotate(Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotations The annotations to append.
-         * @return A new field attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForField annotate(List<? extends Annotation> annotations) {
-            return annotate(new AnnotationList.ForLoadedAnnotations(annotations));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotation The annotations to append.
-         * @return A new field attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForField annotate(AnnotationDescription... annotation) {
-            return annotate(Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotations The annotations to append.
-         * @return A new field attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForField annotate(Collection<? extends AnnotationDescription> annotations) {
-            return attribute(new FieldAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied attribute appender factory.
-         *
-         * @param attributeAppenderFactory The attribute appender factory to append.
-         * @return A new field attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForField attribute(FieldAttributeAppender.Factory attributeAppenderFactory) {
-            return new ForField(annotationValueFilterFactory, new FieldAttributeAppender.Factory.Compound(this.attributeAppenderFactory, attributeAppenderFactory));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldVisitor wrap(TypeDescription instrumentedType, FieldDescription.InDefinedShape fieldDescription, FieldVisitor fieldVisitor) {
-            return new FieldAttributeVisitor(fieldVisitor,
-                    fieldDescription,
-                    attributeAppenderFactory.make(instrumentedType),
-                    annotationValueFilterFactory.on(fieldDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Applies this attribute extension on any field that matches the supplied matcher.
-         *
-         * @param matcher The matcher that decides what fields the represented extension is applied to.
-         * @return An appropriate ASM visitor wrapper.
-         */
         public AsmVisitorWrapper on(ElementMatcher<? super FieldDescription.InDefinedShape> matcher) {
-            return new AsmVisitorWrapper.ForDeclaredFields().field(matcher, this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,10 +152,7 @@ public abstract class MemberAttributeExtension<T> {
              * @param fieldAttributeAppender The field attribute appender to apply.
              * @param annotationValueFilter  The annotation value filter to apply.
              */
-            private FieldAttributeVisitor(FieldVisitor fieldVisitor,
-                                          FieldDescription fieldDescription,
-                                          FieldAttributeAppender fieldAttributeAppender,
-                                          AnnotationValueFilter annotationValueFilter) {
+            private FieldAttributeVisitor(FieldVisitor fieldVisitor, FieldDescription fieldDescription, FieldAttributeAppender fieldAttributeAppender, AnnotationValueFilter annotationValueFilter) {
                 super(OpenedClassReader.ASM_API, fieldVisitor);
                 this.fieldDescription = fieldDescription;
                 this.fieldAttributeAppender = fieldAttributeAppender;
@@ -207,8 +161,7 @@ public abstract class MemberAttributeExtension<T> {
 
             @Override
             public void visitEnd() {
-                fieldAttributeAppender.apply(fv, fieldDescription, annotationValueFilter);
-                super.visitEnd();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -244,128 +197,48 @@ public abstract class MemberAttributeExtension<T> {
             super(annotationValueFilterFactory, attributeAppenderFactory);
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotation The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateMethod(Annotation... annotation) {
-            return annotateMethod(Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotations The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateMethod(List<? extends Annotation> annotations) {
-            return annotateMethod(new AnnotationList.ForLoadedAnnotations(annotations));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotation The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateMethod(AnnotationDescription... annotation) {
-            return annotateMethod(Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations.
-         *
-         * @param annotations The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateMethod(Collection<? extends AnnotationDescription> annotations) {
-            return attribute(new MethodAttributeAppender.Explicit(new ArrayList<AnnotationDescription>(annotations)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations to the parameter at the given index.
-         *
-         * @param index      The parameter index.
-         * @param annotation The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateParameter(int index, Annotation... annotation) {
-            return annotateParameter(index, Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations to the parameter at the given index.
-         *
-         * @param index       The parameter index.
-         * @param annotations The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateParameter(int index, List<? extends Annotation> annotations) {
-            return annotateParameter(index, new AnnotationList.ForLoadedAnnotations(annotations));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations to the parameter at the given index.
-         *
-         * @param index      The parameter index.
-         * @param annotation The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateParameter(int index, AnnotationDescription... annotation) {
-            return annotateParameter(index, Arrays.asList(annotation));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Appends the supplied annotations to the parameter at the given index.
-         *
-         * @param index       The parameter index.
-         * @param annotations The annotations to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod annotateParameter(int index, Collection<? extends AnnotationDescription> annotations) {
-            if (index < 0) {
-                throw new IllegalArgumentException("Parameter index cannot be negative: " + index);
-            }
-            return attribute(new MethodAttributeAppender.Explicit(index, new ArrayList<AnnotationDescription>(annotations)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-
-        /**
-         * Appends the supplied method attribute appender factory.
-         *
-         * @param attributeAppenderFactory The attribute appender factory to append.
-         * @return A new method attribute extension that appends any previously registered attributes and the supplied annotations.
-         */
         public ForMethod attribute(MethodAttributeAppender.Factory attributeAppenderFactory) {
-            return new ForMethod(annotationValueFilterFactory, new MethodAttributeAppender.Factory.Compound(this.attributeAppenderFactory, attributeAppenderFactory));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodVisitor wrap(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  MethodVisitor methodVisitor,
-                                  Implementation.Context implementationContext,
-                                  TypePool typePool,
-                                  int writerFlags,
-                                  int readerFlags) {
-            return new AttributeAppendingMethodVisitor(methodVisitor,
-                    instrumentedMethod,
-                    attributeAppenderFactory.make(instrumentedType),
-                    annotationValueFilterFactory.on(instrumentedMethod));
+        public MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Applies this attribute extension on any method or constructor that matches the supplied matcher.
-         *
-         * @param matcher The matcher that decides what methods or constructors the represented extension is applied to.
-         * @return An appropriate ASM visitor wrapper.
-         */
         public AsmVisitorWrapper on(ElementMatcher<? super MethodDescription> matcher) {
-            return new AsmVisitorWrapper.ForDeclaredMethods().invokable(matcher, this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -399,10 +272,7 @@ public abstract class MemberAttributeExtension<T> {
              * @param methodAttributeAppender The annotation value filter to apply.
              * @param annotationValueFilter   The annotation value filter to apply.
              */
-            private AttributeAppendingMethodVisitor(MethodVisitor methodVisitor,
-                                                    MethodDescription methodDescription,
-                                                    MethodAttributeAppender methodAttributeAppender,
-                                                    AnnotationValueFilter annotationValueFilter) {
+            private AttributeAppendingMethodVisitor(MethodVisitor methodVisitor, MethodDescription methodDescription, MethodAttributeAppender methodAttributeAppender, AnnotationValueFilter annotationValueFilter) {
                 super(OpenedClassReader.ASM_API, methodVisitor);
                 this.methodDescription = methodDescription;
                 this.methodAttributeAppender = methodAttributeAppender;
@@ -412,20 +282,12 @@ public abstract class MemberAttributeExtension<T> {
 
             @Override
             public void visitCode() {
-                if (applicable) {
-                    methodAttributeAppender.apply(mv, methodDescription, annotationValueFilter);
-                    applicable = false;
-                }
-                super.visitCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitEnd() {
-                if (applicable) {
-                    methodAttributeAppender.apply(mv, methodDescription, annotationValueFilter);
-                    applicable = false;
-                }
-                super.visitEnd();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

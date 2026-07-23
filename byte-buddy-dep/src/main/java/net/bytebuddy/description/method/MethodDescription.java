@@ -41,7 +41,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.signature.SignatureWriter;
-
 import javax.annotation.Nonnull;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
@@ -55,7 +54,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.not;
 import static net.bytebuddy.matcher.ElementMatchers.ofSort;
 
@@ -63,11 +61,7 @@ import static net.bytebuddy.matcher.ElementMatchers.ofSort;
  * Implementations of this interface describe a Java method, i.e. a method or a constructor. Implementations of this
  * interface must provide meaningful {@code equal(Object)} and {@code hashCode()} implementations.
  */
-public interface MethodDescription extends TypeVariableSource,
-        ModifierReviewable.ForMethodDescription,
-        DeclaredByType.WithMandatoryDeclaration,
-        ByteCodeElement.Member,
-        ByteCodeElement.TypeDependant<MethodDescription.InDefinedShape, MethodDescription.Token> {
+public interface MethodDescription extends TypeVariableSource, ModifierReviewable.ForMethodDescription, DeclaredByType.WithMandatoryDeclaration, ByteCodeElement.Member, ByteCodeElement.TypeDependant<MethodDescription.InDefinedShape, MethodDescription.Token> {
 
     /**
      * The internal name of a Java constructor.
@@ -359,32 +353,13 @@ public interface MethodDescription extends TypeVariableSource,
          */
         abstract class AbstractBase extends MethodDescription.AbstractBase implements InDefinedShape {
 
-            /**
-             * {@inheritDoc}
-             */
             public InDefinedShape asDefined() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public TypeDescription.Generic getReceiverType() {
-                if (isStatic()) {
-                    return TypeDescription.Generic.UNDEFINED;
-                } else if (isConstructor()) {
-                    TypeDescription declaringType = getDeclaringType(), enclosingDeclaringType = getDeclaringType().getEnclosingType();
-                    if (enclosingDeclaringType == null) {
-                        return TypeDescription.Generic.OfParameterizedType.ForGenerifiedErasure.of(declaringType);
-                    } else {
-                        return declaringType.isStatic()
-                                ? enclosingDeclaringType.asGenericType()
-                                : TypeDescription.Generic.OfParameterizedType.ForGenerifiedErasure.of(enclosingDeclaringType);
-                    }
-                } else {
-                    return TypeDescription.Generic.OfParameterizedType.ForGenerifiedErasure.of(getDeclaringType());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -425,14 +400,8 @@ public interface MethodDescription extends TypeVariableSource,
                     return action.run();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReceiverType() {
-                    AnnotatedElement element = EXECUTABLE.getAnnotatedReceiverType(executable);
-                    return element == null
-                            ? super.getReceiverType()
-                            : TypeDefinition.Sort.describeAnnotated(element);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -463,223 +432,88 @@ public interface MethodDescription extends TypeVariableSource,
         /**
          * A merger of all method modifiers that are visible in the Java source code.
          */
-        private static final int SOURCE_MODIFIERS = Modifier.PUBLIC
-                | Modifier.PROTECTED
-                | Modifier.PRIVATE
-                | Modifier.ABSTRACT
-                | Modifier.STATIC
-                | Modifier.FINAL
-                | Modifier.SYNCHRONIZED
-                | Modifier.NATIVE;
+        private static final int SOURCE_MODIFIERS = Modifier.PUBLIC | Modifier.PROTECTED | Modifier.PRIVATE | Modifier.ABSTRACT | Modifier.STATIC | Modifier.FINAL | Modifier.SYNCHRONIZED | Modifier.NATIVE;
 
-        /**
-         * {@inheritDoc}
-         */
         public int getStackSize() {
-            return getParameters().asTypeList().getStackSize() + (isStatic() ? 0 : 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isMethod() {
-            return !isConstructor() && !isTypeInitializer();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstructor() {
-            return CONSTRUCTOR_INTERNAL_NAME.equals(getInternalName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTypeInitializer() {
-            return TYPE_INITIALIZER_INTERNAL_NAME.equals(getInternalName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Method method) {
-            return equals(new ForLoadedMethod(method));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Constructor<?> constructor) {
-            return equals(new ForLoadedConstructor(constructor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return isMethod()
-                    ? getInternalName()
-                    : getDeclaringType().asErasure().getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return isMethod()
-                    ? getName()
-                    : EMPTY_NAME;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            StringBuilder descriptor = new StringBuilder().append('(');
-            for (TypeDescription parameterType : getParameters().asTypeList().asErasures()) {
-                descriptor.append(parameterType.getDescriptor());
-            }
-            return descriptor.append(')').append(getReturnType().asErasure().getDescriptor()).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getGenericSignature() {
-            try {
-                SignatureWriter signatureWriter = new SignatureWriter();
-                boolean generic = false;
-                for (TypeDescription.Generic typeVariable : getTypeVariables()) {
-                    signatureWriter.visitFormalTypeParameter(typeVariable.getSymbol());
-                    boolean classBound = true;
-                    for (TypeDescription.Generic upperBound : typeVariable.getUpperBounds()) {
-                        upperBound.accept(new TypeDescription.Generic.Visitor.ForSignatureVisitor(classBound
-                                ? signatureWriter.visitClassBound()
-                                : signatureWriter.visitInterfaceBound()));
-                        classBound = false;
-                    }
-                    generic = true;
-                }
-                for (TypeDescription.Generic parameterType : getParameters().asTypeList()) {
-                    parameterType.accept(new TypeDescription.Generic.Visitor.ForSignatureVisitor(signatureWriter.visitParameterType()));
-                    generic = generic || !parameterType.getSort().isNonGeneric();
-                }
-                TypeDescription.Generic returnType = getReturnType();
-                returnType.accept(new TypeDescription.Generic.Visitor.ForSignatureVisitor(signatureWriter.visitReturnType()));
-                generic = generic || !returnType.getSort().isNonGeneric();
-                TypeList.Generic exceptionTypes = getExceptionTypes();
-                if (!exceptionTypes.filter(not(ofSort(TypeDefinition.Sort.NON_GENERIC))).isEmpty()) {
-                    for (TypeDescription.Generic exceptionType : exceptionTypes) {
-                        exceptionType.accept(new TypeDescription.Generic.Visitor.ForSignatureVisitor(signatureWriter.visitExceptionType()));
-                        generic = generic || !exceptionType.getSort().isNonGeneric();
-                    }
-                }
-                return generic
-                        ? signatureWriter.toString()
-                        : NON_GENERIC_SIGNATURE;
-            } catch (GenericSignatureFormatError ignored) {
-                return NON_GENERIC_SIGNATURE;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getActualModifiers() {
-            return getModifiers() | (getDeclaredAnnotations().isAnnotationPresent(Deprecated.class)
-                    ? Opcodes.ACC_DEPRECATED
-                    : EMPTY_MASK);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getActualModifiers(boolean manifest) {
-            int modifiers = getActualModifiers();
-            if (manifest) {
-                return modifiers & ~(Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE);
-            } else if ((modifiers & (Opcodes.ACC_NATIVE | Opcodes.ACC_ABSTRACT)) == 0) {
-                return modifiers | Opcodes.ACC_ABSTRACT;
-            } else {
-                return modifiers;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getActualModifiers(boolean manifest, Visibility visibility) {
-            return ModifierContributor.Resolver.of(Collections.singleton(getVisibility().expandTo(visibility))).resolve(getActualModifiers(manifest));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isVisibleTo(TypeDescription typeDescription) {
-            return getDeclaringType().asErasure().equals(typeDescription)
-                    || isPublic() && getDeclaringType().isPublic()
-                    || (isPublic() || isProtected()) && getDeclaringType().asErasure().isAssignableFrom(typeDescription)
-                    || !isPrivate() && getDeclaringType().asErasure().isSamePackage(typeDescription)
-                    || isPrivate() && getDeclaringType().asErasure().isNestMateOf(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAccessibleTo(TypeDescription typeDescription) {
-            return getDeclaringType().asErasure().equals(typeDescription)
-                    || isPublic() && getDeclaringType().isPublic()
-                    || !isPrivate() && getDeclaringType().asErasure().isSamePackage(typeDescription)
-                    || isPrivate() && getDeclaringType().asErasure().isNestMateOf(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isVirtual() {
-            return !(isConstructor() || isPrivate() || isStatic() || isTypeInitializer());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDefaultMethod() {
-            return !isAbstract() && !isBridge() && getDeclaringType().isInterface();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSpecializableFor(TypeDescription targetType) {
-            if (isStatic()) { // Static private methods are never specializable, check static property first
-                return false;
-            } else if (isPrivate() || isConstructor()) {
-                return getDeclaringType().equals(targetType);
-            } else {
-                return !isAbstract() && getDeclaringType().asErasure().isAssignableFrom(targetType);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public <T> T getDefaultValue(Class<T> type) {
-            return type.cast(getDefaultValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInvokableOn(TypeDescription typeDescription) {
-            return !isStatic()
-                    && !isTypeInitializer()
-                    && isVisibleTo(typeDescription)
-                    && (isVirtual()
-                    ? getDeclaringType().asErasure().isAssignableFrom(typeDescription)
-                    : getDeclaringType().asErasure().equals(typeDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -691,22 +525,17 @@ public interface MethodDescription extends TypeVariableSource,
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         private boolean isBootstrap(TypeDescription bootstrapped) {
             TypeList parameterTypes = getParameters().asTypeList().asErasures();
-            switch (parameterTypes.size()) {
+            switch(parameterTypes.size()) {
                 case 0:
                     return false;
                 case 1:
                     return parameterTypes.getOnly().represents(Object[].class);
                 case 2:
-                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0))
-                            && parameterTypes.get(1).represents(Object[].class);
+                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0)) && parameterTypes.get(1).represents(Object[].class);
                 case 3:
-                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0))
-                            && (parameterTypes.get(1).represents(Object.class) || parameterTypes.get(1).represents(String.class))
-                            && (parameterTypes.get(2).isArray() && parameterTypes.get(2).getComponentType().isAssignableFrom(bootstrapped) || parameterTypes.get(2).isAssignableFrom(bootstrapped));
+                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0)) && (parameterTypes.get(1).represents(Object.class) || parameterTypes.get(1).represents(String.class)) && (parameterTypes.get(2).isArray() && parameterTypes.get(2).getComponentType().isAssignableFrom(bootstrapped) || parameterTypes.get(2).isAssignableFrom(bootstrapped));
                 default:
-                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0))
-                            && (parameterTypes.get(1).represents(Object.class) || parameterTypes.get(1).represents(String.class))
-                            && parameterTypes.get(2).isAssignableFrom(bootstrapped);
+                    return JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().isAssignableTo(parameterTypes.get(0)) && (parameterTypes.get(1).represents(Object.class) || parameterTypes.get(1).represents(String.class)) && parameterTypes.get(2).isAssignableFrom(bootstrapped);
             }
         }
 
@@ -754,84 +583,29 @@ public interface MethodDescription extends TypeVariableSource,
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInvokeBootstrap() {
-            TypeDescription returnType = getReturnType().asErasure();
-            if ((isMethod() && (!isStatic()
-                    || !(JavaType.CALL_SITE.getTypeStub().isAssignableFrom(returnType) || JavaType.CALL_SITE.getTypeStub().isAssignableTo(returnType))))
-                    || (isConstructor() && !JavaType.CALL_SITE.getTypeStub().isAssignableFrom(getDeclaringType().asErasure()))) {
-                return false;
-            }
-            return isBootstrap(JavaType.METHOD_TYPE.getTypeStub());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInvokeBootstrap(List<? extends TypeDefinition> arguments) {
-            return isInvokeBootstrap() && isBootstrapping(arguments);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstantBootstrap() {
-            return isBootstrap(TypeDescription.ForLoadedType.of(Class.class));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstantBootstrap(List<? extends TypeDefinition> arguments) {
-            return isConstantBootstrap() && isBootstrapping(arguments);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDefaultValue() {
-            return !isConstructor()
-                    && !isStatic()
-                    && getReturnType().asErasure().isAnnotationReturnType()
-                    && getParameters().isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
         public boolean isDefaultValue(AnnotationValue<?, ?> annotationValue) {
-            if (!isDefaultValue()) {
-                return false;
-            }
-            TypeDescription returnType = getReturnType().asErasure();
-            Object value = annotationValue.resolve();
-            return (returnType.represents(boolean.class) && value instanceof Boolean)
-                    || (returnType.represents(byte.class) && value instanceof Byte)
-                    || (returnType.represents(char.class) && value instanceof Character)
-                    || (returnType.represents(short.class) && value instanceof Short)
-                    || (returnType.represents(int.class) && value instanceof Integer)
-                    || (returnType.represents(long.class) && value instanceof Long)
-                    || (returnType.represents(float.class) && value instanceof Float)
-                    || (returnType.represents(double.class) && value instanceof Double)
-                    || (returnType.represents(String.class) && value instanceof String)
-                    || (returnType.isAssignableTo(Enum.class) && value instanceof EnumerationDescription && isEnumerationType(returnType, (EnumerationDescription) value))
-                    || (returnType.isAssignableTo(Annotation.class) && value instanceof AnnotationDescription && isAnnotationType(returnType, (AnnotationDescription) value))
-                    || (returnType.represents(Class.class) && value instanceof TypeDescription)
-                    || (returnType.represents(boolean[].class) && value instanceof boolean[])
-                    || (returnType.represents(byte[].class) && value instanceof byte[])
-                    || (returnType.represents(char[].class) && value instanceof char[])
-                    || (returnType.represents(short[].class) && value instanceof short[])
-                    || (returnType.represents(int[].class) && value instanceof int[])
-                    || (returnType.represents(long[].class) && value instanceof long[])
-                    || (returnType.represents(float[].class) && value instanceof float[])
-                    || (returnType.represents(double[].class) && value instanceof double[])
-                    || (returnType.represents(String[].class) && value instanceof String[])
-                    || (returnType.isAssignableTo(Enum[].class) && value instanceof EnumerationDescription[] && isEnumerationType(returnType.getComponentType(), (EnumerationDescription[]) value))
-                    || (returnType.isAssignableTo(Annotation[].class) && value instanceof AnnotationDescription[] && isAnnotationType(returnType.getComponentType(), (AnnotationDescription[]) value))
-                    || (returnType.represents(Class[].class) && value instanceof TypeDescription[]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -866,199 +640,62 @@ public interface MethodDescription extends TypeVariableSource,
             return true;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeVariableSource getEnclosingSource() {
-            return isStatic()
-                    ? TypeVariableSource.UNDEFINED
-                    : getDeclaringType().asErasure();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInferrable() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public <T> T accept(TypeVariableSource.Visitor<T> visitor) {
-            return visitor.onMethod(this.asDefined());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isGenerified() {
-            return !getTypeVariables().isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.Token asToken(ElementMatcher<? super TypeDescription> matcher) {
-            TypeDescription.Generic receiverType = getReceiverType();
-            return new MethodDescription.Token(getInternalName(),
-                    getModifiers(),
-                    getTypeVariables().asTokenList(matcher),
-                    getReturnType().accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)),
-                    getParameters().asTokenList(matcher),
-                    getExceptionTypes().accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)),
-                    getDeclaredAnnotations(),
-                    getDefaultValue(),
-                    receiverType == null
-                            ? TypeDescription.Generic.UNDEFINED
-                            : receiverType.accept(new TypeDescription.Generic.Visitor.Substitutor.ForDetachment(matcher)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public SignatureToken asSignatureToken() {
-            return new SignatureToken(getInternalName(), getReturnType().asErasure(), getParameters().asTypeList().asErasures());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeToken asTypeToken() {
-            return new TypeToken(getReturnType().asErasure(), getParameters().asTypeList().asErasures());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isBridgeCompatible(TypeToken typeToken) {
-            List<TypeDescription> types = getParameters().asTypeList().asErasures(), bridgeTypes = typeToken.getParameterTypes();
-            if (types.size() != bridgeTypes.size()) {
-                return false;
-            }
-            for (int index = 0; index < types.size(); index++) {
-                if (!types.get(index).equals(bridgeTypes.get(index)) && (types.get(index).isPrimitive() || bridgeTypes.get(index).isPrimitive())) {
-                    return false;
-                }
-            }
-            TypeDescription returnType = getReturnType().asErasure(), bridgeReturnType = typeToken.getReturnType();
-            return returnType.equals(bridgeReturnType) || (!returnType.isPrimitive() && !bridgeReturnType.isPrimitive());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int hashCode = 17 + getDeclaringType().hashCode();
-            hashCode = 31 * hashCode + getInternalName().hashCode();
-            hashCode = 31 * hashCode + getReturnType().asErasure().hashCode();
-            return 31 * hashCode + getParameters().asTypeList().asErasures().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof MethodDescription)) {
-                return false;
-            }
-            MethodDescription methodDescription = (MethodDescription) other;
-            return getInternalName().equals(methodDescription.getInternalName())
-                    && getDeclaringType().equals(methodDescription.getDeclaringType())
-                    && getReturnType().asErasure().equals(methodDescription.getReturnType().asErasure())
-                    && getParameters().asTypeList().asErasures().equals(methodDescription.getParameters().asTypeList().asErasures());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String toGenericString() {
-            StringBuilder stringBuilder = new StringBuilder();
-            int modifiers = getModifiers() & SOURCE_MODIFIERS;
-            if (modifiers != EMPTY_MASK) {
-                stringBuilder.append(Modifier.toString(modifiers)).append(' ');
-            }
-            if (isMethod()) {
-                stringBuilder.append(getReturnType().getActualName()).append(' ');
-                stringBuilder.append(getDeclaringType().asErasure().getActualName()).append('.');
-            }
-            stringBuilder.append(getName()).append('(');
-            boolean first = true;
-            for (TypeDescription.Generic typeDescription : getParameters().asTypeList()) {
-                if (!first) {
-                    stringBuilder.append(',');
-                } else {
-                    first = false;
-                }
-                stringBuilder.append(typeDescription.getActualName());
-            }
-            stringBuilder.append(')');
-            TypeList.Generic exceptionTypes = getExceptionTypes();
-            if (!exceptionTypes.isEmpty()) {
-                stringBuilder.append(" throws ");
-                first = true;
-                for (TypeDescription.Generic typeDescription : exceptionTypes) {
-                    if (!first) {
-                        stringBuilder.append(',');
-                    } else {
-                        first = false;
-                    }
-                    stringBuilder.append(typeDescription.getActualName());
-                }
-            }
-            return stringBuilder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder stringBuilder = new StringBuilder();
-            int modifiers = getModifiers() & SOURCE_MODIFIERS;
-            if (modifiers != EMPTY_MASK) {
-                stringBuilder.append(Modifier.toString(modifiers)).append(' ');
-            }
-            if (isMethod()) {
-                stringBuilder.append(getReturnType().asErasure().getActualName()).append(' ');
-                stringBuilder.append(getDeclaringType().asErasure().getActualName()).append('.');
-            }
-            stringBuilder.append(getName()).append('(');
-            boolean first = true;
-            for (TypeDescription typeDescription : getParameters().asTypeList().asErasures()) {
-                if (!first) {
-                    stringBuilder.append(',');
-                } else {
-                    first = false;
-                }
-                stringBuilder.append(typeDescription.getActualName());
-            }
-            stringBuilder.append(')');
-            TypeList exceptionTypes = getExceptionTypes().asErasures();
-            if (!exceptionTypes.isEmpty()) {
-                stringBuilder.append(" throws ");
-                first = true;
-                for (TypeDescription typeDescription : exceptionTypes) {
-                    if (!first) {
-                        stringBuilder.append(',');
-                    } else {
-                        first = false;
-                    }
-                    stringBuilder.append(typeDescription.getActualName());
-                }
-            }
-            return stringBuilder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String toSafeString() {
-            StringBuilder stringBuilder = new StringBuilder();
-            int modifiers = getModifiers() & SOURCE_MODIFIERS;
-            if (modifiers != EMPTY_MASK) {
-                stringBuilder.append(Modifier.toString(modifiers)).append(' ');
-            }
-            if (isMethod()) {
-                stringBuilder.append('?').append(' ');
-                stringBuilder.append(getDeclaringType().asErasure().getActualName()).append('.');
-            }
-            return stringBuilder.append(getName()).append("(?)").toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1076,128 +713,77 @@ public interface MethodDescription extends TypeVariableSource,
             super(constructor);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription getDeclaringType() {
-            return TypeDescription.ForLoadedType.of(executable.getDeclaringClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getReturnType() {
-            return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("parameters")
         public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-            return ParameterList.ForLoadedExecutable.of(executable, this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getExceptionTypes() {
-            return new TypeList.Generic.OfConstructorExceptionTypes(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstructor() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTypeInitializer() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Method method) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Constructor<?> constructor) {
-            return executable.equals(constructor) || equals(new MethodDescription.ForLoadedConstructor(constructor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return executable.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return executable.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSynthetic() {
-            return executable.isSynthetic();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return CONSTRUCTOR_INTERNAL_NAME;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            return Type.getConstructorDescriptor(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @AlwaysNull
         public AnnotationValue<?, ?> getDefaultValue() {
-            return AnnotationValue.UNDEFINED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("declaredAnnotations")
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(executable.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return TypeList.Generic.ForLoadedTypes.OfTypeVariables.of(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("parameterAnnotations")
         public Annotation[][] getParameterAnnotations() {
-            return executable.getParameterAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1215,156 +801,85 @@ public interface MethodDescription extends TypeVariableSource,
             super(method);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription getDeclaringType() {
-            return TypeDescription.ForLoadedType.of(executable.getDeclaringClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getReturnType() {
-            if (TypeDescription.AbstractBase.RAW_TYPES) {
-                return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(executable.getReturnType());
-            }
-            return new TypeDescription.Generic.LazyProjection.ForLoadedReturnType(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("parameters")
         public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-            return ParameterList.ForLoadedExecutable.of(executable, this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getExceptionTypes() {
-            if (TypeDescription.AbstractBase.RAW_TYPES) {
-                return new TypeList.Generic.ForLoadedTypes(executable.getExceptionTypes());
-            }
-            return new TypeList.Generic.OfMethodExceptionTypes(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstructor() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTypeInitializer() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isBridge() {
-            return executable.isBridge();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Method method) {
-            return executable.equals(method) || equals(new MethodDescription.ForLoadedMethod(method));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean represents(Constructor<?> constructor) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return executable.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return executable.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSynthetic() {
-            return executable.isSynthetic();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return executable.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getDescriptor() {
-            return Type.getMethodDescriptor(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the loaded method that is represented by this method description.
-         *
-         * @return The loaded method that is represented by this method description.
-         */
         public Method getLoadedMethod() {
-            return executable;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("declaredAnnotations")
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(executable.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public AnnotationValue<?, ?> getDefaultValue() {
-            Object value = executable.getDefaultValue();
-            return value == null
-                    ? AnnotationValue.UNDEFINED
-                    : AnnotationDescription.ForLoadedAnnotation.asValue(value, executable.getReturnType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            if (TypeDescription.AbstractBase.RAW_TYPES) {
-                return new TypeList.Generic.Empty();
-            }
-            return TypeList.Generic.ForLoadedTypes.OfTypeVariables.of(executable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @CachedReturnPlugin.Enhance("parameterAnnotations")
         public Annotation[][] getParameterAnnotations() {
-            return executable.getParameterAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1433,16 +948,7 @@ public interface MethodDescription extends TypeVariableSource,
          * @param token         A token representing the method's shape.
          */
         public Latent(TypeDescription declaringType, MethodDescription.Token token) {
-            this(declaringType,
-                    token.getName(),
-                    token.getModifiers(),
-                    token.getTypeVariableTokens(),
-                    token.getReturnType(),
-                    token.getParameterTokens(),
-                    token.getExceptionTypes(),
-                    token.getAnnotations(),
-                    token.getDefaultValue(),
-                    token.getReceiverType());
+            this(declaringType, token.getName(), token.getModifiers(), token.getTypeVariableTokens(), token.getReturnType(), token.getParameterTokens(), token.getExceptionTypes(), token.getAnnotations(), token.getDefaultValue(), token.getReceiverType());
         }
 
         /**
@@ -1459,16 +965,7 @@ public interface MethodDescription extends TypeVariableSource,
          * @param defaultValue        The default value of this method or {@code null} if no default annotation value is defined.
          * @param receiverType        The receiver type of this method or {@code null} if the receiver type is defined implicitly.
          */
-        public Latent(TypeDescription declaringType,
-                      String internalName,
-                      int modifiers,
-                      List<? extends TypeVariableToken> typeVariables,
-                      TypeDescription.Generic returnType,
-                      List<? extends ParameterDescription.Token> parameterTokens,
-                      List<? extends TypeDescription.Generic> exceptionTypes,
-                      List<? extends AnnotationDescription> declaredAnnotations,
-                      @MaybeNull AnnotationValue<?, ?> defaultValue,
-                      @MaybeNull TypeDescription.Generic receiverType) {
+        public Latent(TypeDescription declaringType, String internalName, int modifiers, List<? extends TypeVariableToken> typeVariables, TypeDescription.Generic returnType, List<? extends ParameterDescription.Token> parameterTokens, List<? extends TypeDescription.Generic> exceptionTypes, List<? extends AnnotationDescription> declaredAnnotations, @MaybeNull AnnotationValue<?, ?> defaultValue, @MaybeNull TypeDescription.Generic receiverType) {
             this.declaringType = declaringType;
             this.internalName = internalName;
             this.modifiers = modifiers;
@@ -1481,79 +978,47 @@ public interface MethodDescription extends TypeVariableSource,
             this.receiverType = receiverType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return TypeList.Generic.ForDetachedTypes.attachVariables(this, typeVariables);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getReturnType() {
-            return returnType.accept(TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(this));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-            return new ParameterList.ForTokens(this, parameterTokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getExceptionTypes() {
-            return TypeList.Generic.ForDetachedTypes.attach(this, exceptionTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Explicit(declaredAnnotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return internalName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription getDeclaringType() {
-            return declaringType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public AnnotationValue<?, ?> getDefaultValue() {
-            return defaultValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription.Generic getReceiverType() {
-            return receiverType == null
-                    ? super.getReceiverType()
-                    : receiverType.accept(TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(this));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1575,69 +1040,42 @@ public interface MethodDescription extends TypeVariableSource,
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic getReturnType() {
-                return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                return new ParameterList.Empty<ParameterDescription.InDefinedShape>();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getExceptionTypes() {
-                return new TypeList.Generic.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @AlwaysNull
             public AnnotationValue<?, ?> getDefaultValue() {
-                return AnnotationValue.UNDEFINED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeVariables() {
-                return new TypeList.Generic.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return new AnnotationList.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @Nonnull
             public TypeDescription getDeclaringType() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return TYPE_INITIALIZER_MODIFIER;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getInternalName() {
-                return MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1669,115 +1107,68 @@ public interface MethodDescription extends TypeVariableSource,
          * @param methodDescription The represented method description.
          * @param visitor           A visitor that is applied to the method type.
          */
-        public TypeSubstituting(TypeDescription.Generic declaringType,
-                                MethodDescription methodDescription,
-                                TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+        public TypeSubstituting(TypeDescription.Generic declaringType, MethodDescription methodDescription, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
             this.declaringType = declaringType;
             this.methodDescription = methodDescription;
             this.visitor = visitor;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getReturnType() {
-            return methodDescription.getReturnType().accept(visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getTypeVariables() {
-            return methodDescription.getTypeVariables().accept(visitor).filter(ElementMatchers.ofSort(TypeDefinition.Sort.VARIABLE));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterList<ParameterDescription.InGenericShape> getParameters() {
-            return new ParameterList.TypeSubstituting(this, methodDescription.getParameters(), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeList.Generic getExceptionTypes() {
-            return new TypeList.Generic.ForDetachedTypes(methodDescription.getExceptionTypes(), visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public AnnotationValue<?, ?> getDefaultValue() {
-            return methodDescription.getDefaultValue();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic getReceiverType() {
-            TypeDescription.Generic receiverType = methodDescription.getReceiverType();
-            return receiverType == null
-                    ? TypeDescription.Generic.UNDEFINED
-                    : receiverType.accept(visitor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return methodDescription.getDeclaredAnnotations();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @Nonnull
         public TypeDescription.Generic getDeclaringType() {
-            return declaringType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return methodDescription.getModifiers();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return methodDescription.getInternalName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InDefinedShape asDefined() {
-            return methodDescription.asDefined();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isConstructor() {
-            return methodDescription.isConstructor();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isMethod() {
-            return methodDescription.isMethod();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTypeInitializer() {
-            return methodDescription.isTypeInitializer();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1864,15 +1255,7 @@ public interface MethodDescription extends TypeVariableSource,
          * @param parameterTypes The parameter types of this method.
          */
         public Token(String name, int modifiers, TypeDescription.Generic returnType, List<? extends TypeDescription.Generic> parameterTypes) {
-            this(name,
-                    modifiers,
-                    Collections.<TypeVariableToken>emptyList(),
-                    returnType,
-                    new ParameterDescription.Token.TypeList(parameterTypes),
-                    Collections.<TypeDescription.Generic>emptyList(),
-                    Collections.<AnnotationDescription>emptyList(),
-                    AnnotationValue.UNDEFINED,
-                    TypeDescription.Generic.UNDEFINED);
+            this(name, modifiers, Collections.<TypeVariableToken>emptyList(), returnType, new ParameterDescription.Token.TypeList(parameterTypes), Collections.<TypeDescription.Generic>emptyList(), Collections.<AnnotationDescription>emptyList(), AnnotationValue.UNDEFINED, TypeDescription.Generic.UNDEFINED);
         }
 
         /**
@@ -1888,15 +1271,7 @@ public interface MethodDescription extends TypeVariableSource,
          * @param defaultValue       The default value of the represented method or {@code null} if no such value exists.
          * @param receiverType       The receiver type of the represented method or {@code null} if the receiver type is implicit.
          */
-        public Token(String name,
-                     int modifiers,
-                     List<? extends TypeVariableToken> typeVariableTokens,
-                     TypeDescription.Generic returnType,
-                     List<? extends ParameterDescription.Token> parameterTokens,
-                     List<? extends TypeDescription.Generic> exceptionTypes,
-                     List<? extends AnnotationDescription> annotations,
-                     @MaybeNull AnnotationValue<?, ?> defaultValue,
-                     @MaybeNull TypeDescription.Generic receiverType) {
+        public Token(String name, int modifiers, List<? extends TypeVariableToken> typeVariableTokens, TypeDescription.Generic returnType, List<? extends ParameterDescription.Token> parameterTokens, List<? extends TypeDescription.Generic> exceptionTypes, List<? extends AnnotationDescription> annotations, @MaybeNull AnnotationValue<?, ?> defaultValue, @MaybeNull TypeDescription.Generic receiverType) {
             this.name = name;
             this.modifiers = modifiers;
             this.typeVariableTokens = typeVariableTokens;
@@ -1908,168 +1283,66 @@ public interface MethodDescription extends TypeVariableSource,
             this.receiverType = receiverType;
         }
 
-        /**
-         * Returns the internal name of the represented method.
-         *
-         * @return The internal name of the represented method.
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the modifiers of the represented method.
-         *
-         * @return The modifiers of the represented method.
-         */
         public int getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the type variables of this method token.
-         *
-         * @return A a list of tokens representing the method's type variables.
-         */
         public TokenList<TypeVariableToken> getTypeVariableTokens() {
-            return new TokenList<TypeVariableToken>(typeVariableTokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the return type of the represented method.
-         *
-         * @return The return type of the represented method.
-         */
         public TypeDescription.Generic getReturnType() {
-            return returnType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the parameter tokens of the represented method.
-         *
-         * @return The parameter tokens of the represented method.
-         */
         public TokenList<ParameterDescription.Token> getParameterTokens() {
-            return new TokenList<ParameterDescription.Token>(parameterTokens);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the exception types of the represented method.
-         *
-         * @return The exception types of the represented method.
-         */
         public TypeList.Generic getExceptionTypes() {
-            return new TypeList.Generic.Explicit(exceptionTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the annotations of the represented method.
-         *
-         * @return The annotations of the represented method.
-         */
         public AnnotationList getAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the default value of the represented method.
-         *
-         * @return The default value of the represented method or {@code null} if no such value exists.
-         */
         @MaybeNull
         public AnnotationValue<?, ?> getDefaultValue() {
-            return defaultValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the receiver type of this token or {@code null} if the receiver type is implicit.
-         *
-         * @return The receiver type of this token or {@code null} if the receiver type is implicit.
-         */
         @MaybeNull
         public TypeDescription.Generic getReceiverType() {
-            return receiverType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Token accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-            return new Token(name,
-                    modifiers,
-                    getTypeVariableTokens().accept(visitor),
-                    returnType.accept(visitor),
-                    getParameterTokens().accept(visitor),
-                    getExceptionTypes().accept(visitor),
-                    annotations,
-                    defaultValue,
-                    receiverType == null
-                            ? TypeDescription.Generic.UNDEFINED
-                            : receiverType.accept(visitor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a signature token that represents the method that is represented by this token.
-         *
-         * @param declaringType The declaring type of the method that this token represents.
-         * @return A signature token representing this token.
-         */
         public SignatureToken asSignatureToken(TypeDescription declaringType) {
-            TypeDescription.Generic.Visitor<TypeDescription> visitor = new TypeDescription.Generic.Visitor.Reducing(declaringType, typeVariableTokens);
-            List<TypeDescription> parameters = new ArrayList<TypeDescription>(parameterTokens.size());
-            for (ParameterDescription.Token parameter : parameterTokens) {
-                parameters.add(parameter.getType().accept(visitor));
-            }
-            return new SignatureToken(name, returnType.accept(visitor), parameters);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = name.hashCode();
-            result = 31 * result + modifiers;
-            result = 31 * result + typeVariableTokens.hashCode();
-            result = 31 * result + returnType.hashCode();
-            result = 31 * result + parameterTokens.hashCode();
-            result = 31 * result + exceptionTypes.hashCode();
-            result = 31 * result + annotations.hashCode();
-            result = 31 * result + (defaultValue != null ? defaultValue.hashCode() : 0);
-            result = 31 * result + (receiverType != null ? receiverType.hashCode() : 0);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            Token token = (Token) other;
-            return modifiers == token.modifiers
-                    && name.equals(token.name)
-                    && typeVariableTokens.equals(token.typeVariableTokens)
-                    && returnType.equals(token.returnType)
-                    && parameterTokens.equals(token.parameterTokens)
-                    && exceptionTypes.equals(token.exceptionTypes)
-                    && annotations.equals(token.annotations)
-                    && (defaultValue != null ? defaultValue.equals(token.defaultValue) : token.defaultValue == null)
-                    && (receiverType != null ? receiverType.equals(token.receiverType) : token.receiverType == null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "MethodDescription.Token{" +
-                    "name='" + name + '\'' +
-                    ", modifiers=" + modifiers +
-                    ", typeVariableTokens=" + typeVariableTokens +
-                    ", returnType=" + returnType +
-                    ", parameterTokens=" + parameterTokens +
-                    ", exceptionTypes=" + exceptionTypes +
-                    ", annotations=" + annotations +
-                    ", defaultValue=" + defaultValue +
-                    ", receiverType=" + receiverType +
-                    '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -2117,91 +1390,41 @@ public interface MethodDescription extends TypeVariableSource,
             this.parameterTypes = parameterTypes;
         }
 
-        /**
-         * Returns the internal name of the represented method.
-         *
-         * @return The internal name of the represented method.
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns this token's return type.
-         *
-         * @return This token's return type.
-         */
         public TypeDescription getReturnType() {
-            return returnType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns this token's parameter types.
-         *
-         * @return This token's parameter types.
-         */
         @SuppressWarnings("unchecked")
         public List<TypeDescription> getParameterTypes() {
-            return (List<TypeDescription>) parameterTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns this signature token as a type token.
-         *
-         * @return This signature token as a type token.
-         */
         public TypeToken asTypeToken() {
-            return new TypeToken(returnType, parameterTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a method descriptor for this token.
-         *
-         * @return A method descriptor for this token.
-         */
         public String getDescriptor() {
-            StringBuilder stringBuilder = new StringBuilder().append('(');
-            for (TypeDescription typeDescription : parameterTypes) {
-                stringBuilder.append(typeDescription.getDescriptor());
-            }
-            return stringBuilder.append(')').append(returnType.getDescriptor()).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = name.hashCode();
-            result = 31 * result + returnType.hashCode();
-            result = 31 * result + parameterTypes.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof SignatureToken)) {
-                return false;
-            }
-            SignatureToken signatureToken = (SignatureToken) other;
-            return name.equals(signatureToken.name)
-                    && returnType.equals(signatureToken.returnType)
-                    && parameterTypes.equals(signatureToken.parameterTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder stringBuilder = new StringBuilder().append(returnType).append(' ').append(name).append('(');
-            boolean first = true;
-            for (TypeDescription parameterType : parameterTypes) {
-                if (first) {
-                    first = false;
-                } else {
-                    stringBuilder.append(',');
-                }
-                stringBuilder.append(parameterType);
-            }
-            return stringBuilder.append(')').toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -2231,51 +1454,29 @@ public interface MethodDescription extends TypeVariableSource,
             this.parameterTypes = parameterTypes;
         }
 
-        /**
-         * Returns this token's return type.
-         *
-         * @return This token's return type.
-         */
         public TypeDescription getReturnType() {
-            return returnType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns this token's parameter types.
-         *
-         * @return This token's parameter types.
-         */
         @SuppressWarnings("unchecked")
         public List<TypeDescription> getParameterTypes() {
-            return (List<TypeDescription>) parameterTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            int result = returnType.hashCode();
-            result = 31 * result + parameterTypes.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof TypeToken)) {
-                return false;
-            }
-            TypeToken typeToken = (TypeToken) other;
-            return returnType.equals(typeToken.returnType) && parameterTypes.equals(typeToken.parameterTypes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder stringBuilder = new StringBuilder().append('(');
-            for (TypeDescription parameterType : parameterTypes) {
-                stringBuilder.append(parameterType.getDescriptor());
-            }
-            return stringBuilder.append(')').append(returnType.getDescriptor()).toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

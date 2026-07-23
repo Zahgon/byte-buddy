@@ -27,7 +27,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ModuleVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.reflect.AnnotatedElement;
 import java.security.PrivilegedAction;
 import java.util.Iterator;
@@ -40,9 +39,7 @@ import java.util.Set;
 /**
  * Description of a named Java {@code java.lang.Module}.
  */
-public interface ModuleDescription extends NamedElement,
-        ModifierReviewable.ForModuleDescription,
-        AnnotationSource {
+public interface ModuleDescription extends NamedElement, ModifierReviewable.ForModuleDescription, AnnotationSource {
 
     /**
      * The name of a Java class representing a module description.
@@ -146,32 +143,23 @@ public interface ModuleDescription extends NamedElement,
          */
         abstract class AbstractBase extends ModifierReviewable.AbstractBase implements Exports {
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isQualified() {
-                return !getTargets().isEmpty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                int hashCode = getModifiers();
-                return hashCode + 17 * getTargets().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(Object other) {
-                if (!(other instanceof Exports)) return false;
-                Exports exports = (Exports) other;
-                return getModifiers() == exports.getModifiers() && getTargets().equals(exports.getTargets());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "Opens{"
-                        + "targets=" + getTargets()
-                        + ",modifiers=" + getModifiers()
-                        + '}';
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -201,18 +189,12 @@ public interface ModuleDescription extends NamedElement,
                 this.modifiers = modifiers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Set<String> getTargets() {
-                return targets;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return modifiers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -242,32 +224,23 @@ public interface ModuleDescription extends NamedElement,
          */
         abstract class AbstractBase extends ModifierReviewable.AbstractBase implements Opens {
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isQualified() {
-                return !getTargets().isEmpty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int hashCode() {
-                int hashCode = getModifiers();
-                return hashCode + 17 * getTargets().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(Object other) {
-                if (!(other instanceof Opens)) return false;
-                Opens opens = (Opens) other;
-                return getModifiers() == opens.getModifiers() && getTargets().equals(opens.getTargets());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "Opens{"
-                        + "targets=" + getTargets()
-                        + ",modifiers=" + getModifiers()
-                        + '}';
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -297,18 +270,12 @@ public interface ModuleDescription extends NamedElement,
                 this.modifiers = modifiers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Set<String> getTargets() {
-                return targets;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return modifiers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -334,26 +301,17 @@ public interface ModuleDescription extends NamedElement,
 
             @Override
             public int hashCode() {
-                int hashCode = getModifiers();
-                String version = getVersion();
-                return version == null ? hashCode : (hashCode + 17 * version.hashCode());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(Object other) {
-                if (!(other instanceof Requires)) return false;
-                Requires requires = (Requires) other;
-                String version = getVersion();
-                return getModifiers() == requires.getModifiers() && version == null ? requires.getVersion() == null : version.equals(requires.getVersion());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                String version = getVersion();
-                return "Requires{"
-                        + "version=" + (version == null ? "" : '"' + version + '\'')
-                        + ",modifiers=" + getModifiers()
-                        + '}';
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -384,19 +342,13 @@ public interface ModuleDescription extends NamedElement,
                 this.modifiers = modifiers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public String getVersion() {
-                return version;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return modifiers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -421,19 +373,17 @@ public interface ModuleDescription extends NamedElement,
 
             @Override
             public int hashCode() {
-                return getProviders().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(Object other) {
-                if (!(other instanceof Provides)) return false;
-                Provides provides = (Provides) other;
-                return getProviders().equals(provides.getProviders());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "Provides{providers=" + getProviders() + '}';
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -456,11 +406,8 @@ public interface ModuleDescription extends NamedElement,
                 this.providers = providers;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Set<String> getProviders() {
-                return providers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -470,64 +417,23 @@ public interface ModuleDescription extends NamedElement,
      */
     abstract class AbstractBase extends ModifierReviewable.AbstractBase implements ModuleDescription {
 
-        /**
-         * {@inheritDoc}
-         */
         public void accept(ClassVisitor classVisitor) {
-            ModuleVisitor moduleVisitor = classVisitor.visitModule(getActualName(), getModifiers(), getVersion());
-            if (moduleVisitor != null) {
-                String mainClass = getMainClass();
-                if (mainClass != null) {
-                    moduleVisitor.visitMainClass(mainClass.replace('.', '/'));
-                }
-                for (String aPackage : getPackages()) {
-                    moduleVisitor.visitPackage(aPackage.replace('.', '/'));
-                }
-                for (Map.Entry<String, ModuleDescription.Requires> entry : getRequires().entrySet()) {
-                    moduleVisitor.visitRequire(entry.getKey(), entry.getValue().getModifiers(), entry.getValue().getVersion());
-                }
-                for (Map.Entry<String, ModuleDescription.Exports> entry : getExports().entrySet()) {
-                    moduleVisitor.visitExport(entry.getKey().replace('.', '/'),
-                            entry.getValue().getModifiers(),
-                            entry.getValue().getTargets().isEmpty() ? null : entry.getValue().getTargets().toArray(new String[0]));
-                }
-                for (Map.Entry<String, ModuleDescription.Opens> entry : getOpens().entrySet()) {
-                    moduleVisitor.visitOpen(entry.getKey().replace('.', '/'),
-                            entry.getValue().getModifiers(),
-                            entry.getValue().getTargets().isEmpty() ? null : entry.getValue().getTargets().toArray(new String[0]));
-                }
-                for (String use : getUses()) {
-                    moduleVisitor.visitUse(use.replace('.', '/'));
-                }
-                for (Map.Entry<String, ModuleDescription.Provides> entry : getProvides().entrySet()) {
-                    String[] provider = entry.getValue().getProviders().isEmpty() ? null : new String[entry.getValue().getProviders().size()];
-                    if (provider != null) {
-                        Iterator<String> iterator = entry.getValue().getProviders().iterator();
-                        for (int index = 0; index < provider.length; index++) {
-                            provider[index] = iterator.next().replace('.', '/');
-                        }
-                    }
-                    moduleVisitor.visitProvide(entry.getKey().replace('.', '/'), provider);
-                }
-                moduleVisitor.visitEnd();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return 17 * getActualName().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object other) {
-            if (!(other instanceof ModuleDescription)) return false;
-            ModuleDescription module = (ModuleDescription) other;
-            return getActualName().equals(module.getActualName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "module " + getActualName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -578,20 +484,8 @@ public interface ModuleDescription extends NamedElement,
          */
         private final AnnotatedElement module;
 
-        /**
-         * Creates a module description for the supplied module.
-         *
-         * @param module The module to represent.
-         * @return A module description for the supplied module.
-         * @throws IllegalArgumentException If the supplied instance is not a module or if the module is unnamed.
-         */
         public static ModuleDescription of(Object module) {
-            if (!MODULE.isInstance(module)) {
-                throw new IllegalArgumentException("Not a Java module: " + module);
-            } else if (!MODULE.isNamed(module)) {
-                throw new IllegalArgumentException("Not a named module: " + module);
-            }
-            return new ForLoadedModule((AnnotatedElement) module);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -615,158 +509,54 @@ public interface ModuleDescription extends NamedElement,
             this.module = module;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getVersion() {
-            return (String) OPTIONAL.orElse(MODULE_DESCRIPTOR.rawVersion(MODULE.getDescriptor(module)), null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getMainClass() {
-            return (String) OPTIONAL.orElse(MODULE_DESCRIPTOR.mainClass(MODULE.getDescriptor(module)), null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isOpen() {
-            return MODULE_DESCRIPTOR.isOpen(MODULE.getDescriptor(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<String> getPackages() {
-            return MODULE_DESCRIPTOR.packages(MODULE.getDescriptor(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<String> getUses() {
-            return MODULE_DESCRIPTOR.uses(MODULE.getDescriptor(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Exports> getExports() {
-            Map<String, Exports> exports = new LinkedHashMap<String, Exports>();
-            for (Object export : MODULE_DESCRIPTOR.exports(MODULE.getDescriptor(module))) {
-                int modifiers = 0;
-                for (Enum<?> modifier : MODULE_DESCRIPTOR_EXPORTS.modifiers(export)) {
-                    String name = modifier.name();
-                    if (name.equals("SYNTHETIC")) {
-                        modifiers |= Opcodes.ACC_SYNTHETIC;
-                    } else if (name.equals("MANDATED")) {
-                        modifiers |= Opcodes.ACC_MANDATED;
-                    } else {
-                        throw new IllegalStateException("Unknown export modifier: " + name);
-                    }
-                }
-                exports.put(MODULE_DESCRIPTOR_EXPORTS.source(export), new Exports.Simple(MODULE_DESCRIPTOR_EXPORTS.targets(export), modifiers));
-            }
-            return exports;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Opens> getOpens() {
-            Map<String, Opens> opens = new LinkedHashMap<String, Opens>();
-            for (Object open : MODULE_DESCRIPTOR.opens(MODULE.getDescriptor(module))) {
-                int modifiers = 0;
-                for (Enum<?> modifier : MODULE_DESCRIPTOR_OPENS.modifiers(open)) {
-                    String name = modifier.name();
-                    if (name.equals("SYNTHETIC")) {
-                        modifiers |= Opcodes.ACC_SYNTHETIC;
-                    } else if (name.equals("MANDATED")) {
-                        modifiers |= Opcodes.ACC_MANDATED;
-                    } else {
-                        throw new IllegalStateException("Unknown opens modifier: " + name);
-                    }
-                }
-                opens.put(MODULE_DESCRIPTOR_OPENS.source(open), new Opens.Simple(MODULE_DESCRIPTOR_OPENS.targets(open), modifiers));
-            }
-            return opens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Requires> getRequires() {
-            Map<String, Requires> requires = new LinkedHashMap<String, Requires>();
-            for (Object require : MODULE_DESCRIPTOR.requires(MODULE.getDescriptor(module))) {
-                int modifiers = 0;
-                for (Enum<?> modifier : MODULE_DESCRIPTOR_REQUIRES.modifiers(require)) {
-                    String name = modifier.name();
-                    if (name.equals("SYNTHETIC")) {
-                        modifiers |= Opcodes.ACC_SYNTHETIC;
-                    } else if (name.equals("MANDATED")) {
-                        modifiers |= Opcodes.ACC_MANDATED;
-                    } else if (name.equals("TRANSITIVE")) {
-                        modifiers |= Opcodes.ACC_TRANSITIVE;
-                    } else if (name.equals("STATIC")) {
-                        modifiers |= Opcodes.ACC_STATIC_PHASE;
-                    } else {
-                        throw new IllegalStateException("Unknown requires modifier: " + name);
-                    }
-                }
-                requires.put(MODULE_DESCRIPTOR_REQUIRES.name(require), new Requires.Simple(
-                        (String) OPTIONAL.orElse(MODULE_DESCRIPTOR_REQUIRES.rawCompiledVersion(require), null),
-                        modifiers));
-            }
-            return requires;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Provides> getProvides() {
-            Map<String, Provides> provides = new LinkedHashMap<String, Provides>();
-            for (Object require : MODULE_DESCRIPTOR.provides(MODULE.getDescriptor(module))) {
-                provides.put(MODULE_DESCRIPTOR_PROVIDES.service(require), new Provides.Simple(new LinkedHashSet<String>(MODULE_DESCRIPTOR_PROVIDES.providers(require))));
-            }
-            return provides;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            int modifiers = 0;
-            for (Enum<?> modifier : MODULE_DESCRIPTOR.modifiers(MODULE.getDescriptor(module))) {
-                String name = modifier.name();
-                if (name.equals("SYNTHETIC")) {
-                    modifiers |= Opcodes.ACC_SYNTHETIC;
-                } else if (name.equals("MANDATED")) {
-                    modifiers |= Opcodes.ACC_MANDATED;
-                } else if (name.equals("OPEN")) {
-                    modifiers |= Opcodes.ACC_OPEN;
-                } else {
-                    throw new IllegalStateException("Unknown module modifier: " + name);
-                }
-            }
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return MODULE_DESCRIPTOR.name(MODULE.getDescriptor(module));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(module.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1123,17 +913,7 @@ public interface ModuleDescription extends NamedElement,
          * @param provides    The services that this module provides.
          * @param annotations A list of annotations on the described module.
          */
-        public Latent(String name,
-                      int modifiers,
-                      @MaybeNull String version,
-                      @MaybeNull String mainClass,
-                      Set<String> packages,
-                      Map<String, Requires> requires,
-                      Map<String, Exports> exports,
-                      Map<String, Opens> opens,
-                      Set<String> uses,
-                      Map<String, Provides> provides,
-                      List<? extends AnnotationDescription> annotations) {
+        public Latent(String name, int modifiers, @MaybeNull String version, @MaybeNull String mainClass, Set<String> packages, Map<String, Requires> requires, Map<String, Exports> exports, Map<String, Opens> opens, Set<String> uses, Map<String, Provides> provides, List<? extends AnnotationDescription> annotations) {
             this.name = name;
             this.modifiers = modifiers;
             this.version = version;
@@ -1147,83 +927,50 @@ public interface ModuleDescription extends NamedElement,
             this.annotations = annotations;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getVersion() {
-            return version;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String getMainClass() {
-            return mainClass;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<String> getPackages() {
-            return packages;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Exports> getExports() {
-            return exports;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Opens> getOpens() {
-            return opens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Requires> getRequires() {
-            return requires;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Set<String> getUses() {
-            return uses;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Provides> getProvides() {
-            return provides;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Explicit(annotations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

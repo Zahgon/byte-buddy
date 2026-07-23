@@ -19,7 +19,6 @@ import net.bytebuddy.build.Plugin;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Optional;
-
 import javax.inject.Inject;
 import java.io.Serializable;
 
@@ -66,52 +65,27 @@ public class PluginArgument implements Serializable {
         this.value = value;
     }
 
-    /**
-     * Returns the argument index.
-     *
-     * @return The argument index.
-     */
     @Input
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the argument index.
-     *
-     * @param index The argument index.
-     */
     public void setIndex(int index) {
-        this.index = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the argument value.
-     *
-     * @return The argument value.
-     */
     @MaybeNull
     @Optional
     @Input
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the argument value.
-     *
-     * @param value The argument value.
-     */
     public void setValue(@MaybeNull Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves this plugin argument to an argument resolver.
-     *
-     * @return An argument resolver that represents this plugin argument.
-     */
     protected Plugin.Factory.UsingReflection.ArgumentResolver toArgumentResolver() {
-        return new Plugin.Factory.UsingReflection.ArgumentResolver.ForIndex(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

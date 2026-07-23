@@ -16,7 +16,6 @@
 package net.bytebuddy.utility;
 
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.reflect.Constructor;
 import java.util.Comparator;
 
@@ -30,35 +29,7 @@ public enum ConstructorComparator implements Comparator<Constructor<?>> {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public int compare(@MaybeNull Constructor<?> left, @MaybeNull Constructor<?> right) {
-        if (left == right) {
-            return 0;
-        } else if (left == null) {
-            return 1;
-        } else if (right == null) {
-            return -1;
-        }
-        int comparison = left.getName().compareTo(right.getName());
-        if (comparison == 0) {
-            Class<?>[] leftParameterType = left.getParameterTypes(), rightParameterType = right.getParameterTypes();
-            if (leftParameterType.length < rightParameterType.length) {
-                return -1;
-            } else if (leftParameterType.length > rightParameterType.length) {
-                return 1;
-            } else {
-                for (int index = 0; index < leftParameterType.length; index++) {
-                    int comparisonParameterType = leftParameterType[index].getName().compareTo(rightParameterType[index].getName());
-                    if (comparisonParameterType != 0) {
-                        return comparisonParameterType;
-                    }
-                }
-                return 0;
-            }
-        } else {
-            return comparison;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -41,15 +41,12 @@ public class InheritedAnnotationMatcher<T extends TypeDescription> extends Eleme
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getInheritedAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "inheritsAnnotations(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,13 +29,11 @@ import net.bytebuddy.implementation.bytecode.member.FieldAccess;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.security.PrivilegedExceptionAction;
 import java.util.ArrayList;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 
 /**
@@ -91,78 +89,24 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
         this.methodDescription = methodDescription;
     }
 
-    /**
-     * Creates a stack manipulation that loads a method constant onto the operand stack.
-     *
-     * @param methodDescription The method to be loaded onto the stack.
-     * @return A stack manipulation that assigns a method constant for the given method description.
-     */
     public static CanCache of(MethodDescription.InDefinedShape methodDescription) {
-        if (methodDescription.isTypeInitializer()) {
-            return CanCacheIllegal.INSTANCE;
-        } else if (methodDescription.isConstructor()) {
-            return new ForConstructor(methodDescription);
-        } else {
-            return new ForMethod(methodDescription);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack manipulation that loads a method constant onto the operand stack using an {@code java.security.AccessController}.
-     * If the current VM does not support the access controller API, or if {@code net.bytebuddy.securitymanager} is set to false, this
-     * method has the same effect as {@link MethodConstant#of(MethodDescription.InDefinedShape)}.
-     *
-     * @param methodDescription The method to be loaded onto the stack.
-     * @return A stack manipulation that assigns a method constant for the given method description.
-     */
     public static CanCache ofPrivileged(MethodDescription.InDefinedShape methodDescription) {
-        if (DO_PRIVILEGED == null) {
-            return of(methodDescription);
-        }
-        if (methodDescription.isTypeInitializer()) {
-            return CanCacheIllegal.INSTANCE;
-        } else if (methodDescription.isConstructor()) {
-            return new ForConstructor(methodDescription).withPrivilegedLookup();
-        } else {
-            return new ForMethod(methodDescription).withPrivilegedLookup();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of type constant load operations for the given list of parameters.
-     *
-     * @param parameterTypes A list of all type descriptions that should be represented as type constant
-     *                       load operations.
-     * @return A corresponding list of type constant load operations.
-     */
     protected static List<StackManipulation> typeConstantsFor(List<TypeDescription> parameterTypes) {
-        List<StackManipulation> typeConstants = new ArrayList<StackManipulation>(parameterTypes.size());
-        for (TypeDescription parameterType : parameterTypes) {
-            typeConstants.add(ClassConstant.of(parameterType));
-        }
-        return typeConstants;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        return new Compound(
-                ClassConstant.of(methodDescription.getDeclaringType()),
-                methodName(),
-                ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Class.class))
-                        .withValues(typeConstantsFor(methodDescription.getParameters().asTypeList().asErasures())),
-                MethodInvocation.invoke(accessorMethod())
-        ).apply(methodVisitor, implementationContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a method constant that uses an {@code java.security.AccessController} to look up this constant.
-     *
-     * @return A method constant that uses an {@code java.security.AccessController} to look up this constant.
-     */
     protected CanCache withPrivilegedLookup() {
-        return new PrivilegedLookup(methodDescription, methodName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,18 +125,12 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
 
     @Override
     public int hashCode() {
-        return methodDescription.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object other) {
-        if (this == other) {
-            return true;
-        } else if (other == null || getClass() != other.getClass()) {
-            return false;
-        }
-        MethodConstant methodConstant = (MethodConstant) other;
-        return methodDescription.equals(methodConstant.methodDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,25 +143,16 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation cached() {
-            return Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return Illegal.INSTANCE.apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -284,21 +213,16 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
 
         @Override
         protected StackManipulation methodName() {
-            return new TextConstant(methodDescription.getInternalName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected MethodDescription.InDefinedShape accessorMethod() {
-            return methodDescription.isPublic()
-                    ? GET_METHOD
-                    : GET_DECLARED_METHOD;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation cached() {
-            return new CachedMethod(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -342,21 +266,16 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
 
         @Override
         protected StackManipulation methodName() {
-            return Trivial.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected MethodDescription.InDefinedShape accessorMethod() {
-            return methodDescription.isPublic()
-                    ? GET_CONSTRUCTOR
-                    : GET_DECLARED_CONSTRUCTOR;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation cached() {
-            return new CachedConstructor(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -386,59 +305,26 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
             this.methodName = methodName;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return methodName.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            if (DO_PRIVILEGED == null) {
-                throw new IllegalStateException("Privileged method invocation is not supported on the current VM");
-            }
-            TypeDescription auxiliaryType = implementationContext.register(PrivilegedMemberLookupAction.of(methodDescription));
-            return new Compound(
-                    TypeCreation.of(auxiliaryType),
-                    Duplication.SINGLE,
-                    ClassConstant.of(methodDescription.getDeclaringType()),
-                    methodName,
-                    ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Class.class))
-                            .withValues(typeConstantsFor(methodDescription.getParameters().asTypeList().asErasures())),
-                    MethodInvocation.invoke(auxiliaryType.getDeclaredMethods().filter(isConstructor()).getOnly()),
-                    MethodInvocation.invoke(DO_PRIVILEGED),
-                    TypeCasting.to(TypeDescription.ForLoadedType.of(methodDescription.isConstructor()
-                            ? Constructor.class
-                            : Method.class))
-            ).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation cached() {
-            return methodDescription.isConstructor()
-                    ? new CachedConstructor(this)
-                    : new CachedMethod(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return methodDescription.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            PrivilegedLookup privilegedLookup = (PrivilegedLookup) other;
-            return methodDescription.equals(privilegedLookup.methodDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -466,36 +352,22 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
             this.methodConstant = methodConstant;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return methodConstant.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return FieldAccess.forField(implementationContext.cache(methodConstant, METHOD_TYPE))
-                    .read()
-                    .apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return methodConstant.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            CachedMethod cachedMethod = (CachedMethod) other;
-            return methodConstant.equals(cachedMethod.methodConstant);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -523,36 +395,22 @@ public abstract class MethodConstant extends StackManipulation.AbstractBase {
             this.constructorConstant = constructorConstant;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return constructorConstant.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return FieldAccess.forField(implementationContext.cache(constructorConstant, CONSTRUCTOR_TYPE))
-                    .read()
-                    .apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return constructorConstant.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (other == null || getClass() != other.getClass()) {
-                return false;
-            }
-            CachedConstructor cachedConstructor = (CachedConstructor) other;
-            return constructorConstant.equals(cachedConstructor.constructorConstant);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

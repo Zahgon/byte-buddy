@@ -27,14 +27,12 @@ import net.bytebuddy.implementation.bind.MethodDelegationBinder;
 import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.NullConstant;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.concurrent.Callable;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -116,43 +114,12 @@ public @interface DefaultCall {
             NULL_IF_IMPOSSIBLE = annotationProperties.filter(named("nullIfImpossible")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<DefaultCall> getHandledType() {
-            return DefaultCall.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<DefaultCall> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription targetType = target.getType().asErasure();
-            if (!targetType.represents(Runnable.class) && !targetType.represents(Callable.class) && !targetType.represents(Object.class)) {
-                throw new IllegalStateException("A default method call proxy can only be assigned to Runnable or Callable types: " + target);
-            } else if (source.isConstructor()) {
-                return annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)
-                        ? new MethodDelegationBinder.ParameterBinding.Anonymous(NullConstant.INSTANCE)
-                        : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            TypeDescription typeDescription = annotation.getValue(TARGET_TYPE).resolve(TypeDescription.class);
-            Implementation.SpecialMethodInvocation specialMethodInvocation = (typeDescription.represents(void.class)
-                    ? DefaultMethodLocator.Implicit.INSTANCE
-                    : new DefaultMethodLocator.Explicit(typeDescription)).resolve(implementationTarget, source).withCheckedCompatibilityTo(source.asTypeToken());
-            StackManipulation stackManipulation;
-            if (specialMethodInvocation.isValid()) {
-                stackManipulation = new MethodCallProxy.AssignableSignatureCall(specialMethodInvocation, annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class));
-            } else if (annotation.getValue(NULL_IF_IMPOSSIBLE).resolve(Boolean.class)) {
-                stackManipulation = NullConstant.INSTANCE;
-            } else {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(stackManipulation);
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<DefaultCall> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,11 +148,8 @@ public @interface DefaultCall {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget, MethodDescription source) {
-                    return implementationTarget.invokeDefault(source.asSignatureToken());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -210,14 +174,8 @@ public @interface DefaultCall {
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Implementation.SpecialMethodInvocation resolve(Implementation.Target implementationTarget, MethodDescription source) {
-                    if (!typeDescription.isInterface()) {
-                        throw new IllegalStateException(source + " method carries default method call parameter on non-interface type");
-                    }
-                    return implementationTarget.invokeDefault(source.asSignatureToken(), typeDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

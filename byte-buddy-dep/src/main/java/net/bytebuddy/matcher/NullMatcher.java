@@ -31,26 +31,17 @@ public class NullMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> {
      */
     private static final NullMatcher<?> INSTANCE = new NullMatcher<Object>();
 
-    /**
-     * Returns a matcher that only matches {@code null}.
-     *
-     * @param <T> The type of the matched entity.
-     * @return A matcher that only matches {@code null}.
-     */
     @SuppressWarnings("unchecked")
     public static <T> ElementMatcher.Junction<T> make() {
-        return (ElementMatcher.Junction<T>) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        return target == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isNull()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

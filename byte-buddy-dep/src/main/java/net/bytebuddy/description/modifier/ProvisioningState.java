@@ -20,17 +20,12 @@ import org.objectweb.asm.Opcodes;
 /**
  * Describes if a method parameter is mandated, i.e. not explicitly specified in the source code.
  */
-public enum ProvisioningState implements ModifierContributor.ForModule,
-        ModifierContributor.ForModule.OfRequire,
-        ModifierContributor.ForModule.OfExport,
-        ModifierContributor.ForModule.OfOpen,
-        ModifierContributor.ForParameter {
+public enum ProvisioningState implements ModifierContributor.ForModule, ModifierContributor.ForModule.OfRequire, ModifierContributor.ForModule.OfExport, ModifierContributor.ForModule.OfOpen, ModifierContributor.ForParameter {
 
     /**
      * Defines a parameter to not be mandated. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Defines a parameter to be mandated.
      */
@@ -50,33 +45,19 @@ public enum ProvisioningState implements ModifierContributor.ForModule,
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_MANDATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if this instance represents a mandated parameter or not.
-     *
-     * @return {@code true} if this instance represents a mandated parameter.
-     */
     public boolean isMandated() {
-        return this == MANDATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

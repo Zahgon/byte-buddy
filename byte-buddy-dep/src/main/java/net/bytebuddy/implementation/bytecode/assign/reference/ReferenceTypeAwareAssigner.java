@@ -31,20 +31,7 @@ public enum ReferenceTypeAwareAssigner implements Assigner {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-        if (source.isPrimitive() || target.isPrimitive()) {
-            return source.equals(target)
-                    ? StackManipulation.Trivial.INSTANCE
-                    : StackManipulation.Illegal.INSTANCE;
-        } else if (source.asErasure().isAssignableTo(target.asErasure())) {
-            return StackManipulation.Trivial.INSTANCE;
-        } else if (typing.isDynamic()) {
-            return TypeCasting.to(target);
-        } else {
-            return StackManipulation.Illegal.INSTANCE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

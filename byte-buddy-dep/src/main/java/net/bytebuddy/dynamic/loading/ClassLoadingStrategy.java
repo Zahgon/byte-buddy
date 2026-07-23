@@ -19,7 +19,6 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.File;
 import java.lang.instrument.Instrumentation;
 import java.security.ProtectionDomain;
@@ -71,14 +70,12 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
          * classes once this class loader, its classes or any instances of these classes become unreachable.
          */
         WRAPPER(new WrappingDispatcher(ByteArrayClassLoader.PersistenceHandler.LATENT, WrappingDispatcher.PARENT_FIRST)),
-
         /**
          * The strategy is identical to {@link ClassLoadingStrategy.Default#WRAPPER} but exposes
          * the byte arrays that represent a class by {@link java.lang.ClassLoader#getResourceAsStream(String)}. For
          * this purpose, all class files are persisted as byte arrays withing the wrapping class loader.
          */
         WRAPPER_PERSISTENT(new WrappingDispatcher(ByteArrayClassLoader.PersistenceHandler.MANIFEST, WrappingDispatcher.PARENT_FIRST)),
-
         /**
          * <p>
          * The child-first class loading strategy is a modified version of the
@@ -91,14 +88,12 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
          * </p>
          */
         CHILD_FIRST(new WrappingDispatcher(ByteArrayClassLoader.PersistenceHandler.LATENT, WrappingDispatcher.CHILD_FIRST)),
-
         /**
          * The strategy is identical to {@link ClassLoadingStrategy.Default#CHILD_FIRST} but
          * exposes the byte arrays that represent a class by {@link java.lang.ClassLoader#getResourceAsStream(String)}.
          * For this purpose, all class files are persisted as byte arrays withing the wrapping class loader.
          */
         CHILD_FIRST_PERSISTENT(new WrappingDispatcher(ByteArrayClassLoader.PersistenceHandler.MANIFEST, WrappingDispatcher.CHILD_FIRST)),
-
         /**
          * <p>
          * This strategy does not create a new class loader but injects all classes into the given {@link java.lang.ClassLoader}
@@ -141,46 +136,28 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
             this.dispatcher = dispatcher;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            return dispatcher.load(classLoader, types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Configurable<ClassLoader> with(ProtectionDomain protectionDomain) {
-            return dispatcher.with(protectionDomain);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Configurable<ClassLoader> with(PackageDefinitionStrategy packageDefinitionStrategy) {
-            return dispatcher.with(packageDefinitionStrategy);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Configurable<ClassLoader> with(ClassLoaderDecorator.Factory classLoaderDecoratorFactory) {
-            return dispatcher.with(classLoaderDecoratorFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Configurable<ClassLoader> allowExistingTypes() {
-            return dispatcher.allowExistingTypes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Configurable<ClassLoader> opened() {
-            return dispatcher.opened();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -227,60 +204,34 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
              * @param packageDefinitionStrategy The package definer to be used for querying information on package information.
              * @param forbidExisting            Determines if an exception should be thrown when attempting to load a type that already exists.
              */
-            private InjectionDispatcher(@MaybeNull ProtectionDomain protectionDomain,
-                                        PackageDefinitionStrategy packageDefinitionStrategy,
-                                        boolean forbidExisting) {
+            private InjectionDispatcher(@MaybeNull ProtectionDomain protectionDomain, PackageDefinitionStrategy packageDefinitionStrategy, boolean forbidExisting) {
                 this.protectionDomain = protectionDomain;
                 this.packageDefinitionStrategy = packageDefinitionStrategy;
                 this.forbidExisting = forbidExisting;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-                if (classLoader == null) {
-                    throw new IllegalArgumentException("Cannot inject classes into the bootstrap class loader");
-                }
-                return new ClassInjector.UsingReflection(classLoader,
-                        protectionDomain,
-                        packageDefinitionStrategy,
-                        forbidExisting).inject(types);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(ProtectionDomain protectionDomain) {
-                return new InjectionDispatcher(protectionDomain, packageDefinitionStrategy, forbidExisting);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(PackageDefinitionStrategy packageDefinitionStrategy) {
-                return new InjectionDispatcher(protectionDomain, packageDefinitionStrategy, forbidExisting);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(ClassLoaderDecorator.Factory classLoaderDecoratorFactory) {
-                throw new UnsupportedOperationException("Cannot decorate a class loader when using injection");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> allowExistingTypes() {
-                return new InjectionDispatcher(protectionDomain, packageDefinitionStrategy, false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> opened() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -345,13 +296,7 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
              * @param childFirst         {@code true} if the created class loader should apply child-first semantics.
              */
             protected WrappingDispatcher(ByteArrayClassLoader.PersistenceHandler persistenceHandler, boolean childFirst) {
-                this(NO_PROTECTION_DOMAIN,
-                        PackageDefinitionStrategy.Trivial.INSTANCE,
-                        persistenceHandler,
-                        ClassLoaderDecorator.Factory.NoOp.INSTANCE,
-                        childFirst,
-                        DEFAULT_FORBID_EXISTING,
-                        true);
+                this(NO_PROTECTION_DOMAIN, PackageDefinitionStrategy.Trivial.INSTANCE, persistenceHandler, ClassLoaderDecorator.Factory.NoOp.INSTANCE, childFirst, DEFAULT_FORBID_EXISTING, true);
             }
 
             /**
@@ -365,13 +310,7 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
              * @param forbidExisting              Determines if an exception should be thrown when attempting to load a type that already exists.
              * @param sealed                      {@code true} if the class loader should be sealed.
              */
-            private WrappingDispatcher(@MaybeNull ProtectionDomain protectionDomain,
-                                       PackageDefinitionStrategy packageDefinitionStrategy,
-                                       ByteArrayClassLoader.PersistenceHandler persistenceHandler,
-                                       ClassLoaderDecorator.Factory classLoaderDecoratorFactory,
-                                       boolean childFirst,
-                                       boolean forbidExisting,
-                                       boolean sealed) {
+            private WrappingDispatcher(@MaybeNull ProtectionDomain protectionDomain, PackageDefinitionStrategy packageDefinitionStrategy, ByteArrayClassLoader.PersistenceHandler persistenceHandler, ClassLoaderDecorator.Factory classLoaderDecoratorFactory, boolean childFirst, boolean forbidExisting, boolean sealed) {
                 this.protectionDomain = protectionDomain;
                 this.packageDefinitionStrategy = packageDefinitionStrategy;
                 this.persistenceHandler = persistenceHandler;
@@ -381,48 +320,28 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
                 this.sealed = sealed;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-                return childFirst
-                        ? ByteArrayClassLoader.ChildFirst.load(classLoader, types, protectionDomain, persistenceHandler, packageDefinitionStrategy, classLoaderDecoratorFactory, forbidExisting, sealed)
-                        : ByteArrayClassLoader.load(classLoader, types, protectionDomain, persistenceHandler, packageDefinitionStrategy, classLoaderDecoratorFactory, forbidExisting, sealed);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(ProtectionDomain protectionDomain) {
-                return new WrappingDispatcher(protectionDomain, packageDefinitionStrategy, persistenceHandler, classLoaderDecoratorFactory, childFirst, forbidExisting, sealed);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(PackageDefinitionStrategy packageDefinitionStrategy) {
-                return new WrappingDispatcher(protectionDomain, packageDefinitionStrategy, persistenceHandler, classLoaderDecoratorFactory, childFirst, forbidExisting, sealed);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> with(ClassLoaderDecorator.Factory classLoaderDecoratorFactory) {
-                return new WrappingDispatcher(protectionDomain, packageDefinitionStrategy, persistenceHandler, classLoaderDecoratorFactory, childFirst, forbidExisting, sealed);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> allowExistingTypes() {
-                return new WrappingDispatcher(protectionDomain, packageDefinitionStrategy, persistenceHandler, classLoaderDecoratorFactory, childFirst, false, sealed);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Configurable<ClassLoader> opened() {
-                return new WrappingDispatcher(protectionDomain, packageDefinitionStrategy, persistenceHandler, classLoaderDecoratorFactory, childFirst, forbidExisting, false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -498,64 +417,20 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
             this.classInjector = classInjector;
         }
 
-        /**
-         * Creates a new class loading strategy that uses a {@code java.lang.invoke.MethodHandles$Lookup} instance.
-         *
-         * @param lookup The lookup instance to use for defining new types.
-         * @return A suitable class loading strategy.
-         */
         public static ClassLoadingStrategy<ClassLoader> of(Object lookup) {
-            return new UsingLookup(ClassInjector.UsingLookup.of(lookup));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a class loading strategy using a lookup if available on the current JVM. If the current JVM supports method handles
-         * lookups, a lookup instance will be used. Alternatively, unsafe class definition is used, if supported. If neither strategy is
-         * supported, an exception is thrown. A common use case would be calling this method as in
-         * {@code ClassLoadingStrategy.UsingLookup.withFallback(MethodHandles::lookup)}. Note that the invocation of
-         * {@code MethodHandles.lookup()} is call site sensitive such that it cannot be invoked within Byte Buddy what requires this
-         * external invocation.
-         *
-         * @param lookup A resolver for a lookup instance if the current JVM allows for lookup-based class injection.
-         * @return An appropriate class loading strategy for the current JVM that uses a method handles lookup if available.
-         */
         public static ClassLoadingStrategy<ClassLoader> withFallback(Callable<?> lookup) {
-            return withFallback(lookup, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a class loading strategy using a lookup if available on the current JVM. If the current JVM supports method handles
-         * lookups, a lookup instance will be used. Alternatively, unsafe class definition is used, if supported. If neither strategy is
-         * supported, an exception is thrown. A common use case would be calling this method as in
-         * {@code ClassLoadingStrategy.UsingLookup.withFallback(MethodHandles::lookup)}. Note that the invocation of
-         * {@code MethodHandles.lookup()} is call site sensitive such that it cannot be invoked within Byte Buddy what requires this
-         * external invocation.
-         *
-         * @param lookup  A resolver for a lookup instance if the current JVM allows for lookup-based class injection.
-         * @param wrapper {@code true} if a {@link Default#WRAPPER} strategy should be used as a fallback in case that no injection strategy is available.
-         * @return An appropriate class loading strategy for the current JVM that uses a method handles lookup if available.
-         */
         public static ClassLoadingStrategy<ClassLoader> withFallback(Callable<?> lookup, boolean wrapper) {
-            if (ClassInjector.UsingLookup.isAvailable()) {
-                try {
-                    return of(lookup.call());
-                } catch (Exception exception) {
-                    throw new IllegalStateException(exception);
-                }
-            } else if (ClassInjector.UsingUnsafe.isAvailable()) {
-                return new ClassLoadingStrategy.ForUnsafeInjection();
-            } else if (wrapper) {
-                return Default.WRAPPER;
-            } else {
-                throw new IllegalStateException("Neither lookup or unsafe class injection is available");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            return classInjector.inject(types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -587,14 +462,8 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
             this.folder = folder;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            ClassInjector classInjector = classLoader == null
-                    ? ClassInjector.UsingInstrumentation.of(folder, ClassInjector.UsingInstrumentation.Target.BOOTSTRAP, instrumentation)
-                    : new ClassInjector.UsingReflection(classLoader);
-            return classInjector.inject(types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -627,11 +496,8 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
             this.protectionDomain = protectionDomain;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            return new ClassInjector.UsingUnsafe(classLoader, protectionDomain).inject(types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -665,11 +531,8 @@ public interface ClassLoadingStrategy<T extends ClassLoader> {
             this.protectionDomain = protectionDomain;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull ClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            return new ClassInjector.UsingUnsafe(classLoader, protectionDomain).inject(types);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

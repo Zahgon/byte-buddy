@@ -49,49 +49,11 @@ public final class ClassFileParsingFuzzer {
         throw new UnsupportedOperationException("This class is not supposed to be instantiated");
     }
 
-    /**
-     * The libFuzzer-style entry point that is invoked once per generated input.
-     *
-     * @param data A provider for pseudo-random, coverage-guided input values.
-     */
     public static void fuzzerTestOneInput(FuzzedDataProvider data) {
-        process(data.consumeRemainingAsBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Describes the supplied bytes as a type and forces the lazy parsing paths that represent Byte Buddy's own code.
-     *
-     * @param classFile A byte array that represents a, possibly malformed, class file.
-     */
     public static void process(byte[] classFile) {
-        TypePool typePool = TypePool.Default.of(ClassFileLocator.Simple.of(NAME, classFile));
-        try {
-            TypePool.Resolution resolution = typePool.describe(NAME);
-            if (resolution.isResolved()) {
-                TypeDescription typeDescription = resolution.resolve();
-                typeDescription.getModifiers();
-                typeDescription.getSuperClass(); // Forces generic signature parsing.
-                typeDescription.getInterfaces();
-                typeDescription.getTypeVariables();
-                typeDescription.getDeclaredAnnotations();
-                for (FieldDescription.InDefinedShape field : typeDescription.getDeclaredFields()) {
-                    field.getType();
-                    field.getDeclaredAnnotations();
-                }
-                for (MethodDescription.InDefinedShape method : typeDescription.getDeclaredMethods()) {
-                    method.getReturnType();
-                    method.getParameters();
-                    method.getExceptionTypes();
-                    method.getDeclaredAnnotations();
-                }
-            }
-        } catch (TypePool.Resolution.NoSuchTypeException ignored) {
-            // A type that cannot be resolved is a legitimate, well-defined rejection.
-        } catch (IllegalArgumentException ignored) {
-            // ASM and Byte Buddy reject structurally malformed input with this exception.
-        } catch (IllegalStateException ignored) {
-            // Lazily evaluated, malformed metadata is rejected with this exception.
-        }
-        // A StackOverflowError, OutOfMemoryError or non-terminating loop reaching the fuzzer indicates a defect.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -68,47 +68,35 @@ public interface PackageDescription extends NamedElement.WithRuntimeName, Annota
      */
     abstract class AbstractBase implements PackageDescription {
 
-        /**
-         * {@inheritDoc}
-         */
         public String getInternalName() {
-            return getName().replace('.', '/');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean contains(TypeDescription typeDescription) {
-            return this.equals(typeDescription.getPackage());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDefault() {
-            return getName().equals(EMPTY_NAME);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return getName().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            return this == other || other instanceof PackageDescription && getName().equals(((PackageDescription) other).getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "package " + getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -131,18 +119,12 @@ public interface PackageDescription extends NamedElement.WithRuntimeName, Annota
             this.name = name;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -166,18 +148,12 @@ public interface PackageDescription extends NamedElement.WithRuntimeName, Annota
             this.aPackage = aPackage;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public AnnotationList getDeclaredAnnotations() {
-            return new AnnotationList.ForLoadedAnnotations(aPackage.getDeclaredAnnotations());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getName() {
-            return aPackage.getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

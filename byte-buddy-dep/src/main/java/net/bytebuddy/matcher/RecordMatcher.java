@@ -26,15 +26,12 @@ import net.bytebuddy.description.type.TypeDefinition;
 @HashCodeAndEqualsPlugin.Enhance
 public class RecordMatcher<T extends TypeDefinition> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isRecord();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isRecord()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

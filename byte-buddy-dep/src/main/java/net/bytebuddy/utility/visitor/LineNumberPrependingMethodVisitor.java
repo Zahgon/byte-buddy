@@ -47,15 +47,11 @@ public class LineNumberPrependingMethodVisitor extends ExceptionTableSensitiveMe
 
     @Override
     protected void onAfterExceptionTable() {
-        super.visitLabel(startOfMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitLineNumber(int line, Label start) {
-        if (prependLineNumber) {
-            start = startOfMethod;
-            prependLineNumber = false;
-        }
-        super.visitLineNumber(line, start);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -34,7 +34,6 @@ import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -68,160 +67,48 @@ public abstract class FixedValue implements Implementation {
         this.typing = typing;
     }
 
-    /**
-     * <p>
-     * Returns a fixed value from any intercepted method. The fixed value is stored in the constant pool if this is possible.
-     * Specifically, an argument that is a {@link JavaConstant}, {@link TypeDescription}, primitive, {@link String} or
-     * {@link Class} value is stored in the constant pool.  Since Java 7, {@code MethodHandle} as well as {@code MethodType}
-     * references are also supported. Alternatively, the fixed value is stored in a static field.
-     * </p>
-     * <p>
-     * When a value is stored in the class's constant pool, its identity is lost. If an object's identity is important, the
-     * {@link FixedValue#reference(Object)} method should be used instead.
-     * </p>
-     * <p>
-     * <b>Important</b>: When supplying a method handle or a method type, all types that are implied must be visible to the instrumented
-     * type or an {@link IllegalAccessException} will be thrown at runtime.
-     * </p>
-     *
-     * @param value The fixed value to return from the method.
-     * @return An implementation for the given {@code value}.
-     * @see #value(JavaConstant)
-     * @see #value(TypeDescription)
-     * @see #nullValue()
-     */
     public static AssignerConfigurable value(Object value) {
-        ConstantValue constant = ConstantValue.Simple.wrapOrNull(value);
-        return constant == null
-                ? reference(value)
-                : new ForConstantValue(constant.toStackManipulation(), constant.getTypeDescription());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Other than {@link net.bytebuddy.implementation.FixedValue#value(Object)}, this function
-     * will create a fixed value implementation that will always defined a field in the instrumented class. As a result,
-     * object identity will be preserved between the given {@code value} and the value that is returned by
-     * instrumented methods. The field name can be explicitly determined. The field name is generated from the fixed value's
-     * hash code.
-     *
-     * @param value The fixed value to be returned by methods that are instrumented by this implementation.
-     * @return An implementation for the given {@code value}.
-     */
     public static AssignerConfigurable reference(Object value) {
-        return reference(value, ForValue.PREFIX + "$" + RandomString.hashOf(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Other than {@link net.bytebuddy.implementation.FixedValue#value(Object)}, this function
-     * will create a fixed value implementation that will always defined a field in the instrumented class. As a result,
-     * object identity will be preserved between the given {@code value} and the value that is returned by
-     * instrumented methods. The field name can be explicitly determined.
-     *
-     * @param value The fixed value to be returned by methods that are instrumented by this implementation.
-     * @param name  The name of the field for storing the fixed value.
-     * @return An implementation for the given {@code value}.
-     */
     public static AssignerConfigurable reference(Object value, String name) {
-        return new ForValue(value, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the given type in form of a loaded type. The value is loaded from the written class's constant pool.
-     *
-     * @param type The type to return from the method.
-     * @return An implementation for the given {@code value}.
-     */
     public static AssignerConfigurable value(TypeDescription type) {
-        return new ForConstantValue(ClassConstant.of(type), TypeDescription.ForLoadedType.of(Class.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the loaded version of the given {@link JavaConstant}. The value is loaded from the written class's constant pool.
-     *
-     * @param constant The type to return from the method.
-     * @return An implementation for the given {@code value}.
-     */
     public static AssignerConfigurable value(ConstantValue constant) {
-        return new ForConstantValue(constant.toStackManipulation(), constant.getTypeDescription());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the loaded version of the given {@link JavaConstant}. The value is loaded from the written class's constant pool.
-     *
-     * @param constant The type to return from the method.
-     * @return An implementation for the given {@code value}.
-     */
     public static AssignerConfigurable value(JavaConstant constant) {
-        return value((ConstantValue) constant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the argument at the specified index.
-     *
-     * @param index The index of the argument to return.
-     * @return An implementation of a method that returns the argument at the specified index.
-     */
     public static AssignerConfigurable argument(int index) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Argument index cannot be negative: " + index);
-        }
-        return new ForArgument(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code this} from an instrumented method.
-     *
-     * @return An implementation that returns {@code this} from a method.
-     */
     public static AssignerConfigurable self() {
-        return new ForThisValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@code null} value from an instrumented method.
-     *
-     * @return An implementation that returns {@code null} from a method.
-     */
     public static Implementation nullValue() {
-        return ForNullValue.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the origin type from an instrumented method.
-     *
-     * @return An implementation that returns the origin type of the current instrumented type.
-     */
     public static AssignerConfigurable originType() {
-        return new ForOriginType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Blueprint method that for applying the actual implementation.
-     *
-     * @param methodVisitor         The method visitor to which the implementation is applied to.
-     * @param implementationContext The implementation context for the given implementation.
-     * @param instrumentedMethod    The instrumented method that is target of the implementation.
-     * @param typeDescription       A description of the type of the fixed value that is loaded by the
-     *                              {@code valueLoadingInstruction}.
-     * @param stackManipulation     A stack manipulation that represents the loading of the fixed value onto the
-     *                              operand stack.
-     * @return A representation of the stack and variable array sized that are required for this implementation.
-     */
-    protected ByteCodeAppender.Size apply(MethodVisitor methodVisitor,
-                                          Context implementationContext,
-                                          MethodDescription instrumentedMethod,
-                                          TypeDescription.Generic typeDescription,
-                                          StackManipulation stackManipulation) {
-        StackManipulation assignment = assigner.assign(typeDescription, instrumentedMethod.getReturnType(), typing);
-        if (!assignment.isValid()) {
-            throw new IllegalArgumentException("Cannot return value of type " + typeDescription + " for " + instrumentedMethod);
-        }
-        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                stackManipulation,
-                assignment,
-                MethodReturn.of(instrumentedMethod.getReturnType())
-        ).apply(methodVisitor, implementationContext);
-        return new ByteCodeAppender.Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+    protected ByteCodeAppender.Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod, TypeDescription.Generic typeDescription, StackManipulation stackManipulation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,31 +138,16 @@ public abstract class FixedValue implements Implementation {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            if (instrumentedMethod.getReturnType().isPrimitive()) {
-                throw new IllegalStateException("Cannot return null from " + instrumentedMethod);
-            }
-            return new ByteCodeAppender.Simple(
-                    NullConstant.INSTANCE,
-                    MethodReturn.REFERENCE
-            ).apply(methodVisitor, implementationContext, instrumentedMethod);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -301,25 +173,16 @@ public abstract class FixedValue implements Implementation {
             super(assigner, typing);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForOriginType(assigner, typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getOriginType().asErasure());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -342,15 +205,8 @@ public abstract class FixedValue implements Implementation {
                 this.originType = originType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                return ForOriginType.this.apply(methodVisitor,
-                        implementationContext,
-                        instrumentedMethod,
-                        TypeDescription.ForLoadedType.of(Class.class).asGenericType(),
-                        ClassConstant.of(originType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -377,25 +233,16 @@ public abstract class FixedValue implements Implementation {
             super(assigner, typing);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForThisValue(assigner, typing);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -418,17 +265,8 @@ public abstract class FixedValue implements Implementation {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                if (instrumentedMethod.isStatic() || !instrumentedType.isAssignableTo(instrumentedMethod.getReturnType().asErasure())) {
-                    throw new IllegalStateException("Cannot return 'this' from " + instrumentedMethod);
-                }
-                return new ByteCodeAppender.Simple(
-                        MethodVariableAccess.loadThis(),
-                        MethodReturn.REFERENCE
-                ).apply(methodVisitor, implementationContext, instrumentedMethod);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -466,44 +304,20 @@ public abstract class FixedValue implements Implementation {
             this.index = index;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            if (instrumentedMethod.getParameters().size() <= index) {
-                throw new IllegalStateException(instrumentedMethod + " does not define a parameter with index " + index);
-            }
-            ParameterDescription parameterDescription = instrumentedMethod.getParameters().get(index);
-            StackManipulation stackManipulation = new StackManipulation.Compound(
-                    MethodVariableAccess.load(parameterDescription),
-                    assigner.assign(parameterDescription.getType(), instrumentedMethod.getReturnType(), typing),
-                    MethodReturn.of(instrumentedMethod.getReturnType())
-            );
-            if (!stackManipulation.isValid()) {
-                throw new IllegalStateException("Cannot assign " + instrumentedMethod.getReturnType() + " to " + parameterDescription);
-            }
-            return new Size(stackManipulation.apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForArgument(assigner, typing, index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -561,32 +375,20 @@ public abstract class FixedValue implements Implementation {
             this.loadedType = loadedType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForConstantValue(assigner, typing, valueLoadInstruction, loadedType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            return apply(methodVisitor, implementationContext, instrumentedMethod, loadedType.asGenericType(), valueLoadInstruction);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -636,27 +438,16 @@ public abstract class FixedValue implements Implementation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation withAssigner(Assigner assigner, Assigner.Typing typing) {
-            return new ForValue(assigner, typing, value, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType.withAuxiliaryField(new FieldDescription.Token(name,
-                    Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_VOLATILE | Opcodes.ACC_SYNTHETIC,
-                    TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(value.getClass())), value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new StaticFieldByteCodeAppender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -679,15 +470,8 @@ public abstract class FixedValue implements Implementation {
                 fieldGetAccess = FieldAccess.forField(instrumentedType.getDeclaredFields().filter((named(name))).getOnly()).read();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                return ForValue.this.apply(methodVisitor,
-                        implementationContext,
-                        instrumentedMethod,
-                        TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(value.getClass()),
-                        fieldGetAccess);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

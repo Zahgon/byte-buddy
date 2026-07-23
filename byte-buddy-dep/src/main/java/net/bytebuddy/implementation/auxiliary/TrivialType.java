@@ -24,7 +24,6 @@ import net.bytebuddy.dynamic.scaffold.TypeValidation;
 import net.bytebuddy.dynamic.scaffold.subclass.ConstructorStrategy;
 import net.bytebuddy.implementation.MethodAccessorFactory;
 import net.bytebuddy.utility.RandomString;
-
 import java.util.Collections;
 
 /**
@@ -37,7 +36,6 @@ public enum TrivialType implements AuxiliaryType {
      * A trivial type that defines the {@link SignatureRelevant} annotation.
      */
     SIGNATURE_RELEVANT(true),
-
     /**
      * A non-annotated trivial type.
      */
@@ -57,28 +55,11 @@ public enum TrivialType implements AuxiliaryType {
         this.eager = eager;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getSuffix() {
-        return RandomString.hashOf(name().hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public DynamicType make(String auxiliaryTypeName,
-                            ClassFileVersion classFileVersion,
-                            MethodAccessorFactory methodAccessorFactory) {
-        return new ByteBuddy(classFileVersion)
-                .with(TypeValidation.DISABLED)
-                .with(MethodGraph.Empty.INSTANCE) // avoid parsing the graph
-                .subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                .annotateType(eager
-                        ? Collections.singletonList(AnnotationDescription.Builder.ofType(SignatureRelevant.class).build(false))
-                        : Collections.<AnnotationDescription>emptyList())
-                .name(auxiliaryTypeName)
-                .modifiers(DEFAULT_TYPE_MODIFIER)
-                .make();
+    public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

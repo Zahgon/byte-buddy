@@ -42,15 +42,12 @@ public class DeclaringMethodMatcher<T extends TypeDefinition> extends ElementMat
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getDeclaredMethods());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "declaresMethods(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

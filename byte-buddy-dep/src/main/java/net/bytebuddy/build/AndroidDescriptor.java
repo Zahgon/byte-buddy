@@ -40,7 +40,6 @@ public interface AndroidDescriptor {
          * Denotes a type that comes from the local project.
          */
         LOCAL,
-
         /**
          * Denotes a type that comes from a dependency of the local project.
          */
@@ -56,7 +55,6 @@ public interface AndroidDescriptor {
          * A descriptor that marks all types as {@link TypeScope#LOCAL}.
          */
         LOCAL(TypeScope.LOCAL),
-
         /**
          * A descriptor that marks all types as {@link TypeScope#EXTERNAL}.
          */
@@ -76,11 +74,8 @@ public interface AndroidDescriptor {
             this.typeScope = typeScope;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeScope getTypeScope(TypeDescription typeDescription) {
-            return typeScope;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

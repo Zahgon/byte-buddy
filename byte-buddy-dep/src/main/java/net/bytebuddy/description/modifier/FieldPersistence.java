@@ -26,7 +26,6 @@ public enum FieldPersistence implements ModifierContributor.ForField {
      * Modifier for a non-transient field. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a transient field.
      */
@@ -46,33 +45,19 @@ public enum FieldPersistence implements ModifierContributor.ForField {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_TRANSIENT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this manifestation represents a field that is {@code transient}.
-     *
-     * @return {@code true} if this manifestation represents a field that is {@code transient}.
-     */
     public boolean isTransient() {
-        return (mask & Opcodes.ACC_TRANSIENT) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

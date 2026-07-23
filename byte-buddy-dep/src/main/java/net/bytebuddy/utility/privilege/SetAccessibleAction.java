@@ -16,7 +16,6 @@
 package net.bytebuddy.utility.privilege;
 
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
-
 import java.lang.reflect.AccessibleObject;
 import java.security.PrivilegedAction;
 
@@ -42,11 +41,7 @@ public class SetAccessibleAction<T extends AccessibleObject> implements Privileg
         this.accessibleObject = accessibleObject;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public T run() {
-        accessibleObject.setAccessible(true);
-        return accessibleObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

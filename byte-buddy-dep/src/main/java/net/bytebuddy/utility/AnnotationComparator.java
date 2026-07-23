@@ -16,7 +16,6 @@
 package net.bytebuddy.utility;
 
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.annotation.Annotation;
 import java.util.Comparator;
 
@@ -30,17 +29,7 @@ public enum AnnotationComparator implements Comparator<Annotation> {
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
     public int compare(@MaybeNull Annotation left, @MaybeNull Annotation right) {
-        if (left == right) {
-            return 0;
-        } else if (left == null) {
-            return 1;
-        } else if (right == null) {
-            return -1;
-        }
-        return left.annotationType().getName().compareTo(right.annotationType().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

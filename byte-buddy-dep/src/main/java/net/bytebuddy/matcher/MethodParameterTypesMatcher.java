@@ -18,7 +18,6 @@ package net.bytebuddy.matcher;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.method.ParameterList;
 import net.bytebuddy.description.type.TypeDescription;
-
 import java.util.List;
 
 /**
@@ -43,15 +42,12 @@ public class MethodParameterTypesMatcher<T extends ParameterList<?>> extends Ele
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.asTypeList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasTypes(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

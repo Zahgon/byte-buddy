@@ -22,7 +22,6 @@ import net.bytebuddy.implementation.bytecode.StackSize;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
-
 /**
  * This class is responsible for loading any {@code int} constant onto the operand stack. Note that within the JVM,
  * {@code boolean}, {@code byte}, {@code short} and {@code char} values are represented by integers and can therefore
@@ -34,32 +33,26 @@ public enum IntegerConstant implements StackManipulation {
      * A JVM-type {@code int} constant of value {@code -1}.
      */
     MINUS_ONE(Opcodes.ICONST_M1),
-
     /**
      * A JVM-type {@code int} constant of value {@code 0}.
      */
     ZERO(Opcodes.ICONST_0),
-
     /**
      * A JVM-type {@code int} constant of value {@code 1}.
      */
     ONE(Opcodes.ICONST_1),
-
     /**
      * A JVM-type {@code int} constant of value {@code 2}.
      */
     TWO(Opcodes.ICONST_2),
-
     /**
      * A JVM-type {@code int} constant of value {@code 3}.
      */
     THREE(Opcodes.ICONST_3),
-
     /**
      * A JVM-type {@code int} constant of value {@code 4}.
      */
     FOUR(Opcodes.ICONST_4),
-
     /**
      * A JVM-type {@code int} constant of value {@code 5}.
      */
@@ -84,64 +77,20 @@ public enum IntegerConstant implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Creates a stack manipulation for loading a boolean value onto the stack.
-     *
-     * @param value The {@code boolean} to load onto the stack.
-     * @return The stack manipulation for loading this {@code boolean}.
-     */
     public static StackManipulation forValue(boolean value) {
-        return value ? ONE : ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a stack manipulation for loading an {@code int} value onto the stack.
-     * <p>&nbsp;</p>
-     * This is achieved either by invoking a constant opcode, if any, or by creating a binary push operation.
-     *
-     * @param value The {@code int} (or {@code byte}, {@code short}, {@code char}) value to load onto the stack.
-     * @return A stack manipulation for loading the given value.
-     */
     public static StackManipulation forValue(int value) {
-        switch (value) {
-            case -1:
-                return MINUS_ONE;
-            case 0:
-                return ZERO;
-            case 1:
-                return ONE;
-            case 2:
-                return TWO;
-            case 3:
-                return THREE;
-            case 4:
-                return FOUR;
-            case 5:
-                return FIVE;
-            default:
-                if (value >= Byte.MIN_VALUE && value <= Byte.MAX_VALUE) {
-                    return new SingleBytePush((byte) value);
-                } else if (value >= Short.MIN_VALUE && value <= Short.MAX_VALUE) {
-                    return new TwoBytePush((short) value);
-                } else {
-                    return new ConstantPool(value);
-                }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,12 +114,8 @@ public enum IntegerConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitIntInsn(Opcodes.BIPUSH, value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -195,12 +140,8 @@ public enum IntegerConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitIntInsn(Opcodes.SIPUSH, value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -224,12 +165,8 @@ public enum IntegerConstant implements StackManipulation {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitLdcInsn(value);
-            return SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -26,22 +26,18 @@ public enum TypeManifestation implements ModifierContributor.ForType {
      * Modifier for a non-final, non-abstract, non-interface, non-enum type. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a final class.
      */
     FINAL(Opcodes.ACC_FINAL),
-
     /**
      * Modifier for an abstract class.
      */
     ABSTRACT(Opcodes.ACC_ABSTRACT),
-
     /**
      * Modifier for an interface.
      */
     INTERFACE(Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT),
-
     /**
      * Modifier for an annotation.
      */
@@ -61,60 +57,31 @@ public enum TypeManifestation implements ModifierContributor.ForType {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_FINAL | Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE | Opcodes.ACC_ANNOTATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a type represents a {@code final} type.
-     *
-     * @return {@code true} if a type represents a {@code final} type.
-     */
     public boolean isFinal() {
-        return (mask & Opcodes.ACC_FINAL) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a type represents an {@code abstract} type but not an interface type.
-     *
-     * @return {@code true} if a type represents an {@code abstract} type but not an interface type.
-     */
     public boolean isAbstract() {
-        return (mask & Opcodes.ACC_ABSTRACT) != 0 && !isInterface();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a type represents an interface type.
-     *
-     * @return {@code true} if a type represents an interface type.
-     */
     public boolean isInterface() {
-        return (mask & Opcodes.ACC_INTERFACE) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if a type represents an annotation type.
-     *
-     * @return {@code true} if a type represents an annotation type.
-     */
     public boolean isAnnotation() {
-        return (mask & Opcodes.ACC_ANNOTATION) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

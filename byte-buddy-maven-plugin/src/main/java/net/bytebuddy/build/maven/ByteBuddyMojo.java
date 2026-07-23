@@ -54,7 +54,6 @@ import org.eclipse.aether.resolution.DependencyRequest;
 import org.eclipse.aether.resolution.DependencyResolutionException;
 import org.eclipse.aether.util.graph.visitor.PreorderNodeListGenerator;
 import org.sonatype.plexus.build.incremental.BuildContext;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -242,80 +241,9 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
     @Parameter
     public Integer multiReleaseVersion;
 
-    /**
-     * {@inheritDoc}
-     */
     @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "The security manager is not normally used within Maven.")
     public void execute() throws MojoExecutionException, MojoFailureException {
-        if (project == null || repositorySystem == null || discovery == null) {
-            throw new MojoExecutionException("Plugin is not initialized correctly");
-        } else if (skip) {
-            getLog().info("Not applying instrumentation as a result of plugin configuration.");
-            return;
-        }
-        List<Transformer> transformers = new ArrayList<Transformer>();
-        Set<String> undiscoverable = new HashSet<String>();
-        if (transformations != null) {
-            for (Transformation transformation : transformations) {
-                transformers.add(new Transformer.ForConfiguredPlugin(transformation));
-                if (discovery.isRecordConfiguration()) {
-                    undiscoverable.add(transformation.getPlugin());
-                }
-            }
-        }
-        Map<Coordinate, String> coordinates = new HashMap<Coordinate, String>();
-        if (project.getDependencyManagement() != null) {
-            for (Dependency dependency : project.getDependencyManagement().getDependencies()) {
-                coordinates.put(new Coordinate(dependency.getGroupId(), dependency.getArtifactId()), dependency.getVersion());
-            }
-        }
-        List<String> elements = resolveClassPathElements(coordinates);
-        if (discovery.isDiscover(transformers)) {
-            try {
-                for (String name : Plugin.Engine.Default.scan(ByteBuddyMojo.class.getClassLoader())) {
-                    if (undiscoverable.add(name)) {
-                        transformers.add(new Transformer.ForDiscoveredPlugin(name));
-                        getLog().debug("Registered discovered plugin: " + name);
-                    } else {
-                        getLog().info("Skipping discovered plugin " + name + " which was previously discovered or registered");
-                    }
-                }
-                if (classPathDiscovery) {
-                    List<URL> urls = new ArrayList<URL>(elements.size());
-                    for (String element : elements) {
-                        urls.add(new File(element).toURI().toURL());
-                    }
-                    ClassLoader classLoader = new URLClassLoader(urls.toArray(new URL[0]));
-                    try {
-                        for (String name : Plugin.Engine.Default.scan(classLoader)) {
-                            if (undiscoverable.add(name)) {
-                                transformers.add(new Transformer.ForDiscoveredPlugin.FromClassLoader(name, elements));
-                                getLog().debug("Registered discovered plugin: " + name);
-                            } else {
-                                getLog().info("Skipping discovered plugin " + name + " which was previously discovered or registered");
-                            }
-                        }
-                    } finally {
-                        if (classLoader instanceof Closeable) {
-                            ((Closeable) classLoader).close();
-                        }
-                    }
-                }
-            } catch (IOException exception) {
-                throw new MojoExecutionException("Failed plugin discovery", exception);
-            }
-        }
-        if (transformers.isEmpty()) {
-            getLog().warn("No transformations are specified or discovered. Skipping plugin application.");
-            return;
-        } else {
-            getLog().debug(transformers.size() + " plugins are being applied via configuration and discovery");
-        }
-        try {
-            apply(transformers, elements, coordinates);
-        } catch (IOException exception) {
-            throw new MojoFailureException("Error during writing process", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,138 +268,9 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
      */
     protected abstract void apply(List<Transformer> transformers, List<String> elements, Map<Coordinate, String> coordinates) throws MojoExecutionException, MojoFailureException, IOException;
 
-    /**
-     * Applies the instrumentation.
-     *
-     * @param classPath    An iterable over all class path elements.
-     * @param coordinates  Versions for managed dependencies.
-     * @param transformers The transformers to apply.
-     * @param source       The source for the plugin engine's application.
-     * @param target       The target for the plugin engine's application.
-     * @param file         The file representing the source location.
-     * @param filtered     {@code true} if files are already filtered and should not be checked for staleness.
-     * @return A summary of the applied transformation.
-     * @throws MojoExecutionException If the plugin cannot be applied.
-     * @throws IOException            If an I/O exception occurs.
-     */
     @SuppressWarnings("unchecked")
-    protected Plugin.Engine.Summary transform(List<? extends String> classPath,
-                                              Map<Coordinate, String> coordinates,
-                                              List<Transformer> transformers,
-                                              Plugin.Engine.Source source,
-                                              Plugin.Engine.Target target,
-                                              File file,
-                                              boolean filtered) throws MojoExecutionException, IOException {
-        File staleness = new File(project.getBuild().getDirectory(), "maven-status"
-                + File.separator + execution.getArtifactId()
-                + File.separator + execution.getGoal()
-                + File.separator + execution.getExecutionId()
-                + File.separator + "staleness");
-        StalenessFilter stalenessFilter;
-        if (filtered || staleMilliseconds < 0) {
-            stalenessFilter = null;
-            getLog().debug("Stale file detection is disabled");
-        } else if (staleness.exists()) {
-            stalenessFilter = new StalenessFilter(getLog(), staleness.lastModified() + staleMilliseconds);
-            source = new Plugin.Engine.Source.Filtering(source, stalenessFilter);
-            getLog().debug("Using stale file detection with a margin of " + staleMilliseconds + " milliseconds");
-        } else {
-            stalenessFilter = null;
-            getLog().debug("Did not discover previous staleness file");
-        }
-        List<File> artifacts = new ArrayList<File>(classPath.size());
-        for (String element : classPath) {
-            artifacts.add(new File(element));
-        }
-        ClassLoaderResolver classLoaderResolver = new ClassLoaderResolver(getLog(), repositorySystem, repositorySystemSession == null ? MavenRepositorySystemUtils.newSession() : repositorySystemSession, project.getRemotePluginRepositories());
-        try {
-            List<Plugin.Factory> factories = new ArrayList<Plugin.Factory>(transformers.size());
-            for (Transformer transformer : transformers) {
-                String plugin = transformer.getPlugin();
-                try {
-                    factories.add(new Plugin.Factory.UsingReflection((Class<? extends Plugin>) Class.forName(plugin, false, transformer.toClassLoader(classLoaderResolver, coordinates, project.getGroupId(), project.getArtifactId(), project.getVersion(), project.getPackaging())))
-                            .with(transformer.toArgumentResolvers())
-                            .with(Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(File.class, file),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(Log.class, getLog()),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(BuildLogger.class, new MavenBuildLogger(getLog())),
-                                    Plugin.Factory.UsingReflection.ArgumentResolver.ForType.of(File[].class, artifacts.toArray(new File[0]))));
-                    getLog().info("Resolved plugin: " + plugin);
-                } catch (Throwable throwable) {
-                    throw new MojoExecutionException("Cannot resolve plugin: " + plugin, throwable);
-                }
-            }
-            String managed = coordinates.get(new Coordinate(project.getGroupId(), project.getArtifactId()));
-            EntryPoint entryPoint = (initialization == null ? new Initialization() : initialization).getEntryPoint(classLoaderResolver, project.getGroupId(), project.getArtifactId(), managed == null ? project.getVersion() : managed, project.getPackaging());
-            getLog().info("Resolved entry point: " + entryPoint);
-            String javaVersionString = findJavaVersionString(project, "release");
-            if (javaVersionString == null) {
-                javaVersionString = findJavaVersionString(project, "target");
-            }
-            ClassFileVersion classFileVersion;
-            if (javaVersionString == null) {
-                classFileVersion = ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5);
-                getLog().warn("Could not locate Java target version, build is JDK dependant: " + classFileVersion.getMajorVersion());
-            } else {
-                classFileVersion = ClassFileVersion.ofJavaVersionString(javaVersionString);
-                getLog().debug("Java version detected: " + javaVersionString);
-            }
-            ClassFileVersion multiReleaseClassFileVersion = multiReleaseVersion == null
-                    ? classFileVersion
-                    : ClassFileVersion.ofJavaVersion(multiReleaseVersion);
-            List<ClassFileLocator> classFileLocators = new ArrayList<ClassFileLocator>(artifacts.size());
-            classFileLocators.add(ClassFileLocator.ForClassLoader.ofPlatformLoader());
-            for (File artifact : artifacts) {
-                classFileLocators.add(artifact.isFile()
-                        ? ClassFileLocator.ForJarFile.of(artifact, multiReleaseClassFileVersion)
-                        : ClassFileLocator.ForFolder.of(artifact, multiReleaseClassFileVersion));
-            }
-            ClassFileLocator classFileLocator = new ClassFileLocator.Compound(classFileLocators);
-            Plugin.Engine.Summary summary;
-            try {
-                getLog().info("Processing class files located in in: " + file);
-                Plugin.Engine pluginEngine;
-                try {
-                    pluginEngine = Plugin.Engine.Default.of(entryPoint,
-                            classFileVersion,
-                            suffix == null || suffix.length() == 0 ? MethodNameTransformer.Suffixing.withRandomSuffix() : new MethodNameTransformer.Suffixing(suffix));
-                } catch (Throwable throwable) {
-                    throw new MojoExecutionException("Cannot create plugin engine", throwable);
-                }
-                try {
-                    summary = pluginEngine
-                            .with(extendedParsing ? Plugin.Engine.PoolStrategy.Default.EXTENDED : Plugin.Engine.PoolStrategy.Default.FAST)
-                            .with(classFileLocator)
-                            .with(multiReleaseClassFileVersion)
-                            .with(new TransformationLogger(getLog()))
-                            .withErrorHandlers(Plugin.Engine.ErrorHandler.Enforcing.ALL_TYPES_RESOLVED,
-                                    failOnLiveInitializer ? Plugin.Engine.ErrorHandler.Enforcing.NO_LIVE_INITIALIZERS : Plugin.Engine.Listener.NoOp.INSTANCE,
-                                    failFast ? Plugin.Engine.ErrorHandler.Failing.FAIL_FAST : Plugin.Engine.ErrorHandler.Failing.FAIL_LAST)
-                            .with(threads == 0 ? Plugin.Engine.Dispatcher.ForSerialTransformation.Factory.INSTANCE : new Plugin.Engine.Dispatcher.ForParallelTransformation.WithThrowawayExecutorService.Factory(threads))
-                            .apply(source, target, factories);
-                } catch (Throwable throwable) {
-                    throw new MojoExecutionException("Failed to transform class files in " + file, throwable);
-                }
-            } finally {
-                classFileLocator.close();
-            }
-            if (!summary.getFailed().isEmpty()) {
-                throw new MojoExecutionException(summary.getFailed() + " type transformation(s) have failed");
-            } else if (warnOnEmptyTypeSet && summary.getTransformed().isEmpty()) {
-                if (stalenessFilter != null && stalenessFilter.getFiltered() > 0) {
-                    getLog().info("No types were transformed during plugin execution but " + stalenessFilter.getFiltered() + " class file(s) were considered stale");
-                } else {
-                    getLog().warn("No types were transformed during plugin execution");
-                }
-            } else {
-                getLog().info("Transformed " + summary.getTransformed().size() + " type(s)");
-            }
-            if (!(staleness.getParentFile().isDirectory() || staleness.getParentFile().mkdirs()) || (!staleness.createNewFile() && (!staleness.delete() || !staleness.createNewFile()))) {
-                throw new MojoExecutionException("Failed to define instrumentation staleness: " + staleness.getAbsolutePath());
-            }
-            return summary;
-        } finally {
-            classLoaderResolver.close();
-        }
+    protected Plugin.Engine.Summary transform(List<? extends String> classPath, Map<Coordinate, String> coordinates, List<Transformer> transformers, Plugin.Engine.Source source, Plugin.Engine.Target target, File file, boolean filtered) throws MojoExecutionException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -523,18 +322,8 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
             this.names = names;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected boolean doMatch(Plugin.Engine.Source.Element target) {
-            for (String name : names) {
-                if (target.getName().equals(name + ClassFileLocator.CLASS_FILE_EXTENSION)
-                        || target.getName().startsWith(name + "$")
-                        && target.getName().endsWith(ClassFileLocator.CLASS_FILE_EXTENSION)) {
-                    return true;
-                }
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -573,44 +362,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
         @Override
         protected void apply(List<Transformer> transformers, List<String> elements, Map<Coordinate, String> coordinates) throws MojoExecutionException, IOException {
-            File root = new File(getOutputDirectory());
-            if (!root.exists()) {
-                if (warnOnMissingOutputDirectory) {
-                    getLog().warn("Skipping instrumentation due to missing directory: " + root);
-                } else {
-                    getLog().info("Skipping instrumentation due to missing directory: " + root);
-                }
-                return;
-            } else if (!root.isDirectory()) {
-                throw new MojoExecutionException("Not a directory: " + root);
-            }
-            String sourceDirectory = getSourceDirectory();
-            if (incremental && context != null && sourceDirectory != null) {
-                getLog().debug("Considering incremental build with context: " + context);
-                Plugin.Engine.Source source;
-                if (context.isIncremental()) {
-                    Scanner scanner = context.newScanner(new File(sourceDirectory));
-                    scanner.scan();
-                    List<String> names = new ArrayList<String>();
-                    for (String file : scanner.getIncludedFiles()) {
-                        if (file.endsWith(JAVA_FILE_EXTENSION)) {
-                            names.add(file.substring(0, file.length() - JAVA_FILE_EXTENSION.length()));
-                        }
-                    }
-                    source = new Plugin.Engine.Source.Filtering(new Plugin.Engine.Source.ForFolder(root), new FilePrefixMatcher(names));
-                    getLog().debug("Incrementally processing: " + names);
-                } else {
-                    source = new Plugin.Engine.Source.ForFolder(root);
-                    getLog().debug("Cannot build incrementally - all class files are processed");
-                }
-                Plugin.Engine.Summary summary = transform(elements, coordinates, transformers, source, new Plugin.Engine.Target.ForFolder(root), root, true);
-                for (TypeDescription typeDescription : summary.getTransformed()) {
-                    context.refresh(new File(getOutputDirectory(), typeDescription.getName() + ClassFileLocator.CLASS_FILE_EXTENSION));
-                }
-            } else {
-                getLog().debug("Not applying incremental build with context: " + context);
-                transform(elements, coordinates, transformers, new Plugin.Engine.Source.ForFolder(root), new Plugin.Engine.Target.ForFolder(root), root, false);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -620,13 +372,13 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected String getOutputDirectory() {
-                return project.getBuild().getOutputDirectory();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @MaybeNull
             @Override
             protected String getSourceDirectory() {
-                return project.getBuild().getSourceDirectory();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -638,11 +390,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
                 @Override
                 protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) throws MojoFailureException {
-                    try {
-                        return project.getCompileClasspathElements();
-                    } catch (DependencyResolutionRequiredException exception) {
-                        throw new MojoFailureException("Could not resolve class path", exception);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -655,11 +403,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
                 @Override
                 protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) {
-                    try {
-                        return project.getRuntimeClasspathElements();
-                    } catch (DependencyResolutionRequiredException exception) {
-                        throw new RuntimeException("Could not resolve runtime class path", exception);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -671,22 +415,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
                 @Override
                 protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) {
-                    List<String> classPath = new ArrayList<String>(project.getArtifacts().size() + 1);
-                    String directory = project.getBuild().getOutputDirectory();
-                    if (directory != null) {
-                        classPath.add(directory);
-                    }
-                    for (Artifact artifact : project.getArtifacts()) {
-                        if (artifact.getArtifactHandler().isAddedToClasspath()
-                                && !Artifact.SCOPE_TEST.equals(artifact.getScope())
-                                && !Artifact.SCOPE_IMPORT.equals(artifact.getScope())) {
-                            File file = artifact.getFile();
-                            if (file != null) {
-                                classPath.add(file.getPath());
-                            }
-                        }
-                    }
-                    return classPath;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -699,22 +428,18 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected String getOutputDirectory() {
-                return project.getBuild().getTestOutputDirectory();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @MaybeNull
             @Override
             protected String getSourceDirectory() {
-                return project.getBuild().getTestSourceDirectory();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) throws MojoFailureException {
-                try {
-                    return project.getTestClasspathElements();
-                } catch (DependencyResolutionRequiredException exception) {
-                    throw new MojoFailureException("Could not resolve test class path", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -748,66 +473,16 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
         @Override
         protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) throws MojoExecutionException, MojoFailureException {
-            List<String> classPath = new ArrayList<String>();
-            classPath.add(source);
-            classPath.addAll(resolveImplicitClassPathElements());
-            if (dependencies != null && !dependencies.isEmpty()) {
-                RepositorySystemSession repositorySystemSession = this.repositorySystemSession == null ? MavenRepositorySystemUtils.newSession() : this.repositorySystemSession;
-                for (CoordinateConfiguration dependency : dependencies) {
-                    String managed = coordinates.get(new Coordinate(dependency.getGroupId(project.getGroupId()), dependency.getArtifactId(project.getArtifactId())));
-                    MavenCoordinate mavenCoordinate = dependency.asCoordinate(project.getGroupId(),
-                            project.getArtifactId(),
-                            managed == null ? project.getVersion() : managed,
-                            project.getPackaging());
-                    try {
-                        DependencyNode root = repositorySystem.collectDependencies(
-                                repositorySystemSession,
-                                new CollectRequest(new org.eclipse.aether.graph.Dependency(mavenCoordinate.asArtifact(), "runtime"), project.getRemotePluginRepositories())).getRoot();
-                        repositorySystem.resolveDependencies(repositorySystemSession, new DependencyRequest().setRoot(root));
-                        PreorderNodeListGenerator preorderNodeListGenerator = new PreorderNodeListGenerator();
-                        root.accept(preorderNodeListGenerator);
-                        for (org.eclipse.aether.artifact.Artifact artifact : preorderNodeListGenerator.getArtifacts(false)) {
-                            classPath.add(artifact.getFile().toString());
-                        }
-                    } catch (DependencyCollectionException exception) {
-                        throw new MojoExecutionException("Could not collect dependencies for " + mavenCoordinate, exception);
-                    } catch (DependencyResolutionException exception) {
-                        throw new MojoFailureException("Could not resolve dependencies for " + mavenCoordinate, exception);
-                    }
-                }
-            }
-            return classPath;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves any implicit dependencies that should be added to the class path.
-         *
-         * @return The class path elements of the relevant output directory.
-         * @throws MojoFailureException If the class loader resolution yields a failure.
-         */
         protected List<String> resolveImplicitClassPathElements() throws MojoFailureException {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void apply(List<Transformer> transformers, List<String> elements, Map<Coordinate, String> coordinates) throws MojoExecutionException, MojoFailureException, IOException {
-            File source = new File(this.source), target = new File(this.target);
-            getLog().info("Transforming " + this.source + " to " + this.target);
-            Plugin.Engine.Source resolved;
-            if (source.isDirectory()) {
-                resolved = new Plugin.Engine.Source.ForFolder(source);
-            } else if (source.exists()) {
-                resolved = new Plugin.Engine.Source.ForJarFile(source);
-            } else {
-                throw new MojoFailureException("Source location does not exist: " + source);
-            }
-            transform(elements,
-                    coordinates,
-                    transformers,
-                    resolved,
-                    target.isDirectory() ? new Plugin.Engine.Target.ForFolder(target) : new Plugin.Engine.Target.ForJarFile(target),
-                    source,
-                    false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -819,11 +494,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected List<String> resolveImplicitClassPathElements() throws MojoFailureException {
-                try {
-                    return project.getCompileClasspathElements();
-                } catch (DependencyResolutionRequiredException exception) {
-                    throw new MojoFailureException("Could not resolve class path", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -836,11 +507,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected List<String> resolveImplicitClassPathElements() {
-                try {
-                    return project.getRuntimeClasspathElements();
-                } catch (DependencyResolutionRequiredException exception) {
-                    throw new RuntimeException("Could not resolve runtime class path", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -853,22 +520,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected List<String> resolveImplicitClassPathElements() {
-                List<String> classPath = new ArrayList<String>(project.getArtifacts().size() + 1);
-                String directory = project.getBuild().getOutputDirectory();
-                if (directory != null) {
-                    classPath.add(directory);
-                }
-                for (Artifact artifact : project.getArtifacts()) {
-                    if (artifact.getArtifactHandler().isAddedToClasspath()
-                            && !Artifact.SCOPE_TEST.equals(artifact.getScope())
-                            && !Artifact.SCOPE_IMPORT.equals(artifact.getScope())) {
-                        File file = artifact.getFile();
-                        if (file != null) {
-                            classPath.add(file.getPath());
-                        }
-                    }
-                }
-                return classPath;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -881,11 +533,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected List<String> resolveImplicitClassPathElements() throws MojoFailureException {
-                try {
-                    return project.getTestClasspathElements();
-                } catch (DependencyResolutionRequiredException exception) {
-                    throw new MojoFailureException("Could not resolve test class path", exception);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -912,36 +560,12 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
         @Override
         protected List<String> resolveClassPathElements(Map<Coordinate, String> coordinates) {
-            try {
-                return project.getCompileClasspathElements();
-            } catch (DependencyResolutionRequiredException exception) {
-                throw new RuntimeException("Could not resolve class path", exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void apply(List<Transformer> transformers, List<String> elements, Map<Coordinate, String> coordinates) throws MojoExecutionException, MojoFailureException, IOException {
-            File source = new File(this.source), target = this.target == null ? source : new File(this.target);
-            getLog().info("Transforming dependencies in " + this.source + (this.target == null ? "" : (" to " + this.target)));
-            if (!source.isDirectory()) {
-                throw new MojoFailureException("Expected " + this.source + " to be a folder");
-            } else if (this.target != null && target.isFile()) {
-                throw new MojoFailureException("Did not expect " + this.target + " to be a file");
-            }
-            File[] file = source.listFiles();
-            if (file != null) {
-                for (File aFile : file) {
-                    if (aFile.isFile()) {
-                        transform(elements,
-                                coordinates,
-                                transformers,
-                                new Plugin.Engine.Source.ForJarFile(aFile),
-                                new Plugin.Engine.Target.ForJarFile(new File(target, aFile.getName())),
-                                aFile,
-                                false);
-                    }
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -964,88 +588,52 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
             this.log = log;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDebugEnabled() {
-            return log.isDebugEnabled();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message) {
-            log.debug(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void debug(String message, Throwable throwable) {
-            log.debug(message, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInfoEnabled() {
-            return log.isInfoEnabled();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message) {
-            log.info(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void info(String message, Throwable throwable) {
-            log.info(message, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isWarnEnabled() {
-            return log.isWarnEnabled();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message) {
-            log.warn(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void warn(String message, Throwable throwable) {
-            log.warn(message, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isErrorEnabled() {
-            return log.isErrorEnabled();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message) {
-            log.error(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void error(String message, Throwable throwable) {
-            log.error(message, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1070,27 +658,27 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
         @Override
         public void onTransformation(TypeDescription typeDescription, List<Plugin> plugins) {
-            log.debug("Transformed " + typeDescription + " using " + plugins);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(TypeDescription typeDescription, Plugin plugin, Throwable throwable) {
-            log.warn("Failed to transform " + typeDescription + " using " + plugin, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Map<TypeDescription, List<Throwable>> throwables) {
-            log.warn("Failed to transform " + throwables.size() + " types");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Plugin plugin, Throwable throwable) {
-            log.error("Failed to close " + plugin, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onLiveInitializer(TypeDescription typeDescription, TypeDescription definingType) {
-            log.debug("Discovered live initializer for " + definingType + " as a result of transforming " + typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1150,18 +738,17 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected String getPlugin() throws MojoExecutionException {
-                return transformation.getPlugin();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected List<? extends Plugin.Factory.UsingReflection.ArgumentResolver> toArgumentResolvers() {
-                return transformation.makeArgumentResolvers();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected ClassLoader toClassLoader(ClassLoaderResolver classLoaderResolver, Map<Coordinate, String> coordinates, String groupId, String artifactId, String version, String packaging) throws MojoFailureException, MojoExecutionException {
-                String managed = coordinates.get(new Coordinate(transformation.getGroupId(groupId), transformation.getArtifactId(artifactId)));
-                return classLoaderResolver.resolve(transformation.asCoordinate(groupId, artifactId, managed == null ? version : managed, packaging));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1186,17 +773,17 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
             @Override
             protected String getPlugin() {
-                return plugin;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected List<? extends Plugin.Factory.UsingReflection.ArgumentResolver> toArgumentResolvers() {
-                return Collections.emptyList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected ClassLoader toClassLoader(ClassLoaderResolver classLoaderResolver, Map<Coordinate, String> coordinates, String groupId, String artifactId, String version, String packaging) {
-                return ByteBuddyMojo.class.getClassLoader();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1223,15 +810,7 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
                 @Override
                 @SuppressFBWarnings(value = "DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED", justification = "The security manager is not normally used within Maven.")
                 protected ClassLoader toClassLoader(ClassLoaderResolver classLoaderResolver, Map<Coordinate, String> coordinates, String groupId, String artifactId, String version, String packaging) {
-                    URL[] url = new URL[classPath.size()];
-                    for (int index = 0; index < classPath.size(); index++) {
-                        try {
-                            url[index] = new File(classPath.get(index)).toURI().toURL();
-                        } catch (MalformedURLException exception) {
-                            throw new IllegalStateException("Failed to resolve class path element to URL: " + classPath.get(index), exception);
-                        }
-                    }
-                    return new URLClassLoader(url, ByteBuddyMojo.class.getClassLoader());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1265,20 +844,12 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
 
         @Override
         public int hashCode() {
-            int result = groupId.hashCode();
-            result = 31 * result + artifactId.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object other) {
-            if (this == other) return true;
-            if (other == null || getClass() != other.getClass()) return false;
-
-            Coordinate that = (Coordinate) other;
-
-            if (!groupId.equals(that.groupId)) return false;
-            return artifactId.equals(that.artifactId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1313,30 +884,12 @@ public abstract class ByteBuddyMojo extends AbstractMojo {
             this.latestTimestamp = latestTimestamp;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected boolean doMatch(Plugin.Engine.Source.Element target) {
-            File file = target.resolveAs(File.class);
-            if (file == null) {
-                throw new IllegalStateException("Expected " + target + " to resolve to a file");
-            }
-            if (file.lastModified() < latestTimestamp) {
-                filtered += 1;
-                log.debug("Filtering " + file + " due to staleness: " + file.lastModified());
-                return false;
-            } else {
-                return true;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a count of class files that were filtered as they were created prior to the last build.
-         *
-         * @return The amount of filtered classes.
-         */
         protected int getFiltered() {
-            return filtered;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

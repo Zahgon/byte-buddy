@@ -46,7 +46,6 @@ import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.nullability.UnknownNull;
 import net.bytebuddy.utility.privilege.GetMethodAction;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -73,7 +72,6 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.jar.JarOutputStream;
 import java.util.zip.ZipFile;
-
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
@@ -155,51 +153,22 @@ public interface ClassInjector {
         @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but return null.")
         private static Permission toSuppressAccessChecks() {
             try {
-                return (Permission) Class.forName("java.lang.reflect.ReflectPermission")
-                        .getConstructor(String.class)
-                        .newInstance("suppressAccessChecks");
+                return (Permission) Class.forName("java.lang.reflect.ReflectPermission").getConstructor(String.class).newInstance("suppressAccessChecks");
             } catch (Exception ignored) {
                 return null;
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> inject(Set<? extends TypeDescription> types, ClassFileLocator classFileLocator) {
-            Set<String> names = new LinkedHashSet<String>();
-            for (TypeDescription type : types) {
-                names.add(type.getName());
-            }
-            Map<String, Class<?>> loadedTypes = injectRaw(names, classFileLocator);
-            Map<TypeDescription, Class<?>> result = new HashMap<TypeDescription, Class<?>>();
-            for (TypeDescription type : types) {
-                result.put(type, loadedTypes.get(type.getName()));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> inject(Map<? extends TypeDescription, byte[]> types) {
-            Map<String, byte[]> binaryRepresentations = new LinkedHashMap<String, byte[]>();
-            for (Map.Entry<? extends TypeDescription, byte[]> entry : types.entrySet()) {
-                binaryRepresentations.put(entry.getKey().getName(), entry.getValue());
-            }
-            Map<String, Class<?>> loadedTypes = injectRaw(binaryRepresentations);
-            Map<TypeDescription, Class<?>> result = new HashMap<TypeDescription, Class<?>>();
-            for (TypeDescription typeDescription : types.keySet()) {
-                result.put(typeDescription, loadedTypes.get(typeDescription.getName()));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Class<?>> injectRaw(Map<String, byte[]> types) {
-            return injectRaw(types.keySet(), new ClassFileLocator.Simple(types));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -222,9 +191,7 @@ public interface ClassInjector {
         /**
          * The {@code java.lang.SecurityManager#checkPermission} method or {@code null} if not available.
          */
-        private static final Method CHECK_PERMISSION = doPrivileged(new GetMethodAction("java.lang.SecurityManager",
-                "checkPermission",
-                Permission.class));
+        private static final Method CHECK_PERMISSION = doPrivileged(new GetMethodAction("java.lang.SecurityManager", "checkPermission", Permission.class));
 
         /**
          * The class loader into which the classes are to be injected.
@@ -266,10 +233,7 @@ public interface ClassInjector {
          * @param protectionDomain The protection domain to apply during class definition.
          */
         public UsingReflection(ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-            this(classLoader,
-                    protectionDomain,
-                    PackageDefinitionStrategy.Trivial.INSTANCE,
-                    ALLOW_EXISTING_TYPES);
+            this(classLoader, protectionDomain, PackageDefinitionStrategy.Trivial.INSTANCE, ALLOW_EXISTING_TYPES);
         }
 
         /**
@@ -280,10 +244,7 @@ public interface ClassInjector {
          * @param packageDefinitionStrategy The package definer to be queried for package definitions.
          * @param forbidExisting            Determines if an exception should be thrown when attempting to load a type that already exists.
          */
-        public UsingReflection(ClassLoader classLoader,
-                               @MaybeNull ProtectionDomain protectionDomain,
-                               PackageDefinitionStrategy packageDefinitionStrategy,
-                               boolean forbidExisting) {
+        public UsingReflection(ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain, PackageDefinitionStrategy packageDefinitionStrategy, boolean forbidExisting) {
             if (classLoader == null) {
                 throw new IllegalArgumentException("Cannot inject classes into the bootstrap class loader");
             }
@@ -305,91 +266,20 @@ public interface ClassInjector {
             return action.run();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Class<?>> injectRaw(Set<String> names, ClassFileLocator classFileLocator) {
-            Dispatcher dispatcher = DISPATCHER.initialize();
-            Map<String, Class<?>> result = new HashMap<String, Class<?>>();
-            for (String name : names) {
-                synchronized (dispatcher.getClassLoadingLock(classLoader, name)) {
-                    Class<?> type = dispatcher.findClass(classLoader, name);
-                    if (type == null) {
-                        int packageIndex = name.lastIndexOf('.');
-                        if (packageIndex != -1) {
-                            String packageName = name.substring(0, packageIndex);
-                            PackageDefinitionStrategy.Definition definition = packageDefinitionStrategy.define(classLoader, packageName, name);
-                            if (definition.isDefined()) {
-                                Package definedPackage = dispatcher.getDefinedPackage(classLoader, packageName);
-                                if (definedPackage == null) {
-                                    try {
-                                        dispatcher.definePackage(classLoader,
-                                                packageName,
-                                                definition.getSpecificationTitle(),
-                                                definition.getSpecificationVersion(),
-                                                definition.getSpecificationVendor(),
-                                                definition.getImplementationTitle(),
-                                                definition.getImplementationVersion(),
-                                                definition.getImplementationVendor(),
-                                                definition.getSealBase());
-                                    } catch (IllegalStateException exception) {
-                                        // Custom classloaders may call getPackage (instead of getDefinedPackage) from
-                                        // within definePackage, which can cause the package to be defined in an
-                                        // ancestor classloader or find a previously defined one from an ancestor. In
-                                        // this case definePackage will also throw since it considers that package
-                                        // already loaded and will not allow to define it directly in this classloader.
-                                        // To make sure this is the case, call getPackage instead of getDefinedPackage
-                                        // here and verify that we actually have a compatible package defined in an
-                                        // ancestor classloader. This issue is known to happen on WLS14+JDK11.
-                                        definedPackage = dispatcher.getPackage(classLoader, packageName);
-                                        if (definedPackage == null) {
-                                            throw exception;
-                                        } else if (!definition.isCompatibleTo(definedPackage)) {
-                                            throw new SecurityException("Sealing violation for package " + packageName + " (getPackage fallback)");
-                                        }
-                                    }
-                                } else if (!definition.isCompatibleTo(definedPackage)) {
-                                    throw new SecurityException("Sealing violation for package " + packageName);
-                                }
-                            }
-                        }
-                        try {
-                            type = dispatcher.defineClass(classLoader, name, classFileLocator.locate(name).resolve(), protectionDomain);
-                        } catch (IOException exception) {
-                            throw new IllegalStateException("Could not resolve type description for " + name, exception);
-                        }
-                    } else if (forbidExisting) {
-                        throw new IllegalStateException("Cannot inject already loaded type: " + type);
-                    }
-                    result.put(name, type);
-                }
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Indicates if this class injection is available on the current VM.
-         *
-         * @return {@code true} if this class injection is available.
-         */
         public static boolean isAvailable() {
-            return DISPATCHER.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a class injector for the system class loader.
-         *
-         * @return A class injector for the system class loader.
-         */
         public static ClassInjector ofSystemClassLoader() {
-            return new UsingReflection(ClassLoader.getSystemClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -467,15 +357,7 @@ public interface ClassInjector {
              * @param sealBase              The seal base URL or {@code null} if the package should not be sealed.
              * @return The defined package.
              */
-            Package definePackage(ClassLoader classLoader,
-                                  String name,
-                                  @MaybeNull String specificationTitle,
-                                  @MaybeNull String specificationVersion,
-                                  @MaybeNull String specificationVendor,
-                                  @MaybeNull String implementationTitle,
-                                  @MaybeNull String implementationVersion,
-                                  @MaybeNull String implementationVendor,
-                                  @MaybeNull URL sealBase);
+            Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase);
 
             /**
              * Initializes a dispatcher to make non-accessible APIs accessible.
@@ -516,72 +398,36 @@ public interface ClassInjector {
                         this.message = message;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isAvailable() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Dispatcher initialize() {
-                        return this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                        return classLoader;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<?> findClass(ClassLoader classLoader, String name) {
-                        try {
-                            return classLoader.loadClass(name);
-                        } catch (ClassNotFoundException ignored) {
-                            return UNDEFINED;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<?> defineClass(ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                        throw new UnsupportedOperationException("Cannot define class using reflection: " + message);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Package getDefinedPackage(ClassLoader classLoader, String name) {
-                        throw new UnsupportedOperationException("Cannot get defined package using reflection: " + message);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Package getPackage(ClassLoader classLoader, String name) {
-                        throw new UnsupportedOperationException("Cannot get package using reflection: " + message);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Package definePackage(ClassLoader classLoader,
-                                                 String name,
-                                                 @MaybeNull String specificationTitle,
-                                                 @MaybeNull String specificationVersion,
-                                                 @MaybeNull String specificationVendor,
-                                                 @MaybeNull String implementationTitle,
-                                                 @MaybeNull String implementationVersion,
-                                                 @MaybeNull String implementationVendor,
-                                                 @MaybeNull URL sealBase) {
-                        throw new UnsupportedOperationException("Cannot define package using injection: " + message);
+                    public Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -596,24 +442,9 @@ public interface ClassInjector {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                 public Initializable run() {
-                    try {
-                        if (JavaModule.isSupported()) {
-                            return UsingUnsafe.isAvailable()
-                                    ? UsingUnsafeInjection.make()
-                                    : UsingUnsafeOverride.make();
-                        } else {
-                            return Direct.make();
-                        }
-                    } catch (InvocationTargetException exception) {
-                        return new Initializable.Unavailable(exception.getTargetException().getMessage());
-                    } catch (Exception exception) {
-                        return new Initializable.Unavailable(exception.getMessage());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -658,11 +489,7 @@ public interface ClassInjector {
                  * @param getPackage        An instance of {@link ClassLoader#getPackage(String)}.
                  * @param definePackage     An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                  */
-                protected Direct(Method findLoadedClass,
-                                 Method defineClass,
-                                 @MaybeNull Method getDefinedPackage,
-                                 Method getPackage,
-                                 Method definePackage) {
+                protected Direct(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage) {
                     this.findLoadedClass = findLoadedClass;
                     this.defineClass = defineClass;
                     this.getDefinedPackage = getDefinedPackage;
@@ -670,166 +497,38 @@ public interface ClassInjector {
                     this.definePackage = definePackage;
                 }
 
-                /**
-                 * Creates a direct dispatcher.
-                 *
-                 * @return A direct dispatcher for class injection.
-                 * @throws Exception If the creation is impossible.
-                 */
                 @SuppressFBWarnings(value = "DP_DO_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
                 protected static Initializable make() throws Exception {
-                    Method getDefinedPackage;
-                    if (JavaModule.isSupported()) { // Avoid accidental lookup of method with same name in Java 8 J9 VM.
-                        try {
-                            getDefinedPackage = ClassLoader.class.getMethod("getDefinedPackage", String.class);
-                        } catch (NoSuchMethodException ignored) {
-                            getDefinedPackage = null;
-                        }
-                    } else {
-                        getDefinedPackage = null;
-                    }
-                    Method getPackage = ClassLoader.class.getDeclaredMethod("getPackage", String.class);
-                    getPackage.setAccessible(true);
-                    Method findLoadedClass = ClassLoader.class.getDeclaredMethod("findLoadedClass", String.class);
-                    findLoadedClass.setAccessible(true);
-                    Method defineClass = ClassLoader.class.getDeclaredMethod("defineClass",
-                            String.class,
-                            byte[].class,
-                            int.class,
-                            int.class,
-                            ProtectionDomain.class);
-                    defineClass.setAccessible(true);
-                    Method definePackage = ClassLoader.class.getDeclaredMethod("definePackage",
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            URL.class);
-                    definePackage.setAccessible(true);
-                    try {
-                        Method getClassLoadingLock = ClassLoader.class.getDeclaredMethod("getClassLoadingLock", String.class);
-                        getClassLoadingLock.setAccessible(true);
-                        return new ForJava7CapableVm(findLoadedClass,
-                                defineClass,
-                                getDefinedPackage,
-                                getPackage,
-                                definePackage,
-                                getClassLoadingLock);
-                    } catch (NoSuchMethodException ignored) {
-                        return new ForLegacyVm(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher initialize() {
-                    Object securityManager = SYSTEM.getSecurityManager();
-                    if (securityManager != null) {
-                        try {
-                            CHECK_PERMISSION.invoke(securityManager, SUPPRESS_ACCESS_CHECKS);
-                        } catch (InvocationTargetException exception) {
-                            return new Dispatcher.Unavailable(exception.getTargetException().getMessage());
-                        } catch (Exception exception) {
-                            return new Dispatcher.Unavailable(exception.getMessage());
-                        }
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> findClass(ClassLoader classLoader, String name) {
-                    try {
-                        return (Class<?>) findLoadedClass.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    try {
-                        return (Class<?>) defineClass.invoke(classLoader, name, binaryRepresentation, 0, binaryRepresentation.length, protectionDomain);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Package getDefinedPackage(ClassLoader classLoader, String name) {
-                    if (getDefinedPackage == null) {
-                        return getPackage(classLoader, name);
-                    }
-                    try {
-                        return (Package) getDefinedPackage.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Package getPackage(ClassLoader classLoader, String name) {
-                    try {
-                        return (Package) getPackage.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Package definePackage(ClassLoader classLoader,
-                                             String name,
-                                             @MaybeNull String specificationTitle,
-                                             @MaybeNull String specificationVersion,
-                                             @MaybeNull String specificationVendor,
-                                             @MaybeNull String implementationTitle,
-                                             @MaybeNull String implementationVersion,
-                                             @MaybeNull String implementationVendor,
-                                             @MaybeNull URL sealBase) {
-                    try {
-                        return (Package) definePackage.invoke(classLoader,
-                                name,
-                                specificationTitle,
-                                specificationVersion,
-                                specificationVendor,
-                                implementationTitle,
-                                implementationVersion,
-                                implementationVendor,
-                                sealBase);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                public Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -853,27 +552,13 @@ public interface ClassInjector {
                      * @param getPackage          An instance of {@link ClassLoader#getPackage(String)}.
                      * @param definePackage       An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                      */
-                    protected ForJava7CapableVm(Method findLoadedClass,
-                                                Method defineClass,
-                                                @MaybeNull Method getDefinedPackage,
-                                                Method getPackage,
-                                                Method definePackage,
-                                                Method getClassLoadingLock) {
+                    protected ForJava7CapableVm(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage, Method getClassLoadingLock) {
                         super(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
                         this.getClassLoadingLock = getClassLoadingLock;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                        try {
-                            return getClassLoadingLock.invoke(classLoader, name);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException(exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException(exception.getTargetException());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -891,19 +576,12 @@ public interface ClassInjector {
                      * @param getPackage        An instance of {@link ClassLoader#getPackage(String)}.
                      * @param definePackage     An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                      */
-                    protected ForLegacyVm(Method findLoadedClass,
-                                          Method defineClass,
-                                          @MaybeNull Method getDefinedPackage,
-                                          Method getPackage,
-                                          Method definePackage) {
+                    protected ForLegacyVm(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage) {
                         super(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                        return classLoader;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -963,13 +641,7 @@ public interface ClassInjector {
                  * @param getClassLoadingLock The accessor method for using {@code ClassLoader#getClassLoadingLock(String)} or returning the
                  *                            supplied {@link ClassLoader} if this method does not exist on the current VM.
                  */
-                protected UsingUnsafeInjection(Object accessor,
-                                               Method findLoadedClass,
-                                               Method defineClass,
-                                               @MaybeNull Method getDefinedPackage,
-                                               Method getPackage,
-                                               Method definePackage,
-                                               Method getClassLoadingLock) {
+                protected UsingUnsafeInjection(Object accessor, Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage, Method getClassLoadingLock) {
                     this.accessor = accessor;
                     this.findLoadedClass = findLoadedClass;
                     this.defineClass = defineClass;
@@ -979,219 +651,42 @@ public interface ClassInjector {
                     this.getClassLoadingLock = getClassLoadingLock;
                 }
 
-                /**
-                 * Creates an indirect dispatcher.
-                 *
-                 * @return An indirect dispatcher for class creation.
-                 * @throws Exception If the dispatcher cannot be created.
-                 */
                 @SuppressFBWarnings(value = "DP_DO_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
                 protected static Initializable make() throws Exception {
-                    if (Boolean.parseBoolean(java.lang.System.getProperty(UsingUnsafe.SAFE_PROPERTY, Boolean.toString(ClassFileVersion
-                            .ofThisVm()
-                            .isAtLeast(ClassFileVersion.JAVA_V26) || GraalImageCode.getCurrent().isDefined())))) {
-                        return new Initializable.Unavailable("As of Java 26, using Unsafe is disabled by default, set "
-                                + UsingUnsafe.SAFE_PROPERTY + " to true if you want to use the JVM's internal unsafe API "
-                                + "even though it will become unsupported in the future and should be replaced by injection "
-                                + "using method handles: " + UsingLookup.class.getName());
-                    }
-                    Class<?> unsafe = Class.forName("sun.misc.Unsafe");
-                    Field theUnsafe = unsafe.getDeclaredField("theUnsafe");
-                    theUnsafe.setAccessible(true);
-                    Object unsafeInstance = theUnsafe.get(null);
-                    Method getDefinedPackage;
-                    if (JavaModule.isSupported()) { // Avoid accidental lookup of method with same name in Java 8 J9 VM.
-                        try {
-                            getDefinedPackage = ClassLoader.class.getDeclaredMethod("getDefinedPackage", String.class);
-                        } catch (NoSuchMethodException ignored) {
-                            getDefinedPackage = null;
-                        }
-                    } else {
-                        getDefinedPackage = null;
-                    }
-                    DynamicType.Builder<?> builder = new ByteBuddy()
-                            .with(TypeValidation.DISABLED)
-                            .subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                            .name(ClassLoader.class.getName() + "$ByteBuddyAccessor$V1")
-                            .defineMethod("findLoadedClass", Class.class, Visibility.PUBLIC)
-                            .withParameters(ClassLoader.class, String.class)
-                            .intercept(MethodCall.invoke(ClassLoader.class
-                                            .getDeclaredMethod("findLoadedClass", String.class))
-                                    .onArgument(0)
-                                    .withArgument(1))
-                            .defineMethod("defineClass", Class.class, Visibility.PUBLIC)
-                            .withParameters(ClassLoader.class, String.class, byte[].class, int.class, int.class,
-                                    ProtectionDomain.class)
-                            .intercept(MethodCall.invoke(ClassLoader.class
-                                            .getDeclaredMethod("defineClass", String.class, byte[].class, int.class, int.class, ProtectionDomain.class))
-                                    .onArgument(0)
-                                    .withArgument(1, 2, 3, 4, 5))
-                            .defineMethod("getPackage", Package.class, Visibility.PUBLIC)
-                            .withParameters(ClassLoader.class, String.class)
-                            .intercept(MethodCall.invoke(ClassLoader.class
-                                            .getDeclaredMethod("getPackage", String.class))
-                                    .onArgument(0)
-                                    .withArgument(1))
-                            .defineMethod("definePackage", Package.class, Visibility.PUBLIC)
-                            .withParameters(ClassLoader.class, String.class, String.class, String.class, String.class,
-                                    String.class, String.class, String.class, URL.class)
-                            .intercept(MethodCall.invoke(ClassLoader.class
-                                            .getDeclaredMethod("definePackage", String.class, String.class, String.class, String.class, String.class, String.class, String.class, URL.class))
-                                    .onArgument(0)
-                                    .withArgument(1, 2, 3, 4, 5, 6, 7, 8));
-                    if (getDefinedPackage != null) {
-                        builder = builder
-                                .defineMethod("getDefinedPackage", Package.class, Visibility.PUBLIC)
-                                .withParameters(ClassLoader.class, String.class)
-                                .intercept(MethodCall.invoke(getDefinedPackage)
-                                        .onArgument(0)
-                                        .withArgument(1));
-                    }
-                    try {
-                        builder = builder.defineMethod("getClassLoadingLock", Object.class, Visibility.PUBLIC)
-                                .withParameters(ClassLoader.class, String.class)
-                                .intercept(MethodCall.invoke(ClassLoader.class.getDeclaredMethod("getClassLoadingLock", String.class))
-                                        .onArgument(0)
-                                        .withArgument(1));
-                    } catch (NoSuchMethodException ignored) {
-                        builder = builder.defineMethod("getClassLoadingLock", Object.class, Visibility.PUBLIC)
-                                .withParameters(ClassLoader.class, String.class)
-                                .intercept(FixedValue.argument(0));
-                    }
-                    Class<?> type = builder.make()
-                            .load(ClassLoadingStrategy.BOOTSTRAP_LOADER, new ClassLoadingStrategy.ForUnsafeInjection())
-                            .getLoaded();
-                    return new UsingUnsafeInjection(
-                            unsafe.getMethod("allocateInstance", Class.class).invoke(unsafeInstance, type),
-                            type.getMethod("findLoadedClass", ClassLoader.class, String.class),
-                            type.getMethod("defineClass", ClassLoader.class, String.class, byte[].class, int.class, int.class, ProtectionDomain.class),
-                            getDefinedPackage != null ? type.getMethod("getDefinedPackage", ClassLoader.class, String.class) : null,
-                            type.getMethod("getPackage", ClassLoader.class, String.class),
-                            type.getMethod("definePackage", ClassLoader.class, String.class, String.class, String.class, String.class, String.class, String.class, String.class, URL.class),
-                            type.getMethod("getClassLoadingLock", ClassLoader.class, String.class));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher initialize() {
-                    Object securityManager = SYSTEM.getSecurityManager();
-                    if (securityManager != null) {
-                        try {
-                            CHECK_PERMISSION.invoke(securityManager, SUPPRESS_ACCESS_CHECKS);
-                        } catch (InvocationTargetException exception) {
-                            return new Dispatcher.Unavailable(exception.getTargetException().getMessage());
-                        } catch (Exception exception) {
-                            return new Dispatcher.Unavailable(exception.getMessage());
-                        }
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                    try {
-                        return getClassLoadingLock.invoke(accessor, classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> findClass(ClassLoader classLoader, String name) {
-                    try {
-                        return (Class<?>) findLoadedClass.invoke(accessor, classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    try {
-                        return (Class<?>) defineClass.invoke(accessor, classLoader, name, binaryRepresentation, 0, binaryRepresentation.length, protectionDomain);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Package getDefinedPackage(ClassLoader classLoader, String name) {
-                    if (getDefinedPackage == null) {
-                        return getPackage(classLoader, name);
-                    }
-                    try {
-                        return (Package) getDefinedPackage.invoke(accessor, classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Package getPackage(ClassLoader classLoader, String name) {
-                    try {
-                        return (Package) getPackage.invoke(accessor, classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Package definePackage(ClassLoader classLoader,
-                                             String name,
-                                             @MaybeNull String specificationTitle,
-                                             @MaybeNull String specificationVersion,
-                                             @MaybeNull String specificationVendor,
-                                             @MaybeNull String implementationTitle,
-                                             @MaybeNull String implementationVersion,
-                                             @MaybeNull String implementationVendor,
-                                             @MaybeNull URL sealBase) {
-                    try {
-                        return (Package) definePackage.invoke(accessor,
-                                classLoader,
-                                name,
-                                specificationTitle,
-                                specificationVersion,
-                                specificationVendor,
-                                implementationTitle,
-                                implementationVersion,
-                                implementationVendor,
-                                sealBase);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                public Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1236,11 +731,7 @@ public interface ClassInjector {
                  * @param getPackage        An instance of {@link ClassLoader#getPackage(String)}.
                  * @param definePackage     An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                  */
-                protected UsingUnsafeOverride(Method findLoadedClass,
-                                              Method defineClass,
-                                              @MaybeNull Method getDefinedPackage,
-                                              Method getPackage,
-                                              Method definePackage) {
+                protected UsingUnsafeOverride(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage) {
                     this.findLoadedClass = findLoadedClass;
                     this.defineClass = defineClass;
                     this.getDefinedPackage = getDefinedPackage;
@@ -1248,200 +739,38 @@ public interface ClassInjector {
                     this.definePackage = definePackage;
                 }
 
-                /**
-                 * Creates a new initializable class injector using an unsafe field injection.
-                 *
-                 * @return An appropriate initializable.
-                 * @throws Exception If the injector cannot be created.
-                 */
                 @SuppressFBWarnings(value = "DP_DO_INSIDE_DO_PRIVILEGED", justification = "Assuring privilege is explicit user responsibility.")
                 protected static Initializable make() throws Exception {
-                    if (Boolean.parseBoolean(java.lang.System.getProperty(UsingUnsafe.SAFE_PROPERTY, Boolean.toString(ClassFileVersion
-                            .ofThisVm()
-                            .isAtLeast(ClassFileVersion.JAVA_V26) || GraalImageCode.getCurrent().isDefined())))) {
-                        return new Initializable.Unavailable("As of Java 26, using Unsafe is disabled by default, set "
-                                + UsingUnsafe.SAFE_PROPERTY + " to true if you want to use the JVM's internal unsafe API "
-                                + "even though it will become unsupported in the future and should be replaced by injection "
-                                + "using method handles: " + UsingLookup.class.getName());
-                    }
-                    Class<?> unsafeType = Class.forName("sun.misc.Unsafe");
-                    Field theUnsafe = unsafeType.getDeclaredField("theUnsafe");
-                    theUnsafe.setAccessible(true);
-                    Object unsafe = theUnsafe.get(null);
-                    Field override;
-                    try {
-                        override = AccessibleObject.class.getDeclaredField("override");
-                    } catch (NoSuchFieldException ignored) {
-                        // Since Java 12, the override field is hidden from the reflection API. To circumvent this, we
-                        // create a mirror class of AccessibleObject that defines the same fields and has the same field
-                        // layout such that the override field will receive the same class offset. Doing so, we can write to
-                        // the offset location and still set a value to it, despite it being hidden from the reflection API.
-                        override = new ByteBuddy()
-                                .redefine(AccessibleObject.class)
-                                .name("net.bytebuddy.mirror." + AccessibleObject.class.getSimpleName())
-                                .noNestMate()
-                                .visit(new MemberRemoval().stripInvokables(any()))
-                                .make()
-                                .load(AccessibleObject.class.getClassLoader(), ClassLoadingStrategy.Default.WRAPPER.with(AccessibleObject.class.getProtectionDomain()))
-                                .getLoaded()
-                                .getDeclaredField("override");
-                    }
-                    long offset = (Long) unsafeType
-                            .getMethod("objectFieldOffset", Field.class)
-                            .invoke(unsafe, override);
-                    Method putBoolean = unsafeType.getMethod("putBoolean", Object.class, long.class, boolean.class);
-                    Method getDefinedPackage;
-                    if (JavaModule.isSupported()) { // Avoid accidental lookup of method with same name in Java 8 J9 VM.
-                        try {
-                            getDefinedPackage = ClassLoader.class.getMethod("getDefinedPackage", String.class);
-                        } catch (NoSuchMethodException ignored) {
-                            getDefinedPackage = null;
-                        }
-                    } else {
-                        getDefinedPackage = null;
-                    }
-                    Method getPackage = ClassLoader.class.getDeclaredMethod("getPackage", String.class);
-                    putBoolean.invoke(unsafe, getPackage, offset, true);
-                    Method findLoadedClass = ClassLoader.class.getDeclaredMethod("findLoadedClass", String.class);
-                    Method defineClass = ClassLoader.class.getDeclaredMethod("defineClass",
-                            String.class,
-                            byte[].class,
-                            int.class,
-                            int.class,
-                            ProtectionDomain.class);
-                    Method definePackage = ClassLoader.class.getDeclaredMethod("definePackage",
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            String.class,
-                            URL.class);
-                    putBoolean.invoke(unsafe, defineClass, offset, true);
-                    putBoolean.invoke(unsafe, findLoadedClass, offset, true);
-                    putBoolean.invoke(unsafe, definePackage, offset, true);
-                    try {
-                        Method getClassLoadingLock = ClassLoader.class.getDeclaredMethod("getClassLoadingLock", String.class);
-                        putBoolean.invoke(unsafe, getClassLoadingLock, offset, true);
-                        return new ForJava7CapableVm(findLoadedClass,
-                                defineClass,
-                                getDefinedPackage,
-                                getPackage,
-                                definePackage,
-                                getClassLoadingLock);
-                    } catch (NoSuchMethodException ignored) {
-                        return new ForLegacyVm(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher initialize() {
-                    Object securityManager = SYSTEM.getSecurityManager();
-                    if (securityManager != null) {
-                        try {
-                            CHECK_PERMISSION.invoke(securityManager, SUPPRESS_ACCESS_CHECKS);
-                        } catch (InvocationTargetException exception) {
-                            return new Dispatcher.Unavailable(exception.getTargetException().getMessage());
-                        } catch (Exception exception) {
-                            return new Dispatcher.Unavailable(exception.getMessage());
-                        }
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> findClass(ClassLoader classLoader, String name) {
-                    try {
-                        return (Class<?>) findLoadedClass.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    try {
-                        return (Class<?>) defineClass.invoke(classLoader, name, binaryRepresentation, 0, binaryRepresentation.length, protectionDomain);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Package getDefinedPackage(ClassLoader classLoader, String name) {
-                    if (getDefinedPackage == null) {
-                        return getPackage(classLoader, name);
-                    }
-                    try {
-                        return (Package) getDefinedPackage.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Package getPackage(ClassLoader classLoader, String name) {
-                    try {
-                        return (Package) getPackage.invoke(classLoader, name);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Package definePackage(ClassLoader classLoader,
-                                             String name,
-                                             @MaybeNull String specificationTitle,
-                                             @MaybeNull String specificationVersion,
-                                             @MaybeNull String specificationVendor,
-                                             @MaybeNull String implementationTitle,
-                                             @MaybeNull String implementationVersion,
-                                             @MaybeNull String implementationVendor,
-                                             @MaybeNull URL sealBase) {
-                    try {
-                        return (Package) definePackage.invoke(classLoader,
-                                name,
-                                specificationTitle,
-                                specificationVersion,
-                                specificationVendor,
-                                implementationTitle,
-                                implementationVersion,
-                                implementationVendor,
-                                sealBase);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                public Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1465,27 +794,13 @@ public interface ClassInjector {
                      * @param getPackage          An instance of {@link ClassLoader#getPackage(String)}.
                      * @param definePackage       An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                      */
-                    protected ForJava7CapableVm(Method findLoadedClass,
-                                                Method defineClass,
-                                                @MaybeNull Method getDefinedPackage,
-                                                Method getPackage,
-                                                Method definePackage,
-                                                Method getClassLoadingLock) {
+                    protected ForJava7CapableVm(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage, Method getClassLoadingLock) {
                         super(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
                         this.getClassLoadingLock = getClassLoadingLock;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                        try {
-                            return getClassLoadingLock.invoke(classLoader, name);
-                        } catch (IllegalAccessException exception) {
-                            throw new IllegalStateException(exception);
-                        } catch (InvocationTargetException exception) {
-                            throw new IllegalStateException(exception.getTargetException());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1503,19 +818,12 @@ public interface ClassInjector {
                      * @param getPackage        An instance of {@link ClassLoader#getPackage(String)}.
                      * @param definePackage     An instance of {@link ClassLoader#definePackage(String, String, String, String, String, String, String, URL)}.
                      */
-                    protected ForLegacyVm(Method findLoadedClass,
-                                          Method defineClass,
-                                          @MaybeNull Method getDefinedPackage,
-                                          Method getPackage,
-                                          Method definePackage) {
+                    protected ForLegacyVm(Method findLoadedClass, Method defineClass, @MaybeNull Method getDefinedPackage, Method getPackage, Method definePackage) {
                         super(findLoadedClass, defineClass, getDefinedPackage, getPackage, definePackage);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                        return classLoader;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1540,58 +848,28 @@ public interface ClassInjector {
                     this.message = message;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Object getClassLoadingLock(ClassLoader classLoader, String name) {
-                    return classLoader;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> findClass(ClassLoader classLoader, String name) {
-                    try {
-                        return classLoader.loadClass(name);
-                    } catch (ClassNotFoundException ignored) {
-                        return UNDEFINED;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    throw new UnsupportedOperationException("Cannot define class using reflection: " + message);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Package getDefinedPackage(ClassLoader classLoader, String name) {
-                    throw new UnsupportedOperationException("Cannot get defined package using reflection: " + message);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Package getPackage(ClassLoader classLoader, String name) {
-                    throw new UnsupportedOperationException("Cannot get package using reflection: " + message);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Package definePackage(ClassLoader classLoader,
-                                             String name,
-                                             @MaybeNull String specificationTitle,
-                                             @MaybeNull String specificationVersion,
-                                             @MaybeNull String specificationVendor,
-                                             @MaybeNull String implementationTitle,
-                                             @MaybeNull String implementationVersion,
-                                             @MaybeNull String implementationVendor,
-                                             @MaybeNull URL sealBase) {
-                    throw new UnsupportedOperationException("Cannot define package using injection: " + message);
+                public Package definePackage(ClassLoader classLoader, String name, @MaybeNull String specificationTitle, @MaybeNull String specificationVersion, @MaybeNull String specificationVendor, @MaybeNull String implementationTitle, @MaybeNull String implementationVersion, @MaybeNull String implementationVendor, @MaybeNull URL sealBase) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1666,83 +944,28 @@ public interface ClassInjector {
             return action.run();
         }
 
-        /**
-         * Creates class injector that defines a class using a method handle lookup.
-         *
-         * @param lookup The {@code java.lang.invoke.MethodHandles$Lookup} instance to use.
-         * @return An appropriate class injector.
-         */
         public static UsingLookup of(Object lookup) {
-            if (!isAvailable()) {
-                throw new IllegalStateException("The current VM does not support class definition via method handle lookups");
-            } else if (!JavaType.METHOD_HANDLES_LOOKUP.isInstance(lookup)) {
-                throw new IllegalArgumentException("Not a method handle lookup: " + lookup);
-            } else if ((METHOD_HANDLES_LOOKUP.lookupModes(lookup) & PACKAGE_LOOKUP) == 0) {
-                throw new IllegalArgumentException("Lookup does not imply package-access: " + lookup);
-            }
-            return new UsingLookup(lookup);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the lookup type this injector is based upon.
-         *
-         * @return The lookup type.
-         */
         public Class<?> lookupType() {
-            return METHOD_HANDLES_LOOKUP.lookupClass(lookup);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves this injector to use the supplied type's scope.
-         *
-         * @param type The type to resolve the access scope for.
-         * @return An new injector with the specified scope.
-         */
         public UsingLookup in(Class<?> type) {
-            try {
-                return new UsingLookup(METHOD_HANDLES.privateLookupIn(type, lookup));
-            } catch (IllegalAccessException exception) {
-                throw new IllegalStateException("Cannot access " + type.getName() + " from " + lookup, exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Class<?>> injectRaw(Set<String> names, ClassFileLocator classFileLocator) {
-            PackageDescription target = TypeDescription.ForLoadedType.of(lookupType()).getPackage();
-            if (target == null) {
-                throw new IllegalArgumentException("Cannot inject array or primitive type");
-            }
-            Map<String, Class<?>> result = new HashMap<String, Class<?>>();
-            for (String name : names) {
-                int index = name.lastIndexOf('.');
-                if (!target.getName().equals(index == -1 ? "" : name.substring(0, index))) {
-                    throw new IllegalArgumentException(name + " must be defined in the same package as " + lookup);
-                }
-                try {
-                    result.put(name, METHOD_HANDLES_LOOKUP.defineClass(lookup, classFileLocator.locate(name).resolve()));
-                } catch (Exception exception) {
-                    throw new IllegalStateException(exception);
-                }
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if the current VM is capable of defining classes using a method handle lookup.
-         *
-         * @return {@code true} if the current VM is capable of defining classes using a lookup.
-         */
         public static boolean isAvailable() {
-            return JavaType.MODULE.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1821,9 +1044,7 @@ public interface ClassInjector {
         /**
          * The {@code java.lang.SecurityManager#checkPermission} method or {@code null} if not available.
          */
-        private static final Method CHECK_PERMISSION = doPrivileged(new GetMethodAction("java.lang.SecurityManager",
-                "checkPermission",
-                Permission.class));
+        private static final Method CHECK_PERMISSION = doPrivileged(new GetMethodAction("java.lang.SecurityManager", "checkPermission", Permission.class));
 
         /**
          * A lock for the bootstrap loader when injecting.
@@ -1893,86 +1114,28 @@ public interface ClassInjector {
             return action.run();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return dispatcher.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Class<?>> injectRaw(Set<String> names, ClassFileLocator classFileLocator) {
-            Dispatcher dispatcher = this.dispatcher.initialize();
-            Map<String, Class<?>> result = new HashMap<String, Class<?>>();
-            synchronized (classLoader == null
-                    ? BOOTSTRAP_LOADER_LOCK
-                    : classLoader) {
-                for (String name : names) {
-                    try {
-                        result.put(name, Class.forName(name, false, classLoader));
-                    } catch (ClassNotFoundException ignored) {
-                        try {
-                            result.put(name, dispatcher.defineClass(classLoader, name, classFileLocator.locate(name).resolve(), protectionDomain));
-                        } catch (
-                                RuntimeException exception) { // The bootstrap loader lock might be replicated throughout multiple class loaders.
-                            try {
-                                result.put(name, Class.forName(name, false, classLoader));
-                            } catch (ClassNotFoundException ignored2) {
-                                throw exception;
-                            }
-                        } catch (IOException exception) {
-                            throw new IllegalStateException("Failed to resolve binary representation of " + name, exception);
-                        } catch (
-                                Error error) { // The bootstrap loader lock might be replicated throughout multiple class loaders.
-                            try {
-                                result.put(name, Class.forName(name, false, classLoader));
-                            } catch (ClassNotFoundException ignored2) {
-                                throw error;
-                            }
-                        }
-                    }
-                }
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Checks if unsafe class injection is available on the current VM.
-         *
-         * @return {@code true} if unsafe class injection is available on the current VM.
-         */
         public static boolean isAvailable() {
-            return DISPATCHER.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an unsafe class injector for the system class loader.
-         *
-         * @return A class injector for the system class loader.
-         */
         public static ClassInjector ofSystemLoader() {
-            return new UsingUnsafe(ClassLoader.getSystemClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an unsafe class injector for the platform class loader. For VMs of version 8 or older,
-         * the extension class loader is represented instead.
-         *
-         * @return A class injector for the platform class loader.
-         */
         public static ClassInjector ofPlatformLoader() {
-            return new UsingUnsafe(ClassLoader.getSystemClassLoader().getParent());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an unsafe class injector for the boot class loader.
-         *
-         * @return A class injector for the boot loader.
-         */
         public static ClassInjector ofBootLoader() {
-            return new UsingUnsafe(ClassLoadingStrategy.BOOTSTRAP_LOADER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1989,10 +1152,7 @@ public interface ClassInjector {
              * @param protectionDomain     The type's protection domain.
              * @return The defined class.
              */
-            Class<?> defineClass(@MaybeNull ClassLoader classLoader,
-                                 String name,
-                                 byte[] binaryRepresentation,
-                                 @MaybeNull ProtectionDomain protectionDomain);
+            Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain);
 
             /**
              * A class injection dispatcher that is not yet initialized.
@@ -2024,80 +1184,9 @@ public interface ClassInjector {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
                 public Initializable run() {
-                    if (Boolean.parseBoolean(java.lang.System.getProperty(UsingUnsafe.SAFE_PROPERTY, Boolean.toString(ClassFileVersion
-                            .ofThisVm()
-                            .isAtLeast(ClassFileVersion.JAVA_V26) || GraalImageCode.getCurrent().isDefined())))) {
-                        return new Unavailable("As of Java 26, using Unsafe is disabled by default, set "
-                                + UsingUnsafe.SAFE_PROPERTY + " to true if you want to use the JVM's internal unsafe API "
-                                + "even though it will become unsupported in the future and should be replaced by injection "
-                                + "using method handles: " + UsingLookup.class.getName());
-                    }
-                    if (Boolean.parseBoolean(java.lang.System.getProperty(SAFE_PROPERTY, Boolean.toString(GraalImageCode.getCurrent().isDefined())))) {
-                        return new Unavailable("Use of Unsafe was disabled by system property");
-                    }
-                    try {
-                        Class<?> unsafeType = Class.forName("sun.misc.Unsafe");
-                        Field theUnsafe = unsafeType.getDeclaredField("theUnsafe");
-                        theUnsafe.setAccessible(true);
-                        Object unsafe = theUnsafe.get(null);
-                        try {
-                            Method defineClass = unsafeType.getMethod("defineClass",
-                                    String.class,
-                                    byte[].class,
-                                    int.class,
-                                    int.class,
-                                    ClassLoader.class,
-                                    ProtectionDomain.class);
-                            defineClass.setAccessible(true);
-                            return new Enabled(unsafe, defineClass);
-                        } catch (Exception exception) {
-                            try {
-                                Field override;
-                                try {
-                                    override = AccessibleObject.class.getDeclaredField("override");
-                                } catch (NoSuchFieldException ignored) {
-                                    // Since Java 12, the override field is hidden from the reflection API. To circumvent this, we
-                                    // create a mirror class of AccessibleObject that defines the same fields and has the same field
-                                    // layout such that the override field will receive the same class offset. Doing so, we can write to
-                                    // the offset location and still set a value to it, despite it being hidden from the reflection API.
-                                    override = new ByteBuddy()
-                                            .redefine(AccessibleObject.class)
-                                            .name("net.bytebuddy.mirror." + AccessibleObject.class.getSimpleName())
-                                            .noNestMate()
-                                            .visit(new MemberRemoval().stripInvokables(any()))
-                                            .make()
-                                            .load(AccessibleObject.class.getClassLoader(), ClassLoadingStrategy.Default.WRAPPER.with(AccessibleObject.class.getProtectionDomain()))
-                                            .getLoaded()
-                                            .getDeclaredField("override");
-                                }
-                                long offset = (Long) unsafeType
-                                        .getMethod("objectFieldOffset", Field.class)
-                                        .invoke(unsafe, override);
-                                Method putBoolean = unsafeType.getMethod("putBoolean", Object.class, long.class, boolean.class);
-                                Class<?> internalUnsafe = Class.forName("jdk.internal.misc.Unsafe");
-                                Field theUnsafeInternal = internalUnsafe.getDeclaredField("theUnsafe");
-                                putBoolean.invoke(unsafe, theUnsafeInternal, offset, true);
-                                Method defineClassInternal = internalUnsafe.getMethod("defineClass",
-                                        String.class,
-                                        byte[].class,
-                                        int.class,
-                                        int.class,
-                                        ClassLoader.class,
-                                        ProtectionDomain.class);
-                                putBoolean.invoke(unsafe, defineClassInternal, offset, true);
-                                return new Enabled(theUnsafeInternal.get(null), defineClassInternal);
-                            } catch (Exception ignored) {
-                                throw exception;
-                            }
-                        }
-                    } catch (Exception exception) {
-                        return new Unavailable(exception.getMessage());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2128,47 +1217,16 @@ public interface ClassInjector {
                     this.defineClass = defineClass;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher initialize() {
-                    Object securityManager = SYSTEM.getSecurityManager();
-                    if (securityManager != null) {
-                        try {
-                            CHECK_PERMISSION.invoke(securityManager, SUPPRESS_ACCESS_CHECKS);
-                        } catch (InvocationTargetException exception) {
-                            return new Unavailable(exception.getTargetException().getMessage());
-                        } catch (Exception exception) {
-                            return new Unavailable(exception.getMessage());
-                        }
-                    }
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    try {
-                        return (Class<?>) defineClass.invoke(unsafe,
-                                name,
-                                binaryRepresentation,
-                                0,
-                                binaryRepresentation.length,
-                                classLoader,
-                                protectionDomain);
-                    } catch (IllegalAccessException exception) {
-                        throw new IllegalStateException(exception);
-                    } catch (InvocationTargetException exception) {
-                        throw new IllegalStateException(exception.getTargetException());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2192,25 +1250,16 @@ public interface ClassInjector {
                     this.message = message;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Dispatcher initialize() {
-                    throw new UnsupportedOperationException("Could not access Unsafe class: " + message);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    throw new UnsupportedOperationException("Could not access Unsafe class: " + message);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2251,13 +1300,7 @@ public interface ClassInjector {
                         Field theUnsafe = unsafeType.getDeclaredField("theUnsafe");
                         accessResolver.apply(theUnsafe);
                         Object unsafe = theUnsafe.get(null);
-                        Method defineClass = unsafeType.getMethod("defineClass",
-                                String.class,
-                                byte[].class,
-                                int.class,
-                                int.class,
-                                ClassLoader.class,
-                                ProtectionDomain.class);
+                        Method defineClass = unsafeType.getMethod("defineClass", String.class, byte[].class, int.class, int.class, ClassLoader.class, ProtectionDomain.class);
                         accessResolver.apply(defineClass);
                         dispatcher = new Dispatcher.Enabled(unsafe, defineClass);
                     } catch (Exception exception) {
@@ -2276,105 +1319,25 @@ public interface ClassInjector {
                 this.dispatcher = dispatcher;
             }
 
-            /**
-             * Resolves an injection strategy that uses unsafe injection if available and also attempts to open and use
-             * {@code jdk.internal.misc.Unsafe} as a fallback. This method generates a new class and module for opening the
-             * internal package to avoid its exposure to any non-trusted code.
-             *
-             * @param instrumentation The instrumentation instance to use for opening the internal package if required.
-             * @return An appropriate injection strategy.
-             */
             public static Factory resolve(Instrumentation instrumentation) {
-                return resolve(instrumentation, false);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Resolves an injection strategy that uses unsafe injection if available and also attempts to open and use
-             * {@code jdk.internal.misc.Unsafe} as a fallback.
-             *
-             * @param instrumentation The instrumentation instance to use for opening the internal package if required.
-             * @param local           {@code false} if a new class should in a separated class loader and module should be created for
-             *                        opening the {@code jdk.internal.misc} package. This way, the internal package is not exposed to any
-             *                        other classes within this class's module.
-             * @return An appropriate injection strategy.
-             */
-            @SuppressFBWarnings(
-                    value = {"REC_CATCH_EXCEPTION", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"},
-                    justification = "Exception intends to trigger disabled injection strategy. Modules are assumed if module system is supported.")
+            @SuppressFBWarnings(value = { "REC_CATCH_EXCEPTION", "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" }, justification = "Exception intends to trigger disabled injection strategy. Modules are assumed if module system is supported.")
             public static Factory resolve(Instrumentation instrumentation, boolean local) {
-                if (ClassInjector.UsingUnsafe.isAvailable() || !JavaModule.isSupported()) {
-                    return new Factory();
-                } else {
-                    try {
-                        Class<?> type = Class.forName("jdk.internal.misc.Unsafe");
-                        PackageDescription packageDescription = new PackageDescription.ForLoadedPackage(type.getPackage());
-                        JavaModule source = JavaModule.ofType(type), target = JavaModule.ofType(ClassInjector.UsingUnsafe.class);
-                        if (source.isOpened(packageDescription, target)) {
-                            return new Factory();
-                        } else if (local) {
-                            JavaModule module = JavaModule.ofType(AccessResolver.Default.class);
-                            UsingInstrumentation.redefineModule(instrumentation,
-                                    source,
-                                    Collections.singleton(module),
-                                    Collections.<String, Set<JavaModule>>emptyMap(),
-                                    Collections.singletonMap(packageDescription.getName(), Collections.singleton(module)),
-                                    Collections.<Class<?>>emptySet(),
-                                    Collections.<Class<?>, List<Class<?>>>emptyMap());
-                            return new Factory();
-                        } else {
-                            Class<? extends AccessResolver> resolver = new ByteBuddy()
-                                    .subclass(AccessResolver.class)
-                                    .method(named("apply"))
-                                    .intercept(MethodCall.invoke(AccessibleObject.class.getMethod("setAccessible", boolean.class))
-                                            .onArgument(0)
-                                            .with(true))
-                                    .make()
-                                    .load(AccessResolver.class.getClassLoader(), ClassLoadingStrategy.Default.WRAPPER.with(AccessResolver.class.getProtectionDomain()))
-                                    .getLoaded();
-                            JavaModule module = JavaModule.ofType(resolver);
-                            ClassInjector.UsingInstrumentation.redefineModule(instrumentation,
-                                    source,
-                                    Collections.singleton(module),
-                                    Collections.<String, Set<JavaModule>>emptyMap(),
-                                    Collections.singletonMap(packageDescription.getName(), Collections.singleton(module)),
-                                    Collections.<Class<?>>emptySet(),
-                                    Collections.<Class<?>, List<Class<?>>>emptyMap());
-                            return new ClassInjector.UsingUnsafe.Factory(resolver.getConstructor().newInstance());
-                        }
-                    } catch (Exception exception) {
-                        return new Factory(new Dispatcher.Unavailable(exception.getMessage()));
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns {@code true} if this factory creates a valid dispatcher.
-             *
-             * @return {@code true} if this factory creates a valid dispatcher.
-             */
             public boolean isAvailable() {
-                return dispatcher.isAvailable();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a new class injector for the given class loader without a {@link ProtectionDomain}.
-             *
-             * @param classLoader The class loader to inject into or {@code null} to inject into the bootstrap loader.
-             * @return An appropriate class injector.
-             */
             public ClassInjector make(@MaybeNull ClassLoader classLoader) {
-                return make(classLoader, ClassLoadingStrategy.NO_PROTECTION_DOMAIN);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a new class injector for the given class loader and protection domain.
-             *
-             * @param classLoader      The class loader to inject into or {@code null} to inject into the bootstrap loader.
-             * @param protectionDomain The protection domain to apply or {@code null} if no protection domain should be used.
-             * @return An appropriate class injector.
-             */
             public ClassInjector make(@MaybeNull ClassLoader classLoader, @MaybeNull ProtectionDomain protectionDomain) {
-                return new UsingUnsafe(classLoader, protectionDomain, dispatcher);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2399,11 +1362,8 @@ public interface ClassInjector {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(AccessibleObject accessibleObject) {
-                        accessibleObject.setAccessible(true);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2477,10 +1437,7 @@ public interface ClassInjector {
          * @param instrumentation The instrumentation to use for appending to the class path or the boot path.
          * @param randomString    The random string generator to use.
          */
-        protected UsingInstrumentation(File folder,
-                                       Target target,
-                                       Instrumentation instrumentation,
-                                       RandomString randomString) {
+        protected UsingInstrumentation(File folder, Target target, Instrumentation instrumentation, RandomString randomString) {
             this.folder = folder;
             this.target = target;
             this.instrumentation = instrumentation;
@@ -2499,121 +1456,25 @@ public interface ClassInjector {
             return action.run();
         }
 
-        /**
-         * Modifies a module's properties using {@link Instrumentation}.
-         *
-         * @param instrumentation The {@link Instrumentation} instance to use for applying the modification.
-         * @param target          The target module that should be modified.
-         * @param reads           A set of additional modules this module should read.
-         * @param exports         A map of packages to export to a set of modules.
-         * @param opens           A map of packages to open to a set of modules.
-         * @param uses            A set of provider interfaces to use by this module.
-         * @param provides        A map of provider interfaces to provide by this module mapped to the provider implementations.
-         */
-        public static void redefineModule(Instrumentation instrumentation,
-                                          JavaModule target,
-                                          Set<JavaModule> reads,
-                                          Map<String, Set<JavaModule>> exports,
-                                          Map<String, Set<JavaModule>> opens,
-                                          Set<Class<?>> uses,
-                                          Map<Class<?>, List<Class<?>>> provides) {
-            if (!DISPATCHER.isModifiableModule(instrumentation, target.unwrap())) {
-                throw new IllegalArgumentException("Cannot modify module: " + target);
-            }
-            Set<Object> unwrappedReads = new HashSet<Object>();
-            for (JavaModule read : reads) {
-                unwrappedReads.add(read.unwrap());
-            }
-            Map<String, Set<?>> unwrappedExports = new HashMap<String, Set<?>>();
-            for (Map.Entry<String, Set<JavaModule>> entry : exports.entrySet()) {
-                Set<Object> modules = new HashSet<Object>();
-                for (JavaModule module : entry.getValue()) {
-                    modules.add(module.unwrap());
-                }
-                unwrappedExports.put(entry.getKey(), modules);
-            }
-            Map<String, Set<?>> unwrappedOpens = new HashMap<String, Set<?>>();
-            for (Map.Entry<String, Set<JavaModule>> entry : opens.entrySet()) {
-                Set<Object> modules = new HashSet<Object>();
-                for (JavaModule module : entry.getValue()) {
-                    modules.add(module.unwrap());
-                }
-                unwrappedOpens.put(entry.getKey(), modules);
-            }
-            DISPATCHER.redefineModule(instrumentation, target.unwrap(), unwrappedReads, unwrappedExports, unwrappedOpens, uses, provides);
+        public static void redefineModule(Instrumentation instrumentation, JavaModule target, Set<JavaModule> reads, Map<String, Set<JavaModule>> exports, Map<String, Set<JavaModule>> opens, Set<Class<?>> uses, Map<Class<?>, List<Class<?>>> provides) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates an instrumentation-based class injector.
-         *
-         * @param folder          The folder to be used for storing jar files.
-         * @param target          A representation of the target path to which classes are to be appended.
-         * @param instrumentation The instrumentation to use for appending to the class path or the boot path.
-         * @return An appropriate class injector that applies instrumentation.
-         */
         public static ClassInjector of(File folder, Target target, Instrumentation instrumentation) {
-            return new UsingInstrumentation(folder, target, instrumentation, new RandomString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "OS_OPEN_STREAM_EXCEPTION_PATH", justification = "Outer stream holds file handle and is closed")
         public Map<String, Class<?>> injectRaw(Set<String> names, ClassFileLocator classFileLocator) {
-            File file = new File(folder, JAR + randomString.nextString() + "." + JAR);
-            try {
-                if (!file.createNewFile()) {
-                    throw new IllegalStateException("Cannot create file " + file);
-                }
-                try {
-                    OutputStream outputStream = new FileOutputStream(file);
-                    try {
-                        JarOutputStream jarOutputStream = new JarOutputStream(outputStream);
-                        for (String name : names) {
-                            jarOutputStream.putNextEntry(new JarEntry(name.replace('.', '/') + CLASS_FILE_EXTENSION));
-                            jarOutputStream.write(classFileLocator.locate(name).resolve());
-                        }
-                        jarOutputStream.close();
-                    } finally {
-                        outputStream.close();
-                    }
-                    JarFile jarFile = new JarFile(file, false, ZipFile.OPEN_READ);
-                    try {
-                        target.inject(instrumentation, jarFile);
-                    } finally {
-                        jarFile.close();
-                    }
-                    Map<String, Class<?>> result = new HashMap<String, Class<?>>();
-                    for (String name : names) {
-                        result.put(name, Class.forName(name, false, target.getClassLoader()));
-                    }
-                    return result;
-                } finally {
-                    if (!file.delete()) {
-                        file.deleteOnExit();
-                    }
-                }
-            } catch (IOException exception) {
-                throw new IllegalStateException("Cannot write jar file to disk", exception);
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalStateException("Cannot load injected class", exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns {@code true} if this class injector is available on this VM.
-         *
-         * @return {@code true} if this class injector is available on this VM.
-         */
         public static boolean isAvailable() {
-            return ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtLeast(ClassFileVersion.JAVA_V6);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2658,13 +1519,7 @@ public interface ClassInjector {
              * @param uses            A list of types to use additionally.
              * @param provides        A list of types to their implementations to offer additionally.
              */
-            void redefineModule(Instrumentation instrumentation,
-                                @JavaDispatcher.Proxied("java.lang.Module") Object module,
-                                Set<?> reads,
-                                Map<String, Set<?>> exports,
-                                Map<String, Set<?>> opens,
-                                Set<Class<?>> uses,
-                                Map<Class<?>, List<Class<?>>> provides);
+            void redefineModule(Instrumentation instrumentation, @JavaDispatcher.Proxied("java.lang.Module") Object module, Set<?> reads, Map<String, Set<?>> exports, Map<String, Set<?>> opens, Set<Class<?>> uses, Map<Class<?>, List<Class<?>>> provides);
         }
 
         /**
@@ -2676,21 +1531,24 @@ public interface ClassInjector {
              * Representation of the bootstrap class loader.
              */
             BOOTSTRAP(null) {
+
                 @Override
                 protected void inject(Instrumentation instrumentation, JarFile jarFile) {
-                    DISPATCHER.appendToBootstrapClassLoaderSearch(instrumentation, jarFile);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Representation of the system class loader.
              */
             SYSTEM(ClassLoader.getSystemClassLoader()) {
+
                 @Override
                 protected void inject(Instrumentation instrumentation, JarFile jarFile) {
-                    DISPATCHER.appendToSystemClassLoaderSearch(instrumentation, jarFile);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * The class loader to load classes from.
@@ -2707,14 +1565,9 @@ public interface ClassInjector {
                 this.classLoader = classLoader;
             }
 
-            /**
-             * Returns the class loader to load classes from.
-             *
-             * @return The class loader to load classes from.
-             */
             @MaybeNull
             protected ClassLoader getClassLoader() {
-                return classLoader;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2791,71 +1644,28 @@ public interface ClassInjector {
             return action.run();
         }
 
-        /**
-         * Checks if JNA class injection is available on the current VM.
-         *
-         * @return {@code true} if JNA class injection is available on the current VM.
-         */
         public static boolean isAvailable() {
-            return DISPATCHER.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an JNA class injector for the system class loader.
-         *
-         * @return A class injector for the system class loader.
-         */
         public static ClassInjector ofSystemLoader() {
-            return new UsingJna(ClassLoader.getSystemClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an JNA class injector for the platform class loader. For VMs of version 8 or older,
-         * the extension class loader is represented instead.
-         *
-         * @return A class injector for the platform class loader.
-         */
         public static ClassInjector ofPlatformLoader() {
-            return new UsingJna(ClassLoader.getSystemClassLoader().getParent());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns an JNA class injector for the boot class loader.
-         *
-         * @return A class injector for the boot loader.
-         */
         public static ClassInjector ofBootLoader() {
-            return new UsingJna(ClassLoadingStrategy.BOOTSTRAP_LOADER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAlive() {
-            return DISPATCHER.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<String, Class<?>> injectRaw(Set<String> names, ClassFileLocator classFileLocator) {
-            Map<String, Class<?>> result = new HashMap<String, Class<?>>();
-            synchronized (classLoader == null
-                    ? BOOTSTRAP_LOADER_LOCK
-                    : classLoader) {
-                for (String name : names) {
-                    try {
-                        result.put(name, Class.forName(name, false, classLoader));
-                    } catch (ClassNotFoundException ignored) {
-                        try {
-                            result.put(name, DISPATCHER.defineClass(classLoader, name, classFileLocator.locate(name).resolve(), protectionDomain));
-                        } catch (IOException exception) {
-                            throw new IllegalStateException("Failed to resolve binary representation of " + name, exception);
-                        }
-                    }
-                }
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2879,10 +1689,7 @@ public interface ClassInjector {
              * @param protectionDomain     The protection domain to use or {@code null} if no protection domain should be used.
              * @return The class that was defined.
              */
-            Class<?> defineClass(@MaybeNull ClassLoader classLoader,
-                                 String name,
-                                 byte[] binaryRepresentation,
-                                 @MaybeNull ProtectionDomain protectionDomain);
+            Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain);
 
             /**
              * An action for creating a JNA dispatcher.
@@ -2894,24 +1701,9 @@ public interface ClassInjector {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressWarnings("deprecation")
                 public Dispatcher run() {
-                    if (System.getProperty("java.vm.name", "").toUpperCase(Locale.US).contains("J9")) {
-                        return new Unavailable("J9 does not support JNA-based class definition");
-                    }
-                    try {
-                        Map<String, Object> options = new HashMap<String, Object>();
-                        options.put(Library.OPTION_ALLOW_OBJECTS, Boolean.TRUE);
-                        if (Platform.isWindows() && !Platform.is64Bit()) {
-                            options.put(Library.OPTION_FUNCTION_MAPPER, Windows32BitFunctionMapper.INSTANCE);
-                        }
-                        return new Enabled(Native.loadLibrary("jvm", Jvm.class, options));
-                    } catch (Throwable throwable) {
-                        return new Unavailable(throwable.getMessage());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2925,14 +1717,8 @@ public interface ClassInjector {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getFunctionName(NativeLibrary library, Method method) {
-                    if (method.getName().equals("JVM_DefineClass")) {
-                        return "_JVM_DefineClass@24";
-                    }
-                    return method.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2956,23 +1742,12 @@ public interface ClassInjector {
                     this.jvm = jvm;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    return jvm.JVM_DefineClass(JNIEnv.CURRENT,
-                            name.replace('.', '/'),
-                            classLoader,
-                            binaryRepresentation,
-                            binaryRepresentation.length,
-                            protectionDomain);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2996,18 +1771,12 @@ public interface ClassInjector {
                     this.error = error;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAvailable() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<?> defineClass(@MaybeNull ClassLoader classLoader, String name, byte[] binaryRepresentation, @MaybeNull ProtectionDomain protectionDomain) {
-                    throw new UnsupportedOperationException("JNA is not available and JNA-based injection cannot be used: " + error);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3029,12 +1798,7 @@ public interface ClassInjector {
                  * @throws LastErrorException If an error occurs during injection.
                  */
                 @SuppressWarnings("checkstyle:methodname")
-                Class<?> JVM_DefineClass(JNIEnv env,
-                                         String name,
-                                         @MaybeNull ClassLoader classLoader,
-                                         byte[] binaryRepresentation,
-                                         int length,
-                                         @MaybeNull ProtectionDomain protectionDomain) throws LastErrorException;
+                Class<?> JVM_DefineClass(JNIEnv env, String name, @MaybeNull ClassLoader classLoader, byte[] binaryRepresentation, int length, @MaybeNull ProtectionDomain protectionDomain) throws LastErrorException;
             }
         }
     }

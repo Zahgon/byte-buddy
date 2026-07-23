@@ -28,17 +28,14 @@ public enum Division implements StackManipulation {
      * Divides two integers or integer-compatible values.
      */
     INTEGER(Opcodes.IDIV, StackSize.SINGLE),
-
     /**
      * Divides two longs.
      */
     LONG(Opcodes.LDIV, StackSize.DOUBLE),
-
     /**
      * Divides two floats.
      */
     FLOAT(Opcodes.FDIV, StackSize.SINGLE),
-
     /**
      * Divides two doubles.
      */
@@ -65,18 +62,11 @@ public enum Division implements StackManipulation {
         this.stackSize = stackSize;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return stackSize.toDecreasingSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

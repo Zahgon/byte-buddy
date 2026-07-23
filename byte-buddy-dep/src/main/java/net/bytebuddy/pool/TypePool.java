@@ -62,7 +62,6 @@ import org.objectweb.asm.TypePath;
 import org.objectweb.asm.TypeReference;
 import org.objectweb.asm.signature.SignatureReader;
 import org.objectweb.asm.signature.SignatureVisitor;
-
 import javax.annotation.Nonnull;
 import java.io.IOException;
 import java.lang.annotation.Annotation;
@@ -82,7 +81,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static net.bytebuddy.matcher.ElementMatchers.hasDescriptor;
 import static net.bytebuddy.matcher.ElementMatchers.hasMethodName;
 import static net.bytebuddy.matcher.ElementMatchers.is;
@@ -149,18 +147,12 @@ public interface TypePool {
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription resolve() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -184,18 +176,12 @@ public interface TypePool {
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription resolve() {
-                throw new NoSuchTypeException(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -224,13 +210,8 @@ public interface TypePool {
                 this.name = name;
             }
 
-            /**
-             * Returns the name of the type that could not be resolved.
-             *
-             * @return The name of the type that could not be resolved.
-             */
             public String getName() {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -281,26 +262,17 @@ public interface TypePool {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Resolution find(String name) {
-                return UNRESOLVED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution register(String name, Resolution resolution) {
-                return resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clear() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -330,49 +302,25 @@ public interface TypePool {
                 this.storage = storage;
             }
 
-            /**
-             * Returns a simple cache provider that is prepopulated with the {@link Object} type.
-             *
-             * @return A simple cache provider that is prepopulated with the {@link Object} type.
-             */
             public static CacheProvider withObjectType() {
-                CacheProvider cacheProvider = new Simple();
-                cacheProvider.register(Object.class.getName(), new Resolution.Simple(TypeDescription.ForLoadedType.of(Object.class)));
-                return cacheProvider;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Resolution find(String name) {
-                return storage.get(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution register(String name, Resolution resolution) {
-                Resolution cached = storage.putIfAbsent(name, resolution);
-                return cached == null
-                        ? resolution
-                        : cached;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clear() {
-                storage.clear();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the underlying storage map of this simple cache provider.
-             *
-             * @return A map containing all cached resolutions by their names.
-             */
             public ConcurrentMap<String, Resolution> getStorage() {
-                return storage;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -392,45 +340,17 @@ public interface TypePool {
                     delegate = new AtomicReference<SoftReference<Simple>>(new SoftReference<Simple>(new Simple()));
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Resolution find(String name) {
-                    CacheProvider provider = delegate.get().get();
-                    return provider == null
-                            ? UNRESOLVED
-                            : provider.find(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Resolution register(String name, Resolution resolution) {
-                    SoftReference<Simple> reference = delegate.get();
-                    Simple provider = reference.get();
-                    if (provider == null) {
-                        provider = new Simple();
-                        while (!delegate.compareAndSet(reference, new SoftReference<Simple>(provider))) {
-                            reference = delegate.get();
-                            Simple previous = reference.get();
-                            if (previous != null) {
-                                provider = previous;
-                                break;
-                            }
-                        }
-                    }
-                    return provider.register(name, resolution);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void clear() {
-                    CacheProvider provider = delegate.get().get();
-                    if (provider != null) {
-                        provider.clear();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -455,43 +375,21 @@ public interface TypePool {
                 this.delegate = delegate;
             }
 
-            /**
-             * Returns a cache provider that suppresses caching of illegal resolutions without wrapping twice.
-             *
-             * @param cacheProvider The cache provider to potentially wrap.
-             * @return A cache provider that does not store illegal resolutions.
-             */
             public static CacheProvider of(CacheProvider cacheProvider) {
-                return cacheProvider instanceof WithIllegalResolutionReattempt
-                        ? cacheProvider
-                        : new WithIllegalResolutionReattempt(cacheProvider);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Resolution find(String name) {
-                Resolution resolution = delegate.find(name);
-                return resolution != null && !resolution.isResolved()
-                        ? UNRESOLVED
-                        : resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution register(String name, Resolution resolution) {
-                return resolution.isResolved()
-                        ? delegate.register(name, resolution)
-                        : resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clear() {
-                delegate.clear();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -528,30 +426,17 @@ public interface TypePool {
                 this.unmatched = unmatched;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Resolution find(String name) {
-                return (matcher.matches(name) ? matched : unmatched).find(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution register(String name, Resolution resolution) {
-                return (matcher.matches(name) ? matched : unmatched).register(name, resolution);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clear() {
-                try {
-                    unmatched.clear();
-                } finally {
-                    matched.clear();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -566,18 +451,12 @@ public interface TypePool {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution describe(String name) {
-            return new Resolution.Illegal(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void clear() {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -604,15 +483,7 @@ public interface TypePool {
         static {
             Map<String, TypeDescription> primitiveTypes = new HashMap<String, TypeDescription>();
             Map<String, String> primitiveDescriptors = new HashMap<String, String>();
-            for (Class<?> type : new Class<?>[]{boolean.class,
-                    byte.class,
-                    short.class,
-                    char.class,
-                    int.class,
-                    long.class,
-                    float.class,
-                    double.class,
-                    void.class}) {
+            for (Class<?> type : new Class<?>[] { boolean.class, byte.class, short.class, char.class, int.class, long.class, float.class, double.class, void.class }) {
                 primitiveTypes.put(type.getName(), TypeDescription.ForLoadedType.of(type));
                 primitiveDescriptors.put(Type.getDescriptor(type), type.getName());
             }
@@ -634,55 +505,16 @@ public interface TypePool {
             this.cacheProvider = cacheProvider;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution describe(String name) {
-            if (name.contains("/")) {
-                throw new IllegalArgumentException(name + " contains the illegal character '/'");
-            }
-            int arity = 0;
-            while (name.startsWith("[")) {
-                arity++;
-                name = name.substring(1);
-            }
-            if (arity > 0) {
-                String primitiveName = PRIMITIVE_DESCRIPTORS.get(name);
-                if (primitiveName != null) {
-                    name = primitiveName;
-                } else if (name.startsWith("L") && name.endsWith(";")) {
-                    name = name.substring(1, name.length() - 1);
-                } else {
-                    throw new IllegalArgumentException("Not a legitimate array type descriptor: " + name);
-                }
-            }
-            TypeDescription typeDescription = PRIMITIVE_TYPES.get(name);
-            Resolution resolution = typeDescription == null
-                    ? cacheProvider.find(name)
-                    : new Resolution.Simple(typeDescription);
-            if (resolution == null) {
-                resolution = doCache(name, doDescribe(name));
-            }
-            return ArrayTypeResolution.of(resolution, arity);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Writes the resolution to the cache. This method should be overridden if the directly
-         * resolved instance should not be added to the cache.
-         *
-         * @param name       The name of the type.
-         * @param resolution The resolution for this type.
-         * @return The actual resolution for the type of this name that is stored in the cache.
-         */
         protected Resolution doCache(String name, Resolution resolution) {
-            return cacheProvider.register(name, resolution);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void clear() {
-            cacheProvider.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -737,25 +569,12 @@ public interface TypePool {
                 this.parent = parent;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Resolution describe(String name) {
-                Resolution resolution = parent.describe(name);
-                return resolution.isResolved()
-                        ? resolution
-                        : super.describe(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clear() {
-                try {
-                    parent.clear();
-                } finally {
-                    super.clear();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -786,34 +605,16 @@ public interface TypePool {
                 this.arity = arity;
             }
 
-            /**
-             * Creates a wrapper for another resolution that, if resolved, represents an array type. The wrapper
-             * is only created if the arity is not zero. If the arity is zero, the given resolution is simply
-             * returned instead.
-             *
-             * @param resolution The underlying resolution that is represented by this instance.
-             * @param arity      The arity of the represented array.
-             * @return A wrapper for another resolution that, if resolved, represents an array type or the
-             * given resolution if the given arity is zero.
-             */
             protected static Resolution of(Resolution resolution, int arity) {
-                return arity == 0
-                        ? resolution
-                        : new ArrayTypeResolution(resolution, arity);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return resolution.isResolved();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription resolve() {
-                return TypeDescription.ArrayProjection.of(resolution.resolve(), arity);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -902,80 +703,33 @@ public interface TypePool {
             this.classReaderFactory = classReaderFactory;
         }
 
-        /**
-         * Creates a default {@link net.bytebuddy.pool.TypePool} that looks up data by querying the system class
-         * loader. The returned instance is configured to use a fast reading mode and a simple cache.
-         *
-         * @return A type pool that reads its data from the system class loader.
-         */
         public static TypePool ofSystemLoader() {
-            return of(ClassFileLocator.ForClassLoader.ofSystemLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a default {@link net.bytebuddy.pool.TypePool} that looks up data by querying the plaform class
-         * loader. The returned instance is configured to use a fast reading mode and a simple cache. If the current
-         * VM is of version 8 or older, the extension class loader is represented instead.
-         *
-         * @return A type pool that reads its data from the platform class path.
-         */
         public static TypePool ofPlatformLoader() {
-            return of(ClassFileLocator.ForClassLoader.ofPlatformLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a default {@link net.bytebuddy.pool.TypePool} that looks up data by querying the boot class
-         * loader. The returned instance is configured to use a fast reading mode and a simple cache.
-         *
-         * @return A type pool that reads its data from the boot class loader.
-         */
         public static TypePool ofBootLoader() {
-            return of(ClassFileLocator.ForClassLoader.ofBootLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a type pool for the provided class loader.
-         *
-         * @param classLoader The class loader for which this class pool is representing types.
-         * @return An appropriate type pool.
-         */
         public static TypePool of(@MaybeNull ClassLoader classLoader) {
-            return of(ClassFileLocator.ForClassLoader.of(classLoader));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a default {@link net.bytebuddy.pool.TypePool} that looks up data by querying the supplied class
-         * file locator. The returned instance is configured to use a fast reading mode and a simple cache.
-         *
-         * @param classFileLocator The class file locator to use.
-         * @return A type pool that reads its data from the system class path.
-         */
         public static TypePool of(ClassFileLocator classFileLocator) {
-            return new Default(new CacheProvider.Simple(), classFileLocator, ReaderMode.FAST);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Resolution doDescribe(String name) {
-            try {
-                ClassFileLocator.Resolution resolution = classFileLocator.locate(name);
-                return resolution.isResolved()
-                        ? new Resolution.Simple(doParse(classReaderFactory.make(resolution.resolve())))
-                        : new Resolution.Illegal(name);
-            } catch (IOException exception) {
-                throw new IllegalStateException("Error while reading class file", exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Parses the supplied binary representation and returns a corresponding type description.
-         *
-         * @param classReader The ASM class reader to process.
-         * @return An appropriate type description.
-         */
         protected TypeDescription doParse(AsmClassReader classReader) {
-            TypeExtractor typeExtractor = new TypeExtractor();
-            classReader.accept(typeExtractor, readerMode.getFlags());
-            return typeExtractor.toTypeDescription();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -988,7 +742,6 @@ public interface TypePool {
              * that are only stored in a method's debugging information but are not explicitly included.
              */
             EXTENDED(ClassReader.SKIP_FRAMES),
-
             /**
              * The fast reader mode skips the code segment of each method and cannot detect parameter names that are
              * only contained within the debugging information. This mode still detects explicitly included method
@@ -1010,22 +763,12 @@ public interface TypePool {
                 this.flags = flags;
             }
 
-            /**
-             * Returns the flags to provide to a {@link ClassReader} for parsing a file.
-             *
-             * @return The flags to provide to a {@link ClassReader} for parsing a file.
-             */
             protected int getFlags() {
-                return flags;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Determines if this reader mode represents extended reading.
-             *
-             * @return {@code true} if this reader mode represents extended reading.
-             */
             public boolean isExtended() {
-                return this == EXTENDED;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1150,87 +893,43 @@ public interface TypePool {
                 this.lazinessMode = lazinessMode;
             }
 
-            /**
-             * Creates a default {@link net.bytebuddy.pool.TypePool} with lazy resolution that looks up data by querying the system class
-             * loader. The returned instance is configured to use a fast reading mode and a simple cache.
-             *
-             * @return A type pool that reads its data from the system class loader.
-             */
             public static TypePool ofSystemLoader() {
-                return of(ClassFileLocator.ForClassLoader.ofSystemLoader());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a default {@link net.bytebuddy.pool.TypePool} with lazy resolution that looks up data by querying the platform class
-             * loader. The returned instance is configured to use a fast reading mode and a simple cache. If the current VM is Java 8 or older,
-             * the type pool represents the extension class loader.
-             *
-             * @return A type pool that reads its data from the boot class loader.
-             */
             public static TypePool ofPlatformLoader() {
-                return of(ClassFileLocator.ForClassLoader.ofPlatformLoader());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a default {@link net.bytebuddy.pool.TypePool} with lazy resolution that looks up data by querying the boot class
-             * loader. The returned instance is configured to use a fast reading mode and a simple cache.
-             *
-             * @return A type pool that reads its data from the boot class loader.
-             */
             public static TypePool ofBootLoader() {
-                return of(ClassFileLocator.ForClassLoader.ofBootLoader());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns a default {@link TypePool} with lazy resolution for the provided class loader.
-             *
-             * @param classLoader The class loader for which this class pool is representing types.
-             * @return An appropriate type pool.
-             */
             public static TypePool of(@MaybeNull ClassLoader classLoader) {
-                return of(ClassFileLocator.ForClassLoader.of(classLoader));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a default {@link net.bytebuddy.pool.TypePool} with lazy resolution that looks up data by querying the supplied class
-             * file locator. The returned instance is configured to use a fast reading mode and a simple cache.
-             *
-             * @param classFileLocator The class file locator to use.
-             * @return A type pool that reads its data from the system class path.
-             */
             public static TypePool of(ClassFileLocator classFileLocator) {
-                return new WithLazyResolution(new CacheProvider.Simple(), classFileLocator, ReaderMode.FAST);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Resolution doDescribe(String name) {
-                return new LazyResolution(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected TypeDescription doParse(AsmClassReader classReader) {
-                return lazinessMode == LazinessMode.EXTENDED
-                        ? new ExtendedLazyTypeDescription(classReader)
-                        : super.doParse(classReader);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Resolution doCache(String name, Resolution resolution) {
-                return resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Non-lazily resolves a type name.
-             *
-             * @param name The name of the type to resolve.
-             * @return The resolution for the type of this name.
-             */
             protected Resolution doResolve(String name) {
-                Resolution resolution = cacheProvider.find(name);
-                if (resolution == null) {
-                    resolution = cacheProvider.register(name, WithLazyResolution.super.doDescribe(name));
-                }
-                return resolution;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1242,7 +941,6 @@ public interface TypePool {
                  * Only resolves the name lazily, but resolves the full class file otherwise.
                  */
                 NAME,
-
                 /**
                  * Resolves the name lazily, and does not parse the entire class file as long as only the non-generic
                  * names of super class and interfaces, as well as class flags are read.
@@ -1270,18 +968,12 @@ public interface TypePool {
                     this.name = name;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isResolved() {
-                    return doResolve(name).isResolved();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription resolve() {
-                    return new LazyTypeDescription(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1304,17 +996,14 @@ public interface TypePool {
                     this.name = name;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @CachedReturnPlugin.Enhance("delegate")
                 protected TypeDescription delegate() {
-                    return doResolve(name).resolve();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1337,49 +1026,44 @@ public interface TypePool {
                     delegate = new UnresolvedDelegate(classReader);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    return delegate.getName();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAbstract() {
-                    return (delegate.getModifiers() & Opcodes.ACC_ABSTRACT) == Opcodes.ACC_ABSTRACT;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isInterface() {
-                    return (delegate.getModifiers() & Opcodes.ACC_INTERFACE) == Opcodes.ACC_INTERFACE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isEnum() {
-                    return (delegate.getModifiers() & Opcodes.ACC_ENUM) == Opcodes.ACC_ENUM;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isAnnotation() {
-                    return (delegate.getModifiers() & Opcodes.ACC_ANNOTATION) == Opcodes.ACC_ANNOTATION;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public Generic getSuperClass() {
-                    return delegate.getSuperClass();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public TypeList.Generic getInterfaces() {
-                    return delegate.getInterfaces();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected TypeDescription delegate() {
-                    ResolvedDelegate delegate = this.delegate.resolve();
-                    this.delegate = delegate;
-                    return delegate.getTypeDescription();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1445,31 +1129,28 @@ public interface TypePool {
 
                     @Override
                     public String getName() {
-                        return classReader.getInternalName().replace('/', '.');
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public int getModifiers() {
-                        return classReader.getModifiers();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     public Generic getSuperClass() {
-                        String superClassInternalName = classReader.getSuperClassInternalName();
-                        return superClassInternalName == null || isInterface()
-                                ? Generic.UNDEFINED
-                                : new LazySuperClass(superClassInternalName);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public TypeList.Generic getInterfaces() {
-                        return new LazyInterfaceList(classReader.getInterfaceInternalNames());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected ResolvedDelegate resolve() {
-                        return new ResolvedDelegate(WithLazyResolution.super.doParse(classReader));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1492,39 +1173,34 @@ public interface TypePool {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * Returns the represented type description.
-                     *
-                     * @return The represented type description.
-                     */
                     public TypeDescription getTypeDescription() {
-                        return typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public String getName() {
-                        return typeDescription.getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public int getModifiers() {
-                        return typeDescription.getModifiers();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     public Generic getSuperClass() {
-                        return typeDescription.getSuperClass();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public TypeList.Generic getInterfaces() {
-                        return typeDescription.getInterfaces();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected ResolvedDelegate resolve() {
-                        return this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1550,21 +1226,15 @@ public interface TypePool {
                     @Override
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Cannot be null if super class was resolved directly.")
                     protected Generic resolve() {
-                        return delegate().getSuperClass();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return resolve().getDeclaredAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return new LazyTypeDescription(internalName.replace('/', '.'));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1596,21 +1266,15 @@ public interface TypePool {
 
                     @Override
                     protected Generic resolve() {
-                        return delegate().getInterfaces().get(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return resolve().getDeclaredAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return new LazyTypeDescription(internalName.replace('/', '.'));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1633,18 +1297,12 @@ public interface TypePool {
                         this.internalNames = internalNames;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return new LazyInterface(internalNames.get(index), index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return internalNames.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1693,18 +1351,12 @@ public interface TypePool {
                     values = new HashMap<String, AnnotationValue<?, ?>>();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void register(String name, AnnotationValue<?, ?> annotationValue) {
-                    values.put(name, annotationValue);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete() {
-                    getTokens().add(new LazyTypeDescription.AnnotationToken(descriptor, values));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1732,20 +1384,12 @@ public interface TypePool {
                      */
                     protected ForTypeVariable(String descriptor, @MaybeNull TypePath typePath) {
                         super(descriptor);
-                        this.typePath = typePath == null
-                                ? LazyTypeDescription.GenericTypeToken.EMPTY_TYPE_PATH
-                                : typePath.toString();
+                        this.typePath = typePath == null ? LazyTypeDescription.GenericTypeToken.EMPTY_TYPE_PATH : typePath.toString();
                     }
 
                     @Override
                     protected List<LazyTypeDescription.AnnotationToken> getTokens() {
-                        Map<String, List<LazyTypeDescription.AnnotationToken>> pathMap = getPathMap();
-                        List<LazyTypeDescription.AnnotationToken> tokens = pathMap.get(typePath);
-                        if (tokens == null) {
-                            tokens = new ArrayList<LazyTypeDescription.AnnotationToken>();
-                            pathMap.put(typePath, tokens);
-                        }
-                        return tokens;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -1779,13 +1423,7 @@ public interface TypePool {
 
                         @Override
                         protected Map<String, List<LazyTypeDescription.AnnotationToken>> getPathMap() {
-                            Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> indexedPathMap = getIndexedPathMap();
-                            Map<String, List<LazyTypeDescription.AnnotationToken>> pathMap = indexedPathMap.get(index);
-                            if (pathMap == null) {
-                                pathMap = new HashMap<String, List<LazyTypeDescription.AnnotationToken>>();
-                                indexedPathMap.put(index, pathMap);
-                            }
-                            return pathMap;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -1820,13 +1458,7 @@ public interface TypePool {
 
                             @Override
                             protected Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> getIndexedPathMap() {
-                                Map<Integer, Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>>> doubleIndexPathMap = getDoubleIndexedPathMap();
-                                Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> indexedPathMap = doubleIndexPathMap.get(preIndex);
-                                if (indexedPathMap == null) {
-                                    indexedPathMap = new HashMap<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>>();
-                                    doubleIndexPathMap.put(preIndex, indexedPathMap);
-                                }
-                                return indexedPathMap;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -1863,7 +1495,7 @@ public interface TypePool {
 
                 @Override
                 protected List<LazyTypeDescription.AnnotationToken> getTokens() {
-                    return annotationTokens;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1896,12 +1528,7 @@ public interface TypePool {
 
                     @Override
                     protected List<LazyTypeDescription.AnnotationToken> getTokens() {
-                        List<LazyTypeDescription.AnnotationToken> annotationTokens = this.annotationTokens.get(index);
-                        if (annotationTokens == null) {
-                            annotationTokens = new ArrayList<LazyTypeDescription.AnnotationToken>();
-                            this.annotationTokens.put(index, annotationTokens);
-                        }
-                        return annotationTokens;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1930,7 +1557,7 @@ public interface TypePool {
 
                 @Override
                 protected Map<String, List<LazyTypeDescription.AnnotationToken>> getPathMap() {
-                    return pathMap;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1951,17 +1578,14 @@ public interface TypePool {
                      * @param index          The target index.
                      * @param indexedPathMap The target collection.
                      */
-                    protected WithIndex(String descriptor,
-                                        @MaybeNull TypePath typePath,
-                                        int index,
-                                        Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> indexedPathMap) {
+                    protected WithIndex(String descriptor, @MaybeNull TypePath typePath, int index, Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> indexedPathMap) {
                         super(descriptor, typePath, index);
                         this.indexedPathMap = indexedPathMap;
                     }
 
                     @Override
                     protected Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>> getIndexedPathMap() {
-                        return indexedPathMap;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -1983,18 +1607,14 @@ public interface TypePool {
                          * @param preIndex             The initial target index.
                          * @param doubleIndexedPathMap The target collection.
                          */
-                        protected DoubleIndexed(String descriptor,
-                                                @MaybeNull TypePath typePath,
-                                                int index,
-                                                int preIndex,
-                                                Map<Integer, Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>>> doubleIndexedPathMap) {
+                        protected DoubleIndexed(String descriptor, @MaybeNull TypePath typePath, int index, int preIndex, Map<Integer, Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>>> doubleIndexedPathMap) {
                             super(descriptor, typePath, index, preIndex);
                             this.doubleIndexedPathMap = doubleIndexedPathMap;
                         }
 
                         @Override
                         protected Map<Integer, Map<Integer, Map<String, List<LazyTypeDescription.AnnotationToken>>>> getDoubleIndexedPathMap() {
-                            return doubleIndexedPathMap;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2025,11 +1645,8 @@ public interface TypePool {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ComponentTypeReference bind(String name) {
-                    throw new IllegalStateException("Unexpected lookup of component type for " + name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2061,11 +1678,8 @@ public interface TypePool {
                     annotationName = annotationDescriptor.substring(1, annotationDescriptor.length() - 1).replace('/', '.');
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ComponentTypeReference bind(String name) {
-                    return new Bound(name);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2089,22 +1703,9 @@ public interface TypePool {
                         this.name = name;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public String resolve() {
-                        TypeDescription componentType = typePool.describe(annotationName)
-                                .resolve()
-                                .getDeclaredMethods()
-                                .filter(named(name))
-                                .getOnly()
-                                .getReturnType()
-                                .asErasure()
-                                .getComponentType();
-                        return componentType == null
-                                ? NO_ARRAY
-                                : componentType.getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2130,18 +1731,12 @@ public interface TypePool {
                     componentType = arrayType.substring(0, arrayType.length() - 2);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ComponentTypeReference bind(String name) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String resolve() {
-                    return componentType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2175,116 +1770,68 @@ public interface TypePool {
                     super(OpenedClassReader.ASM_API);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitFormalTypeParameter(String name) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitClassBound() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitInterfaceBound() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitSuperclass() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitInterface() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitParameterType() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitReturnType() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitExceptionType() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitBaseType(char descriptor) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitTypeVariable(String name) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitArrayType() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitClassType(String name) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitInnerClassType(String name) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitTypeArgument() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitTypeArgument(char wildcard) {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitEnd() {
-                    throw new IllegalStateException(MESSAGE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2316,35 +1863,12 @@ public interface TypePool {
                 parameterRegistry = new HashMap<Integer, String>();
             }
 
-            /**
-             * Registers a new parameter.
-             *
-             * @param offset The offset of the registered entry on the local variable array of the method.
-             * @param name   The name of the parameter.
-             */
             protected void register(int offset, String name) {
-                parameterRegistry.put(offset, name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Resolves the collected parameters as a list of parameter tokens.
-             *
-             * @param isStatic {@code true} if the analyzed method is static.
-             * @return A list of parameter tokens based on the collected information.
-             */
             protected List<LazyTypeDescription.MethodToken.ParameterToken> resolve(boolean isStatic) {
-                List<LazyTypeDescription.MethodToken.ParameterToken> parameterTokens = new ArrayList<LazyTypeDescription.MethodToken.ParameterToken>(parameterType.length);
-                int offset = isStatic
-                        ? StackSize.ZERO.getSize()
-                        : StackSize.SINGLE.getSize();
-                for (Type aParameterType : parameterType) {
-                    String name = this.parameterRegistry.get(offset);
-                    parameterTokens.add(name == null
-                            ? new LazyTypeDescription.MethodToken.ParameterToken()
-                            : new LazyTypeDescription.MethodToken.ParameterToken(name));
-                    offset += aParameterType.getSize();
-                }
-                return parameterTokens;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2373,76 +1897,40 @@ public interface TypePool {
                 this.genericTypeRegistrant = genericTypeRegistrant;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitBaseType(char descriptor) {
-                genericTypeRegistrant.register(LazyTypeDescription.GenericTypeToken.ForPrimitiveType.of(descriptor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitTypeVariable(String name) {
-                genericTypeRegistrant.register(new LazyTypeDescription.GenericTypeToken.ForTypeVariable(name));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SignatureVisitor visitArrayType() {
-                return new GenericTypeExtractor(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void register(LazyTypeDescription.GenericTypeToken componentTypeToken) {
-                genericTypeRegistrant.register(new LazyTypeDescription.GenericTypeToken.ForGenericArray(componentTypeToken));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitClassType(String name) {
-                incompleteToken = new IncompleteToken.ForTopLevelType(name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitInnerClassType(String name) {
-                incompleteToken = new IncompleteToken.ForInnerClass(name, incompleteToken);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitTypeArgument() {
-                incompleteToken.appendPlaceholder();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SignatureVisitor visitTypeArgument(char wildcard) {
-                switch (wildcard) {
-                    case SignatureVisitor.SUPER:
-                        return incompleteToken.appendLowerBound();
-                    case SignatureVisitor.EXTENDS:
-                        return incompleteToken.appendUpperBound();
-                    case SignatureVisitor.INSTANCEOF:
-                        return incompleteToken.appendDirectBound();
-                    default:
-                        throw new IllegalArgumentException("Unknown wildcard: " + wildcard);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void visitEnd() {
-                genericTypeRegistrant.register(incompleteToken.toToken());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2514,32 +2002,20 @@ public interface TypePool {
                         parameters = new ArrayList<LazyTypeDescription.GenericTypeToken>();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor appendDirectBound() {
-                        return new GenericTypeExtractor(new ForDirectBound());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor appendUpperBound() {
-                        return new GenericTypeExtractor(new ForUpperBound());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor appendLowerBound() {
-                        return new GenericTypeExtractor(new ForLowerBound());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void appendPlaceholder() {
-                        parameters.add(LazyTypeDescription.GenericTypeToken.ForUnboundWildcard.INSTANCE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2547,11 +2023,8 @@ public interface TypePool {
                      */
                     protected class ForDirectBound implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            parameters.add(token);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2560,11 +2033,8 @@ public interface TypePool {
                      */
                     protected class ForUpperBound implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            parameters.add(new LazyTypeDescription.GenericTypeToken.ForUpperBoundWildcard(token));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2573,11 +2043,8 @@ public interface TypePool {
                      */
                     protected class ForLowerBound implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            parameters.add(new LazyTypeDescription.GenericTypeToken.ForLowerBoundWildcard(token));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2602,27 +2069,16 @@ public interface TypePool {
                         this.internalName = internalName;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public LazyTypeDescription.GenericTypeToken toToken() {
-                        return isParameterized()
-                                ? new LazyTypeDescription.GenericTypeToken.ForParameterizedType(getName(), parameters)
-                                : new LazyTypeDescription.GenericTypeToken.ForRawType(getName());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isParameterized() {
-                        return !parameters.isEmpty();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return internalName.replace('/', '.');
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2658,27 +2114,16 @@ public interface TypePool {
                         this.outerTypeToken = outerTypeToken;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public LazyTypeDescription.GenericTypeToken toToken() {
-                        return isParameterized() || outerTypeToken.isParameterized()
-                                ? new LazyTypeDescription.GenericTypeToken.ForParameterizedType.Nested(getName(), parameters, outerTypeToken.toToken())
-                                : new LazyTypeDescription.GenericTypeToken.ForRawType(getName());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isParameterized() {
-                        return !parameters.isEmpty() || !outerTypeToken.isParameterized();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return outerTypeToken.getName() + INNER_CLASS_SEPARATOR + internalName.replace('/', '.');
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2688,9 +2133,7 @@ public interface TypePool {
              *
              * @param <T> The type of the resolution this visitor extracts.
              */
-            protected abstract static class ForSignature<T extends LazyTypeDescription.GenericTypeToken.Resolution>
-                    extends RejectingSignatureVisitor
-                    implements GenericTypeRegistrant {
+            protected abstract static class ForSignature<T extends LazyTypeDescription.GenericTypeToken.Resolution> extends RejectingSignatureVisitor implements GenericTypeRegistrant {
 
                 /**
                  * The resolved type variable tokens.
@@ -2716,60 +2159,28 @@ public interface TypePool {
                     typeVariableTokens = new ArrayList<LazyTypeDescription.GenericTypeToken.OfFormalTypeVariable>();
                 }
 
-                /**
-                 * Applies an extraction of a generic signature given the supplied visitor.
-                 *
-                 * @param genericSignature The generic signature to interpret.
-                 * @param visitor          The visitor to apply.
-                 * @param <S>              The type of the generated resolution.
-                 * @return The resolution of the supplied signature.
-                 */
                 protected static <S extends LazyTypeDescription.GenericTypeToken.Resolution> S extract(String genericSignature, ForSignature<S> visitor) {
-                    SignatureReader signatureReader = new SignatureReader(genericSignature);
-                    signatureReader.accept(visitor);
-                    return visitor.resolve();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void visitFormalTypeParameter(String name) {
-                    collectTypeParameter();
-                    currentTypeParameter = name;
-                    currentBounds = new ArrayList<LazyTypeDescription.GenericTypeToken>();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitClassBound() {
-                    return new GenericTypeExtractor(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SignatureVisitor visitInterfaceBound() {
-                    return new GenericTypeExtractor(this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void register(LazyTypeDescription.GenericTypeToken token) {
-                    if (currentBounds == null) {
-                        throw new IllegalStateException("Did not expect " + token + " before finding formal parameter");
-                    }
-                    currentBounds.add(token);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Collects the currently constructed type.
-                 */
                 protected void collectTypeParameter() {
-                    if (currentTypeParameter != null) {
-                        typeVariableTokens.add(new LazyTypeDescription.GenericTypeToken.ForTypeVariable.Formal(currentTypeParameter, currentBounds));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2802,42 +2213,20 @@ public interface TypePool {
                         interfaceTypeTokens = new ArrayList<LazyTypeDescription.GenericTypeToken>();
                     }
 
-                    /**
-                     * Extracts a generic type resolution of a type signature.
-                     *
-                     * @param genericSignature The signature to interpret.
-                     * @return The interpreted type signature.
-                     */
                     public static LazyTypeDescription.GenericTypeToken.Resolution.ForType extract(@MaybeNull String genericSignature) {
-                        try {
-                            return genericSignature == null
-                                    ? LazyTypeDescription.GenericTypeToken.Resolution.Raw.INSTANCE
-                                    : ForSignature.extract(genericSignature, new OfType());
-                        } catch (RuntimeException ignored) {
-                            return LazyTypeDescription.GenericTypeToken.Resolution.Malformed.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor visitSuperclass() {
-                        collectTypeParameter();
-                        return new GenericTypeExtractor(new SuperClassRegistrant());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor visitInterface() {
-                        return new GenericTypeExtractor(new InterfaceTypeRegistrant());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public LazyTypeDescription.GenericTypeToken.Resolution.ForType resolve() {
-                        return new LazyTypeDescription.GenericTypeToken.Resolution.ForType.Tokenized(superClassToken, interfaceTypeTokens, typeVariableTokens);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -2846,11 +2235,8 @@ public interface TypePool {
                     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
                     protected class SuperClassRegistrant implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            superClassToken = token;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -2860,11 +2246,8 @@ public interface TypePool {
                     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
                     protected class InterfaceTypeRegistrant implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            interfaceTypeTokens.add(token);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -2880,41 +2263,16 @@ public interface TypePool {
                     @UnknownNull
                     private LazyTypeDescription.GenericTypeToken fieldTypeToken;
 
-                    /**
-                     * Extracts a generic field resolution of a field signature.
-                     *
-                     * @param genericSignature The signature to interpret.
-                     * @return The interpreted field signature.
-                     */
                     public static LazyTypeDescription.GenericTypeToken.Resolution.ForField extract(@MaybeNull String genericSignature) {
-                        if (genericSignature == null) {
-                            return LazyTypeDescription.GenericTypeToken.Resolution.Raw.INSTANCE;
-                        } else {
-                            SignatureReader signatureReader = new SignatureReader(genericSignature);
-                            OfField visitor = new OfField();
-                            try {
-                                signatureReader.acceptType(new GenericTypeExtractor(visitor));
-                                return visitor.resolve();
-                            } catch (RuntimeException ignored) {
-                                return LazyTypeDescription.GenericTypeToken.Resolution.Malformed.INSTANCE;
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void register(LazyTypeDescription.GenericTypeToken token) {
-                        fieldTypeToken = token;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Completes the current resolution.
-                     *
-                     * @return The resolved generic signature.
-                     */
                     protected LazyTypeDescription.GenericTypeToken.Resolution.ForField resolve() {
-                        return new LazyTypeDescription.GenericTypeToken.Resolution.ForField.Tokenized(fieldTypeToken);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2947,52 +2305,24 @@ public interface TypePool {
                         exceptionTypeTokens = new ArrayList<LazyTypeDescription.GenericTypeToken>();
                     }
 
-                    /**
-                     * Extracts a generic method resolution of a method signature.
-                     *
-                     * @param genericSignature The signature to interpret.
-                     * @return The interpreted method signature.
-                     */
                     public static LazyTypeDescription.GenericTypeToken.Resolution.ForMethod extract(@MaybeNull String genericSignature) {
-                        try {
-                            return genericSignature == null
-                                    ? LazyTypeDescription.GenericTypeToken.Resolution.Raw.INSTANCE
-                                    : ForSignature.extract(genericSignature, new OfMethod());
-                        } catch (RuntimeException ignored) {
-                            return LazyTypeDescription.GenericTypeToken.Resolution.Malformed.INSTANCE;
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor visitParameterType() {
-                        return new GenericTypeExtractor(new ParameterTypeRegistrant());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor visitReturnType() {
-                        collectTypeParameter();
-                        return new GenericTypeExtractor(new ReturnTypeTypeRegistrant());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public SignatureVisitor visitExceptionType() {
-                        return new GenericTypeExtractor(new ExceptionTypeRegistrant());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public LazyTypeDescription.GenericTypeToken.Resolution.ForMethod resolve() {
-                        return new LazyTypeDescription.GenericTypeToken.Resolution.ForMethod.Tokenized(returnTypeToken,
-                                parameterTypeTokens,
-                                exceptionTypeTokens,
-                                typeVariableTokens);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -3001,11 +2331,8 @@ public interface TypePool {
                     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
                     protected class ParameterTypeRegistrant implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            parameterTypeTokens.add(token);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -3015,11 +2342,8 @@ public interface TypePool {
                     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
                     protected class ReturnTypeTypeRegistrant implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            returnTypeToken = token;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -3029,11 +2353,8 @@ public interface TypePool {
                     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
                     protected class ExceptionTypeRegistrant implements GenericTypeRegistrant {
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void register(LazyTypeDescription.GenericTypeToken token) {
-                            exceptionTypeTokens.add(token);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -3049,41 +2370,16 @@ public interface TypePool {
                     @UnknownNull
                     private LazyTypeDescription.GenericTypeToken recordComponentType;
 
-                    /**
-                     * Extracts a generic field resolution of a field signature.
-                     *
-                     * @param genericSignature The signature to interpret.
-                     * @return The interpreted field signature.
-                     */
                     public static LazyTypeDescription.GenericTypeToken.Resolution.ForRecordComponent extract(@MaybeNull String genericSignature) {
-                        if (genericSignature == null) {
-                            return LazyTypeDescription.GenericTypeToken.Resolution.Raw.INSTANCE;
-                        } else {
-                            SignatureReader signatureReader = new SignatureReader(genericSignature);
-                            OfRecordComponent visitor = new OfRecordComponent();
-                            try {
-                                signatureReader.acceptType(new GenericTypeExtractor(visitor));
-                                return visitor.resolve();
-                            } catch (RuntimeException ignored) {
-                                return LazyTypeDescription.GenericTypeToken.Resolution.Malformed.INSTANCE;
-                            }
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void register(LazyTypeDescription.GenericTypeToken token) {
-                        recordComponentType = token;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Completes the current resolution.
-                     *
-                     * @return The resolved generic signature.
-                     */
                     protected LazyTypeDescription.GenericTypeToken.Resolution.ForRecordComponent resolve() {
-                        return new LazyTypeDescription.GenericTypeToken.Resolution.ForRecordComponent.Tokenized(recordComponentType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3260,41 +2556,14 @@ public interface TypePool {
              * @param permittedSubclasses                A list of internal names of permitted subclasses.
              * @param classFileVersion                   The type's class file version.
              */
-            protected LazyTypeDescription(TypePool typePool,
-                                          int actualModifiers,
-                                          int modifiers,
-                                          String name,
-                                          @MaybeNull String superClassInternalName,
-                                          @MaybeNull String[] interfaceInternalName,
-                                          @MaybeNull String genericSignature,
-                                          TypeContainment typeContainment,
-                                          @MaybeNull String declaringTypeInternalName,
-                                          List<String> declaredTypes,
-                                          boolean anonymousType,
-                                          @MaybeNull String nestHostInternalName,
-                                          List<String> nestMemberInternalNames,
-                                          Map<String, List<AnnotationToken>> superClassAnnotationTokens,
-                                          Map<Integer, Map<String, List<AnnotationToken>>> interfaceAnnotationTokens,
-                                          Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens,
-                                          Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundsAnnotationTokens,
-                                          List<AnnotationToken> annotationTokens,
-                                          @MaybeNull ModuleToken moduleToken,
-                                          List<FieldToken> fieldTokens,
-                                          List<MethodToken> methodTokens,
-                                          List<RecordComponentToken> recordComponentTokens,
-                                          List<String> permittedSubclasses,
-                                          ClassFileVersion classFileVersion) {
+            protected LazyTypeDescription(TypePool typePool, int actualModifiers, int modifiers, String name, @MaybeNull String superClassInternalName, @MaybeNull String[] interfaceInternalName, @MaybeNull String genericSignature, TypeContainment typeContainment, @MaybeNull String declaringTypeInternalName, List<String> declaredTypes, boolean anonymousType, @MaybeNull String nestHostInternalName, List<String> nestMemberInternalNames, Map<String, List<AnnotationToken>> superClassAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> interfaceAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundsAnnotationTokens, List<AnnotationToken> annotationTokens, @MaybeNull ModuleToken moduleToken, List<FieldToken> fieldTokens, List<MethodToken> methodTokens, List<RecordComponentToken> recordComponentTokens, List<String> permittedSubclasses, ClassFileVersion classFileVersion) {
                 this.typePool = typePool;
                 this.actualModifiers = actualModifiers & ~Opcodes.ACC_SUPER;
                 this.modifiers = modifiers & ~(Opcodes.ACC_SUPER | Opcodes.ACC_DEPRECATED);
                 this.name = Type.getObjectType(name).getClassName();
-                this.superClassDescriptor = superClassInternalName == null
-                        ? NO_TYPE
-                        : Type.getObjectType(superClassInternalName).getDescriptor();
+                this.superClassDescriptor = superClassInternalName == null ? NO_TYPE : Type.getObjectType(superClassInternalName).getDescriptor();
                 this.genericSignature = genericSignature;
-                signatureResolution = RAW_TYPES
-                        ? GenericTypeToken.Resolution.Raw.INSTANCE
-                        : GenericTypeExtractor.ForSignature.OfType.extract(genericSignature);
+                signatureResolution = RAW_TYPES ? GenericTypeToken.Resolution.Raw.INSTANCE : GenericTypeExtractor.ForSignature.OfType.extract(genericSignature);
                 if (interfaceInternalName == null) {
                     interfaceTypeDescriptors = Collections.emptyList();
                 } else {
@@ -3304,14 +2573,10 @@ public interface TypePool {
                     }
                 }
                 this.typeContainment = typeContainment;
-                declaringTypeName = declaringTypeInternalName == null
-                        ? NO_TYPE
-                        : declaringTypeInternalName.replace('/', '.');
+                declaringTypeName = declaringTypeInternalName == null ? NO_TYPE : declaringTypeInternalName.replace('/', '.');
                 this.declaredTypes = declaredTypes;
                 this.anonymousType = anonymousType;
-                nestHost = nestHostInternalName == null
-                        ? NO_TYPE
-                        : Type.getObjectType(nestHostInternalName).getClassName();
+                nestHost = nestHostInternalName == null ? NO_TYPE : Type.getObjectType(nestHostInternalName).getClassName();
                 nestMembers = new ArrayList<String>(nestMemberInternalNames.size());
                 for (String nestMemberInternalName : nestMemberInternalNames) {
                     nestMembers.add(Type.getObjectType(nestMemberInternalName).getClassName());
@@ -3332,194 +2597,114 @@ public interface TypePool {
                 this.classFileVersion = classFileVersion;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public Generic getSuperClass() {
-                return superClassDescriptor == null || isInterface()
-                        ? Generic.UNDEFINED
-                        : signatureResolution.resolveSuperClass(superClassDescriptor, typePool, superClassAnnotationTokens, this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getInterfaces() {
-                return signatureResolution.resolveInterfaceTypes(interfaceTypeDescriptors, typePool, interfaceAnnotationTokens, this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public MethodDescription.InDefinedShape getEnclosingMethod() {
-                return typeContainment.getEnclosingMethod(typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public TypeDescription getEnclosingType() {
-                return typeContainment.getEnclosingType(typePool);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getDeclaredTypes() {
-                return new LazyTypeList(typePool, declaredTypes);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAnonymousType() {
-                return anonymousType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isLocalType() {
-                return !anonymousType && typeContainment.isLocalType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldList<FieldDescription.InDefinedShape> getDeclaredFields() {
-                return new FieldTokenList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodList<MethodDescription.InDefinedShape> getDeclaredMethods() {
-                return new MethodTokenList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public PackageDescription getPackage() {
-                String name = getName();
-                int index = name.lastIndexOf('.');
-                return new LazyPackageDescription(typePool, index == -1
-                        ? EMPTY_NAME
-                        : name.substring(0, index));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public ModuleDescription toModuleDescription() {
-                return moduleToken == null
-                        ? ModuleDescription.UNDEFINED
-                        : moduleToken.toModuleDescription(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getName() {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @MaybeNull
             public TypeDescription getDeclaringType() {
-                return declaringTypeName == null
-                        ? TypeDescription.UNDEFINED
-                        : typePool.describe(declaringTypeName).resolve();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getModifiers() {
-                return modifiers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getActualModifiers(boolean superFlag) {
-                return superFlag ? (actualModifiers | Opcodes.ACC_SUPER) : actualModifiers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getNestHost() {
-                return nestHost == null
-                        ? this
-                        : typePool.describe(nestHost).resolve();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getNestMembers() {
-                return nestHost == null
-                        ? new LazyNestMemberList(this, typePool, nestMembers)
-                        : typePool.describe(nestHost).resolve().getNestMembers();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public AnnotationList getDeclaredAnnotations() {
-                return LazyAnnotationDescription.asList(typePool, annotationTokens);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList.Generic getTypeVariables() {
-                return signatureResolution.resolveTypeVariables(typePool, this, typeVariableAnnotationTokens, typeVariableBoundsAnnotationTokens);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public String getGenericSignature() {
-                return genericSignature;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public RecordComponentList<RecordComponentDescription.InDefinedShape> getRecordComponents() {
-                return new RecordComponentTokenList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRecord() {
-                return (actualModifiers & Opcodes.ACC_RECORD) != 0 && JavaType.RECORD.getTypeStub().getDescriptor().equals(superClassDescriptor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean isSealed() {
-                return !permittedSubclasses.isEmpty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getPermittedSubtypes() {
-                return new LazyTypeList(typePool, permittedSubclasses);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public ClassFileVersion getClassFileVersion() {
-                return classFileVersion;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3527,18 +2712,12 @@ public interface TypePool {
              */
             protected class FieldTokenList extends FieldList.AbstractBase<FieldDescription.InDefinedShape> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FieldDescription.InDefinedShape get(int index) {
-                    return fieldTokens.get(index).toFieldDescription(LazyTypeDescription.this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return fieldTokens.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3547,18 +2726,12 @@ public interface TypePool {
              */
             protected class MethodTokenList extends MethodList.AbstractBase<MethodDescription.InDefinedShape> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription.InDefinedShape get(int index) {
-                    return methodTokens.get(index).toMethodDescription(LazyTypeDescription.this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return methodTokens.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3567,18 +2740,12 @@ public interface TypePool {
              */
             protected class RecordComponentTokenList extends RecordComponentList.AbstractBase<RecordComponentDescription.InDefinedShape> {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RecordComponentDescription.InDefinedShape get(int index) {
-                    return recordComponentTokens.get(index).toRecordComponentDescription(LazyTypeDescription.this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return recordComponentTokens.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -3630,34 +2797,22 @@ public interface TypePool {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public MethodDescription.InDefinedShape getEnclosingMethod(TypePool typePool) {
-                        return MethodDescription.UNDEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public TypeDescription getEnclosingType(TypePool typePool) {
-                        return TypeDescription.UNDEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isSelfContained() {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isLocalType() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3688,33 +2843,21 @@ public interface TypePool {
                         this.localType = localType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public MethodDescription.InDefinedShape getEnclosingMethod(TypePool typePool) {
-                        return MethodDescription.UNDEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription getEnclosingType(TypePool typePool) {
-                        return typePool.describe(name).resolve();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isSelfContained() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isLocalType() {
-                        return localType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3752,41 +2895,20 @@ public interface TypePool {
                         this.methodDescriptor = methodDescriptor;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription.InDefinedShape getEnclosingMethod(TypePool typePool) {
-                        TypeDescription enclosingType = getEnclosingType(typePool);
-                        if (enclosingType == null) {
-                            throw new IllegalStateException("Could not resolve enclosing type " + name);
-                        }
-                        MethodList<MethodDescription.InDefinedShape> enclosingMethod = enclosingType.getDeclaredMethods()
-                                .filter(hasMethodName(methodName).and(hasDescriptor(methodDescriptor)));
-                        if (enclosingMethod.isEmpty()) {
-                            throw new IllegalStateException(methodName + methodDescriptor + " not declared by " + enclosingType);
-                        }
-                        return enclosingMethod.getOnly();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription getEnclosingType(TypePool typePool) {
-                        return typePool.describe(name).resolve();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isSelfContained() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isLocalType() {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3830,10 +2952,7 @@ public interface TypePool {
                  * @param annotationTokens   A mapping of the type's annotation tokens by their type path.
                  * @return A description of the represented generic type.
                  */
-                Generic toGenericType(TypePool typePool,
-                                      TypeVariableSource typeVariableSource,
-                                      String typePath,
-                                      Map<String, List<AnnotationToken>> annotationTokens);
+                Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens);
 
                 /**
                  * Determines if a generic type tokens represents a primary bound of a type variable. This method must only be invoked on types
@@ -3867,10 +2986,7 @@ public interface TypePool {
                      * @param boundaryAnnotationTokens A mapping of the type variables' bounds' type annotation by their bound index.
                      * @return A generic type representation of this formal type variable.
                      */
-                    Generic toGenericType(TypePool typePool,
-                                          TypeVariableSource typeVariableSource,
-                                          Map<String, List<AnnotationToken>> annotationTokens,
-                                          Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens);
+                    Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, Map<String, List<AnnotationToken>> annotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens);
                 }
 
                 /**
@@ -3882,42 +2998,34 @@ public interface TypePool {
                      * The generic type token describing the {@code boolean} type.
                      */
                     BOOLEAN(boolean.class),
-
                     /**
                      * The generic type token describing the {@code byte} type.
                      */
                     BYTE(byte.class),
-
                     /**
                      * The generic type token describing the {@code short} type.
                      */
                     SHORT(short.class),
-
                     /**
                      * The generic type token describing the {@code char} type.
                      */
                     CHAR(char.class),
-
                     /**
                      * The generic type token describing the {@code int} type.
                      */
                     INTEGER(int.class),
-
                     /**
                      * The generic type token describing the {@code long} type.
                      */
                     LONG(long.class),
-
                     /**
                      * The generic type token describing the {@code float} type.
                      */
                     FLOAT(float.class),
-
                     /**
                      * The generic type token describing the {@code double} type.
                      */
                     DOUBLE(double.class),
-
                     /**
                      * The generic type token describing the {@code void} type.
                      */
@@ -3937,62 +3045,20 @@ public interface TypePool {
                         typeDescription = ForLoadedType.of(type);
                     }
 
-                    /**
-                     * Resolves a generic type token of a primitive type.
-                     *
-                     * @param descriptor The descriptor of the primitive type.
-                     * @return The corresponding generic type token.
-                     */
                     public static GenericTypeToken of(char descriptor) {
-                        switch (descriptor) {
-                            case 'V':
-                                return VOID;
-                            case 'Z':
-                                return BOOLEAN;
-                            case 'B':
-                                return BYTE;
-                            case 'S':
-                                return SHORT;
-                            case 'C':
-                                return CHAR;
-                            case 'I':
-                                return INTEGER;
-                            case 'J':
-                                return LONG;
-                            case 'F':
-                                return FLOAT;
-                            case 'D':
-                                return DOUBLE;
-                            default:
-                                throw new IllegalArgumentException("Not a valid primitive type descriptor: " + descriptor);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyPrimitiveType(typePool,
-                                typePath,
-                                annotationTokens,
-                                typeDescription);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        throw new IllegalStateException("A primitive type cannot be a type variable bound: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("A primitive type cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -4028,44 +3094,29 @@ public interface TypePool {
                          * @param annotationTokens This type's type annotation tokens.
                          * @param typeDescription  The represented type's description.
                          */
-                        protected LazyPrimitiveType(TypePool typePool,
-                                                    String typePath,
-                                                    Map<String, List<AnnotationToken>> annotationTokens,
-                                                    TypeDescription typeDescription) {
+                        protected LazyPrimitiveType(TypePool typePool, String typePath, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription typeDescription) {
                             this.typePool = typePool;
                             this.typePath = typePath;
                             this.annotationTokens = annotationTokens;
                             this.typeDescription = typeDescription;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription asErasure() {
-                            return typeDescription;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @MaybeNull
                         public Generic getOwnerType() {
-                            return Generic.UNDEFINED;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @MaybeNull
                         public Generic getComponentType() {
-                            return Generic.UNDEFINED;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -4080,32 +3131,16 @@ public interface TypePool {
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 @MaybeNull Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyUnboundWildcard(typePool,
-                                typePath,
-                                annotationTokens == null
-                                        ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                        : annotationTokens);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, @MaybeNull Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        throw new IllegalStateException("A wildcard type cannot be a type variable bound: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("An unbound wildcard cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -4141,25 +3176,16 @@ public interface TypePool {
                             this.annotationTokens = annotationTokens;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            return new TypeList.Generic.Explicit(Generic.OfNonGenericType.ForLoadedType.of(Object.class));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getLowerBounds() {
-                            return new TypeList.Generic.Empty();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -4179,10 +3205,7 @@ public interface TypePool {
                      *                              and each type variable's index.
                      * @return A list describing the resolved generic types.
                      */
-                    TypeList.Generic resolveTypeVariables(TypePool typePool,
-                                                          TypeVariableSource typeVariableSource,
-                                                          Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                          Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens);
+                    TypeList.Generic resolveTypeVariables(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens);
 
                     /**
                      * A resolution of a type's, method's or field's generic types if all of the represented element's are raw.
@@ -4194,84 +3217,36 @@ public interface TypePool {
                          */
                         INSTANCE;
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveSuperClass(String superClassDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         TypeDescription definingType) {
-                            return RawAnnotatedType.of(typePool, annotationTokens, superClassDescriptor);
+                        public Generic resolveSuperClass(String superClassDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription definingType) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      TypeDescription definingType) {
-                            return RawAnnotatedType.LazyRawAnnotatedTypeList.of(typePool, annotationTokens, interfaceTypeDescriptors);
+                        public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, TypeDescription definingType) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveTypeVariables(TypePool typePool,
-                                                                     TypeVariableSource typeVariableSource,
-                                                                     Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                     Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
-                            return new TypeList.Generic.Empty();
+                        public TypeList.Generic resolveTypeVariables(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveFieldType(String fieldTypeDescriptor,
-                                                        TypePool typePool,
-                                                        Map<String, List<AnnotationToken>> annotationTokens,
-                                                        FieldDescription.InDefinedShape definingField) {
-                            return RawAnnotatedType.of(typePool, annotationTokens, fieldTypeDescriptor);
+                        public Generic resolveFieldType(String fieldTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, FieldDescription.InDefinedShape definingField) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveReturnType(String returnTypeDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         MethodDescription.InDefinedShape definingMethod) {
-                            return RawAnnotatedType.of(typePool, annotationTokens, returnTypeDescriptor);
+                        public Generic resolveReturnType(String returnTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      MethodDescription.InDefinedShape definingMethod) {
-                            return RawAnnotatedType.LazyRawAnnotatedTypeList.of(typePool, annotationTokens, parameterTypeDescriptors);
+                        public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      MethodDescription.InDefinedShape definingMethod) {
-                            return RawAnnotatedType.LazyRawAnnotatedTypeList.of(typePool, annotationTokens, exceptionTypeDescriptors);
+                        public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveRecordType(String recordTypeDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         RecordComponentDescription.InDefinedShape definingRecordComponent) {
-                            return RawAnnotatedType.of(typePool, annotationTokens, recordTypeDescriptor);
+                        public Generic resolveRecordType(String recordTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, RecordComponentDescription.InDefinedShape definingRecordComponent) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -4307,73 +3282,33 @@ public interface TypePool {
                              * @param annotationTokens A mapping of this type's type annotations.
                              * @param typeDescription  The represented non-generic type.
                              */
-                            protected RawAnnotatedType(TypePool typePool,
-                                                       String typePath,
-                                                       Map<String, List<AnnotationToken>> annotationTokens,
-                                                       TypeDescription typeDescription) {
+                            protected RawAnnotatedType(TypePool typePool, String typePath, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription typeDescription) {
                                 this.typePool = typePool;
                                 this.typePath = typePath;
                                 this.annotationTokens = annotationTokens;
                                 this.typeDescription = typeDescription;
                             }
 
-                            /**
-                             * Creates a new raw annotated type.
-                             *
-                             * @param typePool         The type pool to use.
-                             * @param annotationTokens A mapping of this type's type annotations.
-                             * @param descriptor       The descriptor of the represented non-generic type.
-                             * @return An annotated non-generic type.
-                             */
-                            protected static Generic of(TypePool typePool,
-                                                        @MaybeNull Map<String, List<AnnotationToken>> annotationTokens,
-                                                        String descriptor) {
-                                return new RawAnnotatedType(typePool,
-                                        EMPTY_TYPE_PATH,
-                                        annotationTokens == null
-                                                ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                                : annotationTokens,
-                                        TokenizedGenericType.toErasure(typePool, descriptor));
+                            protected static Generic of(TypePool typePool, @MaybeNull Map<String, List<AnnotationToken>> annotationTokens, String descriptor) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeDescription asErasure() {
-                                return typeDescription;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             @MaybeNull
                             public Generic getOwnerType() {
-                                TypeDescription declaringType = typeDescription.getDeclaringType();
-                                return declaringType == null
-                                        ? Generic.UNDEFINED
-                                        : new RawAnnotatedType(typePool, typePath, annotationTokens, declaringType);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             @MaybeNull
                             public Generic getComponentType() {
-                                TypeDescription componentType = typeDescription.getComponentType();
-                                return componentType == null
-                                        ? Generic.UNDEFINED
-                                        : new RawAnnotatedType(typePool, typePath + COMPONENT_TYPE_PATH, annotationTokens, componentType);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public AnnotationList getDeclaredAnnotations() {
-                                StringBuilder typePath = new StringBuilder(this.typePath);
-                                for (int index = 0; index < typeDescription.getInnerClassCount(); index++) {
-                                    typePath = typePath.append(INNER_CLASS_PATH);
-                                }
-                                return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath.toString()));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -4403,70 +3338,34 @@ public interface TypePool {
                                  * @param annotationTokens A mapping of the represented types' type annotation tokens by their indices.
                                  * @param descriptors      A list of type descriptors that this list represents.
                                  */
-                                protected LazyRawAnnotatedTypeList(TypePool typePool,
-                                                                   Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                   List<String> descriptors) {
+                                protected LazyRawAnnotatedTypeList(TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, List<String> descriptors) {
                                     this.typePool = typePool;
                                     this.annotationTokens = annotationTokens;
                                     this.descriptors = descriptors;
                                 }
 
-                                /**
-                                 * Creates generic type list only representing raw types.
-                                 *
-                                 * @param typePool         The type pool to use for locating types.
-                                 * @param annotationTokens A mapping of the represented types' type annotation tokens by their indices or
-                                 *                         {@code null} if no type annotations are defined for any type.
-                                 * @param descriptors      A list of type descriptors that this list represents.
-                                 * @return A generic type list representing the raw types this list represents.
-                                 */
-                                protected static TypeList.Generic of(TypePool typePool,
-                                                                     @MaybeNull Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                     List<String> descriptors) {
-                                    return new LazyRawAnnotatedTypeList(typePool,
-                                            annotationTokens == null
-                                                    ? Collections.<Integer, Map<String, List<AnnotationToken>>>emptyMap()
-                                                    : annotationTokens,
-                                            descriptors);
+                                protected static TypeList.Generic of(TypePool typePool, @MaybeNull Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, List<String> descriptors) {
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Generic get(int index) {
-                                    return RawAnnotatedType.of(typePool, annotationTokens.get(index), descriptors.get(index));
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public int size() {
-                                    return descriptors.size();
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public TypeList asErasures() {
-                                    return new LazyTypeList(typePool, descriptors);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public TypeList.Generic asRawTypes() {
-                                    return this;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public int getStackSize() {
-                                    int stackSize = 0;
-                                    for (String descriptor : descriptors) {
-                                        stackSize += Type.getType(descriptor).getSize();
-                                    }
-                                    return stackSize;
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -4482,85 +3381,36 @@ public interface TypePool {
                          */
                         INSTANCE;
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveSuperClass(String superClassDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         TypeDescription definingType) {
-                            return new TokenizedGenericType.Malformed(typePool, superClassDescriptor);
+                        public Generic resolveSuperClass(String superClassDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription definingType) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      TypeDescription definingType) {
-                            return new TokenizedGenericType.Malformed.TokenList(typePool, interfaceTypeDescriptors);
+                        public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, TypeDescription definingType) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveTypeVariables(TypePool typePool,
-                                                                     TypeVariableSource typeVariableSource,
-                                                                     Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                     Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
-                            throw new GenericSignatureFormatError();
+                        public TypeList.Generic resolveTypeVariables(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveFieldType(String fieldTypeDescriptor,
-                                                        TypePool typePool,
-                                                        Map<String, List<AnnotationToken>> annotationTokens,
-                                                        FieldDescription.InDefinedShape definingField) {
-                            return new TokenizedGenericType.Malformed(typePool, fieldTypeDescriptor);
+                        public Generic resolveFieldType(String fieldTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, FieldDescription.InDefinedShape definingField) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveReturnType(String returnTypeDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         MethodDescription.InDefinedShape definingMethod) {
-                            return new TokenizedGenericType.Malformed(typePool, returnTypeDescriptor);
+                        public Generic resolveReturnType(String returnTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      MethodDescription.InDefinedShape definingMethod) {
-                            return new TokenizedGenericType.Malformed.TokenList(typePool, parameterTypeDescriptors);
+                        public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors,
-                                                                      TypePool typePool,
-                                                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                      MethodDescription.InDefinedShape definingMethod) {
-                            return new TokenizedGenericType.Malformed.TokenList(typePool, exceptionTypeDescriptors);
+                        public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic resolveRecordType(String recordTypeDescriptor,
-                                                         TypePool typePool,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         RecordComponentDescription.InDefinedShape definingRecordComponent) {
-                            return new TokenizedGenericType.Malformed(typePool, recordTypeDescriptor);
+                        public Generic resolveRecordType(String recordTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, RecordComponentDescription.InDefinedShape definingRecordComponent) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -4578,10 +3428,7 @@ public interface TypePool {
                          * @param definingType         The type that defines this super type.
                          * @return A description of this type's generic super type.
                          */
-                        Generic resolveSuperClass(String superClassDescriptor,
-                                                  TypePool typePool,
-                                                  Map<String, List<AnnotationToken>> annotationTokens,
-                                                  TypeDescription definingType);
+                        Generic resolveSuperClass(String superClassDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription definingType);
 
                         /**
                          * Resolves the generic interface types of the represented type.
@@ -4592,10 +3439,7 @@ public interface TypePool {
                          * @param definingType             The type that defines these interface type.
                          * @return A description of this type's generic interface types.
                          */
-                        TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors,
-                                                               TypePool typePool,
-                                                               Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                               TypeDescription definingType);
+                        TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, TypeDescription definingType);
 
                         /**
                          * An implementation of a tokenized resolution of generic types of a {@link TypeDescription}.
@@ -4625,46 +3469,22 @@ public interface TypePool {
                              * @param interfaceTypeTokens The interface type's generic type tokens.
                              * @param typeVariableTokens  The type variables generic type tokens.
                              */
-                            protected Tokenized(GenericTypeToken superClassToken,
-                                                List<GenericTypeToken> interfaceTypeTokens,
-                                                List<OfFormalTypeVariable> typeVariableTokens) {
+                            protected Tokenized(GenericTypeToken superClassToken, List<GenericTypeToken> interfaceTypeTokens, List<OfFormalTypeVariable> typeVariableTokens) {
                                 this.superClassToken = superClassToken;
                                 this.interfaceTypeTokens = interfaceTypeTokens;
                                 this.typeVariableTokens = typeVariableTokens;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Generic resolveSuperClass(String superClassDescriptor,
-                                                             TypePool typePool,
-                                                             Map<String, List<AnnotationToken>> annotationTokens,
-                                                             TypeDescription definingType) {
-                                return TokenizedGenericType.of(typePool,
-                                        superClassToken,
-                                        superClassDescriptor,
-                                        annotationTokens,
-                                        definingType);
+                            public Generic resolveSuperClass(String superClassDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, TypeDescription definingType) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors,
-                                                                          TypePool typePool,
-                                                                          Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                          TypeDescription definingType) {
-                                return new TokenizedGenericType.TokenList(typePool, interfaceTypeTokens, annotationTokens, interfaceTypeDescriptors, definingType);
+                            public TypeList.Generic resolveInterfaceTypes(List<String> interfaceTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, TypeDescription definingType) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public TypeList.Generic resolveTypeVariables(TypePool typePool,
-                                                                         TypeVariableSource typeVariableSource,
-                                                                         Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                         Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
-                                return new TokenizedGenericType.TypeVariableList(typePool, typeVariableTokens, typeVariableSource, annotationTokens, boundAnnotationTokens);
+                            public TypeList.Generic resolveTypeVariables(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -4683,10 +3503,7 @@ public interface TypePool {
                          * @param definingField       The field that defines this type.
                          * @return A generic type representation of the field's type.
                          */
-                        Generic resolveFieldType(String fieldTypeDescriptor,
-                                                 TypePool typePool,
-                                                 Map<String, List<AnnotationToken>> annotationTokens,
-                                                 FieldDescription.InDefinedShape definingField);
+                        Generic resolveFieldType(String fieldTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, FieldDescription.InDefinedShape definingField);
 
                         /**
                          * An implementation of a tokenized resolution of the generic type of a {@link FieldDescription}.
@@ -4708,18 +3525,8 @@ public interface TypePool {
                                 this.fieldTypeToken = fieldTypeToken;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Generic resolveFieldType(String fieldTypeDescriptor,
-                                                            TypePool typePool,
-                                                            Map<String, List<AnnotationToken>> annotationTokens,
-                                                            FieldDescription.InDefinedShape definingField) {
-                                return TokenizedGenericType.of(typePool,
-                                        fieldTypeToken,
-                                        fieldTypeDescriptor,
-                                        annotationTokens,
-                                        definingField.getDeclaringType());
+                            public Generic resolveFieldType(String fieldTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, FieldDescription.InDefinedShape definingField) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -4738,10 +3545,7 @@ public interface TypePool {
                          * @param definingMethod       The method that defines this return type.
                          * @return A description of this type's generic return type.
                          */
-                        Generic resolveReturnType(String returnTypeDescriptor,
-                                                  TypePool typePool,
-                                                  Map<String, List<AnnotationToken>> annotationTokens,
-                                                  MethodDescription.InDefinedShape definingMethod);
+                        Generic resolveReturnType(String returnTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, MethodDescription.InDefinedShape definingMethod);
 
                         /**
                          * Resolves the generic parameter types of the represented method.
@@ -4752,10 +3556,7 @@ public interface TypePool {
                          * @param definingMethod           The method that defines these parameter types.
                          * @return A description of this type's generic interface types.
                          */
-                        TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors,
-                                                               TypePool typePool,
-                                                               Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                               MethodDescription.InDefinedShape definingMethod);
+                        TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod);
 
                         /**
                          * Resolves the generic parameter types of the represented method.
@@ -4766,10 +3567,7 @@ public interface TypePool {
                          * @param definingMethod           The method that defines these exception types.
                          * @return A description of this type's generic interface types.
                          */
-                        TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors,
-                                                               TypePool typePool,
-                                                               Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                               MethodDescription.InDefinedShape definingMethod);
+                        TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod);
 
                         /**
                          * An implementation of a tokenized resolution of generic types of a {@link MethodDescription}.
@@ -4805,61 +3603,27 @@ public interface TypePool {
                              * @param exceptionTypeTokens A token describing the represented method's exception types.
                              * @param typeVariableTokens  A token describing the represented method's type variables.
                              */
-                            protected Tokenized(GenericTypeToken returnTypeToken,
-                                                List<GenericTypeToken> parameterTypeTokens,
-                                                List<GenericTypeToken> exceptionTypeTokens,
-                                                List<OfFormalTypeVariable> typeVariableTokens) {
+                            protected Tokenized(GenericTypeToken returnTypeToken, List<GenericTypeToken> parameterTypeTokens, List<GenericTypeToken> exceptionTypeTokens, List<OfFormalTypeVariable> typeVariableTokens) {
                                 this.returnTypeToken = returnTypeToken;
                                 this.parameterTypeTokens = parameterTypeTokens;
                                 this.exceptionTypeTokens = exceptionTypeTokens;
                                 this.typeVariableTokens = typeVariableTokens;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Generic resolveReturnType(String returnTypeDescriptor,
-                                                             TypePool typePool,
-                                                             Map<String, List<AnnotationToken>> annotationTokens,
-                                                             MethodDescription.InDefinedShape definingMethod) {
-                                return TokenizedGenericType.of(typePool,
-                                        returnTypeToken,
-                                        returnTypeDescriptor,
-                                        annotationTokens,
-                                        definingMethod);
+                            public Generic resolveReturnType(String returnTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors,
-                                                                          TypePool typePool,
-                                                                          Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                          MethodDescription.InDefinedShape definingMethod) {
-                                return new TokenizedGenericType.TokenList(typePool, parameterTypeTokens, annotationTokens, parameterTypeDescriptors, definingMethod);
+                            public TypeList.Generic resolveParameterTypes(List<String> parameterTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors,
-                                                                          TypePool typePool,
-                                                                          Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                          MethodDescription.InDefinedShape definingMethod) {
-                                // Generic signatures of methods are optional.
-                                return exceptionTypeTokens.isEmpty()
-                                        ? Raw.INSTANCE.resolveExceptionTypes(exceptionTypeDescriptors, typePool, annotationTokens, definingMethod)
-                                        : new TokenizedGenericType.TokenList(typePool, exceptionTypeTokens, annotationTokens, exceptionTypeDescriptors, definingMethod);
+                            public TypeList.Generic resolveExceptionTypes(List<String> exceptionTypeDescriptors, TypePool typePool, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, MethodDescription.InDefinedShape definingMethod) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public TypeList.Generic resolveTypeVariables(TypePool typePool,
-                                                                         TypeVariableSource typeVariableSource,
-                                                                         Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                                         Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
-                                return new TokenizedGenericType.TypeVariableList(typePool, typeVariableTokens, typeVariableSource, annotationTokens, boundAnnotationTokens);
+                            public TypeList.Generic resolveTypeVariables(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -4878,10 +3642,7 @@ public interface TypePool {
                          * @param definingRecordComponent The defining record component.
                          * @return A generic type representation of the record component's type.
                          */
-                        Generic resolveRecordType(String recordTypeDescriptor,
-                                                  TypePool typePool,
-                                                  Map<String, List<AnnotationToken>> annotationTokens,
-                                                  RecordComponentDescription.InDefinedShape definingRecordComponent);
+                        Generic resolveRecordType(String recordTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, RecordComponentDescription.InDefinedShape definingRecordComponent);
 
                         /**
                          * An implementation of a tokenized resolution of the generic type of a {@link RecordComponentDescription}.
@@ -4903,18 +3664,8 @@ public interface TypePool {
                                 this.recordComponentTypeToken = recordComponentTypeToken;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
-                            public Generic resolveRecordType(String recordTypeDescriptor,
-                                                             TypePool typePool,
-                                                             Map<String, List<AnnotationToken>> annotationTokens,
-                                                             RecordComponentDescription.InDefinedShape definingRecordComponent) {
-                                return TokenizedGenericType.of(typePool,
-                                        recordComponentTypeToken,
-                                        recordTypeDescriptor,
-                                        annotationTokens,
-                                        definingRecordComponent.getDeclaringType());
+                            public Generic resolveRecordType(String recordTypeDescriptor, TypePool typePool, Map<String, List<AnnotationToken>> annotationTokens, RecordComponentDescription.InDefinedShape definingRecordComponent) {
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -4940,31 +3691,16 @@ public interface TypePool {
                         this.name = name;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new Resolution.Raw.RawAnnotatedType(typePool,
-                                typePath,
-                                annotationTokens,
-                                typePool.describe(name).resolve());
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        return !typePool.describe(name).resolve().isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("A non-generic type cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -4988,31 +3724,16 @@ public interface TypePool {
                         this.symbol = symbol;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        Generic typeVariable = typeVariableSource.findVariable(symbol);
-                        return typeVariable == null
-                                ? new UnresolvedTypeVariable(typeVariableSource, typePool, symbol, annotationTokens.get(typePath))
-                                : new AnnotatedTypeVariable(typePool, annotationTokens.get(typePath), typeVariable);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("A type variable cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5048,32 +3769,20 @@ public interface TypePool {
                             this.typeVariable = typeVariable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            return typeVariable.getUpperBounds();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableSource getTypeVariableSource() {
-                            return typeVariable.getTypeVariableSource();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public String getSymbol() {
-                            return typeVariable.getSymbol();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5111,42 +3820,27 @@ public interface TypePool {
                          * @param symbol             The type variable's symbol.
                          * @param annotationTokens   The type variable's annotation tokens.
                          */
-                        protected UnresolvedTypeVariable(TypeVariableSource typeVariableSource,
-                                                         TypePool typePool,
-                                                         String symbol,
-                                                         List<AnnotationToken> annotationTokens) {
+                        protected UnresolvedTypeVariable(TypeVariableSource typeVariableSource, TypePool typePool, String symbol, List<AnnotationToken> annotationTokens) {
                             this.typeVariableSource = typeVariableSource;
                             this.typePool = typePool;
                             this.symbol = symbol;
                             this.annotationTokens = annotationTokens;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            throw new TypeNotPresentException(symbol, null);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeVariableSource getTypeVariableSource() {
-                            return typeVariableSource;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public String getSymbol() {
-                            return symbol;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -5177,23 +3871,8 @@ public interface TypePool {
                             this.boundTypeTokens = boundTypeTokens;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic toGenericType(TypePool typePool,
-                                                     TypeVariableSource typeVariableSource,
-                                                     @MaybeNull Map<String, List<AnnotationToken>> annotationTokens,
-                                                     @MaybeNull Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens) {
-                            return new LazyTypeVariable(typePool,
-                                    typeVariableSource,
-                                    annotationTokens == null
-                                            ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                            : annotationTokens,
-                                    boundaryAnnotationTokens == null
-                                            ? Collections.<Integer, Map<String, List<AnnotationToken>>>emptyMap()
-                                            : boundaryAnnotationTokens,
-                                    symbol,
-                                    boundTypeTokens);
+                        public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, @MaybeNull Map<String, List<AnnotationToken>> annotationTokens, @MaybeNull Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -5241,12 +3920,7 @@ public interface TypePool {
                              * @param symbol                   The type variable's symbol.
                              * @param boundTypeTokens          Tokenized representations of the type variables bound types.
                              */
-                            protected LazyTypeVariable(TypePool typePool,
-                                                       TypeVariableSource typeVariableSource,
-                                                       Map<String, List<AnnotationToken>> annotationTokens,
-                                                       Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens,
-                                                       String symbol,
-                                                       List<GenericTypeToken> boundTypeTokens) {
+                            protected LazyTypeVariable(TypePool typePool, TypeVariableSource typeVariableSource, Map<String, List<AnnotationToken>> annotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> boundaryAnnotationTokens, String symbol, List<GenericTypeToken> boundTypeTokens) {
                                 this.typePool = typePool;
                                 this.typeVariableSource = typeVariableSource;
                                 this.annotationTokens = annotationTokens;
@@ -5255,32 +3929,20 @@ public interface TypePool {
                                 this.boundTypeTokens = boundTypeTokens;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeList.Generic getUpperBounds() {
-                                return new LazyBoundTokenList(typePool, typeVariableSource, boundaryAnnotationTokens, boundTypeTokens);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeVariableSource getTypeVariableSource() {
-                                return typeVariableSource;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public String getSymbol() {
-                                return symbol;
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public AnnotationList getDeclaredAnnotations() {
-                                return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(EMPTY_TYPE_PATH));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
                             /**
@@ -5316,37 +3978,19 @@ public interface TypePool {
                                  * @param annotationTokens   A mapping of the bound type's type annotations by their bound index.
                                  * @param boundTypeTokens    The bound types in their tokenized form.
                                  */
-                                protected LazyBoundTokenList(TypePool typePool,
-                                                             TypeVariableSource typeVariableSource,
-                                                             Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                                             List<GenericTypeToken> boundTypeTokens) {
+                                protected LazyBoundTokenList(TypePool typePool, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, List<GenericTypeToken> boundTypeTokens) {
                                     this.typePool = typePool;
                                     this.typeVariableSource = typeVariableSource;
                                     this.annotationTokens = annotationTokens;
                                     this.boundTypeTokens = boundTypeTokens;
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public Generic get(int index) {
-                                    // Avoid resolution of interface bound type unless a type annotation can be possibly resolved.
-                                    Map<String, List<AnnotationToken>> annotationTokens = !this.annotationTokens.containsKey(index) && !this.annotationTokens.containsKey(index + 1)
-                                            ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                            : this.annotationTokens.get(index + (boundTypeTokens.get(0).isPrimaryBound(typePool) ? 0 : 1));
-                                    return boundTypeTokens.get(index).toGenericType(typePool,
-                                            typeVariableSource,
-                                            EMPTY_TYPE_PATH,
-                                            annotationTokens == null
-                                                    ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                                    : annotationTokens);
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
 
-                                /**
-                                 * {@inheritDoc}
-                                 */
                                 public int size() {
-                                    return boundTypeTokens.size();
+                                    throw new UnsupportedOperationException("STUB: not implemented");
                                 }
                             }
                         }
@@ -5373,28 +4017,16 @@ public interface TypePool {
                         this.componentTypeToken = componentTypeToken;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyGenericArray(typePool, typeVariableSource, typePath, annotationTokens, componentTypeToken);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        throw new IllegalStateException("A generic array type cannot be a type variable bound: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("A generic array type cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5436,11 +4068,7 @@ public interface TypePool {
                          * @param annotationTokens   This type's type annotations.
                          * @param componentTypeToken A tokenized representation of this generic arrays's component type.
                          */
-                        protected LazyGenericArray(TypePool typePool,
-                                                   TypeVariableSource typeVariableSource,
-                                                   String typePath,
-                                                   Map<String, List<AnnotationToken>> annotationTokens,
-                                                   GenericTypeToken componentTypeToken) {
+                        protected LazyGenericArray(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, GenericTypeToken componentTypeToken) {
                             this.typePool = typePool;
                             this.typeVariableSource = typeVariableSource;
                             this.typePath = typePath;
@@ -5448,18 +4076,12 @@ public interface TypePool {
                             this.componentTypeToken = componentTypeToken;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic getComponentType() {
-                            return componentTypeToken.toGenericType(typePool, typeVariableSource, typePath + COMPONENT_TYPE_PATH, annotationTokens);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -5484,28 +4106,16 @@ public interface TypePool {
                         this.boundTypeToken = boundTypeToken;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyLowerBoundWildcard(typePool, typeVariableSource, typePath, annotationTokens, boundTypeToken);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        throw new IllegalStateException("A wildcard type cannot be a type variable bound: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("A lower bound wildcard cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5547,11 +4157,7 @@ public interface TypePool {
                          * @param annotationTokens   This type's type annotations.
                          * @param boundTypeToken     A tokenized representation of this wildcard's bound.
                          */
-                        protected LazyLowerBoundWildcard(TypePool typePool,
-                                                         TypeVariableSource typeVariableSource,
-                                                         String typePath,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         GenericTypeToken boundTypeToken) {
+                        protected LazyLowerBoundWildcard(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, GenericTypeToken boundTypeToken) {
                             this.typePool = typePool;
                             this.typeVariableSource = typeVariableSource;
                             this.typePath = typePath;
@@ -5559,25 +4165,16 @@ public interface TypePool {
                             this.boundTypeToken = boundTypeToken;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            return new TypeList.Generic.Explicit(Generic.OfNonGenericType.ForLoadedType.of(Object.class));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getLowerBounds() {
-                            return new LazyTokenList.ForWildcardBound(typePool, typeVariableSource, typePath, annotationTokens, boundTypeToken);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -5602,28 +4199,16 @@ public interface TypePool {
                         this.boundTypeToken = boundTypeToken;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyUpperBoundWildcard(typePool, typeVariableSource, typePath, annotationTokens, boundTypeToken);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        throw new IllegalStateException("A wildcard type cannot be a type variable bound: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        throw new IllegalStateException("An upper bound wildcard cannot be the owner of a nested type: " + this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5665,11 +4250,7 @@ public interface TypePool {
                          * @param annotationTokens   This type's type annotations.
                          * @param boundTypeToken     A tokenized representation of this wildcard's bound.
                          */
-                        protected LazyUpperBoundWildcard(TypePool typePool,
-                                                         TypeVariableSource typeVariableSource,
-                                                         String typePath,
-                                                         Map<String, List<AnnotationToken>> annotationTokens,
-                                                         GenericTypeToken boundTypeToken) {
+                        protected LazyUpperBoundWildcard(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, GenericTypeToken boundTypeToken) {
                             this.typePool = typePool;
                             this.typeVariableSource = typeVariableSource;
                             this.typePath = typePath;
@@ -5677,25 +4258,16 @@ public interface TypePool {
                             this.boundTypeToken = boundTypeToken;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getUpperBounds() {
-                            return new LazyTokenList.ForWildcardBound(typePool, typeVariableSource, typePath, annotationTokens, boundTypeToken);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getLowerBounds() {
-                            return new TypeList.Generic.Empty();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -5727,28 +4299,16 @@ public interface TypePool {
                         this.parameterTypeTokens = parameterTypeTokens;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Generic toGenericType(TypePool typePool,
-                                                 TypeVariableSource typeVariableSource,
-                                                 String typePath,
-                                                 Map<String, List<AnnotationToken>> annotationTokens) {
-                        return new LazyParameterizedType(typePool, typeVariableSource, typePath, annotationTokens, name, parameterTypeTokens);
+                    public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrimaryBound(TypePool typePool) {
-                        return !typePool.describe(name).resolve().isInterface();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getTypePathPrefix() {
-                        return String.valueOf(INNER_CLASS_PATH);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -5785,28 +4345,16 @@ public interface TypePool {
                             this.ownerTypeToken = ownerTypeToken;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        public Generic toGenericType(TypePool typePool,
-                                                     TypeVariableSource typeVariableSource,
-                                                     String typePath,
-                                                     Map<String, List<AnnotationToken>> annotationTokens) {
-                            return new LazyParameterizedType(typePool, typeVariableSource, typePath, annotationTokens, name, parameterTypeTokens, ownerTypeToken);
+                        public Generic toGenericType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public String getTypePathPrefix() {
-                            return ownerTypeToken.getTypePathPrefix() + INNER_CLASS_PATH;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isPrimaryBound(TypePool typePool) {
-                            return !typePool.describe(name).resolve().isInterface();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -5860,13 +4408,7 @@ public interface TypePool {
                              * @param parameterTypeTokens Tokens that represent this parameterized type's parameters.
                              * @param ownerTypeToken      A token that represents this type's owner type.
                              */
-                            protected LazyParameterizedType(TypePool typePool,
-                                                            TypeVariableSource typeVariableSource,
-                                                            String typePath,
-                                                            Map<String, List<AnnotationToken>> annotationTokens,
-                                                            String name,
-                                                            List<GenericTypeToken> parameterTypeTokens,
-                                                            GenericTypeToken ownerTypeToken) {
+                            protected LazyParameterizedType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, String name, List<GenericTypeToken> parameterTypeTokens, GenericTypeToken ownerTypeToken) {
                                 this.typePool = typePool;
                                 this.typeVariableSource = typeVariableSource;
                                 this.typePath = typePath;
@@ -5876,33 +4418,21 @@ public interface TypePool {
                                 this.ownerTypeToken = ownerTypeToken;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeDescription asErasure() {
-                                return typePool.describe(name).resolve();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeList.Generic getTypeArguments() {
-                                return new LazyTokenList(typePool, typeVariableSource, typePath + ownerTypeToken.getTypePathPrefix(), annotationTokens, parameterTypeTokens);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             @MaybeNull
                             public Generic getOwnerType() {
-                                return ownerTypeToken.toGenericType(typePool, typeVariableSource, typePath, annotationTokens);
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public AnnotationList getDeclaredAnnotations() {
-                                return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath + ownerTypeToken.getTypePathPrefix()));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -5952,12 +4482,7 @@ public interface TypePool {
                          * @param name                The binary name of the raw type.
                          * @param parameterTypeTokens A list of type tokens representing this type's bounds.
                          */
-                        protected LazyParameterizedType(TypePool typePool,
-                                                        TypeVariableSource typeVariableSource,
-                                                        String typePath,
-                                                        Map<String, List<AnnotationToken>> annotationTokens,
-                                                        String name,
-                                                        List<GenericTypeToken> parameterTypeTokens) {
+                        protected LazyParameterizedType(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, String name, List<GenericTypeToken> parameterTypeTokens) {
                             this.typePool = typePool;
                             this.typeVariableSource = typeVariableSource;
                             this.typePath = typePath;
@@ -5966,44 +4491,21 @@ public interface TypePool {
                             this.parameterTypeTokens = parameterTypeTokens;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription asErasure() {
-                            return typePool.describe(name).resolve();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList.Generic getTypeArguments() {
-                            TypeDescription typeDescription = typePool.describe(name).resolve();
-                            if (typeDescription.getTypeVariables().size() != parameterTypeTokens.size()) {
-                                throw new MalformedParameterizedTypeException();
-                            }
-                            return new LazyTokenList(typePool, typeVariableSource, typePath, annotationTokens, parameterTypeTokens);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         @MaybeNull
                         public Generic getOwnerType() {
-                            TypeDescription typeDescription = typePool.describe(name).resolve();
-                            if (typeDescription.getTypeVariables().size() != parameterTypeTokens.size()) {
-                                throw new MalformedParameterizedTypeException();
-                            }
-                            TypeDescription ownerType = typeDescription.getEnclosingType();
-                            return ownerType == null
-                                    ? Generic.UNDEFINED
-                                    : ownerType.asGenericType();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationList getDeclaredAnnotations() {
-                            return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens.get(typePath));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6047,11 +4549,7 @@ public interface TypePool {
                      * @param annotationTokens   A mapping of the represent types' annotation tokens,
                      * @param genericTypeTokens  A list of type tokens this list represents.
                      */
-                    protected LazyTokenList(TypePool typePool,
-                                            TypeVariableSource typeVariableSource,
-                                            String typePath,
-                                            Map<String, List<AnnotationToken>> annotationTokens,
-                                            List<GenericTypeToken> genericTypeTokens) {
+                    protected LazyTokenList(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, List<GenericTypeToken> genericTypeTokens) {
                         this.typePool = typePool;
                         this.typeVariableSource = typeVariableSource;
                         this.typePath = typePath;
@@ -6059,18 +4557,12 @@ public interface TypePool {
                         this.genericTypeTokens = genericTypeTokens;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return genericTypeTokens.get(index).toGenericType(typePool, typeVariableSource, typePath + index + INDEXED_TYPE_DELIMITER, annotationTokens);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return genericTypeTokens.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -6110,11 +4602,7 @@ public interface TypePool {
                          * @param annotationTokens   A mapping of the represent types' annotation tokens,
                          * @param genericTypeToken   A token representing the wildcard's bound.
                          */
-                        protected ForWildcardBound(TypePool typePool,
-                                                   TypeVariableSource typeVariableSource,
-                                                   String typePath,
-                                                   Map<String, List<AnnotationToken>> annotationTokens,
-                                                   GenericTypeToken genericTypeToken) {
+                        protected ForWildcardBound(TypePool typePool, TypeVariableSource typeVariableSource, String typePath, Map<String, List<AnnotationToken>> annotationTokens, GenericTypeToken genericTypeToken) {
                             this.typePool = typePool;
                             this.typeVariableSource = typeVariableSource;
                             this.typePath = typePath;
@@ -6122,22 +4610,12 @@ public interface TypePool {
                             this.genericTypeToken = genericTypeToken;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic get(int index) {
-                            if (index == 0) {
-                                return genericTypeToken.toGenericType(typePool, typeVariableSource, typePath + WILDCARD_TYPE_PATH, annotationTokens);
-                            } else {
-                                throw new IndexOutOfBoundsException("index = " + index);
-                            }
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int size() {
-                            return 1;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6170,13 +4648,8 @@ public interface TypePool {
                     this.values = values;
                 }
 
-                /**
-                 * Returns the annotation type's binary name.
-                 *
-                 * @return The annotation type's binary name.
-                 */
                 protected String getBinaryName() {
-                    return descriptor.substring(1, descriptor.length() - 1).replace('/', '.');
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6187,9 +4660,7 @@ public interface TypePool {
                  */
                 private Resolution toAnnotationDescription(TypePool typePool) {
                     TypePool.Resolution resolution = typePool.describe(getBinaryName());
-                    return resolution.isResolved()
-                            ? new Resolution.Simple(new LazyAnnotationDescription(typePool, resolution.resolve(), values))
-                            : new Resolution.Illegal(getBinaryName());
+                    return resolution.isResolved() ? new Resolution.Simple(new LazyAnnotationDescription(typePool, resolution.resolve(), values)) : new Resolution.Illegal(getBinaryName());
                 }
 
                 /**
@@ -6232,18 +4703,12 @@ public interface TypePool {
                             this.annotationDescription = annotationDescription;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isResolved() {
-                            return true;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationDescription resolve() {
-                            return annotationDescription;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -6267,18 +4732,12 @@ public interface TypePool {
                             this.annotationType = annotationType;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public boolean isResolved() {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public AnnotationDescription resolve() {
-                            throw new IllegalStateException("Annotation type is not available: " + annotationType);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -6358,16 +4817,7 @@ public interface TypePool {
                  * @param uses      The services that this module uses.
                  * @param provides  The services that this module provides.
                  */
-                protected ModuleToken(String name,
-                                      int modifiers,
-                                      @MaybeNull String version,
-                                      @MaybeNull String mainClass,
-                                      Set<String> packages,
-                                      Map<String, ModuleDescription.Requires> requires,
-                                      Map<String, ModuleDescription.Exports> exports,
-                                      Map<String, ModuleDescription.Opens> opens,
-                                      Set<String> uses,
-                                      Map<String, ModuleDescription.Provides> provides) {
+                protected ModuleToken(String name, int modifiers, @MaybeNull String version, @MaybeNull String mainClass, Set<String> packages, Map<String, ModuleDescription.Requires> requires, Map<String, ModuleDescription.Exports> exports, Map<String, ModuleDescription.Opens> opens, Set<String> uses, Map<String, ModuleDescription.Provides> provides) {
                     this.name = name;
                     this.modifiers = modifiers;
                     this.version = version;
@@ -6387,16 +4837,7 @@ public interface TypePool {
                  * @return An appropriate lazy module description.
                  */
                 private LazyModuleDescription toModuleDescription(LazyTypeDescription lazyTypeDescription) {
-                    return lazyTypeDescription.new LazyModuleDescription(name,
-                            modifiers,
-                            version,
-                            mainClass,
-                            packages,
-                            requires,
-                            exports,
-                            opens,
-                            uses,
-                            provides);
+                    return lazyTypeDescription.new LazyModuleDescription(name, modifiers, version, mainClass, packages, requires, exports, opens, uses, provides);
                 }
             }
 
@@ -6452,19 +4893,12 @@ public interface TypePool {
                  * @param typeAnnotationTokens A mapping of the field type's type annotation tokens.
                  * @param annotationTokens     A list of annotation tokens representing the annotations of the represented field.
                  */
-                protected FieldToken(String name,
-                                     int modifiers,
-                                     String descriptor,
-                                     @MaybeNull String genericSignature,
-                                     Map<String, List<AnnotationToken>> typeAnnotationTokens,
-                                     List<AnnotationToken> annotationTokens) {
+                protected FieldToken(String name, int modifiers, String descriptor, @MaybeNull String genericSignature, Map<String, List<AnnotationToken>> typeAnnotationTokens, List<AnnotationToken> annotationTokens) {
                     this.modifiers = modifiers & ~Opcodes.ACC_DEPRECATED;
                     this.name = name;
                     this.descriptor = descriptor;
                     this.genericSignature = genericSignature;
-                    signatureResolution = RAW_TYPES
-                            ? GenericTypeToken.Resolution.Raw.INSTANCE
-                            : GenericTypeExtractor.ForSignature.OfField.extract(genericSignature);
+                    signatureResolution = RAW_TYPES ? GenericTypeToken.Resolution.Raw.INSTANCE : GenericTypeExtractor.ForSignature.OfField.extract(genericSignature);
                     this.typeAnnotationTokens = typeAnnotationTokens;
                     this.annotationTokens = annotationTokens;
                 }
@@ -6476,13 +4910,7 @@ public interface TypePool {
                  * @return A field description resembling this field token.
                  */
                 private LazyFieldDescription toFieldDescription(LazyTypeDescription lazyTypeDescription) {
-                    return lazyTypeDescription.new LazyFieldDescription(name,
-                            modifiers,
-                            descriptor,
-                            genericSignature,
-                            signatureResolution,
-                            typeAnnotationTokens,
-                            annotationTokens);
+                    return lazyTypeDescription.new LazyFieldDescription(name, modifiers, descriptor, genericSignature, signatureResolution, typeAnnotationTokens, annotationTokens);
                 }
             }
 
@@ -6597,28 +5025,12 @@ public interface TypePool {
                  * @param parameterTokens                   A list of tokens describing meta data of the method's parameters.
                  * @param defaultValue                      The default value of this method or {@code null} if there is no such value.
                  */
-                protected MethodToken(String name,
-                                      int modifiers,
-                                      String descriptor,
-                                      @MaybeNull String genericSignature,
-                                      @MaybeNull String[] exceptionName,
-                                      Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens,
-                                      Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundAnnotationTokens,
-                                      Map<String, List<AnnotationToken>> returnTypeAnnotationTokens,
-                                      Map<Integer, Map<String, List<AnnotationToken>>> parameterTypeAnnotationTokens,
-                                      Map<Integer, Map<String, List<AnnotationToken>>> exceptionTypeAnnotationTokens,
-                                      Map<String, List<AnnotationToken>> receiverTypeAnnotationTokens,
-                                      List<AnnotationToken> annotationTokens,
-                                      Map<Integer, List<AnnotationToken>> parameterAnnotationTokens,
-                                      List<ParameterToken> parameterTokens,
-                                      @MaybeNull AnnotationValue<?, ?> defaultValue) {
+                protected MethodToken(String name, int modifiers, String descriptor, @MaybeNull String genericSignature, @MaybeNull String[] exceptionName, Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundAnnotationTokens, Map<String, List<AnnotationToken>> returnTypeAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> parameterTypeAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> exceptionTypeAnnotationTokens, Map<String, List<AnnotationToken>> receiverTypeAnnotationTokens, List<AnnotationToken> annotationTokens, Map<Integer, List<AnnotationToken>> parameterAnnotationTokens, List<ParameterToken> parameterTokens, @MaybeNull AnnotationValue<?, ?> defaultValue) {
                     this.modifiers = modifiers & ~Opcodes.ACC_DEPRECATED;
                     this.name = name;
                     this.descriptor = descriptor;
                     this.genericSignature = genericSignature;
-                    signatureResolution = RAW_TYPES
-                            ? GenericTypeToken.Resolution.Raw.INSTANCE
-                            : GenericTypeExtractor.ForSignature.OfMethod.extract(genericSignature);
+                    signatureResolution = RAW_TYPES ? GenericTypeToken.Resolution.Raw.INSTANCE : GenericTypeExtractor.ForSignature.OfMethod.extract(genericSignature);
                     this.exceptionName = exceptionName;
                     this.typeVariableAnnotationTokens = typeVariableAnnotationTokens;
                     this.typeVariableBoundAnnotationTokens = typeVariableBoundAnnotationTokens;
@@ -6639,22 +5051,7 @@ public interface TypePool {
                  * @return A method description representing this method token.
                  */
                 private MethodDescription.InDefinedShape toMethodDescription(LazyTypeDescription lazyTypeDescription) {
-                    return lazyTypeDescription.new LazyMethodDescription(name,
-                            modifiers,
-                            descriptor,
-                            genericSignature,
-                            signatureResolution,
-                            exceptionName,
-                            typeVariableAnnotationTokens,
-                            typeVariableBoundAnnotationTokens,
-                            returnTypeAnnotationTokens,
-                            parameterTypeAnnotationTokens,
-                            exceptionTypeAnnotationTokens,
-                            receiverTypeAnnotationTokens,
-                            annotationTokens,
-                            parameterAnnotationTokens,
-                            parameterTokens,
-                            defaultValue);
+                    return lazyTypeDescription.new LazyMethodDescription(name, modifiers, descriptor, genericSignature, signatureResolution, exceptionName, typeVariableAnnotationTokens, typeVariableBoundAnnotationTokens, returnTypeAnnotationTokens, parameterTypeAnnotationTokens, exceptionTypeAnnotationTokens, receiverTypeAnnotationTokens, annotationTokens, parameterAnnotationTokens, parameterTokens, defaultValue);
                 }
 
                 /**
@@ -6716,24 +5113,14 @@ public interface TypePool {
                         this.modifiers = modifiers;
                     }
 
-                    /**
-                     * Returns the name of the parameter or {@code null} if there is no such name.
-                     *
-                     * @return The name of the parameter or {@code null} if there is no such name.
-                     */
                     @MaybeNull
                     protected String getName() {
-                        return name;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Returns the modifiers of the parameter or {@code null} if no modifiers are known.
-                     *
-                     * @return The modifiers of the parameter or {@code null} if no modifiers are known.
-                     */
                     @MaybeNull
                     protected Integer getModifiers() {
-                        return modifiers;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6784,17 +5171,11 @@ public interface TypePool {
                  * @param typeAnnotationTokens A mapping of the record component's type annotations.
                  * @param annotationTokens     A list of the record component's annotations.
                  */
-                protected RecordComponentToken(String name,
-                                               String descriptor,
-                                               @MaybeNull String genericSignature,
-                                               Map<String, List<AnnotationToken>> typeAnnotationTokens,
-                                               List<AnnotationToken> annotationTokens) {
+                protected RecordComponentToken(String name, String descriptor, @MaybeNull String genericSignature, Map<String, List<AnnotationToken>> typeAnnotationTokens, List<AnnotationToken> annotationTokens) {
                     this.name = name;
                     this.descriptor = descriptor;
                     this.genericSignature = genericSignature;
-                    signatureResolution = RAW_TYPES
-                            ? GenericTypeToken.Resolution.Raw.INSTANCE
-                            : GenericTypeExtractor.ForSignature.OfRecordComponent.extract(genericSignature);
+                    signatureResolution = RAW_TYPES ? GenericTypeToken.Resolution.Raw.INSTANCE : GenericTypeExtractor.ForSignature.OfRecordComponent.extract(genericSignature);
                     this.typeAnnotationTokens = typeAnnotationTokens;
                     this.annotationTokens = annotationTokens;
                 }
@@ -6806,12 +5187,7 @@ public interface TypePool {
                  * @return A record component description representing this record component token.
                  */
                 private RecordComponentDescription.InDefinedShape toRecordComponentDescription(LazyTypeDescription lazyTypeDescription) {
-                    return lazyTypeDescription.new LazyRecordComponentDescription(name,
-                            descriptor,
-                            genericSignature,
-                            signatureResolution,
-                            typeAnnotationTokens,
-                            annotationTokens);
+                    return lazyTypeDescription.new LazyRecordComponentDescription(name, descriptor, genericSignature, signatureResolution, typeAnnotationTokens, annotationTokens);
                 }
             }
 
@@ -6848,73 +5224,24 @@ public interface TypePool {
                     this.values = values;
                 }
 
-                /**
-                 * Represents a list of annotation tokens in form of a list of lazy type annotations. Any annotation with
-                 * a type that cannot be loaded from the type pool is ignored and not included in the list. If the provided
-                 * {@code tokens} are {@code null}, an empty list is returned.
-                 *
-                 * @param typePool The type pool to be used for looking up linked types.
-                 * @param tokens   The tokens to represent in the list.
-                 * @return A list of the loadable annotations.
-                 */
                 protected static AnnotationList asListOfNullable(TypePool typePool, @MaybeNull List<? extends AnnotationToken> tokens) {
-                    return tokens == null
-                            ? new AnnotationList.Empty()
-                            : asList(typePool, tokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Represents a list of annotation tokens in form of a list of lazy type annotations. Any annotation with
-                 * a type that cannot be loaded from the type pool is ignored and not included in the list.
-                 *
-                 * @param typePool The type pool to be used for looking up linked types.
-                 * @param tokens   The tokens to represent in the list.
-                 * @return A list of the represented annotations.
-                 */
                 protected static AnnotationList asList(TypePool typePool, List<? extends AnnotationToken> tokens) {
-                    List<AnnotationDescription> annotationDescriptions = new ArrayList<AnnotationDescription>(tokens.size());
-                    for (AnnotationToken token : tokens) {
-                        AnnotationToken.Resolution resolution = token.toAnnotationDescription(typePool);
-                        if (resolution.isResolved() && resolution.resolve().getAnnotationType().isAnnotation()) {
-                            annotationDescriptions.add(resolution.resolve());
-                        }
-                    }
-                    return new UnresolvedAnnotationList(annotationDescriptions, tokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationValue<?, ?> getValue(MethodDescription.InDefinedShape property) {
-                    if (!property.getDeclaringType().asErasure().equals(annotationType)) {
-                        throw new IllegalArgumentException(property + " is not declared by " + getAnnotationType());
-                    }
-                    AnnotationValue<?, ?> annotationValue = values.get(property.getName());
-                    if (annotationValue != null) {
-                        return annotationValue.filter(property);
-                    } else {
-                        annotationValue = getAnnotationType().getDeclaredMethods().filter(is(property)).getOnly().getDefaultValue();
-                    }
-                    return annotationValue == null
-                            ? new AnnotationValue.ForMissingValue<Void, Void>(annotationType, property.getName())
-                            : annotationValue;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public <T extends Annotation> Loadable<T> prepare(Class<T> annotationType) {
-                    if (!this.annotationType.represents(annotationType)) {
-                        throw new IllegalArgumentException(annotationType + " does not represent " + this.annotationType);
-                    }
-                    return new Loadable<T>(typePool, annotationType, values);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -6941,11 +5268,8 @@ public interface TypePool {
                         this.annotationType = annotationType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public S load() {
-                        return AnnotationInvocationHandler.of(annotationType.getClassLoader(), annotationType, values);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -6972,11 +5296,7 @@ public interface TypePool {
 
                     @Override
                     public List<String> asTypeNames() {
-                        List<String> typeNames = new ArrayList<String>(tokens.size());
-                        for (AnnotationToken token : tokens) {
-                            typeNames.add(token.getBinaryName());
-                        }
-                        return typeNames;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -6996,48 +5316,36 @@ public interface TypePool {
                  */
                 protected abstract AnnotationValue<U, V> doResolve();
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public State getState() {
-                    return doResolve().getState();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationValue<U, V> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-                    return doResolve().filter(property, typeDefinition);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public U resolve() {
-                    return doResolve().resolve();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Loaded<V> load(@MaybeNull ClassLoader classLoader) {
-                    return doResolve().load(classLoader);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @CachedReturnPlugin.Enhance("hashCode")
                 public int hashCode() {
-                    return doResolve().hashCode();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean equals(@MaybeNull Object other) {
-                    return doResolve().equals(other);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String toString() {
-                    return doResolve().toString();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7070,41 +5378,24 @@ public interface TypePool {
                         this.sort = sort;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public State getState() {
-                        return State.UNRESOLVED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.NONE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationValue<W, X> filter(MethodDescription.InDefinedShape property, TypeDefinition typeDefinition) {
-                        return new ForMismatchedType<W, X>(property, property.getReturnType().isArray()
-                                ? RenderingDispatcher.CURRENT.toArrayErrorString(sort)
-                                : value);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public W resolve() {
-                        throw new IllegalStateException("Expected filtering of this unresolved property");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Loaded<X> load(@MaybeNull ClassLoader classLoader) {
-                        throw new IllegalStateException("Expected filtering of this unresolved property");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7134,21 +5425,15 @@ public interface TypePool {
                         this.typeName = typeName;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.TYPE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
-                    @SuppressWarnings({"unchecked", "rawtypes"})
+                    @SuppressWarnings({ "unchecked", "rawtypes" })
                     protected AnnotationValue<TypeDescription, Class<?>> doResolve() {
-                        Resolution resolution = typePool.describe(typeName);
-                        return resolution.isResolved()
-                                ? new AnnotationValue.ForTypeDescription(resolution.resolve())
-                                : new AnnotationValue.ForMissingType<TypeDescription, Class<?>>(typeName);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7178,24 +5463,14 @@ public interface TypePool {
                         this.annotationToken = annotationToken;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.ANNOTATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
                     protected AnnotationValue<AnnotationDescription, Annotation> doResolve() {
-                        AnnotationToken.Resolution resolution = annotationToken.toAnnotationDescription(typePool);
-                        if (!resolution.isResolved()) {
-                            return new AnnotationValue.ForMissingType<AnnotationDescription, Annotation>(annotationToken.getBinaryName());
-                        } else if (!resolution.resolve().getAnnotationType().isAnnotation()) {
-                            return new ForMismatchedType<AnnotationDescription, Annotation>(resolution.resolve().getAnnotationType().getName(), Sort.ANNOTATION);
-                        } else {
-                            return new AnnotationValue.ForAnnotationDescription<Annotation>(resolution.resolve());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7232,27 +5507,15 @@ public interface TypePool {
                         this.value = value;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.ENUMERATION;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
-                    @SuppressWarnings({"unchecked", "rawtypes"})
+                    @SuppressWarnings({ "unchecked", "rawtypes" })
                     protected AnnotationValue<EnumerationDescription, Enum<?>> doResolve() {
-                        Resolution resolution = typePool.describe(typeName);
-                        if (!resolution.isResolved()) {
-                            return new AnnotationValue.ForMissingType<EnumerationDescription, Enum<?>>(typeName);
-                        } else if (!resolution.resolve().isEnum()) {
-                            return new ForMismatchedType<EnumerationDescription, Enum<?>>(typeName + "." + value, Sort.ENUMERATION);
-                        } else if (resolution.resolve().getDeclaredFields().filter(named(value)).isEmpty()) {
-                            return new AnnotationValue.ForEnumerationDescription.WithUnknownConstant(resolution.resolve(), value);
-                        } else {
-                            return new AnnotationValue.ForEnumerationDescription(new EnumerationDescription.Latent(resolution.resolve(), value));
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7289,53 +5552,14 @@ public interface TypePool {
                         this.values = values;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Sort getSort() {
-                        return Sort.ARRAY;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @CachedReturnPlugin.Enhance("resolved")
                     protected AnnotationValue<Object, Object> doResolve() {
-                        String typeName = componentTypeReference.resolve();
-                        if (typeName != null) {
-                            Resolution resolution = typePool.describe(typeName);
-                            if (!resolution.isResolved()) {
-                                return new ForMissingType<Object, Object>(typeName);
-                            } else if (resolution.resolve().isEnum()) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(EnumerationDescription.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().isAnnotation()) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(AnnotationDescription.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(Class.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(TypeDescription.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(String.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(String.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(boolean.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(boolean.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(byte.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(byte.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(short.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(short.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(char.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(char.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(int.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(int.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(long.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(long.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(float.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(float.class, resolution.resolve(), values);
-                            } else if (resolution.resolve().represents(double.class)) {
-                                return new AnnotationValue.ForDescriptionArray<Object, Object>(double.class, resolution.resolve(), values);
-                            }
-                        }
-                        Sort sort = Sort.NONE;
-                        ListIterator<AnnotationValue<?, ?>> iterator = values.listIterator(values.size());
-                        while (iterator.hasPrevious() && !sort.isDefined()) {
-                            sort = iterator.previous().getSort();
-                        }
-                        return new ForMismatchedType<Object, Object>(RenderingDispatcher.CURRENT.toArrayErrorString(sort), sort);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -7367,21 +5591,12 @@ public interface TypePool {
                     this.name = name;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    Resolution resolution = typePool.describe(name + "." + PackageDescription.PACKAGE_CLASS_NAME);
-                    return resolution.isResolved()
-                            ? resolution.resolve().getDeclaredAnnotations()
-                            : new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7411,44 +5626,21 @@ public interface TypePool {
                     this.descriptors = descriptors;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription get(int index) {
-                    return TokenizedGenericType.toErasure(typePool, descriptors.get(index));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return descriptors.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String[] toInternalNames() {
-                    String[] internalName = new String[descriptors.size()];
-                    int index = 0;
-                    for (String descriptor : descriptors) {
-                        internalName[index++] = Type.getType(descriptor).getInternalName();
-                    }
-                    return internalName.length == 0
-                            ? NO_INTERFACES
-                            : internalName;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getStackSize() {
-                    int stackSize = 0;
-                    for (String descriptor : descriptors) {
-                        stackSize += Type.getType(descriptor).getSize();
-                    }
-                    return stackSize;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7485,40 +5677,20 @@ public interface TypePool {
                     this.nestMembers = nestMembers;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription get(int index) {
-                    return index == 0
-                            ? typeDescription
-                            : typePool.describe(nestMembers.get(index - 1)).resolve();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return nestMembers.size() + 1;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String[] toInternalNames() {
-                    String[] internalName = new String[nestMembers.size() + 1];
-                    internalName[0] = typeDescription.getInternalName();
-                    int index = 1;
-                    for (String name : nestMembers) {
-                        internalName[index++] = name.replace('.', '/');
-                    }
-                    return internalName;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getStackSize() {
-                    return nestMembers.size() + 1;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7561,11 +5733,7 @@ public interface TypePool {
                  * @param annotationTokens   The tokenized type's type annotation tokens.
                  * @param typeVariableSource The closest type variable source of this generic type's declaration context.
                  */
-                protected TokenizedGenericType(TypePool typePool,
-                                               GenericTypeToken genericTypeToken,
-                                               String rawTypeDescriptor,
-                                               Map<String, List<AnnotationToken>> annotationTokens,
-                                               TypeVariableSource typeVariableSource) {
+                protected TokenizedGenericType(TypePool typePool, GenericTypeToken genericTypeToken, String rawTypeDescriptor, Map<String, List<AnnotationToken>> annotationTokens, TypeVariableSource typeVariableSource) {
                     this.typePool = typePool;
                     this.genericTypeToken = genericTypeToken;
                     this.rawTypeDescriptor = rawTypeDescriptor;
@@ -7573,63 +5741,27 @@ public interface TypePool {
                     this.typeVariableSource = typeVariableSource;
                 }
 
-                /**
-                 * Creates a new generic type description for a tokenized generic type.
-                 *
-                 * @param typePool           The type pool to use for locating referenced types.
-                 * @param genericTypeToken   The token that describes the represented generic type.
-                 * @param rawTypeDescriptor  A descriptor of the generic type's erasure.
-                 * @param annotationTokens   The tokenized type's type annotation tokens or {@code null} if no such annotations are defined.
-                 * @param typeVariableSource The closest type variable source of this generic type's declaration context.
-                 * @return A suitable generic type.
-                 */
-                protected static Generic of(TypePool typePool,
-                                            GenericTypeToken genericTypeToken,
-                                            String rawTypeDescriptor,
-                                            @MaybeNull Map<String, List<AnnotationToken>> annotationTokens,
-                                            TypeVariableSource typeVariableSource) {
-                    return new TokenizedGenericType(typePool,
-                            genericTypeToken,
-                            rawTypeDescriptor,
-                            annotationTokens == null
-                                    ? Collections.<String, List<AnnotationToken>>emptyMap()
-                                    : annotationTokens,
-                            typeVariableSource);
+                protected static Generic of(TypePool typePool, GenericTypeToken genericTypeToken, String rawTypeDescriptor, @MaybeNull Map<String, List<AnnotationToken>> annotationTokens, TypeVariableSource typeVariableSource) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a type description from a descriptor by looking up the corresponding type.
-                 *
-                 * @param typePool   The type pool to use for locating a type.
-                 * @param descriptor The descriptor to interpret.
-                 * @return A description of the type represented by the descriptor.
-                 */
                 protected static TypeDescription toErasure(TypePool typePool, String descriptor) {
-                    Type type = Type.getType(descriptor);
-                    return typePool.describe(type.getSort() == Type.ARRAY
-                            ? type.getInternalName().replace('/', '.')
-                            : type.getClassName()).resolve();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected Generic resolve() {
-                    return genericTypeToken.toGenericType(typePool, typeVariableSource, GenericTypeToken.EMPTY_TYPE_PATH, annotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @CachedReturnPlugin.Enhance("erasure")
                 public TypeDescription asErasure() {
-                    return toErasure(typePool, rawTypeDescriptor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return resolve().getDeclaredAnnotations();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7671,11 +5803,7 @@ public interface TypePool {
                      * @param rawTypeDescriptors A list of the generic types' erasures.
                      * @param typeVariableSource The closest type variable source of this generic type's declaration context.
                      */
-                    private TokenList(TypePool typePool,
-                                      List<GenericTypeToken> genericTypeTokens,
-                                      Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                      List<String> rawTypeDescriptors,
-                                      TypeVariableSource typeVariableSource) {
+                    private TokenList(TypePool typePool, List<GenericTypeToken> genericTypeTokens, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, List<String> rawTypeDescriptors, TypeVariableSource typeVariableSource) {
                         this.typePool = typePool;
                         this.genericTypeTokens = genericTypeTokens;
                         this.annotationTokens = annotationTokens;
@@ -7683,27 +5811,16 @@ public interface TypePool {
                         this.typeVariableSource = typeVariableSource;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return rawTypeDescriptors.size() == genericTypeTokens.size()
-                                ? TokenizedGenericType.of(typePool, genericTypeTokens.get(index), rawTypeDescriptors.get(index), annotationTokens.get(index), typeVariableSource)
-                                : TokenizedGenericType.toErasure(typePool, rawTypeDescriptors.get(index)).asGenericType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return rawTypeDescriptors.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList asErasures() {
-                        return new LazyTypeList(typePool, rawTypeDescriptors);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7747,11 +5864,7 @@ public interface TypePool {
                      * @param boundAnnotationTokens A mapping of the type variables' bound types' annotation tokens by their indices
                      *                              and each type variable's index.
                      */
-                    protected TypeVariableList(TypePool typePool,
-                                               List<GenericTypeToken.OfFormalTypeVariable> typeVariables,
-                                               TypeVariableSource typeVariableSource,
-                                               Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens,
-                                               Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
+                    protected TypeVariableList(TypePool typePool, List<GenericTypeToken.OfFormalTypeVariable> typeVariables, TypeVariableSource typeVariableSource, Map<Integer, Map<String, List<AnnotationToken>>> annotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> boundAnnotationTokens) {
                         this.typePool = typePool;
                         this.typeVariables = typeVariables;
                         this.typeVariableSource = typeVariableSource;
@@ -7759,18 +5872,12 @@ public interface TypePool {
                         this.boundAnnotationTokens = boundAnnotationTokens;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic get(int index) {
-                        return typeVariables.get(index).toGenericType(typePool, typeVariableSource, annotationTokens.get(index), boundAnnotationTokens.get(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return typeVariables.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7802,21 +5909,15 @@ public interface TypePool {
 
                     @Override
                     protected Generic resolve() {
-                        throw new GenericSignatureFormatError();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return toErasure(typePool, rawTypeDescriptor);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        throw new GenericSignatureFormatError();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -7845,28 +5946,18 @@ public interface TypePool {
                             this.rawTypeDescriptors = rawTypeDescriptors;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic get(int index) {
-                            return new Malformed(typePool, rawTypeDescriptors.get(index));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int size() {
-                            return rawTypeDescriptors.size();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeList asErasures() {
-                            return new LazyTypeList(typePool, rawTypeDescriptors);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
-
                 }
             }
 
@@ -7941,16 +6032,7 @@ public interface TypePool {
                  * @param uses      The services that this module uses.
                  * @param provides  The services that this module provides.
                  */
-                protected LazyModuleDescription(String name,
-                                                int modifiers,
-                                                @MaybeNull String version,
-                                                @MaybeNull String mainClass,
-                                                Set<String> packages,
-                                                Map<String, ModuleDescription.Requires> requires,
-                                                Map<String, ModuleDescription.Exports> exports,
-                                                Map<String, ModuleDescription.Opens> opens,
-                                                Set<String> uses,
-                                                Map<String, ModuleDescription.Provides> provides) {
+                protected LazyModuleDescription(String name, int modifiers, @MaybeNull String version, @MaybeNull String mainClass, Set<String> packages, Map<String, ModuleDescription.Requires> requires, Map<String, ModuleDescription.Exports> exports, Map<String, ModuleDescription.Opens> opens, Set<String> uses, Map<String, ModuleDescription.Provides> provides) {
                     this.name = name;
                     this.modifiers = modifiers;
                     this.version = version;
@@ -7963,107 +6045,50 @@ public interface TypePool {
                     this.provides = provides;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String getVersion() {
-                    return version;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String getMainClass() {
-                    return mainClass == null ? null : mainClass.replace('/', '.');
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Set<String> getPackages() {
-                    Set<String> packages = new LinkedHashSet<String>();
-                    for (String aPackage : this.packages) {
-                        packages.add(aPackage.replace('/', '.'));
-                    }
-                    return packages;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Set<String> getUses() {
-                    Set<String> uses = new LinkedHashSet<String>();
-                    for (String use : this.uses) {
-                        uses.add(use.replace('/', '.'));
-                    }
-                    return uses;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Map<String, ModuleDescription.Exports> getExports() {
-                    Map<String, ModuleDescription.Exports> exports = new LinkedHashMap<String, ModuleDescription.Exports>();
-                    for (Map.Entry<String, Exports> entry : this.exports.entrySet()) {
-                        exports.put(entry.getKey().replace('/', '.'), new Exports.Simple(new LinkedHashSet<String>(entry.getValue().getTargets()), entry.getValue().getModifiers()));
-                    }
-                    return exports;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Map<String, ModuleDescription.Opens> getOpens() {
-                    Map<String, ModuleDescription.Opens> opens = new LinkedHashMap<String, ModuleDescription.Opens>();
-                    for (Map.Entry<String, Opens> entry : this.opens.entrySet()) {
-                        opens.put(entry.getKey().replace('/', '.'), new Opens.Simple(new LinkedHashSet<String>(entry.getValue().getTargets()), entry.getValue().getModifiers()));
-                    }
-                    return opens;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Map<String, ModuleDescription.Requires> getRequires() {
-                    return new LinkedHashMap<String, ModuleDescription.Requires>(requires);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Map<String, ModuleDescription.Provides> getProvides() {
-                    Map<String, ModuleDescription.Provides> provides = new LinkedHashMap<String, ModuleDescription.Provides>();
-                    for (Map.Entry<String, Provides> entry : this.provides.entrySet()) {
-                        Set<String> providers = new LinkedHashSet<String>();
-                        for (String provider : entry.getValue().getProviders()) {
-                            providers.add(provider.replace('/', '.'));
-                        }
-                        provides.put(entry.getKey().replace('/', '.'), new Provides.Simple(providers));
-                    }
-                    return provides;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return modifiers;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getActualName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8119,13 +6144,7 @@ public interface TypePool {
                  * @param typeAnnotationTokens A mapping of the field type's type annotation tokens.
                  * @param annotationTokens     A list of annotation descriptions of this field.
                  */
-                private LazyFieldDescription(String name,
-                                             int modifiers,
-                                             String descriptor,
-                                             @MaybeNull String genericSignature,
-                                             GenericTypeToken.Resolution.ForField signatureResolution,
-                                             Map<String, List<AnnotationToken>> typeAnnotationTokens,
-                                             List<AnnotationToken> annotationTokens) {
+                private LazyFieldDescription(String name, int modifiers, String descriptor, @MaybeNull String genericSignature, GenericTypeToken.Resolution.ForField signatureResolution, Map<String, List<AnnotationToken>> typeAnnotationTokens, List<AnnotationToken> annotationTokens) {
                     this.modifiers = modifiers;
                     this.name = name;
                     this.descriptor = descriptor;
@@ -8135,56 +6154,35 @@ public interface TypePool {
                     this.annotationTokens = annotationTokens;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getType() {
-                    return signatureResolution.resolveFieldType(descriptor, typePool, typeAnnotationTokens, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return LazyAnnotationDescription.asListOfNullable(typePool, annotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return LazyTypeDescription.this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return modifiers;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Override
                 public String getDescriptor() {
-                    return descriptor;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String getGenericSignature() {
-                    return genericSignature;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8312,22 +6310,7 @@ public interface TypePool {
                  *                                          class was corrupt.
                  * @param defaultValue                      The default value of this method or {@code null} if there is no
                  */
-                private LazyMethodDescription(String internalName,
-                                              int modifiers,
-                                              String descriptor,
-                                              @MaybeNull String genericSignature,
-                                              GenericTypeToken.Resolution.ForMethod signatureResolution,
-                                              @MaybeNull String[] exceptionTypeInternalName,
-                                              Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens,
-                                              Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundAnnotationTokens,
-                                              Map<String, List<AnnotationToken>> returnTypeAnnotationTokens,
-                                              Map<Integer, Map<String, List<AnnotationToken>>> parameterTypeAnnotationTokens,
-                                              Map<Integer, Map<String, List<AnnotationToken>>> exceptionTypeAnnotationTokens,
-                                              Map<String, List<AnnotationToken>> receiverTypeAnnotationTokens,
-                                              List<AnnotationToken> annotationTokens,
-                                              Map<Integer, List<AnnotationToken>> parameterAnnotationTokens,
-                                              List<MethodToken.ParameterToken> parameterTokens,
-                                              @MaybeNull AnnotationValue<?, ?> defaultValue) {
+                private LazyMethodDescription(String internalName, int modifiers, String descriptor, @MaybeNull String genericSignature, GenericTypeToken.Resolution.ForMethod signatureResolution, @MaybeNull String[] exceptionTypeInternalName, Map<Integer, Map<String, List<AnnotationToken>>> typeVariableAnnotationTokens, Map<Integer, Map<Integer, Map<String, List<AnnotationToken>>>> typeVariableBoundAnnotationTokens, Map<String, List<AnnotationToken>> returnTypeAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> parameterTypeAnnotationTokens, Map<Integer, Map<String, List<AnnotationToken>>> exceptionTypeAnnotationTokens, Map<String, List<AnnotationToken>> receiverTypeAnnotationTokens, List<AnnotationToken> annotationTokens, Map<Integer, List<AnnotationToken>> parameterAnnotationTokens, List<MethodToken.ParameterToken> parameterTokens, @MaybeNull AnnotationValue<?, ?> defaultValue) {
                     this.modifiers = modifiers;
                     this.internalName = internalName;
                     Type methodType = Type.getMethodType(descriptor);
@@ -8369,114 +6352,57 @@ public interface TypePool {
                     this.defaultValue = defaultValue;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getReturnType() {
-                    return signatureResolution.resolveReturnType(returnTypeDescriptor, typePool, returnTypeAnnotationTokens, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return signatureResolution.resolveExceptionTypes(exceptionTypeDescriptors, typePool, exceptionTypeAnnotationTokens, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new LazyParameterList();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return LazyAnnotationDescription.asList(typePool, annotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return internalName;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return LazyTypeDescription.this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return modifiers;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Override
                 public String getDescriptor() {
-                    StringBuilder descriptor = new StringBuilder().append('(');
-                    for (String parameterTypeDescriptor : parameterTypeDescriptors) {
-                        descriptor.append(parameterTypeDescriptor);
-                    }
-                    return descriptor.append(')').append(returnTypeDescriptor).toString();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return signatureResolution.resolveTypeVariables(typePool, this, typeVariableAnnotationTokens, typeVariableBoundAnnotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return defaultValue;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public Generic getReceiverType() {
-                    if (isStatic()) {
-                        return Generic.UNDEFINED;
-                    } else if (isConstructor()) {
-                        TypeDescription declaringType = getDeclaringType(), enclosingDeclaringType = declaringType.getEnclosingType();
-                        if (enclosingDeclaringType == null) {
-                            return declaringType.isGenerified()
-                                    ? new LazyParameterizedReceiverType(declaringType)
-                                    : new LazyNonGenericReceiverType(declaringType);
-                        } else {
-                            return !declaringType.isStatic() && declaringType.isGenerified()
-                                    ? new LazyParameterizedReceiverType(enclosingDeclaringType)
-                                    : new LazyNonGenericReceiverType(enclosingDeclaringType);
-                        }
-                    } else {
-                        return LazyTypeDescription.this.isGenerified()
-                                ? new LazyParameterizedReceiverType()
-                                : new LazyNonGenericReceiverType();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public String getGenericSignature() {
-                    return genericSignature;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -8484,37 +6410,20 @@ public interface TypePool {
                  */
                 private class LazyParameterList extends ParameterList.AbstractBase<ParameterDescription.InDefinedShape> {
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ParameterDescription.InDefinedShape get(int index) {
-                        return new LazyParameterDescription(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean hasExplicitMetaData() {
-                        for (int i = 0; i < size(); i++) {
-                            if (parameterNames[i] == null || parameterModifiers[i] == null) {
-                                return false;
-                            }
-                        }
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int size() {
-                        return parameterTypeDescriptors.size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic asTypeList() {
-                        return signatureResolution.resolveParameterTypes(parameterTypeDescriptors, typePool, parameterTypeAnnotationTokens, LazyMethodDescription.this);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8537,64 +6446,36 @@ public interface TypePool {
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public MethodDescription.InDefinedShape getDeclaringMethod() {
-                        return LazyMethodDescription.this;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getIndex() {
-                        return index;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isNamed() {
-                        return parameterNames[index] != null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean hasModifiers() {
-                        return parameterModifiers[index] != null;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getName() {
-                        return isNamed()
-                                ? parameterNames[index]
-                                : super.getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int getModifiers() {
-                        return hasModifiers()
-                                ? parameterModifiers[index]
-                                : super.getModifiers();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic getType() {
-                        return signatureResolution.resolveParameterTypes(parameterTypeDescriptors, typePool, parameterTypeAnnotationTokens, LazyMethodDescription.this).get(index);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return LazyAnnotationDescription.asListOfNullable(typePool, parameterAnnotationTokens.get(index));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8624,33 +6505,17 @@ public interface TypePool {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeList.Generic getTypeArguments() {
-                        return new TypeArgumentList(typeDescription.getTypeVariables());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public Generic getOwnerType() {
-                        TypeDescription declaringType = typeDescription.getDeclaringType();
-                        if (declaringType == null) {
-                            return Generic.UNDEFINED;
-                        } else {
-                            return !typeDescription.isStatic() && declaringType.isGenerified()
-                                    ? new LazyParameterizedReceiverType(declaringType)
-                                    : new LazyNonGenericReceiverType(declaringType);
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return LazyAnnotationDescription.asListOfNullable(typePool, receiverTypeAnnotationTokens.get(getTypePath()));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -8666,11 +6531,8 @@ public interface TypePool {
                         return typePath.toString();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -8692,18 +6554,12 @@ public interface TypePool {
                             this.typeVariables = typeVariables;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public Generic get(int index) {
-                            return new AnnotatedTypeVariable(typeVariables.get(index), index);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public int size() {
-                            return typeVariables.size();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -8732,34 +6588,20 @@ public interface TypePool {
                                 this.index = index;
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeList.Generic getUpperBounds() {
-                                return typeVariable.getUpperBounds();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public TypeVariableSource getTypeVariableSource() {
-                                return typeVariable.getTypeVariableSource();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public String getSymbol() {
-                                return typeVariable.getSymbol();
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
 
-                            /**
-                             * {@inheritDoc}
-                             */
                             public AnnotationList getDeclaredAnnotations() {
-                                return LazyAnnotationDescription.asListOfNullable(typePool, receiverTypeAnnotationTokens.get(getTypePath()
-                                        + index
-                                        + GenericTypeToken.INDEXED_TYPE_DELIMITER));
+                                throw new UnsupportedOperationException("STUB: not implemented");
                             }
                         }
                     }
@@ -8791,41 +6633,22 @@ public interface TypePool {
                         this.typeDescription = typeDescription;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public Generic getOwnerType() {
-                        TypeDescription declaringType = typeDescription.getDeclaringType();
-                        return declaringType == null
-                                ? Generic.UNDEFINED
-                                : new LazyNonGenericReceiverType(declaringType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @MaybeNull
                     public Generic getComponentType() {
-                        return Generic.UNDEFINED;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        StringBuilder typePath = new StringBuilder();
-                        for (int index = 0; index < typeDescription.getInnerClassCount(); index++) {
-                            typePath = typePath.append(GenericTypeToken.INNER_CLASS_PATH);
-                        }
-                        return LazyAnnotationDescription.asListOfNullable(typePool, receiverTypeAnnotationTokens.get(typePath.toString()));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDescription asErasure() {
-                        return typeDescription;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -8876,12 +6699,7 @@ public interface TypePool {
                  * @param typeAnnotationTokens A mapping of the record component's type annotations.
                  * @param annotationTokens     A list of the record components annotations.
                  */
-                private LazyRecordComponentDescription(String name,
-                                                       String descriptor,
-                                                       @MaybeNull String genericSignature,
-                                                       GenericTypeToken.Resolution.ForRecordComponent signatureResolution,
-                                                       Map<String, List<AnnotationToken>> typeAnnotationTokens,
-                                                       List<AnnotationToken> annotationTokens) {
+                private LazyRecordComponentDescription(String name, String descriptor, @MaybeNull String genericSignature, GenericTypeToken.Resolution.ForRecordComponent signatureResolution, Map<String, List<AnnotationToken>> typeAnnotationTokens, List<AnnotationToken> annotationTokens) {
                     this.name = name;
                     this.descriptor = descriptor;
                     this.genericSignature = genericSignature;
@@ -8890,39 +6708,27 @@ public interface TypePool {
                     this.annotationTokens = annotationTokens;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Generic getType() {
-                    return signatureResolution.resolveRecordType(descriptor, typePool, typeAnnotationTokens, this);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return LazyTypeDescription.this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getActualName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return LazyAnnotationDescription.asList(typePool, annotationTokens);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public String getGenericSignature() {
-                    return genericSignature;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -9082,158 +6888,68 @@ public interface TypePool {
 
             @Override
             @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "The array is not modified by class contract.")
-            public void visit(int classFileVersion,
-                              int modifiers,
-                              String internalName,
-                              @MaybeNull String genericSignature,
-                              @MaybeNull String superClassName,
-                              @MaybeNull String[] interfaceName) {
-                this.modifiers = modifiers & REAL_MODIFIER_MASK;
-                actualModifiers = modifiers;
-                this.internalName = internalName;
-                this.genericSignature = genericSignature;
-                this.superClassName = superClassName;
-                this.interfaceName = interfaceName;
-                this.classFileVersion = ClassFileVersion.ofMinorMajor(classFileVersion);
+            public void visit(int classFileVersion, int modifiers, String internalName, @MaybeNull String genericSignature, @MaybeNull String superClassName, @MaybeNull String[] interfaceName) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitOuterClass(@MaybeNull String typeName, @MaybeNull String methodName, String methodDescriptor) {
-                if (methodName != null && !methodName.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)) {
-                    typeContainment = new LazyTypeDescription.TypeContainment.WithinMethod(typeName, methodName, methodDescriptor);
-                } else if (typeName != null) {
-                    typeContainment = new LazyTypeDescription.TypeContainment.WithinType(typeName, true);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitInnerClass(String internalName, @MaybeNull String outerName, @MaybeNull String innerName, int modifiers) {
-                if (internalName.equals(this.internalName)) {
-                    if (outerName != null) {
-                        declaringTypeName = outerName;
-                        if (typeContainment.isSelfContained()) {
-                            typeContainment = new LazyTypeDescription.TypeContainment.WithinType(outerName, false);
-                        }
-                    }
-                    if (innerName == null && !typeContainment.isSelfContained()) { // Some compilers define this property inconsistently.
-                        anonymousType = true;
-                    }
-                    this.modifiers = modifiers & REAL_MODIFIER_MASK;
-                } else if (outerName != null && innerName != null && outerName.equals(this.internalName)) {
-                    declaredTypes.add("L" + internalName + ";");
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public AnnotationVisitor visitTypeAnnotation(int rawTypeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                AnnotationRegistrant annotationRegistrant;
-                TypeReference typeReference = new TypeReference(rawTypeReference);
-                switch (typeReference.getSort()) {
-                    case TypeReference.CLASS_EXTENDS:
-                        annotationRegistrant = new AnnotationRegistrant.ForTypeVariable.WithIndex(descriptor,
-                                typePath,
-                                typeReference.getSuperTypeIndex(),
-                                superTypeAnnotationTokens);
-                        break;
-                    case TypeReference.CLASS_TYPE_PARAMETER:
-                        annotationRegistrant = new AnnotationRegistrant.ForTypeVariable.WithIndex(descriptor,
-                                typePath,
-                                typeReference.getTypeParameterIndex(),
-                                typeVariableAnnotationTokens);
-                        break;
-                    case TypeReference.CLASS_TYPE_PARAMETER_BOUND:
-                        annotationRegistrant = new AnnotationRegistrant.ForTypeVariable.WithIndex.DoubleIndexed(descriptor,
-                                typePath,
-                                typeReference.getTypeParameterBoundIndex(),
-                                typeReference.getTypeParameterIndex(),
-                                typeVariableBoundsAnnotationTokens);
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Unexpected type reference: " + typeReference.getSort());
-                }
-                return new AnnotationExtractor(annotationRegistrant, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                return new AnnotationExtractor(descriptor, annotationTokens, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public FieldVisitor visitField(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature, @MaybeNull Object value) {
-                return new FieldExtractor(modifiers & REAL_MODIFIER_MASK, internalName, descriptor, genericSignature);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature, @MaybeNull String[] exceptionName) {
-                return internalName.equals(MethodDescription.TYPE_INITIALIZER_INTERNAL_NAME)
-                        ? IGNORE_METHOD
-                        : new MethodExtractor(modifiers & REAL_MODIFIER_MASK, internalName, descriptor, genericSignature, exceptionName);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public ModuleVisitor visitModule(String name, int access, @MaybeNull String version) {
-                return new ModuleExtractor(name, access, version);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitNestHost(String nestHost) {
-                this.nestHost = nestHost;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitNestMember(String nestMember) {
-                nestMembers.add(nestMember);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public RecordComponentVisitor visitRecordComponent(String name, String descriptor, @MaybeNull String signature) {
-                return new RecordComponentExtractor(name, descriptor, signature);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitPermittedSubclass(String permittedSubclass) {
-                permittedSubclasses.add(permittedSubclass);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a type description from all data that is currently collected. This method should only be invoked
-             * after a class file was parsed fully.
-             *
-             * @return A type description reflecting the data that was collected by this instance.
-             */
             protected TypeDescription toTypeDescription() {
-                if (internalName == null || classFileVersion == null) {
-                    throw new IllegalStateException("Internal name or class file version were not set");
-                }
-                Map<String, List<LazyTypeDescription.AnnotationToken>> superClassAnnotationTokens = superTypeAnnotationTokens.remove(SUPER_CLASS_INDEX);
-                return new LazyTypeDescription(Default.this,
-                        actualModifiers,
-                        modifiers,
-                        internalName,
-                        superClassName,
-                        interfaceName,
-                        genericSignature,
-                        typeContainment,
-                        declaringTypeName,
-                        declaredTypes,
-                        anonymousType,
-                        nestHost,
-                        nestMembers,
-                        superClassAnnotationTokens == null
-                                ? Collections.<String, List<LazyTypeDescription.AnnotationToken>>emptyMap()
-                                : superClassAnnotationTokens,
-                        superTypeAnnotationTokens,
-                        typeVariableAnnotationTokens,
-                        typeVariableBoundsAnnotationTokens,
-                        annotationTokens,
-                        moduleToken,
-                        fieldTokens,
-                        methodTokens,
-                        recordComponentTokens,
-                        permittedSubclasses,
-                        classFileVersion);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -9271,10 +6987,7 @@ public interface TypePool {
                  * @param annotationTokens     The collection for storing any discovered annotation tokens.
                  * @param componentTypeLocator The component type locator to use.
                  */
-                protected AnnotationExtractor(String descriptor,
-                                              int index,
-                                              Map<Integer, List<LazyTypeDescription.AnnotationToken>> annotationTokens,
-                                              ComponentTypeLocator componentTypeLocator) {
+                protected AnnotationExtractor(String descriptor, int index, Map<Integer, List<LazyTypeDescription.AnnotationToken>> annotationTokens, ComponentTypeLocator componentTypeLocator) {
                     this(new AnnotationRegistrant.ForByteCodeElement.WithIndex(descriptor, index, annotationTokens), componentTypeLocator);
                 }
 
@@ -9292,36 +7005,27 @@ public interface TypePool {
 
                 @Override
                 public void visit(String name, Object value) {
-                    if (value instanceof Type) {
-                        Type type = (Type) value;
-                        annotationRegistrant.register(name, new LazyTypeDescription.LazyAnnotationValue.ForTypeValue(Default.this, type.getSort() == Type.ARRAY
-                                ? type.getInternalName().replace('/', '.')
-                                : type.getClassName()));
-                    } else {
-                        annotationRegistrant.register(name, AnnotationValue.ForConstant.of(value));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnum(String name, String descriptor, String value) {
-                    annotationRegistrant.register(name, new LazyTypeDescription.LazyAnnotationValue.ForEnumerationValue(Default.this,
-                            descriptor.substring(1, descriptor.length() - 1).replace('/', '.'),
-                            value));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitAnnotation(String name, String descriptor) {
-                    return new AnnotationExtractor(new AnnotationLookup(descriptor, name), new ComponentTypeLocator.ForAnnotationProperty(TypePool.Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitArray(String name) {
-                    return new AnnotationExtractor(new ArrayLookup(name, componentTypeLocator.bind(name)), ComponentTypeLocator.Illegal.INSTANCE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    annotationRegistrant.onComplete();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -9356,20 +7060,12 @@ public interface TypePool {
                         values = new ArrayList<AnnotationValue<?, ?>>();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void register(String ignored, AnnotationValue<?, ?> annotationValue) {
-                        values.add(annotationValue);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onComplete() {
-                        annotationRegistrant.register(name, new LazyTypeDescription.LazyAnnotationValue.ForArray(Default.this,
-                                componentTypeReference,
-                                values));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -9405,19 +7101,12 @@ public interface TypePool {
                         values = new HashMap<String, AnnotationValue<?, ?>>();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void register(String name, AnnotationValue<?, ?> annotationValue) {
-                        values.put(name, annotationValue);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onComplete() {
-                        annotationRegistrant.register(name, new LazyTypeDescription.LazyAnnotationValue.ForAnnotationValue(Default.this,
-                                new LazyTypeDescription.AnnotationToken(descriptor, values)));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -9495,55 +7184,42 @@ public interface TypePool {
 
                 @Override
                 public void visitMainClass(String mainClass) {
-                    this.mainClass = mainClass;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitPackage(String aPackage) {
-                    packages.add(aPackage);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitRequire(String module, int modifiers, @MaybeNull String version) {
-                    requires.put(module, new ModuleDescription.Requires.Simple(version, modifiers));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitExport(String aPackage, int modifiers, @MaybeNull String... modules) {
-                    exports.put(aPackage, new ModuleDescription.Exports.Simple(modules == null
-                            ? Collections.<String>emptySet()
-                            : new LinkedHashSet<String>(Arrays.asList(modules)), modifiers));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitOpen(String aPackage, int modifiers, @MaybeNull String... modules) {
-                    opens.put(aPackage, new ModuleDescription.Opens.Simple(modules == null
-                            ? Collections.<String>emptySet()
-                            : new LinkedHashSet<String>(Arrays.asList(modules)), modifiers));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitUse(String service) {
-                    uses.add(service);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitProvide(String service, String... providers) {
-                    provides.put(service, new ModuleDescription.Provides.Simple(new LinkedHashSet<String>(Arrays.asList(providers))));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    moduleToken = new LazyTypeDescription.ModuleToken(name,
-                            modifiers,
-                            version,
-                            mainClass,
-                            packages,
-                            requires,
-                            exports,
-                            opens,
-                            uses,
-                            provides);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -9592,10 +7268,7 @@ public interface TypePool {
                  * @param descriptor       The descriptor of the field type.
                  * @param genericSignature The generic signature of the field or {@code null} if it is not generic.
                  */
-                protected FieldExtractor(int modifiers,
-                                         String internalName,
-                                         String descriptor,
-                                         @MaybeNull String genericSignature) {
+                protected FieldExtractor(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature) {
                     super(OpenedClassReader.ASM_API);
                     this.modifiers = modifiers;
                     this.internalName = internalName;
@@ -9608,31 +7281,17 @@ public interface TypePool {
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitTypeAnnotation(int rawTypeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                    AnnotationRegistrant annotationRegistrant;
-                    TypeReference typeReference = new TypeReference(rawTypeReference);
-                    switch (typeReference.getSort()) {
-                        case TypeReference.FIELD:
-                            annotationRegistrant = new AnnotationRegistrant.ForTypeVariable(descriptor, typePath, typeAnnotationTokens);
-                            break;
-                        default:
-                            throw new IllegalStateException("Unexpected type reference on field: " + typeReference.getSort());
-                    }
-                    return new AnnotationExtractor(annotationRegistrant, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    return new AnnotationExtractor(descriptor, annotationTokens, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    fieldTokens.add(new LazyTypeDescription.FieldToken(internalName,
-                            modifiers,
-                            descriptor,
-                            genericSignature,
-                            typeAnnotationTokens,
-                            annotationTokens));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -9755,11 +7414,7 @@ public interface TypePool {
                  * @param exceptionName    An array of internal names of the exceptions of the found method
                  *                         or {@code null} if there are no such exceptions.
                  */
-                protected MethodExtractor(int modifiers,
-                                          String internalName,
-                                          String descriptor,
-                                          @MaybeNull String genericSignature,
-                                          @MaybeNull String[] exceptionName) {
+                protected MethodExtractor(int modifiers, String internalName, String descriptor, @MaybeNull String genericSignature, @MaybeNull String[] exceptionName) {
                     super(OpenedClassReader.ASM_API);
                     this.modifiers = modifiers;
                     this.internalName = internalName;
@@ -9781,132 +7436,55 @@ public interface TypePool {
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitTypeAnnotation(int rawTypeReference, TypePath typePath, String descriptor, boolean visible) {
-                    AnnotationRegistrant annotationRegistrant;
-                    TypeReference typeReference = new TypeReference(rawTypeReference);
-                    switch (typeReference.getSort()) {
-                        case TypeReference.METHOD_TYPE_PARAMETER:
-                            annotationRegistrant = new ForTypeVariable.WithIndex(descriptor,
-                                    typePath,
-                                    typeReference.getTypeParameterIndex(),
-                                    typeVariableAnnotationTokens);
-                            break;
-                        case TypeReference.METHOD_TYPE_PARAMETER_BOUND:
-                            annotationRegistrant = new ForTypeVariable.WithIndex.DoubleIndexed(descriptor,
-                                    typePath,
-                                    typeReference.getTypeParameterBoundIndex(),
-                                    typeReference.getTypeParameterIndex(),
-                                    typeVariableBoundAnnotationTokens);
-                            break;
-                        case TypeReference.METHOD_RETURN:
-                            annotationRegistrant = new ForTypeVariable(descriptor,
-                                    typePath,
-                                    returnTypeAnnotationTokens);
-                            break;
-                        case TypeReference.METHOD_FORMAL_PARAMETER:
-                            annotationRegistrant = new ForTypeVariable.WithIndex(descriptor,
-                                    typePath,
-                                    typeReference.getFormalParameterIndex(),
-                                    parameterTypeAnnotationTokens);
-                            break;
-                        case TypeReference.THROWS:
-                            annotationRegistrant = new ForTypeVariable.WithIndex(descriptor,
-                                    typePath,
-                                    typeReference.getExceptionIndex(),
-                                    exceptionTypeAnnotationTokens);
-                            break;
-                        case TypeReference.METHOD_RECEIVER:
-                            annotationRegistrant = new ForTypeVariable(descriptor,
-                                    typePath,
-                                    receiverTypeAnnotationTokens);
-                            break;
-                        case TypeReference.CLASS_EXTENDS: // Emitted by mistake by javac for type variables in Java 9-11.
-                        case TypeReference.FIELD: // Emitted by mistake by javac for records in Java 14.
-                            return null;
-                        default:
-                            throw new IllegalStateException("Unexpected type reference on method: " + typeReference.getSort());
-                    }
-                    return new AnnotationExtractor(annotationRegistrant, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    return new AnnotationExtractor(descriptor, annotationTokens, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitAnnotableParameterCount(int count, boolean visible) {
-                    if (visible) {
-                        visibleParameterShift = Type.getMethodType(descriptor).getArgumentTypes().length - count;
-                    } else {
-                        invisibleParameterShift = Type.getMethodType(descriptor).getArgumentTypes().length - count;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitParameterAnnotation(int index, String descriptor, boolean visible) {
-                    return new AnnotationExtractor(descriptor,
-                            index + (visible ? visibleParameterShift : invisibleParameterShift),
-                            parameterAnnotationTokens,
-                            new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitLabel(Label label) {
-                    if (readerMode.isExtended() && firstLabel == null) {
-                        firstLabel = label;
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitLocalVariable(String name, String descriptor, String signature, Label start, Label end, int offset) {
-                    if (readerMode.isExtended() && start == firstLabel) {
-                        legacyParameterBag.register(offset, name);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitParameter(@MaybeNull String name, int modifiers) {
-                    parameterTokens.add(new LazyTypeDescription.MethodToken.ParameterToken(name, modifiers));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitAnnotationDefault() {
-                    return new AnnotationExtractor(this, new ComponentTypeLocator.ForArrayType(descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void register(String ignored, AnnotationValue<?, ?> annotationValue) {
-                    defaultValue = annotationValue;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onComplete() {
-                    /* do nothing, as the register method is called at most once for default values */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    methodTokens.add(new LazyTypeDescription.MethodToken(internalName,
-                            modifiers,
-                            descriptor,
-                            genericSignature,
-                            exceptionName,
-                            typeVariableAnnotationTokens,
-                            typeVariableBoundAnnotationTokens,
-                            returnTypeAnnotationTokens,
-                            parameterTypeAnnotationTokens,
-                            exceptionTypeAnnotationTokens,
-                            receiverTypeAnnotationTokens,
-                            annotationTokens,
-                            parameterAnnotationTokens,
-                            parameterTokens.isEmpty()
-                                    ? legacyParameterBag.resolve((modifiers & Opcodes.ACC_STATIC) != 0)
-                                    : parameterTokens,
-                            defaultValue));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -9959,30 +7537,17 @@ public interface TypePool {
 
                 @Override
                 public AnnotationVisitor visitTypeAnnotation(int rawTypeReference, TypePath typePath, String descriptor, boolean visible) {
-                    AnnotationRegistrant annotationRegistrant;
-                    TypeReference typeReference = new TypeReference(rawTypeReference);
-                    switch (typeReference.getSort()) {
-                        case TypeReference.FIELD:
-                            annotationRegistrant = new AnnotationRegistrant.ForTypeVariable(descriptor, typePath, typeAnnotationTokens);
-                            break;
-                        default:
-                            throw new IllegalStateException("Unexpected type reference on record component: " + typeReference.getSort());
-                    }
-                    return new AnnotationExtractor(annotationRegistrant, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    return new AnnotationExtractor(descriptor, annotationTokens, new ComponentTypeLocator.ForAnnotationProperty(Default.this, descriptor));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    recordComponentTokens.add(new LazyTypeDescription.RecordComponentToken(name,
-                            descriptor,
-                            genericSignature,
-                            typeAnnotationTokens,
-                            annotationTokens));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -10011,14 +7576,11 @@ public interface TypePool {
 
         @Override
         protected Resolution doDescribe(String name) {
-            return new LazyResolution(typePool, name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void clear() {
-            typePool.clear();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -10048,18 +7610,12 @@ public interface TypePool {
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return typePool.describe(name).isResolved();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription resolve() {
-                return new LazyTypeDescription(typePool, name);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -10089,17 +7645,14 @@ public interface TypePool {
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getName() {
-                return name;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @CachedReturnPlugin.Enhance("delegate")
             protected TypeDescription delegate() {
-                return typePool.describe(name).resolve();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -10129,62 +7682,29 @@ public interface TypePool {
             this.classLoader = classLoader;
         }
 
-        /**
-         * Returns a type pool that attempts type descriptions by loadings types from the given class loader.
-         *
-         * @param classLoader The class loader to use.
-         * @return An class loading type pool.
-         */
         public static TypePool of(@MaybeNull ClassLoader classLoader) {
-            return of(classLoader, Empty.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a type pool that attempts type descriptions by loadings types from the given class loader.
-         *
-         * @param classLoader The class loader to use.
-         * @param parent      The parent type pool to use.
-         * @return An class loading type pool.
-         */
         public static TypePool of(@MaybeNull ClassLoader classLoader, TypePool parent) {
-            return new ClassLoading(new CacheProvider.Simple(), parent, classLoader);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a type pool that attempts type descriptions by loadings types from the system class loader.
-         *
-         * @return An class loading type pool for the system class loader.
-         */
         public static TypePool ofSystemLoader() {
-            return of(ClassLoader.getSystemClassLoader());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a type pool that attempts type descriptions by loadings types from the platform class loader.
-         * If the current VM is Java 8 or older, the extension class loader is represented instead.
-         *
-         * @return An class loading type pool for the system class loader.
-         */
         public static TypePool ofPlatformLoader() {
-            return of(ClassLoader.getSystemClassLoader().getParent());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a type pool that attempts type descriptions by loadings types from the bootstrap class loader.
-         *
-         * @return An class loading type pool for the bootstrap class loader.
-         */
         public static TypePool ofBootLoader() {
-            return of(ClassLoadingStrategy.BOOTSTRAP_LOADER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Resolution doDescribe(String name) {
-            try {
-                return new Resolution.Simple(TypeDescription.ForLoadedType.of(Class.forName(name, false, classLoader)));
-            } catch (ClassNotFoundException ignored) {
-                return new Resolution.Illegal(name);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -10219,31 +7739,13 @@ public interface TypePool {
             this.types = types;
         }
 
-        /**
-         * Wraps another type pool for an instrumented type and its auxiliary types.
-         *
-         * @param instrumentedType The instrumented type.
-         * @param auxiliaryTypes   The auxiliary types.
-         * @param typePool         The type pool to wrap.
-         * @return A type pool that also represents the instrumented type and its auxiliary types.
-         */
         public static TypePool wrap(TypeDescription instrumentedType, List<? extends DynamicType> auxiliaryTypes, TypePool typePool) {
-            Map<String, TypeDescription> typeDescriptions = new HashMap<String, TypeDescription>();
-            typeDescriptions.put(instrumentedType.getName(), instrumentedType);
-            for (DynamicType auxiliaryType : auxiliaryTypes) {
-                for (TypeDescription typeDescription : auxiliaryType.getAllTypes().keySet()) {
-                    typeDescriptions.put(typeDescription.getName(), typeDescription);
-                }
-            }
-            return new Explicit(typePool, typeDescriptions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Resolution doDescribe(String name) {
-            TypeDescription typeDescription = types.get(name);
-            return typeDescription == null
-                    ? new Resolution.Illegal(name)
-                    : new Resolution.Simple(typeDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

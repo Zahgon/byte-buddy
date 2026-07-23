@@ -19,7 +19,6 @@ import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.method.MethodDescription;
 import net.bytebuddy.implementation.Implementation;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,9 +44,7 @@ public interface ByteCodeAppender {
      * @param instrumentedMethod    The method that is the target of the instrumentation.
      * @return The required size for the applied byte code to run.
      */
-    Size apply(MethodVisitor methodVisitor,
-               Implementation.Context implementationContext,
-               MethodDescription instrumentedMethod);
+    Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod);
 
     /**
      * An immutable description of both the operand stack size and the size of the local variable array that is
@@ -82,32 +79,16 @@ public interface ByteCodeAppender {
             this.localVariableSize = localVariableSize;
         }
 
-        /**
-         * Returns the required operand stack size.
-         *
-         * @return The required operand stack size.
-         */
         public int getOperandStackSize() {
-            return operandStackSize;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the required size of the local variable array.
-         *
-         * @return The required size of the local variable array.
-         */
         public int getLocalVariableSize() {
-            return localVariableSize;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Merges two sizes in order to describe the size that is required by both size descriptions.
-         *
-         * @param other The other size description.
-         * @return A size description incorporating both size requirements.
-         */
         public Size merge(Size other) {
-            return new Size(Math.max(operandStackSize, other.operandStackSize), Math.max(localVariableSize, other.localVariableSize));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -147,17 +128,8 @@ public interface ByteCodeAppender {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Size apply(MethodVisitor methodVisitor,
-                          Implementation.Context implementationContext,
-                          MethodDescription instrumentedMethod) {
-            Size size = new Size(0, instrumentedMethod.getStackSize());
-            for (ByteCodeAppender byteCodeAppender : byteCodeAppenders) {
-                size = size.merge(byteCodeAppender.apply(methodVisitor, implementationContext, instrumentedMethod));
-            }
-            return size;
+        public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -191,13 +163,8 @@ public interface ByteCodeAppender {
             this.stackManipulation = new StackManipulation.Compound(stackManipulations);
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public Size apply(MethodVisitor methodVisitor,
-                          Implementation.Context implementationContext,
-                          MethodDescription instrumentedMethod) {
-            return new Size(stackManipulation.apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+        public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

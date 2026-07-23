@@ -29,22 +29,7 @@ public enum DeclaringTypeResolver implements MethodDelegationBinder.AmbiguityRes
      */
     INSTANCE;
 
-    /**
-     * {@inheritDoc}
-     */
-    public Resolution resolve(MethodDescription source,
-                              MethodDelegationBinder.MethodBinding left,
-                              MethodDelegationBinder.MethodBinding right) {
-        TypeDescription leftType = left.getTarget().getDeclaringType().asErasure();
-        TypeDescription rightType = right.getTarget().getDeclaringType().asErasure();
-        if (leftType.equals(rightType)) {
-            return Resolution.AMBIGUOUS;
-        } else if (leftType.isAssignableFrom(rightType)) {
-            return Resolution.RIGHT;
-        } else if (leftType.isAssignableTo(rightType)) {
-            return Resolution.LEFT;
-        } else {
-            return Resolution.AMBIGUOUS;
-        }
+    public Resolution resolve(MethodDescription source, MethodDelegationBinder.MethodBinding left, MethodDelegationBinder.MethodBinding right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

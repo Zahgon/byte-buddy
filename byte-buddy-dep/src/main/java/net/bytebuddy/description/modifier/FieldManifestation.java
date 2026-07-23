@@ -26,12 +26,10 @@ public enum FieldManifestation implements ModifierContributor.ForField {
      * Modifier for a non-final, non-volatile field. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for a final field.
      */
     FINAL(Opcodes.ACC_FINAL),
-
     /**
      * Modifier for a volatile field.
      */
@@ -51,51 +49,27 @@ public enum FieldManifestation implements ModifierContributor.ForField {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_FINAL | Opcodes.ACC_VOLATILE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this manifestation represents a {@code final} type.
-     *
-     * @return {@code true} if this manifestation represents a {@code final} type.
-     */
     public boolean isFinal() {
-        return (mask & Opcodes.ACC_FINAL) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this manifestation represents a {@code volatile} type.
-     *
-     * @return {@code true} if this manifestation represents a {@code volatile} type.
-     */
     public boolean isVolatile() {
-        return (mask & Opcodes.ACC_VOLATILE) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this manifestation represents a field that is neither {@code final} or {@code volatile}.
-     *
-     * @return {@code true} if this manifestation represents a field that is neither {@code final} or {@code volatile}.
-     */
     public boolean isPlain() {
-        return !isFinal() && !isVolatile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

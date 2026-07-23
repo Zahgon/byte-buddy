@@ -82,7 +82,6 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import net.bytebuddy.utility.privilege.GetSystemPropertyAction;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.ElementType;
 import java.lang.reflect.Type;
@@ -93,7 +92,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isDefaultFinalizer;
 import static net.bytebuddy.matcher.ElementMatchers.isEquals;
@@ -205,9 +203,7 @@ public class ByteBuddy {
         } catch (Throwable ignored) {
             validation = null;
         }
-        DEFAULT_TYPE_VALIDATION = validation == null || Boolean.parseBoolean(validation)
-                ? TypeValidation.ENABLED
-                : TypeValidation.DISABLED;
+        DEFAULT_TYPE_VALIDATION = validation == null || Boolean.parseBoolean(validation) ? TypeValidation.ENABLED : TypeValidation.DISABLED;
         String naming;
         try {
             naming = doPrivileged(new GetSystemPropertyAction(DEFAULT_NAMING_PROPERTY));
@@ -219,9 +215,7 @@ public class ByteBuddy {
         Implementation.Context.Factory implementationContextFactory;
         if (naming == null) {
             if (GraalImageCode.getCurrent().isDefined()) {
-                namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX,
-                        new NamingStrategy.Suffixing.BaseNameResolver.WithCallerSuffix(NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE),
-                        NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
+                namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX, new NamingStrategy.Suffixing.BaseNameResolver.WithCallerSuffix(NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE), NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
                 auxiliaryNamingStrategy = new AuxiliaryType.NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_SUFFIX);
                 implementationContextFactory = new Implementation.Context.Default.Factory.WithFixedSuffix(BYTE_BUDDY_DEFAULT_CONTEXT_NAME);
             } else {
@@ -230,15 +224,11 @@ public class ByteBuddy {
                 implementationContextFactory = null;
             }
         } else if (naming.equalsIgnoreCase("fixed")) {
-            namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX,
-                    NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE,
-                    NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
+            namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX, NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE, NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
             auxiliaryNamingStrategy = new AuxiliaryType.NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_SUFFIX);
             implementationContextFactory = new Implementation.Context.Default.Factory.WithFixedSuffix(BYTE_BUDDY_DEFAULT_CONTEXT_NAME);
         } else if (naming.equalsIgnoreCase("caller")) {
-            namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX,
-                    new NamingStrategy.Suffixing.BaseNameResolver.WithCallerSuffix(NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE),
-                    NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
+            namingStrategy = new NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_PREFIX, new NamingStrategy.Suffixing.BaseNameResolver.WithCallerSuffix(NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE), NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE);
             auxiliaryNamingStrategy = new AuxiliaryType.NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_SUFFIX);
             implementationContextFactory = new Implementation.Context.Default.Factory.WithFixedSuffix(BYTE_BUDDY_DEFAULT_CONTEXT_NAME);
         } else {
@@ -248,10 +238,7 @@ public class ByteBuddy {
             } catch (Exception ignored) {
                 throw new IllegalStateException("'net.bytebuddy.naming' is set to an unknown, non-numeric value: " + naming);
             }
-            namingStrategy = new NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_PREFIX,
-                    NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE,
-                    NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE,
-                    new RandomString(RandomString.DEFAULT_LENGTH, new Random(seed)));
+            namingStrategy = new NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_PREFIX, NamingStrategy.Suffixing.BaseNameResolver.ForUnnamedType.INSTANCE, NamingStrategy.BYTE_BUDDY_RENAME_PACKAGE, new RandomString(RandomString.DEFAULT_LENGTH, new Random(seed)));
             auxiliaryNamingStrategy = new AuxiliaryType.NamingStrategy.Suffixing(BYTE_BUDDY_DEFAULT_SUFFIX);
             implementationContextFactory = new Implementation.Context.Default.Factory.WithFixedSuffix(BYTE_BUDDY_DEFAULT_CONTEXT_NAME);
         }
@@ -359,25 +346,7 @@ public class ByteBuddy {
      * @param classFileVersion The class file version to use for types that are not based on an existing class file.
      */
     public ByteBuddy(ClassFileVersion classFileVersion) {
-        this(classFileVersion,
-                DEFAULT_NAMING_STRATEGY == null
-                        ? new NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_PREFIX)
-                        : DEFAULT_NAMING_STRATEGY,
-                DEFAULT_AUXILIARY_NAMING_STRATEGY == null
-                        ? new AuxiliaryType.NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_SUFFIX)
-                        : DEFAULT_AUXILIARY_NAMING_STRATEGY,
-                AnnotationValueFilter.Default.APPEND_DEFAULTS,
-                AnnotationRetention.ENABLED,
-                DEFAULT_IMPLEMENTATION_CONTEXT_FACTORY == null
-                        ? Implementation.Context.Default.Factory.INSTANCE
-                        : DEFAULT_IMPLEMENTATION_CONTEXT_FACTORY,
-                MethodGraph.Compiler.DEFAULT,
-                InstrumentedType.Factory.Default.MODIFIABLE,
-                DEFAULT_TYPE_VALIDATION,
-                VisibilityBridgeStrategy.Default.ALWAYS,
-                AsmClassReader.Factory.Default.IMPLICIT,
-                AsmClassWriter.Factory.Default.IMPLICIT,
-                new LatentMatcher.Resolved<MethodDescription>(isSynthetic().or(isDefaultFinalizer())));
+        this(classFileVersion, DEFAULT_NAMING_STRATEGY == null ? new NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_PREFIX) : DEFAULT_NAMING_STRATEGY, DEFAULT_AUXILIARY_NAMING_STRATEGY == null ? new AuxiliaryType.NamingStrategy.SuffixingRandom(BYTE_BUDDY_DEFAULT_SUFFIX) : DEFAULT_AUXILIARY_NAMING_STRATEGY, AnnotationValueFilter.Default.APPEND_DEFAULTS, AnnotationRetention.ENABLED, DEFAULT_IMPLEMENTATION_CONTEXT_FACTORY == null ? Implementation.Context.Default.Factory.INSTANCE : DEFAULT_IMPLEMENTATION_CONTEXT_FACTORY, MethodGraph.Compiler.DEFAULT, InstrumentedType.Factory.Default.MODIFIABLE, DEFAULT_TYPE_VALIDATION, VisibilityBridgeStrategy.Default.ALWAYS, AsmClassReader.Factory.Default.IMPLICIT, AsmClassWriter.Factory.Default.IMPLICIT, new LatentMatcher.Resolved<MethodDescription>(isSynthetic().or(isDefaultFinalizer())));
     }
 
     /**
@@ -397,19 +366,7 @@ public class ByteBuddy {
      * @param classWriterFactory           The class writer factory to use.
      * @param ignoredMethods               A matcher for identifying methods that should be excluded from instrumentation.
      */
-    protected ByteBuddy(ClassFileVersion classFileVersion,
-                        NamingStrategy namingStrategy,
-                        AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                        AnnotationValueFilter.Factory annotationValueFilterFactory,
-                        AnnotationRetention annotationRetention,
-                        Implementation.Context.Factory implementationContextFactory,
-                        MethodGraph.Compiler methodGraphCompiler,
-                        InstrumentedType.Factory instrumentedTypeFactory,
-                        TypeValidation typeValidation,
-                        VisibilityBridgeStrategy visibilityBridgeStrategy,
-                        AsmClassReader.Factory classReaderFactory,
-                        AsmClassWriter.Factory classWriterFactory,
-                        LatentMatcher<? super MethodDescription> ignoredMethods) {
+    protected ByteBuddy(ClassFileVersion classFileVersion, NamingStrategy namingStrategy, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, InstrumentedType.Factory instrumentedTypeFactory, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods) {
         this.classFileVersion = classFileVersion;
         this.namingStrategy = namingStrategy;
         this.auxiliaryTypeNamingStrategy = auxiliaryTypeNamingStrategy;
@@ -425,1059 +382,175 @@ public class ByteBuddy {
         this.ignoredMethods = ignoredMethods;
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * When extending a class, Byte Buddy imitates all visible constructors of the subclassed type. Any constructor is implemented
-     * to only invoke its super type constructor of equal signature. Another behavior can be specified by supplying an explicit
-     * {@link ConstructorStrategy} by {@link ByteBuddy#subclass(Class, ConstructorStrategy)}.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types in a generified state if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType The super class or interface type to extend.
-     * @param <T>       A loaded type that the generated class is guaranteed to inherit.
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     @SuppressWarnings("unchecked")
     public <T> DynamicType.Builder<T> subclass(Class<T> superType) {
-        return (DynamicType.Builder<T>) subclass(TypeDescription.ForLoadedType.of(superType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types in a generified state if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType           The super class or interface type to extend.
-     * @param constructorStrategy A constructor strategy that determines the
-     * @param <T>                 A loaded type that the generated class is guaranteed to inherit.
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     @SuppressWarnings("unchecked")
     public <T> DynamicType.Builder<T> subclass(Class<T> superType, ConstructorStrategy constructorStrategy) {
-        return (DynamicType.Builder<T>) subclass(TypeDescription.ForLoadedType.of(superType), constructorStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * When extending a class, Byte Buddy imitates all visible constructors of the subclassed type. Any constructor is implemented
-     * to only invoke its super type constructor of equal signature. Another behavior can be specified by supplying an explicit
-     * {@link ConstructorStrategy} by {@link ByteBuddy#subclass(Type, ConstructorStrategy)}.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link Class} values are implemented
-     * as raw types if they declare type variables.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType The super class or interface type to extend. The type must be a raw type or parameterized type. All type
-     *                  variables that are referenced by the generic type must be declared by the generated subclass before creating
-     *                  the type.
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     public DynamicType.Builder<?> subclass(Type superType) {
-        return subclass(TypeDefinition.Sort.describe(superType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link Class} values are implemented
-     * as raw types if they declare type variables.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType           The super class or interface type to extend. The type must be a raw type or parameterized
-     *                            type. All type variables that are referenced by the generic type must be declared by the
-     *                            generated subclass before creating the type.
-     * @param constructorStrategy A constructor strategy that determines the
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     public DynamicType.Builder<?> subclass(Type superType, ConstructorStrategy constructorStrategy) {
-        return subclass(TypeDefinition.Sort.describe(superType), constructorStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * When extending a class, Byte Buddy imitates all visible constructors of the subclassed type and sets them to be {@code public}.
-     * Any constructor is implemented to only invoke its super type constructor of equal signature. Another behavior can be specified by
-     * supplying an explicit {@link ConstructorStrategy} by {@link ByteBuddy#subclass(TypeDefinition, ConstructorStrategy)}.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link TypeDescription} values are implemented
-     * as raw types if they declare type variables.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType The super class or interface type to extend. The type must be a raw type or parameterized type. All type
-     *                  variables that are referenced by the generic type must be declared by the generated subclass before creating
-     *                  the type.
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     public DynamicType.Builder<?> subclass(TypeDefinition superType) {
-        return subclass(superType, ConstructorStrategy.Default.IMITATE_SUPER_CLASS_OPENING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new builder for subclassing the provided type. If the provided type is an interface, a new class implementing
-     * this interface type is created.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link TypeDescription} values are implemented
-     * as raw types if they declare type variables.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param superType           The super class or interface type to extend. The type must be a raw type or parameterized
-     *                            type. All type variables that are referenced by the generic type must be declared by the
-     *                            generated subclass before creating the type.
-     * @param constructorStrategy A constructor strategy that determines the
-     * @return A type builder for creating a new class extending the provided class or interface.
-     */
     public DynamicType.Builder<?> subclass(TypeDefinition superType, ConstructorStrategy constructorStrategy) {
-        TypeDescription.Generic actualSuperType;
-        TypeList.Generic interfaceTypes;
-        if (superType.isPrimitive() || superType.isArray() || superType.isFinal()) {
-            throw new IllegalArgumentException("Cannot subclass primitive, array or final types: " + superType);
-        } else if (superType.isInterface()) {
-            actualSuperType = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
-            interfaceTypes = new TypeList.Generic.Explicit(superType);
-        } else {
-            actualSuperType = superType.asGenericType();
-            interfaceTypes = new TypeList.Generic.Empty();
-        }
-        return new SubclassDynamicTypeBuilder<Object>(instrumentedTypeFactory.subclass(namingStrategy.subclass(superType.asGenericType()),
-                ModifierContributor.Resolver.of(Visibility.PUBLIC, TypeManifestation.PLAIN).resolve(superType.getModifiers()),
-                actualSuperType).withInterfaces(interfaceTypes),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                constructorStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new, plain interface type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @return A type builder that creates a new interface type.
-     */
     public DynamicType.Builder<?> makeInterface() {
-        return makeInterface(Collections.<TypeDescription>emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new interface type that extends the provided interface.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types in a generified state if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param interfaceType An interface type that the generated interface implements.
-     * @param <T>           A loaded type that the generated interface is guaranteed to inherit.
-     * @return A type builder that creates a new interface type.
-     */
     @SuppressWarnings("unchecked")
     public <T> DynamicType.Builder<T> makeInterface(Class<T> interfaceType) {
-        return (DynamicType.Builder<T>) makeInterface(Collections.<Type>singletonList(interfaceType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new interface type that extends the provided interface.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link Class} values are implemented
-     * as raw types if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param interfaceType The interface types to implement. The types must be raw or parameterized types. All type
-     *                      variables that are referenced by a parameterized type must be declared by the generated
-     *                      subclass before creating the type.
-     * @return A type builder that creates a new interface type.
-     */
     public DynamicType.Builder<?> makeInterface(Type... interfaceType) {
-        return makeInterface(Arrays.asList(interfaceType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new interface type that extends the provided interface.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link Class} values are implemented
-     * as raw types if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param interfaceTypes The interface types to implement. The types must be raw or parameterized types. All
-     *                       type variables that are referenced by a parameterized type must be declared by the
-     *                       generated subclass before creating the type.
-     * @return A type builder that creates a new interface type.
-     */
     public DynamicType.Builder<?> makeInterface(List<? extends Type> interfaceTypes) {
-        return makeInterface(new TypeList.Generic.ForLoadedTypes(interfaceTypes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new interface type that extends the provided interface.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link TypeDescription} values are implemented
-     * as raw types if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param interfaceType The interface types to implement. The types must be raw or parameterized types. All
-     *                      type variables that are referenced by a parameterized type must be declared by the
-     *                      generated subclass before creating the type.
-     * @return A type builder that creates a new interface type.
-     */
     public DynamicType.Builder<?> makeInterface(TypeDefinition... interfaceType) {
-        return makeInterface(Arrays.asList(interfaceType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new interface type that extends the provided interface.
-     * </p>
-     * <p>
-     * <b>Note</b>: This methods implements the supplied types <i>as is</i>, i.e. any {@link TypeDescription} values are implemented
-     * as raw types if they declare type variables or an owner type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param interfaceTypes The interface types to implement. The types must be raw or parameterized types. All
-     *                       type variables that are referenced by a parameterized type must be declared by the
-     *                       generated subclass before creating the type.
-     * @return A type builder that creates a new interface type.
-     */
     public DynamicType.Builder<?> makeInterface(Collection<? extends TypeDefinition> interfaceTypes) {
-        return subclass(Object.class, ConstructorStrategy.Default.NO_CONSTRUCTORS).implement(interfaceTypes).modifiers(TypeManifestation.INTERFACE, Visibility.PUBLIC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new package definition. Package definitions are defined by classes named {@code package-info}
-     * without any methods or fields but permit annotations. Any field or method definition will cause an
-     * {@link IllegalStateException} to be thrown when the type is created.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param name The fully qualified name of the package.
-     * @return A type builder that creates a {@code package-info} class file.
-     */
     public DynamicType.Builder<?> makePackage(String name) {
-        return new SubclassDynamicTypeBuilder<Object>(instrumentedTypeFactory.subclass(name + "." + PackageDescription.PACKAGE_CLASS_NAME,
-                PackageDescription.PACKAGE_MODIFIERS,
-                TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                ConstructorStrategy.Default.NO_CONSTRUCTORS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new Java record. This builder automatically defines fields for record members, standard accessors and a record constructor for any
-     * defined record component.
-     *
-     * @return A dynamic type builder that creates a record.
-     */
     public DynamicType.Builder<?> makeRecord() {
-        TypeDescription.Generic record = InstrumentedType.Default.of(JavaType.RECORD.getTypeStub().getName(), TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), Visibility.PUBLIC)
-                .withMethod(new MethodDescription.Token(Opcodes.ACC_PROTECTED))
-                .withMethod(new MethodDescription.Token("hashCode",
-                        Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
-                        TypeDescription.ForLoadedType.of(int.class).asGenericType()))
-                .withMethod(new MethodDescription.Token("equals",
-                        Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
-                        TypeDescription.ForLoadedType.of(boolean.class).asGenericType(),
-                        Collections.singletonList(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class))))
-                .withMethod(new MethodDescription.Token("toString",
-                        Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
-                        TypeDescription.ForLoadedType.of(String.class).asGenericType()))
-                .asGenericType();
-        return new SubclassDynamicTypeBuilder<Object>(instrumentedTypeFactory.subclass(namingStrategy.subclass(record), Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL, record).withRecord(true),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                RecordConstructorStrategy.INSTANCE)
-                .method(isHashCode()).intercept(RecordObjectMethod.HASH_CODE)
-                .method(isEquals()).intercept(RecordObjectMethod.EQUALS)
-                .method(isToString()).intercept(RecordObjectMethod.TO_STRING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new module with the given name.
-     *
-     * @param name                The name of the module.
-     * @param modifierContributor The modifier contributors for the module.
-     * @return A builder for a new module.
-     */
-    public DynamicType.Builder.ModuleDefinition<?> makeModule(String name,
-                                                              ModifierContributor.ForModule... modifierContributor) {
-        return makeModule(name, Arrays.asList(modifierContributor));
+    public DynamicType.Builder.ModuleDefinition<?> makeModule(String name, ModifierContributor.ForModule... modifierContributor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new module with the given name.
-     *
-     * @param name                 The name of the module.
-     * @param modifierContributors The modifier contributors for the module.
-     * @return A builder for a new module.
-     */
-    public DynamicType.Builder.ModuleDefinition<?> makeModule(String name,
-                                                              Collection<? extends ModifierContributor.ForModule> modifierContributors) {
-        return new SubclassDynamicTypeBuilder<Object>(instrumentedTypeFactory.subclass(ModuleDescription.MODULE_CLASS_NAME,
-                Opcodes.ACC_MODULE,
-                TypeDescription.Generic.UNDEFINED),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                ConstructorStrategy.Default.NO_CONSTRUCTORS).module(name, modifierContributors);
+    public DynamicType.Builder.ModuleDefinition<?> makeModule(String name, Collection<? extends ModifierContributor.ForModule> modifierContributors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new {@link Annotation} type. Annotation properties are implemented as non-static, public methods with the
-     * property type being defined as the return type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @return A type builder that creates a new {@link Annotation} type.
-     */
     public DynamicType.Builder<? extends Annotation> makeAnnotation() {
-        return new SubclassDynamicTypeBuilder<Annotation>(instrumentedTypeFactory.subclass(namingStrategy.subclass(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Annotation.class)),
-                ModifierContributor.Resolver.of(Visibility.PUBLIC, TypeManifestation.ANNOTATION).resolve(),
-                TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)).withInterfaces(new TypeList.Generic.Explicit(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Annotation.class))),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                ConstructorStrategy.Default.NO_CONSTRUCTORS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new {@link Enum} type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param value The names of the type's enumeration constants
-     * @return A type builder for creating an enumeration type.
-     */
     public DynamicType.Builder<? extends Enum<?>> makeEnumeration(String... value) {
-        return makeEnumeration(Arrays.asList(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new {@link Enum} type.
-     * </p>
-     * <p>
-     * <b>Note</b>: Byte Buddy does not cache previous subclasses but will attempt the generation of a new subclass. For caching
-     * types, a external cache or {@link TypeCache} should be used.
-     * </p>
-     *
-     * @param values The names of the type's enumeration constants
-     * @return A type builder for creating an enumeration type.
-     */
     public DynamicType.Builder<? extends Enum<?>> makeEnumeration(Collection<? extends String> values) {
-        if (values.isEmpty()) {
-            throw new IllegalArgumentException("Require at least one enumeration constant");
-        }
-        TypeDescription.Generic enumType = TypeDescription.Generic.Builder.parameterizedType(Enum.class, TargetType.class).build();
-        return new SubclassDynamicTypeBuilder<Enum<?>>(instrumentedTypeFactory.subclass(namingStrategy.subclass(enumType),
-                ModifierContributor.Resolver.of(Visibility.PUBLIC, TypeManifestation.FINAL, EnumerationState.ENUMERATION).resolve(),
-                enumType),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                .defineConstructor(Visibility.PRIVATE).withParameters(String.class, int.class)
-                .intercept(SuperMethodCall.INSTANCE)
-                .defineMethod(EnumerationImplementation.ENUM_VALUE_OF_METHOD_NAME,
-                        TargetType.class,
-                        Visibility.PUBLIC, Ownership.STATIC).withParameters(String.class)
-                .intercept(MethodCall.invoke(enumType.getDeclaredMethods()
-                                .filter(named(EnumerationImplementation.ENUM_VALUE_OF_METHOD_NAME).and(takesArguments(Class.class, String.class))).getOnly())
-                        .withOwnType().withArgument(0)
-                        .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC))
-                .defineMethod(EnumerationImplementation.ENUM_VALUES_METHOD_NAME,
-                        TargetType[].class,
-                        Visibility.PUBLIC, Ownership.STATIC)
-                .intercept(new EnumerationImplementation(new ArrayList<String>(values)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Redefines the given type where any intercepted method that is declared by the redefined type is fully replaced
-     * by the new implementation.
-     * </p>
-     * <p>
-     * The class file of the redefined type is located by querying the redefined type's class loader by name. For specifying an
-     * alternative {@link ClassFileLocator}, use {@link ByteBuddy#redefine(Class, ClassFileLocator)}.
-     * </p>
-     * <p>
-     * <b>Note</b>: When a user redefines a class with the purpose of reloading this class using a {@link net.bytebuddy.dynamic.loading.ClassReloadingStrategy},
-     * it is important that no fields or methods are added to the redefined class. Note that some {@link Implementation}s implicitly add fields or methods.
-     * Finally, Byte Buddy might be forced to add a method if a redefined class already defines a class initializer. This can be disabled by setting
-     * {@link ByteBuddy#with(Implementation.Context.Factory)} to use a {@link net.bytebuddy.implementation.Implementation.Context.Disabled.Factory}
-     * where the class initializer is retained <i>as is</i>.
-     * </p>
-     *
-     * @param type The type that is being redefined.
-     * @param <T>  The loaded type of the redefined type.
-     * @return A type builder for redefining the provided type.
-     */
     public <T> DynamicType.Builder<T> redefine(Class<T> type) {
-        return redefine(type, ClassFileLocator.ForClassLoader.of(type.getClassLoader()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Redefines the given type where any intercepted method that is declared by the redefined type is fully replaced
-     * by the new implementation.
-     * </p>
-     * <p>
-     * <b>Note</b>: When a user redefines a class with the purpose of reloading this class using a {@link net.bytebuddy.dynamic.loading.ClassReloadingStrategy},
-     * it is important that no fields or methods are added to the redefined class. Note that some {@link Implementation}s implicitly add fields or methods.
-     * Finally, Byte Buddy might be forced to add a method if a redefined class already defines a class initializer. This can be disabled by setting
-     * {@link ByteBuddy#with(Implementation.Context.Factory)} to use a {@link net.bytebuddy.implementation.Implementation.Context.Disabled.Factory}
-     * where the class initializer is retained <i>as is</i>.
-     * </p>
-     *
-     * @param type             The type that is being redefined.
-     * @param classFileLocator The class file locator that is queried for the redefined type's class file.
-     * @param <T>              The loaded type of the redefined type.
-     * @return A type builder for redefining the provided type.
-     */
     public <T> DynamicType.Builder<T> redefine(Class<T> type, ClassFileLocator classFileLocator) {
-        return redefine(TypeDescription.ForLoadedType.of(type), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Redefines the given type where any intercepted method that is declared by the redefined type is fully replaced
-     * by the new implementation.
-     * </p>
-     * <p>
-     * <b>Note</b>: When a user redefines a class with the purpose of reloading this class using a {@link net.bytebuddy.dynamic.loading.ClassReloadingStrategy},
-     * it is important that no fields or methods are added to the redefined class. Note that some {@link Implementation}s implicitly add fields or methods.
-     * Finally, Byte Buddy might be forced to add a method if a redefined class already defines a class initializer. This can be disabled by setting
-     * {@link ByteBuddy#with(Implementation.Context.Factory)} to use a {@link net.bytebuddy.implementation.Implementation.Context.Disabled.Factory}
-     * where the class initializer is retained <i>as is</i>.
-     * </p>
-     *
-     * @param type             The type that is being redefined.
-     * @param classFileLocator The class file locator that is queried for the redefined type's class file.
-     * @param <T>              The loaded type of the redefined type.
-     * @return A type builder for redefining the provided type.
-     */
     public <T> DynamicType.Builder<T> redefine(TypeDescription type, ClassFileLocator classFileLocator) {
-        if (type.isArray() || type.isPrimitive()) {
-            throw new IllegalArgumentException("Cannot redefine array or primitive type: " + type);
-        }
-        return new RedefinitionDynamicTypeBuilder<T>(instrumentedTypeFactory.represent(type),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                type,
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Rebases the given type where any intercepted method that is declared by the redefined type is preserved within the
-     * rebased type's class such that the class's original can be invoked from the new method implementations. Rebasing a
-     * type can be seen similarly to creating a subclass where the subclass is later merged with the original class file.
-     * </p>
-     * <p>
-     * The class file of the rebased type is located by querying the rebased type's class loader by name. For specifying an
-     * alternative {@link ClassFileLocator}, use {@link ByteBuddy#redefine(Class, ClassFileLocator)}.
-     * </p>
-     *
-     * @param type The type that is being rebased.
-     * @param <T>  The loaded type of the rebased type.
-     * @return A type builder for rebasing the provided type.
-     */
     public <T> DynamicType.Builder<T> rebase(Class<T> type) {
-        return rebase(type, ClassFileLocator.ForClassLoader.of(type.getClassLoader()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Rebases the given type where any intercepted method that is declared by the redefined type is preserved within the
-     * rebased type's class such that the class's original can be invoked from the new method implementations. Rebasing a
-     * type can be seen similarly to creating a subclass where the subclass is later merged with the original class file.
-     * </p>
-     * <p>
-     * When a method is rebased, the original method is copied into a new method with a different name. These names are
-     * generated automatically by Byte Buddy unless a {@link MethodNameTransformer} is specified explicitly.
-     * Use {@link ByteBuddy#rebase(Class, ClassFileLocator, MethodNameTransformer)} for doing so.
-     * </p>
-     *
-     * @param type             The type that is being rebased.
-     * @param classFileLocator The class file locator that is queried for the rebased type's class file.
-     * @param <T>              The loaded type of the rebased type.
-     * @return A type builder for rebasing the provided type.
-     */
     public <T> DynamicType.Builder<T> rebase(Class<T> type, ClassFileLocator classFileLocator) {
-        return rebase(TypeDescription.ForLoadedType.of(type), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Rebases the given type where any intercepted method that is declared by the redefined type is preserved within the
-     * rebased type's class such that the class's original can be invoked from the new method implementations. Rebasing a
-     * type can be seen similarly to creating a subclass where the subclass is later merged with the original class file.
-     *
-     * @param type                  The type that is being rebased.
-     * @param classFileLocator      The class file locator that is queried for the rebased type's class file.
-     * @param methodNameTransformer The method name transformer for renaming a method that is rebased.
-     * @param <T>                   The loaded type of the rebased type.
-     * @return A type builder for rebasing the provided type.
-     */
     public <T> DynamicType.Builder<T> rebase(Class<T> type, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
-        return rebase(TypeDescription.ForLoadedType.of(type), classFileLocator, methodNameTransformer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Rebases the given type where any intercepted method that is declared by the redefined type is preserved within the
-     * rebased type's class such that the class's original can be invoked from the new method implementations. Rebasing a
-     * type can be seen similarly to creating a subclass where the subclass is later merged with the original class file.
-     * </p>
-     * <p>
-     * When a method is rebased, the original method is copied into a new method with a different name. These names are
-     * generated automatically by Byte Buddy unless a {@link MethodNameTransformer} is specified explicitly.
-     * Use {@link ByteBuddy#rebase(TypeDescription, ClassFileLocator, MethodNameTransformer)} for doing so.
-     * </p>
-     *
-     * @param type             The type that is being rebased.
-     * @param classFileLocator The class file locator that is queried for the rebased type's class file.
-     * @param <T>              The loaded type of the rebased type.
-     * @return A type builder for rebasing the provided type.
-     */
     public <T> DynamicType.Builder<T> rebase(TypeDescription type, ClassFileLocator classFileLocator) {
-        return rebase(type, classFileLocator, MethodNameTransformer.Suffixing.withRandomSuffix());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Rebases the given type where any intercepted method that is declared by the redefined type is preserved within the
-     * rebased type's class such that the class's original can be invoked from the new method implementations. Rebasing a
-     * type can be seen similarly to creating a subclass where the subclass is later merged with the original class file.
-     *
-     * @param type                  The type that is being rebased.
-     * @param classFileLocator      The class file locator that is queried for the rebased type's class file.
-     * @param methodNameTransformer The method name transformer for renaming a method that is rebased.
-     * @param <T>                   The loaded type of the rebased type.
-     * @return A type builder for rebasing the provided type.
-     */
     public <T> DynamicType.Builder<T> rebase(TypeDescription type, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
-        if (type.isArray() || type.isPrimitive()) {
-            throw new IllegalArgumentException("Cannot rebase array or primitive type: " + type);
-        }
-        return new RebaseDynamicTypeBuilder<T>(instrumentedTypeFactory.represent(type),
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                type,
-                classFileLocator,
-                methodNameTransformer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Rebases a package. This offers an opportunity to add annotations to the package definition. Packages are defined
-     * by classes named {@code package-info} without any methods or fields but permit annotations. Any field or method
-     * definition will cause an {@link IllegalStateException} to be thrown when the type is created.
-     *
-     * @param aPackage         The package that is being rebased.
-     * @param classFileLocator The class file locator to use for locating the package's class file.
-     * @return A type builder for rebasing the given package.
-     */
     public DynamicType.Builder<?> rebase(Package aPackage, ClassFileLocator classFileLocator) {
-        return rebase(new PackageDescription.ForLoadedPackage(aPackage), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Rebases a package. This offers an opportunity to add annotations to the package definition. Packages are defined
-     * by classes named {@code package-info} without any methods or fields but permit annotations. Any field or method
-     * definition will cause an {@link IllegalStateException} to be thrown when the type is created.
-     *
-     * @param aPackage         The package that is being rebased.
-     * @param classFileLocator The class file locator to use for locating the package's class file.
-     * @return A type builder for rebasing the given package.
-     */
     public DynamicType.Builder<?> rebase(PackageDescription aPackage, ClassFileLocator classFileLocator) {
-        return rebase(new TypeDescription.ForPackageDescription(aPackage), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Decorates a type with {@link net.bytebuddy.asm.AsmVisitorWrapper} and allows adding attributes and annotations. A decoration does
-     * not allow for any standard transformations but can be used as a performance optimization compared to a redefinition, especially
-     * when implementing a Java agent that only applies ASM-based code changes.
-     * </p>
-     * <p>
-     * <b>Important</b>: Only use this mode to improve performance in a narrowly defined transformation. Using other features as those mentioned
-     * might result in an unexpected outcome of the transformation or error. Using decoration also requires the configuration of an
-     * {@link Implementation.Context.Factory} that does not attempt any type transformation.
-     * </p>
-     *
-     * @param type The type to decorate.
-     * @param <T>  The loaded type of the decorated type.
-     * @return A type builder for decorating the provided type.
-     */
     public <T> DynamicType.Builder<T> decorate(Class<T> type) {
-        return decorate(type, ClassFileLocator.ForClassLoader.of(type.getClassLoader()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Decorates a type with {@link net.bytebuddy.asm.AsmVisitorWrapper} and allows adding attributes and annotations. A decoration does
-     * not allow for any standard transformations but can be used as a performance optimization compared to a redefinition, especially
-     * when implementing a Java agent that only applies ASM-based code changes.
-     * </p>
-     * <p>
-     * <b>Important</b>: Only use this mode to improve performance in a narrowly defined transformation. Using other features as those mentioned
-     * might result in an unexpected outcome of the transformation or error. Using decoration also requires the configuration of an
-     * {@link Implementation.Context.Factory} that does not attempt any type transformation.
-     * </p>
-     *
-     * @param type             The type to decorate.
-     * @param classFileLocator The class file locator to use.
-     * @param <T>              The loaded type of the decorated type.
-     * @return A type builder for decorating the provided type.
-     */
     public <T> DynamicType.Builder<T> decorate(Class<T> type, ClassFileLocator classFileLocator) {
-        return decorate(TypeDescription.ForLoadedType.of(type), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Decorates a type with {@link net.bytebuddy.asm.AsmVisitorWrapper} and allows adding attributes and annotations. A decoration does
-     * not allow for any standard transformations but can be used as a performance optimization compared to a redefinition, especially
-     * when implementing a Java agent that only applies ASM-based code changes.
-     * </p>
-     * <p>
-     * <b>Important</b>: Only use this mode to improve performance in a narrowly defined transformation. Using other features as those mentioned
-     * might result in an unexpected outcome of the transformation or error. Using decoration also requires the configuration of an
-     * {@link Implementation.Context.Factory} that does not attempt any type transformation.
-     * </p>
-     *
-     * @param type             The type to decorate.
-     * @param classFileLocator The class file locator to use.
-     * @param <T>              The loaded type of the decorated type.
-     * @return A type builder for decorating the provided type.
-     */
     public <T> DynamicType.Builder<T> decorate(TypeDescription type, ClassFileLocator classFileLocator) {
-        if (type.isArray() || type.isPrimitive()) {
-            throw new IllegalArgumentException("Cannot decorate array or primitive type: " + type);
-        }
-        return new DecoratingDynamicTypeBuilder<T>(type,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where all class files that are not based on an existing class file are created
-     * using the supplied class file version. When creating a Byte Buddy instance by {@link ByteBuddy#ByteBuddy()}, the class
-     * file version is detected automatically. If the class file version is known before creating a Byte Buddy instance, the
-     * {@link ByteBuddy#ByteBuddy(ClassFileVersion)} constructor should be used.
-     *
-     * @param classFileVersion The class file version to use for types that are not based on an existing class file.
-     * @return A new Byte Buddy instance that uses the supplied class file version.
-     */
     public ByteBuddy with(ClassFileVersion classFileVersion) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where new types are named by applying the given naming strategy. By default, Byte Buddy
-     * simply retains the name of rebased and redefined types but adds a random suffix to the name of created subclasses or
-     * -interfaces. If a type is defined within the {@code java.*} namespace, Byte Buddy also adds a suffix to the generated
-     * class because this namespace is only available for the bootstrap class loader.
-     *
-     * @param namingStrategy The naming strategy to apply when creating a new dynamic type.
-     * @return A new Byte Buddy instance that uses the supplied naming strategy.
-     */
     public ByteBuddy with(NamingStrategy namingStrategy) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where auxiliary types are named by applying the given naming strategy. Auxiliary types
-     * are helper types that might be required for implementing certain {@link Implementation}s. By default, Byte Buddy
-     * adds a random suffix to the instrumented type's name when naming its auxiliary types.
-     *
-     * @param auxiliaryTypeNamingStrategy The naming strategy to apply when creating a new auxiliary type.
-     * @return A new Byte Buddy instance that uses the supplied naming strategy for auxiliary types.
-     */
     public ByteBuddy with(AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where annotation values are written according to the given filter factory. Using
-     * a filter factory, it is for example possible not to include certain values into a class file such that the
-     * runtime returns an annotation type's default value. By default, Byte Buddy includes all values into a class file,
-     * also such values for which a default value exists.
-     *
-     * @param annotationValueFilterFactory The annotation value filter factory to use.
-     * @return A new Byte Buddy instance that uses the supplied annotation value filter factory.
-     */
     public ByteBuddy with(AnnotationValueFilter.Factory annotationValueFilterFactory) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new configuration where annotations that are found in an existing class file are or are not preserved
-     * in the format they are discovered, i.e. rewritten in the format they were already present in the class file.
-     * By default, Byte Buddy retains annotations when a class is rebased or redefined.
-     * </p>
-     * <p>
-     * <b>Warning</b>: Retaining annotations can cause problems when annotations of a field or method are added based
-     * on the annotations of a matched method. Doing so, Byte Buddy might write the annotations of the field or method
-     * explicitly to a class file while simultaneously retaining the existing annotation what results in duplicates.
-     * When matching fields or methods while adding annotations, disabling annotation retention might be required.
-     * </p>
-     *
-     * @param annotationRetention The annotation retention strategy to use.
-     * @return A new Byte Buddy instance that uses the supplied annotation retention strategy.
-     */
     public ByteBuddy with(AnnotationRetention annotationRetention) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where the {@link net.bytebuddy.implementation.Implementation.Context} of any created
-     * type is a product of the given implementation context factory. An implementation context might imply unwanted
-     * side-effects, for example, the creation of an additional synthetic methods in order to support specific features
-     * for realizing an {@link Implementation}. By default, Byte Buddy supplies a factory that enables all features. When
-     * redefining a loaded class, it is however required by the JVM that no additional members are added such that a
-     * {@link net.bytebuddy.implementation.Implementation.Context.Disabled} factory might be more appropriate.
-     *
-     * @param implementationContextFactory The implementation context factory to use for defining an instrumented type.
-     * @return A new Byte Buddy instance that uses the supplied implementation context factory.
-     */
     public ByteBuddy with(Implementation.Context.Factory implementationContextFactory) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where the {@link MethodGraph.Compiler} is used for creating a {@link MethodGraph}
-     * of the instrumented type. A method graph is a representation of a type's virtual methods, including all information
-     * on bridge methods that are inserted by the Java compiler. Creating a method graph is a rather expensive operation
-     * and more efficient strategies might exist for certain types or Java types that are created by alternative JVM
-     * languages. By default, a general purpose method graph compiler is used that uses the information that is exposed
-     * by the generic type information that is embedded in any class file.
-     *
-     * @param methodGraphCompiler The method graph compiler to use for analyzing the instrumented type.
-     * @return A new Byte Buddy instance that uses the supplied method graph compiler.
-     */
     public ByteBuddy with(MethodGraph.Compiler methodGraphCompiler) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configures Byte Buddy to use the specified factory for creating {@link InstrumentedType}s. Doing so, more efficient
-     * representations can be chosen when only certain operations are required. By default, all operations are supported.
-     *
-     * @param instrumentedTypeFactory The factory to use when creating instrumented types.
-     * @return A new Byte Buddy instance that uses the supplied factory for creating instrumented types.
-     */
     public ByteBuddy with(InstrumentedType.Factory instrumentedTypeFactory) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration that applies the supplied type validation. By default, explicitly type validation is applied
-     * by Byte Buddy but it might be disabled for performance reason or for voluntarily creating illegal types. The Java virtual
-     * machine applies its own type validation where some {@link Error} is thrown if a type is invalid, while Byte Buddy throws
-     * some {@link RuntimeException}.
-     *
-     * @param typeValidation The type validation to apply during type creation.
-     * @return A new Byte Buddy instance that applies the supplied type validation.
-     */
     public ByteBuddy with(TypeValidation typeValidation) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration that applies the supplied visibility bridge strategy. By default, visibility bridges
-     * are create for all methods for which a visibility bridge is normally necessary.
-     *
-     * @param visibilityBridgeStrategy The visibility bridge strategy to apply.
-     * @return A new Byte Buddy instance that applies the supplied visibility bridge strategy.
-     */
     public ByteBuddy with(VisibilityBridgeStrategy visibilityBridgeStrategy) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1490,128 +563,29 @@ public class ByteBuddy {
      */
     @Deprecated
     public ByteBuddy with(net.bytebuddy.dynamic.scaffold.ClassWriterStrategy classWriterStrategy) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                new net.bytebuddy.dynamic.scaffold.ClassWriterStrategy.Delegating(classWriterStrategy),
-                ignoredMethods);
+        return new ByteBuddy(classFileVersion, namingStrategy, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, instrumentedTypeFactory, typeValidation, visibilityBridgeStrategy, classReaderFactory, new net.bytebuddy.dynamic.scaffold.ClassWriterStrategy.Delegating(classWriterStrategy), ignoredMethods);
     }
 
-    /**
-     * Creates a new configuration that applies the supplied class reader factory.
-     *
-     * @param classReaderFactory The class reader factory to apply during type creation.
-     * @return A new Byte Buddy instance that applies the supplied class reader factory.
-     */
     public ByteBuddy with(AsmClassReader.Factory classReaderFactory) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration that applies the supplied class writer factory.
-     *
-     * @param classWriterFactory The class writer factory to apply during type creation.
-     * @return A new Byte Buddy instance that applies the supplied class writer factory.
-     */
     public ByteBuddy with(AsmClassWriter.Factory classWriterFactory) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration that ignores any original {@link AsmClassReader} while creating classes.
-     *
-     * @return A new Byte Buddy instance that applies the supplied class writer factory.
-     */
     public ByteBuddy withIgnoredClassReader() {
-        if (classWriterFactory instanceof AsmClassWriter.Factory.Suppressing) {
-            return this;
-        }
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                new AsmClassWriter.Factory.Suppressing(classWriterFactory),
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new configuration where any {@link MethodDescription} that matches the provided method matcher is excluded
-     * from instrumentation. Any previous matcher for ignored methods is replaced. By default, Byte Buddy ignores any
-     * synthetic method (bridge methods are handled automatically) and the {@link Object#finalize()} method.
-     *
-     * @param ignoredMethods A matcher for identifying methods to be excluded from instrumentation.
-     * @return A new Byte Buddy instance that excludes any method from instrumentation if it is matched by the supplied matcher.
-     */
     @SuppressWarnings("overloads")
     public ByteBuddy ignore(ElementMatcher<? super MethodDescription> ignoredMethods) {
-        return ignore(new LatentMatcher.Resolved<MethodDescription>(ignoredMethods));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>
-     * Creates a new configuration where any {@link MethodDescription} that matches the provided method matcher is excluded
-     * from instrumentation. Any previous matcher for ignored methods is replaced. By default, Byte Buddy ignores any
-     * synthetic method (bridge methods are handled automatically) and the {@link Object#finalize()} method. Using a latent
-     * matcher gives opportunity to resolve an {@link ElementMatcher} based on the instrumented type before applying the matcher.
-     * </p>
-     *
-     * @param ignoredMethods A matcher for identifying methods to be excluded from instrumentation.
-     * @return A new Byte Buddy instance that excludes any method from instrumentation if it is matched by the supplied matcher.
-     */
     @SuppressWarnings("overloads")
     public ByteBuddy ignore(LatentMatcher<? super MethodDescription> ignoredMethods) {
-        return new ByteBuddy(classFileVersion,
-                namingStrategy,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                instrumentedTypeFactory,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1659,27 +633,12 @@ public class ByteBuddy {
             this.values = values;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            for (String value : values) {
-                instrumentedType = instrumentedType.withField(new FieldDescription.Token(value,
-                        ENUM_FIELD_MODIFIERS | Opcodes.ACC_ENUM,
-                        TargetType.DESCRIPTION.asGenericType()));
-            }
-            return instrumentedType
-                    .withField(new FieldDescription.Token(ENUM_VALUES,
-                            ENUM_FIELD_MODIFIERS | Opcodes.ACC_SYNTHETIC,
-                            TypeDescription.ArrayProjection.of(TargetType.DESCRIPTION).asGenericType()))
-                    .withInitializer(new InitializationAppender(values));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new ValuesMethodAppender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1702,18 +661,8 @@ public class ByteBuddy {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                FieldDescription valuesField = instrumentedType.getDeclaredFields().filter(named(ENUM_VALUES)).getOnly();
-                MethodDescription cloneMethod = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class).getDeclaredMethods().filter(named(CLONE_METHOD_NAME)).getOnly();
-                return new Size(new StackManipulation.Compound(
-                        FieldAccess.forField(valuesField).read(),
-                        MethodInvocation.invoke(cloneMethod).virtual(valuesField.getType().asErasure()),
-                        TypeCasting.to(valuesField.getType().asErasure()),
-                        MethodReturn.REFERENCE
-                ).apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -1737,38 +686,8 @@ public class ByteBuddy {
                 this.values = values;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                TypeDescription instrumentedType = instrumentedMethod.getDeclaringType().asErasure();
-                MethodDescription enumConstructor = instrumentedType.getDeclaredMethods()
-                        .filter(isConstructor().and(takesArguments(String.class, int.class)))
-                        .getOnly();
-                int ordinal = 0;
-                StackManipulation stackManipulation = StackManipulation.Trivial.INSTANCE;
-                List<FieldDescription> enumerationFields = new ArrayList<FieldDescription>(values.size());
-                for (String value : values) {
-                    FieldDescription fieldDescription = instrumentedType.getDeclaredFields().filter(named(value)).getOnly();
-                    stackManipulation = new StackManipulation.Compound(stackManipulation,
-                            TypeCreation.of(instrumentedType),
-                            Duplication.SINGLE,
-                            new TextConstant(value),
-                            IntegerConstant.forValue(ordinal++),
-                            MethodInvocation.invoke(enumConstructor),
-                            FieldAccess.forField(fieldDescription).write());
-                    enumerationFields.add(fieldDescription);
-                }
-                List<StackManipulation> fieldGetters = new ArrayList<StackManipulation>(values.size());
-                for (FieldDescription fieldDescription : enumerationFields) {
-                    fieldGetters.add(FieldAccess.forField(fieldDescription).read());
-                }
-                stackManipulation = new StackManipulation.Compound(
-                        stackManipulation,
-                        ArrayFactory.forType(instrumentedType.asGenericType()).withValues(fieldGetters),
-                        FieldAccess.forField(instrumentedType.getDeclaredFields().filter(named(ENUM_VALUES)).getOnly()).write()
-                );
-                return new Size(stackManipulation.apply(methodVisitor, implementationContext).getMaximalSize(), instrumentedMethod.getStackSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1784,66 +703,20 @@ public class ByteBuddy {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public List<MethodDescription.Token> extractConstructors(TypeDescription instrumentedType) {
-            List<ParameterDescription.Token> tokens = new ArrayList<ParameterDescription.Token>(instrumentedType.getRecordComponents().size());
-            for (RecordComponentDescription.InDefinedShape recordComponent : instrumentedType.getRecordComponents()) {
-                tokens.add(new ParameterDescription.Token(recordComponent.getType(),
-                        recordComponent.getDeclaredAnnotations().filter(targetsElement(ElementType.CONSTRUCTOR)),
-                        recordComponent.getActualName(),
-                        ModifierContributor.EMPTY_MASK));
-            }
-            return Collections.singletonList(new MethodDescription.Token(MethodDescription.CONSTRUCTOR_INTERNAL_NAME,
-                    Opcodes.ACC_PUBLIC,
-                    Collections.<TypeVariableToken>emptyList(),
-                    TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class),
-                    tokens,
-                    Collections.<TypeDescription.Generic>emptyList(),
-                    Collections.<AnnotationDescription>emptyList(),
-                    AnnotationValue.UNDEFINED,
-                    TypeDescription.Generic.UNDEFINED));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodRegistry inject(TypeDescription instrumentedType, MethodRegistry methodRegistry) {
-            return methodRegistry.prepend(new LatentMatcher.Resolved<MethodDescription>(isConstructor().and(takesGenericArguments(instrumentedType.getRecordComponents().asTypeList()))),
-                    new MethodRegistry.Handler.ForImplementation(this),
-                    MethodAttributeAppender.ForInstrumentedMethod.EXCLUDING_RECEIVER,
-                    Transformer.ForMethod.NoOp.<MethodDescription>make());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            for (RecordComponentDescription.InDefinedShape recordComponent : instrumentedType.getRecordComponents()) {
-                instrumentedType = instrumentedType
-                        .withField(new FieldDescription.Token(recordComponent.getActualName(),
-                                Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL,
-                                recordComponent.getType(),
-                                recordComponent.getDeclaredAnnotations().filter(targetsElement(ElementType.FIELD))))
-                        .withMethod(new MethodDescription.Token(recordComponent.getActualName(),
-                                Opcodes.ACC_PUBLIC,
-                                Collections.<TypeVariableToken>emptyList(),
-                                recordComponent.getType(),
-                                Collections.<ParameterDescription.Token>emptyList(),
-                                Collections.<TypeDescription.Generic>emptyList(),
-                                recordComponent.getDeclaredAnnotations().filter(targetsElement(ElementType.METHOD)),
-                                AnnotationValue.UNDEFINED,
-                                TypeDescription.Generic.UNDEFINED));
-            }
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1866,32 +739,8 @@ public class ByteBuddy {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                if (instrumentedMethod.isMethod()) {
-                    return new Simple(
-                            MethodVariableAccess.loadThis(),
-                            FieldAccess.forField(instrumentedType.getDeclaredFields().filter(named(instrumentedMethod.getName())).getOnly()).read(),
-                            MethodReturn.of(instrumentedMethod.getReturnType())
-                    ).apply(methodVisitor, implementationContext, instrumentedMethod);
-                } else {
-                    List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(instrumentedType.getRecordComponents().size() * 3 + 2);
-                    stackManipulations.add(MethodVariableAccess.loadThis());
-                    stackManipulations.add(MethodInvocation.invoke(new MethodDescription.Latent(JavaType.RECORD.getTypeStub(), new MethodDescription.Token(Opcodes.ACC_PUBLIC))));
-                    int offset = 1;
-                    for (RecordComponentDescription.InDefinedShape recordComponent : instrumentedType.getRecordComponents()) {
-                        stackManipulations.add(MethodVariableAccess.loadThis());
-                        stackManipulations.add(MethodVariableAccess.of(recordComponent.getType()).loadFrom(offset));
-                        stackManipulations.add(FieldAccess.forField(instrumentedType.getDeclaredFields()
-                                .filter(named(recordComponent.getActualName()))
-                                .getOnly()).write());
-                        offset += recordComponent.getType().getStackSize().getSize();
-                    }
-                    stackManipulations.add(MethodReturn.VOID);
-                    return new Simple(stackManipulations).apply(methodVisitor, implementationContext, instrumentedMethod);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -1906,12 +755,10 @@ public class ByteBuddy {
          * The {@code hashCode} method.
          */
         HASH_CODE("hashCode", StackManipulation.Trivial.INSTANCE, int.class),
-
         /**
          * The {@code equals} method.
          */
         EQUALS("equals", MethodVariableAccess.REFERENCE.loadFrom(1), boolean.class, Object.class),
-
         /**
          * The {@code toString} method.
          */
@@ -1952,43 +799,12 @@ public class ByteBuddy {
             this.arguments = new TypeList.ForLoadedTypes(arguments);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            StringBuilder stringBuilder = new StringBuilder();
-            List<JavaConstant> methodHandles = new ArrayList<JavaConstant>(implementationTarget.getInstrumentedType().getRecordComponents().size());
-            for (RecordComponentDescription.InDefinedShape recordComponent : implementationTarget.getInstrumentedType().getRecordComponents()) {
-                if (stringBuilder.length() > 0) {
-                    stringBuilder.append(";");
-                }
-                stringBuilder.append(recordComponent.getActualName());
-                methodHandles.add(JavaConstant.MethodHandle.ofGetter(implementationTarget.getInstrumentedType().getDeclaredFields()
-                        .filter(named(recordComponent.getActualName()))
-                        .getOnly()));
-            }
-            return new ByteCodeAppender.Simple(MethodVariableAccess.loadThis(),
-                    stackManipulation,
-                    MethodInvocation.invoke(new MethodDescription.Latent(JavaType.OBJECT_METHODS.getTypeStub(), new MethodDescription.Token("bootstrap",
-                            Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
-                            TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class),
-                            Arrays.asList(JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().asGenericType(),
-                                    TypeDescription.ForLoadedType.of(String.class).asGenericType(),
-                                    JavaType.TYPE_DESCRIPTOR.getTypeStub().asGenericType(),
-                                    TypeDescription.ForLoadedType.of(Class.class).asGenericType(),
-                                    TypeDescription.ForLoadedType.of(String.class).asGenericType(),
-                                    TypeDescription.ArrayProjection.of(JavaType.METHOD_HANDLE.getTypeStub()).asGenericType())))).dynamic(name,
-                            returnType,
-                            CompoundList.of(implementationTarget.getInstrumentedType(), arguments),
-                            CompoundList.of(Arrays.asList(JavaConstant.Simple.of(implementationTarget.getInstrumentedType()), JavaConstant.Simple.ofLoaded(stringBuilder.toString())), methodHandles)),
-                    MethodReturn.of(returnType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

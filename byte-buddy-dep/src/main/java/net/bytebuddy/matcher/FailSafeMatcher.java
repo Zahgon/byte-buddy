@@ -47,19 +47,12 @@ public class FailSafeMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> 
         this.fallback = fallback;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        try {
-            return matcher.matches(target);
-        } catch (Exception ignored) {
-            return fallback;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "failSafe(try(" + matcher + ") or " + fallback + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

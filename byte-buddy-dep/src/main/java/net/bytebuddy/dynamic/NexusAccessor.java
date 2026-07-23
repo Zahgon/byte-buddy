@@ -36,7 +36,6 @@ import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.utility.JavaModule;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.reflect.InvocationTargetException;
@@ -95,38 +94,16 @@ public class NexusAccessor {
         return action.run();
     }
 
-    /**
-     * Checks if this {@link NexusAccessor} is capable of registering loaded type initializers.
-     *
-     * @return {@code true} if this accessor is alive.
-     */
     public static boolean isAlive() {
-        return DISPATCHER.isAlive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes a stale entries that are registered in the {@link Nexus}. Entries can become stale if a class is loaded but never initialized
-     * prior to its garbage collection. As all class loaders within a nexus are only referenced weakly, such class loaders are always garbage
-     * collected. However, the initialization data stored by Byte Buddy does not become eligible which is why it needs to be cleaned explicitly.
-     *
-     * @param reference The reference to remove. References are collected via a reference queue that is supplied to the {@link NexusAccessor}.
-     */
     public static void clean(Reference<? extends ClassLoader> reference) {
-        DISPATCHER.clean(reference);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Registers a loaded type initializer in Byte Buddy's {@link Nexus} which is injected into the system class loader.
-     *
-     * @param name                  The binary name of the class.
-     * @param classLoader           The class's class loader.
-     * @param identification        The id used for identifying the loaded type initializer that was added to the {@link Nexus}.
-     * @param loadedTypeInitializer The loaded type initializer to make available via the {@link Nexus}.
-     */
     public void register(String name, @MaybeNull ClassLoader classLoader, int identification, LoadedTypeInitializer loadedTypeInitializer) {
-        if (loadedTypeInitializer.isAlive()) {
-            DISPATCHER.register(name, classLoader, referenceQueue, identification, loadedTypeInitializer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,34 +126,8 @@ public class NexusAccessor {
             this.identification = identification;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-            try {
-                return new ByteCodeAppender.Simple(new StackManipulation.Compound(
-                        MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(ClassLoader.class.getMethod("getSystemClassLoader"))),
-                        new TextConstant(Nexus.class.getName()),
-                        MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(ClassLoader.class.getMethod("loadClass", String.class))),
-                        new TextConstant("initialize"),
-                        ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Class.class))
-                                .withValues(Arrays.asList(
-                                        ClassConstant.of(TypeDescription.ForLoadedType.of(Class.class)),
-                                        ClassConstant.of(TypeDescription.ForLoadedType.of(int.class)))),
-                        MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(Class.class.getMethod("getMethod", String.class, Class[].class))),
-                        NullConstant.INSTANCE,
-                        ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class))
-                                .withValues(Arrays.asList(
-                                        ClassConstant.of(instrumentedMethod.getDeclaringType().asErasure()),
-                                        new StackManipulation.Compound(
-                                                IntegerConstant.forValue(identification),
-                                                MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(Integer.class.getMethod("valueOf", int.class)))))),
-                        MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(Method.class.getMethod("invoke", Object.class, Object[].class))),
-                        Removal.SINGLE
-                )).apply(methodVisitor, implementationContext, instrumentedMethod);
-            } catch (NoSuchMethodException exception) {
-                throw new IllegalStateException("Cannot locate method", exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -208,11 +159,7 @@ public class NexusAccessor {
          * @param identification        An identification for the initializer to run.
          * @param loadedTypeInitializer The loaded type initializer to be registered.
          */
-        void register(String name,
-                      @MaybeNull ClassLoader classLoader,
-                      @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue,
-                      int identification,
-                      LoadedTypeInitializer loadedTypeInitializer);
+        void register(String name, @MaybeNull ClassLoader classLoader, @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue, int identification, LoadedTypeInitializer loadedTypeInitializer);
 
         /**
          * Creates a new dispatcher for accessing a {@link Nexus}.
@@ -224,41 +171,9 @@ public class NexusAccessor {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should not be rethrown but trigger a fallback.")
             public Dispatcher run() {
-                if (Boolean.getBoolean(Nexus.PROPERTY)) {
-                    return new Unavailable("Nexus injection was explicitly disabled");
-                } else {
-                    Class<?> nexusType;
-                    try {
-                        nexusType = new ClassInjector.UsingReflection(ClassLoader.getSystemClassLoader(), ClassLoadingStrategy.NO_PROTECTION_DOMAIN)
-                                .inject(Collections.singletonMap(TypeDescription.ForLoadedType.of(Nexus.class), ClassFileLocator.ForClassLoader.read(Nexus.class)))
-                                .get(TypeDescription.ForLoadedType.of(Nexus.class));
-                        return new Dispatcher.Available(nexusType.getMethod("register", String.class, ClassLoader.class, ReferenceQueue.class, int.class, Object.class),
-                                nexusType.getMethod("clean", Reference.class));
-                    } catch (Exception exception) {
-                        try {
-                            nexusType = ClassLoader.getSystemClassLoader().loadClass(Nexus.class.getName());
-                        } catch (Exception ignored) {
-                            return new Dispatcher.Unavailable(exception.toString());
-                        }
-                    }
-                    try {
-                        JavaModule source = JavaModule.ofType(NexusAccessor.class), target = JavaModule.ofType(nexusType);
-                        if (source != null && !source.canRead(target)) {
-                            Class<?> module = Class.forName("java.lang.Module");
-                            module.getMethod("addReads", module).invoke(source.unwrap(), target.unwrap());
-                        }
-                        return new Dispatcher.Available(
-                                nexusType.getMethod("register", String.class, ClassLoader.class, ReferenceQueue.class, int.class, Object.class),
-                                nexusType.getMethod("clean", Reference.class));
-                    } catch (Exception exception) {
-                        return new Dispatcher.Unavailable(exception.toString());
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -289,41 +204,16 @@ public class NexusAccessor {
                 this.clean = clean;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAlive() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clean(Reference<? extends ClassLoader> reference) {
-                try {
-                    clean.invoke(null, reference);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException(exception.getTargetException());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void register(String name,
-                                 @MaybeNull ClassLoader classLoader,
-                                 @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue,
-                                 int identification,
-                                 LoadedTypeInitializer loadedTypeInitializer) {
-                try {
-                    register.invoke(null, name, classLoader, referenceQueue, identification, loadedTypeInitializer);
-                } catch (IllegalAccessException exception) {
-                    throw new IllegalStateException(exception);
-                } catch (InvocationTargetException exception) {
-                    throw new IllegalStateException(exception.getTargetException());
-                }
+            public void register(String name, @MaybeNull ClassLoader classLoader, @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue, int identification, LoadedTypeInitializer loadedTypeInitializer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -347,29 +237,16 @@ public class NexusAccessor {
                 this.message = message;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAlive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void clean(Reference<? extends ClassLoader> reference) {
-                throw new UnsupportedOperationException("Could not initialize Nexus accessor: " + message);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void register(String name,
-                                 @MaybeNull ClassLoader classLoader,
-                                 @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue,
-                                 int identification,
-                                 LoadedTypeInitializer loadedTypeInitializer) {
-                throw new UnsupportedOperationException("Could not initialize Nexus accessor: " + message);
+            public void register(String name, @MaybeNull ClassLoader classLoader, @MaybeNull ReferenceQueue<? super ClassLoader> referenceQueue, int identification, LoadedTypeInitializer loadedTypeInitializer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

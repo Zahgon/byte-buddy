@@ -27,16 +27,9 @@ import org.objectweb.asm.Opcodes;
 @HashCodeAndEqualsPlugin.Enhance
 public class ModifierMatcher<T extends ModifierReviewable> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * Returns a new element matcher that matches an element by its modifier.
-     *
-     * @param <T>  The type of the matched entity.
-     * @param mode The match mode to apply to the matched element's modifier.
-     * @return A matcher that matches methods of the provided sort.
-     */
     @SuppressWarnings("unchecked")
     public static <T extends ModifierReviewable> ElementMatcher.Junction<T> of(Mode mode) {
-        return (ElementMatcher.Junction<T>) mode.getMatcher();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,16 +46,13 @@ public class ModifierMatcher<T extends ModifierReviewable> extends ElementMatche
         this.mode = mode;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return (mode.getModifiers() & target.getModifiers()) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return mode.getDescription();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,87 +64,70 @@ public class ModifierMatcher<T extends ModifierReviewable> extends ElementMatche
          * Matches an element that is considered {@code public}.
          */
         PUBLIC(Opcodes.ACC_PUBLIC, "isPublic()"),
-
         /**
          * Matches an element that is considered {@code protected}.
          */
         PROTECTED(Opcodes.ACC_PROTECTED, "isProtected()"),
-
         /**
          * Matches an element that is considered {@code private}.
          */
         PRIVATE(Opcodes.ACC_PRIVATE, "isPrivate()"),
-
         /**
          * Matches an element that is considered {@code final}.
          */
         FINAL(Opcodes.ACC_FINAL, "isFinal()"),
-
         /**
          * Matches an element that is considered {@code static}.
          */
         STATIC(Opcodes.ACC_STATIC, "isStatic()"),
-
         /**
          * Matches an element that is considered {@code synchronized}.
          */
         SYNCHRONIZED(Opcodes.ACC_SYNCHRONIZED, "isSynchronized()"),
-
         /**
          * Matches an element that is considered {@code native}.
          */
         NATIVE(Opcodes.ACC_NATIVE, "isNative()"),
-
         /**
          * Matches an element that is considered {@code strict}.
          */
         STRICT(Opcodes.ACC_STRICT, "isStrict()"),
-
         /**
          * Matches an element that is considered to be varargs.
          */
         VAR_ARGS(Opcodes.ACC_VARARGS, "isVarArgs()"),
-
         /**
          * Matches an element that is considered {@code synthetic}.
          */
         SYNTHETIC(Opcodes.ACC_SYNTHETIC, "isSynthetic()"),
-
         /**
          * Matches an element that is considered a bridge method.
          */
         BRIDGE(Opcodes.ACC_BRIDGE, "isBridge()"),
-
         /**
          * Matches an element that is considered {@code abstract}.
          */
         ABSTRACT(Opcodes.ACC_ABSTRACT, "isAbstract()"),
-
         /**
          * Matches a type that is considered an interface.
          */
         INTERFACE(Opcodes.ACC_INTERFACE, "isInterface()"),
-
         /**
          * Matches a type that is considered an annotation.
          */
         ANNOTATION(Opcodes.ACC_ANNOTATION, "isAnnotation()"),
-
         /**
          * Matches a volatile field.
          */
         VOLATILE(Opcodes.ACC_VOLATILE, "isVolatile()"),
-
         /**
          * Matches a transient field.
          */
         TRANSIENT(Opcodes.ACC_TRANSIENT, "isTransient()"),
-
         /**
          * Matches a mandated parameter.
          */
         MANDATED(Opcodes.ACC_MANDATED, "isMandated()"),
-
         /**
          * Matches a type or field for describing an enumeration.
          */
@@ -187,31 +160,16 @@ public class ModifierMatcher<T extends ModifierReviewable> extends ElementMatche
             matcher = new ModifierMatcher<ModifierReviewable>(this);
         }
 
-        /**
-         * Returns the textual description of this mode.
-         *
-         * @return The textual description of this mode.
-         */
         protected String getDescription() {
-            return description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the modifiers to match by this mode.
-         *
-         * @return The modifiers to match by this mode.
-         */
         protected int getModifiers() {
-            return modifiers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a reusable matcher for this modifier sort.
-         *
-         * @return A reusable matcher for this modifier sort.
-         */
         protected ModifierMatcher<?> getMatcher() {
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

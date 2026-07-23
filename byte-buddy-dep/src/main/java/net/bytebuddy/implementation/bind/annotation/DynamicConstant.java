@@ -27,7 +27,6 @@ import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.JavaConstantValue;
 import net.bytebuddy.implementation.bytecode.member.Invokedynamic;
 import net.bytebuddy.utility.JavaConstant;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -35,7 +34,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Arrays;
 import java.util.Collections;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -169,46 +167,12 @@ public @interface DynamicConstant {
             INVOKEDYNAMIC = methods.filter(named("invokedynamic")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<DynamicConstant> getHandledType() {
-            return DynamicConstant.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<DynamicConstant> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription bootstrapOwner = annotation.getValue(BOOTSTRAP_OWNER).resolve(TypeDescription.class);
-            if (annotation.getValue(INVOKEDYNAMIC).resolve(Boolean.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(new Invokedynamic(
-                        annotation.getValue(NAME).resolve(String.class),
-                        JavaConstant.MethodType.of(target.getType().asErasure()),
-                        new JavaConstant.MethodHandle(
-                                annotation.getValue(BOOTSTRAP_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                                bootstrapOwner.represents(void.class) ? implementationTarget.getInstrumentedType() : bootstrapOwner,
-                                annotation.getValue(BOOTSTRAP_NAME).resolve(String.class),
-                                annotation.getValue(BOOTSTRAP_RETURN_TYPE).resolve(TypeDescription.class),
-                                Arrays.asList(annotation.getValue(BOOTSTRAP_PARAMETER_TYPES).resolve(TypeDescription[].class))),
-                        Collections.<JavaConstant>emptyList()));
-            } else {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(new JavaConstantValue(new JavaConstant.Dynamic(
-                        annotation.getValue(NAME).resolve(String.class),
-                        target.getType().asErasure(),
-                        new JavaConstant.MethodHandle(
-                                annotation.getValue(BOOTSTRAP_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                                bootstrapOwner.represents(void.class) ? implementationTarget.getInstrumentedType() : bootstrapOwner,
-                                annotation.getValue(BOOTSTRAP_NAME).resolve(String.class),
-                                annotation.getValue(BOOTSTRAP_RETURN_TYPE).resolve(TypeDescription.class),
-                                Arrays.asList(annotation.getValue(BOOTSTRAP_PARAMETER_TYPES).resolve(TypeDescription[].class))),
-                        Collections.<JavaConstant>emptyList())));
-            }
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<DynamicConstant> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

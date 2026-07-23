@@ -388,368 +388,162 @@ public interface ModifierReviewable {
     /**
      * An abstract base implementation of a {@link ModifierReviewable} class.
      */
-    abstract class AbstractBase implements ForTypeDefinition,
-            ForFieldDescription,
-            ForMethodDescription,
-            ForParameterDescription,
-            ForModuleDescription,
-            ForModuleRequirement {
+    abstract class AbstractBase implements ForTypeDefinition, ForFieldDescription, ForMethodDescription, ForParameterDescription, ForModuleDescription, ForModuleRequirement {
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAbstract() {
-            return matchesMask(Opcodes.ACC_ABSTRACT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isFinal() {
-            return matchesMask(Opcodes.ACC_FINAL);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isStatic() {
-            return matchesMask(Opcodes.ACC_STATIC);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPublic() {
-            return matchesMask(Opcodes.ACC_PUBLIC);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isProtected() {
-            return matchesMask(Opcodes.ACC_PROTECTED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPackagePrivate() {
-            return !isPublic() && !isProtected() && !isPrivate();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isPrivate() {
-            return matchesMask(Opcodes.ACC_PRIVATE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isNative() {
-            return matchesMask(Opcodes.ACC_NATIVE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSynchronized() {
-            return matchesMask(Opcodes.ACC_SYNCHRONIZED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isStrict() {
-            return matchesMask(Opcodes.ACC_STRICT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isMandated() {
-            return matchesMask(Opcodes.ACC_MANDATED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isSynthetic() {
-            return matchesMask(Opcodes.ACC_SYNTHETIC);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isBridge() {
-            return matchesMask(Opcodes.ACC_BRIDGE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isDeprecated() {
-            return matchesMask(Opcodes.ACC_DEPRECATED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isAnnotation() {
-            return matchesMask(Opcodes.ACC_ANNOTATION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isEnum() {
-            return matchesMask(Opcodes.ACC_ENUM);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isInterface() {
-            return matchesMask(Opcodes.ACC_INTERFACE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTransient() {
-            return matchesMask(Opcodes.ACC_TRANSIENT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isVolatile() {
-            return matchesMask(Opcodes.ACC_VOLATILE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isVarArgs() {
-            return matchesMask(Opcodes.ACC_VARARGS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isOpen() {
-            return matchesMask(Opcodes.ACC_OPEN);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isStaticPhase() {
-            return matchesMask(Opcodes.ACC_STATIC_PHASE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isTransitive() {
-            return matchesMask(Opcodes.ACC_TRANSITIVE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public SyntheticState getSyntheticState() {
-            return isSynthetic()
-                    ? SyntheticState.SYNTHETIC
-                    : SyntheticState.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Mandate getMandate() {
-            return isMandated()
-                    ? Mandate.MANDATED
-                    : Mandate.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Visibility getVisibility() {
-            int modifiers = getModifiers();
-            switch (modifiers & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED | Opcodes.ACC_PRIVATE)) {
-                case Opcodes.ACC_PUBLIC:
-                    return Visibility.PUBLIC;
-                case Opcodes.ACC_PROTECTED:
-                    return Visibility.PROTECTED;
-                case EMPTY_MASK:
-                    return Visibility.PACKAGE_PRIVATE;
-                case Opcodes.ACC_PRIVATE:
-                    return Visibility.PRIVATE;
-                default:
-                    throw new IllegalStateException("Unexpected modifiers: " + modifiers);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Ownership getOwnership() {
-            return isStatic()
-                    ? Ownership.STATIC
-                    : Ownership.MEMBER;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public EnumerationState getEnumerationState() {
-            return isEnum()
-                    ? EnumerationState.ENUMERATION
-                    : EnumerationState.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeManifestation getTypeManifestation() {
-            int modifiers = getModifiers();
-            switch (modifiers & (Opcodes.ACC_ANNOTATION | Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_FINAL)) {
-                case Opcodes.ACC_FINAL:
-                    return TypeManifestation.FINAL;
-                case Opcodes.ACC_ABSTRACT:
-                    return TypeManifestation.ABSTRACT;
-                case Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE:
-                    return TypeManifestation.INTERFACE;
-                case Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE | Opcodes.ACC_ANNOTATION:
-                    return TypeManifestation.ANNOTATION;
-                case EMPTY_MASK:
-                    return TypeManifestation.PLAIN;
-                default:
-                    throw new IllegalStateException("Unexpected modifiers: " + modifiers);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldManifestation getFieldManifestation() {
-            int modifiers = getModifiers();
-            switch (modifiers & (Opcodes.ACC_VOLATILE | Opcodes.ACC_FINAL)) {
-                case Opcodes.ACC_FINAL:
-                    return FieldManifestation.FINAL;
-                case Opcodes.ACC_VOLATILE:
-                    return FieldManifestation.VOLATILE;
-                case EMPTY_MASK:
-                    return FieldManifestation.PLAIN;
-                default:
-                    throw new IllegalStateException("Unexpected modifiers: " + modifiers);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldPersistence getFieldPersistence() {
-            int modifiers = getModifiers();
-            switch (modifiers & Opcodes.ACC_TRANSIENT) {
-                case Opcodes.ACC_TRANSIENT:
-                    return FieldPersistence.TRANSIENT;
-                case EMPTY_MASK:
-                    return FieldPersistence.PLAIN;
-                default:
-                    throw new IllegalStateException("Unexpected modifiers: " + modifiers);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public SynchronizationState getSynchronizationState() {
-            return isSynchronized()
-                    ? SynchronizationState.SYNCHRONIZED
-                    : SynchronizationState.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodManifestation getMethodManifestation() {
-            int modifiers = getModifiers();
-            switch (modifiers & (Opcodes.ACC_NATIVE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_FINAL | Opcodes.ACC_BRIDGE)) {
-                case Opcodes.ACC_NATIVE | Opcodes.ACC_FINAL:
-                    return MethodManifestation.FINAL_NATIVE;
-                case Opcodes.ACC_NATIVE:
-                    return MethodManifestation.NATIVE;
-                case Opcodes.ACC_FINAL:
-                    return MethodManifestation.FINAL;
-                case Opcodes.ACC_BRIDGE:
-                    return MethodManifestation.BRIDGE;
-                case Opcodes.ACC_BRIDGE | Opcodes.ACC_FINAL:
-                    return MethodManifestation.FINAL_BRIDGE;
-                case Opcodes.ACC_ABSTRACT:
-                    return MethodManifestation.ABSTRACT;
-                case EMPTY_MASK:
-                    return MethodManifestation.PLAIN;
-                default:
-                    throw new IllegalStateException("Unexpected modifiers: " + modifiers);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodStrictness getMethodStrictness() {
-            return isStrict()
-                    ? MethodStrictness.STRICT
-                    : MethodStrictness.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ParameterManifestation getParameterManifestation() {
-            return isFinal()
-                    ? ParameterManifestation.FINAL
-                    : ParameterManifestation.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ProvisioningState getProvisioningState() {
-            return isMandated()
-                    ? ProvisioningState.MANDATED
-                    : ProvisioningState.PLAIN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Openness getOpenness() {
-            return isOpen()
-                    ? Openness.OPEN
-                    : Openness.CLOSED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Transitivity getTransitivity() {
-            return isTransitive()
-                    ? Transitivity.TRANSITIVE
-                    : Transitivity.NONE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public RequiredPhase getRequiredPhase() {
-            return isStaticPhase()
-                    ? RequiredPhase.STATIC
-                    : RequiredPhase.ALWAYS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

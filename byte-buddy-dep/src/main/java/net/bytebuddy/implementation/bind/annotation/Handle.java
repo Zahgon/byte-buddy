@@ -27,14 +27,12 @@ import net.bytebuddy.implementation.bytecode.assign.Assigner;
 import net.bytebuddy.implementation.bytecode.constant.JavaConstantValue;
 import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.JavaType;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Arrays;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -99,6 +97,7 @@ public @interface Handle {
          * The singleton instance.
          */
         INSTANCE;
+
         /**
          * The {@link Handle#type()} method.
          */
@@ -136,32 +135,12 @@ public @interface Handle {
             HANDLE_PARAMETER_TYPES = methods.filter(named("parameterTypes")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Handle> getHandledType() {
-            return Handle.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Handle> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                throw new IllegalStateException("Cannot assign " + target + " to " + JavaType.METHOD_HANDLE.getTypeStub());
-            }
-            TypeDescription owner = annotation.getValue(HANDLE_OWNER).resolve(TypeDescription.class);
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(new JavaConstantValue(new JavaConstant.MethodHandle(
-                    annotation.getValue(HANDLE_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                    owner.represents(void.class) ? implementationTarget.getInstrumentedType() : owner,
-                    annotation.getValue(HANDLE_NAME).resolve(String.class),
-                    annotation.getValue(HANDLE_RETURN_TYPE).resolve(TypeDescription.class),
-                    Arrays.asList(annotation.getValue(HANDLE_PARAMETER_TYPES).resolve(TypeDescription[].class)))));
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Handle> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

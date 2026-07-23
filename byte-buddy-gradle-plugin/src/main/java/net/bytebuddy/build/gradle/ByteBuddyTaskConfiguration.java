@@ -20,7 +20,6 @@ import org.gradle.api.file.DirectoryProperty;
 import org.gradle.api.file.SourceDirectorySet;
 import org.gradle.api.tasks.SourceSet;
 import org.gradle.api.tasks.compile.AbstractCompile;
-
 import java.lang.reflect.Method;
 
 /**
@@ -54,16 +53,6 @@ public class ByteBuddyTaskConfiguration extends AbstractByteBuddyTaskConfigurati
 
     @Override
     protected void configureDirectories(SourceDirectorySet source, AbstractCompile compileTask, ByteBuddyTask byteBuddyTask) {
-        try {
-            DirectoryProperty directory = (DirectoryProperty) getDestinationDirectorySource.invoke(source);
-            ((DirectoryProperty) getDestinationDirectoryTarget.invoke(compileTask)).set(directory.dir("../"
-                    + source.getName()
-                    + RAW_FOLDER_SUFFIX));
-            byteBuddyTask.getSource().set(directory.dir("../" + source.getName() + RAW_FOLDER_SUFFIX));
-            byteBuddyTask.getTarget().set(directory);
-            byteBuddyTask.getClassPath().from(compileTask.getClasspath());
-        } catch (Exception exception) {
-            throw new GradleException("Could not adjust directories for tasks", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

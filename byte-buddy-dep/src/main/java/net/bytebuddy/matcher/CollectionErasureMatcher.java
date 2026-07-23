@@ -18,7 +18,6 @@ package net.bytebuddy.matcher;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,19 +43,12 @@ public class CollectionErasureMatcher<T extends Iterable<? extends TypeDefinitio
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        List<TypeDescription> typeDescriptions = new ArrayList<TypeDescription>();
-        for (TypeDefinition typeDefinition : target) {
-            typeDescriptions.add(typeDefinition.asErasure());
-        }
-        return matcher.matches(typeDescriptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "erasures(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

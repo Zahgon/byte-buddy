@@ -26,7 +26,6 @@ public enum Transitivity implements ModifierContributor.ForModule.OfRequire {
      * Modifier for not marking a type member as synthetic. (This is the default modifier.)
      */
     NONE(EMPTY_MASK),
-
     /**
      * Modifier for marking a type member as transitive.
      */
@@ -46,33 +45,19 @@ public enum Transitivity implements ModifierContributor.ForModule.OfRequire {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_TRANSITIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes transitivity.
-     *
-     * @return {@code true} if the current state is transitive.
-     */
     public boolean isTransitive() {
-        return this == TRANSITIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

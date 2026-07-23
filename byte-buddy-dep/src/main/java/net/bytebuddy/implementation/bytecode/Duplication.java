@@ -29,50 +29,40 @@ public enum Duplication implements StackManipulation {
      * A duplication of no values. This corresponds a no-op instruction.
      */
     ZERO(StackSize.ZERO, Opcodes.NOP) {
+
         @Override
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public StackManipulation flipOver(TypeDefinition typeDefinition) {
-            throw new IllegalStateException("Cannot flip zero value");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * A duplication of a single-sized stack values.
      */
     SINGLE(StackSize.SINGLE, Opcodes.DUP) {
+
         @Override
         public StackManipulation flipOver(TypeDefinition typeDefinition) {
-            switch (typeDefinition.getStackSize()) {
-                case SINGLE:
-                    return WithFlip.SINGLE_SINGLE;
-                case DOUBLE:
-                    return WithFlip.SINGLE_DOUBLE;
-                default:
-                    throw new IllegalArgumentException("Cannot flip: " + typeDefinition);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * A duplication of a double-sized stack value.
      */
     DOUBLE(StackSize.DOUBLE, Opcodes.DUP2) {
+
         @Override
         public StackManipulation flipOver(TypeDefinition typeDefinition) {
-            switch (typeDefinition.getStackSize()) {
-                case SINGLE:
-                    return WithFlip.DOUBLE_SINGLE;
-                case DOUBLE:
-                    return WithFlip.DOUBLE_DOUBLE;
-                default:
-                    throw new IllegalArgumentException("Cannot flip: " + typeDefinition);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     /**
      * The size representing the impact of applying the duplication onto the operand stack.
@@ -95,23 +85,8 @@ public enum Duplication implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Duplicates a value given its type.
-     *
-     * @param typeDefinition The type to be duplicated.
-     * @return A stack manipulation that duplicates the given type.
-     */
     public static Duplication of(TypeDefinition typeDefinition) {
-        switch (typeDefinition.getStackSize()) {
-            case SINGLE:
-                return SINGLE;
-            case DOUBLE:
-                return DOUBLE;
-            case ZERO:
-                return ZERO;
-            default:
-                throw new AssertionError("Unexpected type: " + typeDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,19 +97,12 @@ public enum Duplication implements StackManipulation {
      */
     public abstract StackManipulation flipOver(TypeDefinition typeDefinition);
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,17 +114,14 @@ public enum Duplication implements StackManipulation {
          * A flip instruction that flips a single-sized element over another single-size element.
          */
         SINGLE_SINGLE(Opcodes.DUP_X1, StackSize.SINGLE),
-
         /**
          * A flip instruction that flips a double-sized element over a single-size element.
          */
         SINGLE_DOUBLE(Opcodes.DUP_X2, StackSize.SINGLE),
-
         /**
          * A flip instruction that flips a single-sized element over a double-size element.
          */
         DOUBLE_SINGLE(Opcodes.DUP2_X1, StackSize.DOUBLE),
-
         /**
          * A flip instruction that flips a double-sized element over another double-size element.
          */
@@ -183,19 +148,12 @@ public enum Duplication implements StackManipulation {
             this.stackSize = stackSize;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitInsn(opcode);
-            return stackSize.toIncreasingSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

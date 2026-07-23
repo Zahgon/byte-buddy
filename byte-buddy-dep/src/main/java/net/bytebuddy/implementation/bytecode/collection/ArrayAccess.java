@@ -24,7 +24,6 @@ import net.bytebuddy.implementation.bytecode.StackSize;
 import net.bytebuddy.implementation.bytecode.constant.IntegerConstant;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,37 +36,30 @@ public enum ArrayAccess {
      * Access for a {@code byte}- or {@code boolean}-typed array.
      */
     BYTE(Opcodes.BALOAD, Opcodes.BASTORE, StackSize.SINGLE),
-
     /**
      * Access for a {@code short}-typed array.
      */
     SHORT(Opcodes.SALOAD, Opcodes.SASTORE, StackSize.SINGLE),
-
     /**
      * Access for a {@code char}-typed array.
      */
     CHARACTER(Opcodes.CALOAD, Opcodes.CASTORE, StackSize.SINGLE),
-
     /**
      * Access for a {@code int}-typed array.
      */
     INTEGER(Opcodes.IALOAD, Opcodes.IASTORE, StackSize.SINGLE),
-
     /**
      * Access for a {@code long}-typed array.
      */
     LONG(Opcodes.LALOAD, Opcodes.LASTORE, StackSize.DOUBLE),
-
     /**
      * Access for a {@code float}-typed array.
      */
     FLOAT(Opcodes.FALOAD, Opcodes.FASTORE, StackSize.SINGLE),
-
     /**
      * Access for a {@code double}-typed array.
      */
     DOUBLE(Opcodes.DALOAD, Opcodes.DASTORE, StackSize.DOUBLE),
-
     /**
      * Access for a reference-typed array.
      */
@@ -101,70 +93,20 @@ public enum ArrayAccess {
         this.stackSize = stackSize;
     }
 
-    /**
-     * Locates an array accessor by the array's component type.
-     *
-     * @param componentType The array's component type.
-     * @return An array accessor for the given type.
-     */
     public static ArrayAccess of(TypeDefinition componentType) {
-        if (!componentType.isPrimitive()) {
-            return REFERENCE;
-        } else if (componentType.represents(boolean.class) || componentType.represents(byte.class)) {
-            return BYTE;
-        } else if (componentType.represents(short.class)) {
-            return SHORT;
-        } else if (componentType.represents(char.class)) {
-            return CHARACTER;
-        } else if (componentType.represents(int.class)) {
-            return INTEGER;
-        } else if (componentType.represents(long.class)) {
-            return LONG;
-        } else if (componentType.represents(float.class)) {
-            return FLOAT;
-        } else if (componentType.represents(double.class)) {
-            return DOUBLE;
-        } else {
-            throw new IllegalArgumentException("Not a legal array type: " + componentType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a value-loading stack manipulation.
-     *
-     * @return A value-loading stack manipulation.
-     */
     public StackManipulation load() {
-        return new Loader();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a value-storing stack manipulation.
-     *
-     * @return A value-storing stack manipulation.
-     */
     public StackManipulation store() {
-        return new Putter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies a stack manipulation to the values of an array. The array must have at least as many values as the list has elements.
-     *
-     * @param processInstructions The elements to apply.
-     * @return A stack manipulation that applies the supplied instructions.
-     */
     public StackManipulation forEach(List<? extends StackManipulation> processInstructions) {
-        List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(processInstructions.size());
-        int index = 0;
-        for (StackManipulation processInstruction : processInstructions) {
-            stackManipulations.add(new StackManipulation.Compound(
-                    Duplication.SINGLE,
-                    IntegerConstant.forValue(index++),
-                    new Loader(),
-                    processInstruction
-            ));
-        }
-        return new StackManipulation.Compound(stackManipulations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,12 +115,8 @@ public enum ArrayAccess {
     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
     protected class Loader extends StackManipulation.AbstractBase {
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitInsn(loadOpcode);
-            return stackSize.toIncreasingSize().aggregate(new Size(-2, 0));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -188,12 +126,8 @@ public enum ArrayAccess {
     @HashCodeAndEqualsPlugin.Enhance(includeSyntheticFields = true)
     protected class Putter extends StackManipulation.AbstractBase {
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitInsn(storeOpcode);
-            return stackSize.toDecreasingSize().aggregate(new Size(-2, 0));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

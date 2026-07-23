@@ -27,7 +27,6 @@ import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.JavaType;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.util.List;
 
 /**
@@ -39,32 +38,26 @@ public enum MethodInvocation {
      * A virtual method invocation.
      */
     VIRTUAL(Opcodes.INVOKEVIRTUAL, Opcodes.H_INVOKEVIRTUAL, Opcodes.INVOKEVIRTUAL, Opcodes.H_INVOKEVIRTUAL),
-
     /**
      * An interface-typed virtual method invocation.
      */
     INTERFACE(Opcodes.INVOKEINTERFACE, Opcodes.H_INVOKEINTERFACE, Opcodes.INVOKEINTERFACE, Opcodes.H_INVOKEINTERFACE),
-
     /**
      * A static method invocation.
      */
     STATIC(Opcodes.INVOKESTATIC, Opcodes.H_INVOKESTATIC, Opcodes.INVOKESTATIC, Opcodes.H_INVOKESTATIC),
-
     /**
      * A specialized pseudo-virtual method invocation for a non-constructor.
      */
     SPECIAL(Opcodes.INVOKESPECIAL, Opcodes.H_INVOKESPECIAL, Opcodes.INVOKESPECIAL, Opcodes.H_INVOKESPECIAL),
-
     /**
      * A specialized pseudo-virtual method invocation for a constructor.
      */
     SPECIAL_CONSTRUCTOR(Opcodes.INVOKESPECIAL, Opcodes.H_NEWINVOKESPECIAL, Opcodes.INVOKESPECIAL, Opcodes.H_NEWINVOKESPECIAL),
-
     /**
      * A private method call that is potentially virtual.
      */
     VIRTUAL_PRIVATE(Opcodes.INVOKEVIRTUAL, Opcodes.H_INVOKEVIRTUAL, Opcodes.INVOKESPECIAL, Opcodes.H_INVOKESPECIAL),
-
     /**
      * A private method call that is potentially virtual on an interface type.
      */
@@ -105,53 +98,16 @@ public enum MethodInvocation {
         this.legacyHandle = legacyHandle;
     }
 
-    /**
-     * Creates a method invocation with an implicitly determined invocation type.
-     *
-     * @param methodDescription The method to be invoked.
-     * @return A stack manipulation with implicitly determined invocation type.
-     */
     public static WithImplicitInvocationTargetType invoke(MethodDescription.InDefinedShape methodDescription) {
-        if (methodDescription.isTypeInitializer()) {
-            return IllegalInvocation.INSTANCE;
-        } else if (methodDescription.isStatic()) { // Check this property first, private static methods must use INVOKESTATIC
-            return STATIC.new Invocation(methodDescription);
-        } else if (methodDescription.isConstructor()) {
-            return SPECIAL_CONSTRUCTOR.new Invocation(methodDescription); // Check this property second, constructors might be private
-        } else if (methodDescription.isPrivate()) {
-            return (methodDescription.getDeclaringType().isInterface()
-                    ? INTERFACE_PRIVATE
-                    : VIRTUAL_PRIVATE).new Invocation(methodDescription);
-        } else if (methodDescription.getDeclaringType().isInterface()) { // Check this property last, default methods must be called by INVOKESPECIAL
-            return INTERFACE.new Invocation(methodDescription);
-        } else {
-            return VIRTUAL.new Invocation(methodDescription);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a method invocation with an implicitly determined invocation type. If the method's return type derives from its declared shape, the value
-     * is additionally casted to the value of the generically resolved method.
-     *
-     * @param methodDescription The method to be invoked.
-     * @return A stack manipulation with implicitly determined invocation type.
-     */
     public static WithImplicitInvocationTargetType invoke(MethodDescription methodDescription) {
-        MethodDescription.InDefinedShape declaredMethod = methodDescription.asDefined();
-        return declaredMethod.getReturnType().asErasure().equals(methodDescription.getReturnType().asErasure())
-                ? invoke(declaredMethod)
-                : OfGenericMethod.of(methodDescription, invoke(declaredMethod));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a method invocation of {@code java.lang.invoke.MethodHandles#lookup()}.
-     *
-     * @return A method invocation for resolving the current lookup.
-     */
     public static StackManipulation lookup() {
-        return invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLES.getTypeStub(), new MethodDescription.Token("lookup",
-                Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC,
-                JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().asGenericType())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,49 +120,28 @@ public enum MethodInvocation {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation virtual(TypeDescription invocationTarget) {
-            return Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation special(TypeDescription invocationTarget) {
-            return Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public StackManipulation dynamic(String methodName,
-                                         TypeDescription returnType,
-                                         List<? extends TypeDescription> methodType,
-                                         List<? extends JavaConstant> arguments) {
-            return Illegal.INSTANCE;
+        public StackManipulation dynamic(String methodName, TypeDescription returnType, List<? extends TypeDescription> methodType, List<? extends JavaConstant> arguments) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation onHandle(HandleType type) {
-            return Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return Illegal.INSTANCE.apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -243,10 +178,7 @@ public enum MethodInvocation {
          * @param arguments  The arguments to be passed to the bootstrap method.
          * @return A stack manipulation that represents the dynamic method invocation.
          */
-        StackManipulation dynamic(String methodName,
-                                  TypeDescription returnType,
-                                  List<? extends TypeDescription> methodType,
-                                  List<? extends JavaConstant> arguments);
+        StackManipulation dynamic(String methodName, TypeDescription returnType, List<? extends TypeDescription> methodType, List<? extends JavaConstant> arguments);
 
         /**
          * Invokes the method via a {@code MethodHandle}.
@@ -284,57 +216,32 @@ public enum MethodInvocation {
             this.invocation = invocation;
         }
 
-        /**
-         * Creates a generic access dispatcher for a given method.
-         *
-         * @param methodDescription The generically resolved return type of the method.
-         * @param invocation        The invocation of the method in its defined shape.
-         * @return A method access dispatcher for the given method.
-         */
         protected static WithImplicitInvocationTargetType of(MethodDescription methodDescription, WithImplicitInvocationTargetType invocation) {
-            return new OfGenericMethod(methodDescription.getReturnType().asErasure(), invocation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation virtual(TypeDescription invocationTarget) {
-            return new StackManipulation.Compound(invocation.virtual(invocationTarget), TypeCasting.to(targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation special(TypeDescription invocationTarget) {
-            return new StackManipulation.Compound(invocation.special(invocationTarget), TypeCasting.to(targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation dynamic(String methodName, TypeDescription returnType, List<? extends TypeDescription> methodType, List<? extends JavaConstant> arguments) {
-            return invocation.dynamic(methodName, returnType, methodType, arguments);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation onHandle(HandleType type) {
-            return new Compound(invocation.onHandle(type), TypeCasting.to(targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public boolean isValid() {
-            return invocation.isValid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return new Compound(invocation, TypeCasting.to(targetType)).apply(methodVisitor, implementationContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -374,70 +281,26 @@ public enum MethodInvocation {
             this.methodDescription = methodDescription;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitMethodInsn(opcode == legacyOpcode || implementationContext.getClassFileVersion().isAtLeast(ClassFileVersion.JAVA_V11)
-                            ? opcode
-                            : legacyOpcode,
-                    typeDescription.getInternalName(),
-                    methodDescription.getInternalName(),
-                    methodDescription.getDescriptor(),
-                    typeDescription.isInterface());
-            int parameterSize = methodDescription.getStackSize(), returnValueSize = methodDescription.getReturnType().getStackSize().getSize();
-            return new Size(returnValueSize - parameterSize, Math.max(0, returnValueSize - parameterSize));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation virtual(TypeDescription invocationTarget) {
-            if (methodDescription.isConstructor() || methodDescription.isStatic()) {
-                return Illegal.INSTANCE;
-            } else if (methodDescription.isPrivate()) {
-                return methodDescription.getDeclaringType().equals(invocationTarget)
-                        ? this
-                        : Illegal.INSTANCE;
-            } else if (invocationTarget.isInterface()) {
-                return methodDescription.getDeclaringType().represents(Object.class)
-                        ? this
-                        : INTERFACE.new Invocation(methodDescription, invocationTarget);
-            } else {
-                return VIRTUAL.new Invocation(methodDescription, invocationTarget);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation special(TypeDescription invocationTarget) {
-            return methodDescription.isSpecializableFor(invocationTarget)
-                    ? SPECIAL.new Invocation(methodDescription, invocationTarget)
-                    : Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public StackManipulation dynamic(String name,
-                                         TypeDescription returnType,
-                                         List<? extends TypeDescription> methodType,
-                                         List<? extends JavaConstant> arguments) {
-            return methodDescription.isInvokeBootstrap(TypeList.Explicit.of(arguments)) ? new Invokedynamic(name,
-                    JavaConstant.MethodType.of(returnType, methodType),
-                    JavaConstant.MethodHandle.of(methodDescription),
-                    arguments) : Illegal.INSTANCE;
+        public StackManipulation dynamic(String name, TypeDescription returnType, List<? extends TypeDescription> methodType, List<? extends JavaConstant> arguments) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation onHandle(HandleType type) {
-            return new HandleInvocation(methodDescription, type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 
     /**
      * Performs a method invocation on a method handle with a polymorphic type signature.
@@ -471,19 +334,8 @@ public enum MethodInvocation {
             this.type = type;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                    METHOD_HANDLE,
-                    type.getMethodName(),
-                    methodDescription.isStatic() || methodDescription.isConstructor()
-                            ? methodDescription.getDescriptor()
-                            : "(" + methodDescription.getDeclaringType().getDescriptor() + methodDescription.getDescriptor().substring(1),
-                    false);
-            int parameterSize = 1 + methodDescription.getStackSize(), returnValueSize = methodDescription.getReturnType().getStackSize().getSize();
-            return new Size(returnValueSize - parameterSize, Math.max(0, returnValueSize - parameterSize));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -496,7 +348,6 @@ public enum MethodInvocation {
          * An exact invocation without type adjustments.
          */
         EXACT("invokeExact"),
-
         /**
          * A regular invocation with standard type adjustments.
          */
@@ -516,13 +367,8 @@ public enum MethodInvocation {
             this.methodName = methodName;
         }
 
-        /**
-         * Returns the name of the represented method.
-         *
-         * @return The name of the invoked method.
-         */
         protected String getMethodName() {
-            return methodName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

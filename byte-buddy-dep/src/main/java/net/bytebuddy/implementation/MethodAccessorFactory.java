@@ -71,7 +71,6 @@ public interface MethodAccessorFactory {
          * An access with {@code public visibility}.
          */
         PUBLIC(Visibility.PUBLIC),
-
         /**
          * An access with default visibility.
          */
@@ -91,13 +90,8 @@ public interface MethodAccessorFactory {
             this.visibility = visibility;
         }
 
-        /**
-         * Returns the implied visibility.
-         *
-         * @return The implied visibility.
-         */
         public Visibility getVisibility() {
-            return visibility;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -111,25 +105,16 @@ public interface MethodAccessorFactory {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape registerAccessorFor(Implementation.SpecialMethodInvocation specialMethodInvocation, AccessType accessType) {
-            throw new IllegalStateException("It is illegal to register an accessor for this type");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape registerGetterFor(FieldDescription fieldDescription, AccessType accessType) {
-            throw new IllegalStateException("It is illegal to register a field getter for this type");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodDescription.InDefinedShape registerSetterFor(FieldDescription fieldDescription, AccessType accessType) {
-            throw new IllegalStateException("It is illegal to register a field setter for this type");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

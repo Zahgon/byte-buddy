@@ -25,7 +25,6 @@ import net.bytebuddy.implementation.bytecode.StackManipulation;
 import net.bytebuddy.implementation.bytecode.member.MethodReturn;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -70,95 +69,32 @@ public class DefaultMethodCall implements Implementation {
         this.prioritizedInterfaces = prioritizedInterfaces;
     }
 
-    /**
-     * Creates a {@link net.bytebuddy.implementation.DefaultMethodCall} implementation which searches the given list
-     * of interface types for a suitable default method in their order. If no such prioritized interface is suitable,
-     * because it is either not defined on the instrumented type or because it does not define a suitable default method,
-     * any remaining interface is searched for a suitable default method. If no or more than one method defines a
-     * suitable default method, an exception is thrown.
-     *
-     * @param prioritizedInterface A list of prioritized default method interfaces in their prioritization order.
-     * @return An implementation which calls an instrumented method's compatible default method that considers the given
-     * interfaces to be prioritized in their order.
-     */
     public static Implementation prioritize(Class<?>... prioritizedInterface) {
-        return prioritize(new TypeList.ForLoadedTypes(prioritizedInterface));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link net.bytebuddy.implementation.DefaultMethodCall} implementation which searches the given list
-     * of interface types for a suitable default method in their order. If no such prioritized interface is suitable,
-     * because it is either not defined on the instrumented type or because it does not define a suitable default method,
-     * any remaining interface is searched for a suitable default method. If no or more than one method defines a
-     * suitable default method, an exception is thrown.
-     *
-     * @param prioritizedInterfaces A list of prioritized default method interfaces in their prioritization order.
-     * @return An implementation which calls an instrumented method's compatible default method that considers the given
-     * interfaces to be prioritized in their order.
-     */
     public static Implementation prioritize(Iterable<? extends Class<?>> prioritizedInterfaces) {
-        List<Class<?>> list = new ArrayList<Class<?>>();
-        for (Class<?> prioritizedInterface : prioritizedInterfaces) {
-            list.add(prioritizedInterface);
-        }
-        return prioritize(new TypeList.ForLoadedTypes(list));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link net.bytebuddy.implementation.DefaultMethodCall} implementation which searches the given list
-     * of interface types for a suitable default method in their order. If no such prioritized interface is suitable,
-     * because it is either not defined on the instrumented type or because it does not define a suitable default method,
-     * any remaining interface is searched for a suitable default method. If no or more than one method defines a
-     * suitable default method, an exception is thrown.
-     *
-     * @param prioritizedInterface A list of prioritized default method interfaces in their prioritization order.
-     * @return An implementation which calls an instrumented method's compatible default method that considers the given
-     * interfaces to be prioritized in their order.
-     */
     public static Implementation prioritize(TypeDescription... prioritizedInterface) {
-        return prioritize(Arrays.asList(prioritizedInterface));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link net.bytebuddy.implementation.DefaultMethodCall} implementation which searches the given list
-     * of interface types for a suitable default method in their order. If no such prioritized interface is suitable,
-     * because it is either not defined on the instrumented type or because it does not define a suitable default method,
-     * any remaining interface is searched for a suitable default method. If no or more than one method defines a
-     * suitable default method, an exception is thrown.
-     *
-     * @param prioritizedInterfaces A collection of prioritized default method interfaces in their prioritization order.
-     * @return An implementation which calls an instrumented method's compatible default method that considers the given
-     * interfaces to be prioritized in their order.
-     */
     public static Implementation prioritize(Collection<? extends TypeDescription> prioritizedInterfaces) {
-        return new DefaultMethodCall(new ArrayList<TypeDescription>(prioritizedInterfaces));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link net.bytebuddy.implementation.DefaultMethodCall} implementation without prioritizing any
-     * interface. Instead, any interface that is defined for a given type is searched for a suitable default method. If
-     * exactly one interface defines a suitable default method, this method is invoked from the instrumented method.
-     * Otherwise, an exception is thrown.
-     *
-     * @return An implementation which calls an instrumented method's compatible default method if such a method
-     * is unambiguous.
-     */
     public static Implementation unambiguousOnly() {
-        return new DefaultMethodCall(Collections.<TypeDescription>emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return instrumentedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return new Appender(implementationTarget, filterRelevant(implementationTarget.getInstrumentedType()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,20 +150,8 @@ public class DefaultMethodCall implements Implementation {
             nonPrioritizedInterfaces.removeAll(prioritizedInterfaces);
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            StackManipulation defaultMethodInvocation = locateDefault(instrumentedMethod);
-            if (!defaultMethodInvocation.isValid()) {
-                throw new IllegalStateException("Cannot invoke default method on " + instrumentedMethod);
-            }
-            StackManipulation.Size stackSize = new StackManipulation.Compound(
-                    MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                    defaultMethodInvocation,
-                    MethodReturn.of(instrumentedMethod.getReturnType())
-            ).apply(methodVisitor, implementationContext);
-            return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -241,20 +165,15 @@ public class DefaultMethodCall implements Implementation {
             MethodDescription.SignatureToken methodToken = methodDescription.asSignatureToken();
             SpecialMethodInvocation specialMethodInvocation = SpecialMethodInvocation.Illegal.INSTANCE;
             for (TypeDescription typeDescription : prioritizedInterfaces) {
-                specialMethodInvocation = implementationTarget
-                        .invokeDefault(methodToken, typeDescription)
-                        .withCheckedCompatibilityTo(methodDescription.asTypeToken());
+                specialMethodInvocation = implementationTarget.invokeDefault(methodToken, typeDescription).withCheckedCompatibilityTo(methodDescription.asTypeToken());
                 if (specialMethodInvocation.isValid()) {
                     return specialMethodInvocation;
                 }
             }
             for (TypeDescription typeDescription : nonPrioritizedInterfaces) {
-                SpecialMethodInvocation other = implementationTarget
-                        .invokeDefault(methodToken, typeDescription)
-                        .withCheckedCompatibilityTo(methodDescription.asTypeToken());
+                SpecialMethodInvocation other = implementationTarget.invokeDefault(methodToken, typeDescription).withCheckedCompatibilityTo(methodDescription.asTypeToken());
                 if (specialMethodInvocation.isValid() && other.isValid()) {
-                    throw new IllegalStateException(methodDescription + " has an ambiguous default method with "
-                            + other.getMethodDescription() + " and " + specialMethodInvocation.getMethodDescription());
+                    throw new IllegalStateException(methodDescription + " has an ambiguous default method with " + other.getMethodDescription() + " and " + specialMethodInvocation.getMethodDescription());
                 }
                 specialMethodInvocation = other;
             }

@@ -30,27 +30,22 @@ public enum DefaultValue implements StackManipulation {
      * {@code short} and {@code char} values.
      */
     INTEGER(IntegerConstant.ZERO),
-
     /**
      * The default value of a {@code long}.
      */
     LONG(LongConstant.ZERO),
-
     /**
      * The default value of a {@code float}.
      */
     FLOAT(FloatConstant.ZERO),
-
     /**
      * The default value of a {@code double}.
      */
     DOUBLE(DoubleConstant.ZERO),
-
     /**
      * The default value of a {@code void} which resembles a no-op manipulation.
      */
     VOID(Trivial.INSTANCE),
-
     /**
      * The default value of a reference type which resembles the {@code null} reference.
      */
@@ -71,41 +66,15 @@ public enum DefaultValue implements StackManipulation {
         this.stackManipulation = stackManipulation;
     }
 
-    /**
-     * Creates a stack assignment that loads the default value for a given type.
-     *
-     * @param typeDefinition The type for which a default value should be loaded onto the operand stack.
-     * @return A stack manipulation loading the default value for the given type.
-     */
     public static StackManipulation of(TypeDefinition typeDefinition) {
-        if (typeDefinition.isPrimitive()) {
-            if (typeDefinition.represents(long.class)) {
-                return LONG;
-            } else if (typeDefinition.represents(double.class)) {
-                return DOUBLE;
-            } else if (typeDefinition.represents(float.class)) {
-                return FLOAT;
-            } else if (typeDefinition.represents(void.class)) {
-                return VOID;
-            } else {
-                return INTEGER;
-            }
-        } else {
-            return REFERENCE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return stackManipulation.isValid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        return stackManipulation.apply(methodVisitor, implementationContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

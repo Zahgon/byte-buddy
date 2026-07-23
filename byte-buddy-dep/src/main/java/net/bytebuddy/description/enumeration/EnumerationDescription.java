@@ -19,7 +19,6 @@ import net.bytebuddy.build.CachedReturnPlugin;
 import net.bytebuddy.description.NamedElement;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,33 +56,24 @@ public interface EnumerationDescription extends NamedElement {
      */
     abstract class AbstractBase implements EnumerationDescription {
 
-        /**
-         * {@inheritDoc}
-         */
         public String getActualName() {
-            return getValue();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CachedReturnPlugin.Enhance("hashCode")
         public int hashCode() {
-            return getValue().hashCode() + 31 * getEnumerationType().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(@MaybeNull Object other) {
-            if (this == other) {
-                return true;
-            } else if (!(other instanceof EnumerationDescription)) {
-                return false;
-            }
-            EnumerationDescription enumerationDescription = (EnumerationDescription) other;
-            return getEnumerationType().equals(enumerationDescription.getEnumerationType()) && getValue().equals(enumerationDescription.getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return getValue();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -106,42 +96,21 @@ public interface EnumerationDescription extends NamedElement {
             this.value = value;
         }
 
-        /**
-         * Enlists a given array of loaded enumerations as enumeration values.
-         *
-         * @param enumerations The enumerations to represent.
-         * @return A list of the given enumerations.
-         */
         public static List<EnumerationDescription> asList(Enum<?>[] enumerations) {
-            List<EnumerationDescription> result = new ArrayList<EnumerationDescription>(enumerations.length);
-            for (Enum<?> enumeration : enumerations) {
-                result.add(new ForLoadedEnumeration(enumeration));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getValue() {
-            return value.name();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getEnumerationType() {
-            return TypeDescription.ForLoadedType.of(value.getDeclaringClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressWarnings("unchecked")
         public <T extends Enum<T>> T load(Class<T> type) {
-            return value.getDeclaringClass() == type
-                    ? (T) value
-                    : Enum.valueOf(type, value.name());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -171,28 +140,16 @@ public interface EnumerationDescription extends NamedElement {
             this.value = value;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public String getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription getEnumerationType() {
-            return enumerationType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public <T extends Enum<T>> T load(Class<T> type) {
-            if (!enumerationType.represents(type)) {
-                throw new IllegalArgumentException(type + " does not represent " + enumerationType);
-            }
-            return Enum.valueOf(type, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -29,25 +29,9 @@ public final class TargetType {
      */
     public static final TypeDescription DESCRIPTION = TypeDescription.ForLoadedType.of(TargetType.class);
 
-    /**
-     * Resolves the given type description to the supplied target type if it represents the {@link TargetType} placeholder.
-     * Array types are resolved to their component type and rebuilt as an array of the actual target type, if necessary.
-     *
-     * @param typeDescription The type description that might represent the {@link TargetType} placeholder.
-     * @param targetType      The actual target type.
-     * @return A description of the resolved type.
-     */
     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
     public static TypeDescription resolve(TypeDescription typeDescription, TypeDescription targetType) {
-        int arity = 0;
-        TypeDescription componentType = typeDescription;
-        while (componentType.isArray()) {
-            componentType = componentType.getComponentType();
-            arity++;
-        }
-        return componentType.represents(TargetType.class)
-                ? TypeDescription.ArrayProjection.of(targetType, arity)
-                : typeDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

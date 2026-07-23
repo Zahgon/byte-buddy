@@ -49,7 +49,6 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -159,44 +158,29 @@ public interface Implementation extends InstrumentedType.Prepareable {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                throw new IllegalStateException("Cannot implement an undefined method");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription getMethodDescription() {
-                throw new IllegalStateException("An illegal special method invocation must not be applied");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                throw new IllegalStateException("An illegal special method invocation must not be applied");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SpecialMethodInvocation withCheckedCompatibilityTo(MethodDescription.TypeToken token) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public JavaConstant.MethodHandle toMethodHandle() {
-                throw new IllegalStateException("An illegal special method invocation must not be applied");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -208,19 +192,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
             @Override
             @CachedReturnPlugin.Enhance("hashCode")
             public int hashCode() {
-                return 31 * getMethodDescription().asSignatureToken().hashCode() + getTypeDescription().hashCode();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean equals(@MaybeNull Object other) {
-                if (this == other) {
-                    return true;
-                } else if (!(other instanceof SpecialMethodInvocation)) {
-                    return false;
-                }
-                SpecialMethodInvocation specialMethodInvocation = (SpecialMethodInvocation) other;
-                return getMethodDescription().asSignatureToken().equals(specialMethodInvocation.getMethodDescription().asSignatureToken())
-                        && getTypeDescription().equals(specialMethodInvocation.getTypeDescription());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -258,59 +235,28 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 this.stackManipulation = stackManipulation;
             }
 
-            /**
-             * Creates a special method invocation for a given invocation target.
-             *
-             * @param methodDescription The method that represents the special method invocation.
-             * @param typeDescription   The type on which the method should be invoked on by an {@code INVOKESPECIAL}
-             *                          invocation.
-             * @return A special method invocation representing a legal invocation if the method can be invoked
-             * specially on the target type or an illegal invocation if this is not possible.
-             */
             public static SpecialMethodInvocation of(MethodDescription methodDescription, TypeDescription typeDescription) {
-                StackManipulation stackManipulation = MethodInvocation.invoke(methodDescription).special(typeDescription);
-                return stackManipulation.isValid()
-                        ? new SpecialMethodInvocation.Simple(methodDescription, typeDescription, stackManipulation)
-                        : SpecialMethodInvocation.Illegal.INSTANCE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription getMethodDescription() {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getTypeDescription() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                return stackManipulation.apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SpecialMethodInvocation withCheckedCompatibilityTo(MethodDescription.TypeToken token) {
-                if (methodDescription.asTypeToken().equals(token)) {
-                    return this;
-                } else {
-                    return SpecialMethodInvocation.Illegal.INSTANCE;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public JavaConstant.MethodHandle toMethodHandle() {
-                return JavaConstant.MethodHandle.ofSpecial(methodDescription.asDefined(), typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -427,46 +373,20 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 this.defaultMethodInvocation = defaultMethodInvocation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getInstrumentedType() {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SpecialMethodInvocation invokeDefault(MethodDescription.SignatureToken token) {
-                SpecialMethodInvocation specialMethodInvocation = SpecialMethodInvocation.Illegal.INSTANCE;
-                for (TypeDescription interfaceType : instrumentedType.getInterfaces().asErasures()) {
-                    SpecialMethodInvocation invocation = invokeDefault(token, interfaceType).withCheckedCompatibilityTo(token.asTypeToken());
-                    if (invocation.isValid()) {
-                        if (specialMethodInvocation.isValid()) {
-                            return SpecialMethodInvocation.Illegal.INSTANCE;
-                        } else {
-                            specialMethodInvocation = invocation;
-                        }
-                    }
-                }
-                return specialMethodInvocation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SpecialMethodInvocation invokeDefault(MethodDescription.SignatureToken token, TypeDescription targetType) {
-                return defaultMethodInvocation.apply(methodGraph.getInterfaceGraph(targetType).locate(token), targetType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public SpecialMethodInvocation invokeDominant(MethodDescription.SignatureToken token) {
-                SpecialMethodInvocation specialMethodInvocation = invokeSuper(token);
-                return specialMethodInvocation.isValid()
-                        ? specialMethodInvocation
-                        : invokeDefault(token);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -478,34 +398,27 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * Permits default method invocations, if an interface declaring a default method is possible.
                  */
                 ENABLED {
+
                     @Override
                     protected SpecialMethodInvocation apply(MethodGraph.Node node, TypeDescription targetType) {
-                        return node.getSort().isUnique()
-                                ? SpecialMethodInvocation.Simple.of(node.getRepresentative(), targetType)
-                                : SpecialMethodInvocation.Illegal.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * Does not permit default method invocations.
                  */
                 DISABLED {
+
                     @Override
                     protected SpecialMethodInvocation apply(MethodGraph.Node node, TypeDescription targetType) {
-                        return SpecialMethodInvocation.Illegal.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
-                /**
-                 * Resolves a default method invocation depending on the class file version permitting such calls.
-                 *
-                 * @param classFileVersion The class file version to resolve for.
-                 * @return A suitable default method invocation mode.
-                 */
                 public static DefaultMethodInvocation of(ClassFileVersion classFileVersion) {
-                    return classFileVersion.isAtLeast(ClassFileVersion.JAVA_V8)
-                            ? ENABLED
-                            : DISABLED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -582,52 +495,35 @@ public interface Implementation extends InstrumentedType.Prepareable {
              * Indicates that frames should be generated.
              */
             GENERATE(true) {
-                @Override
-                public void generate(MethodVisitor methodVisitor,
-                                     int type,
-                                     int stackCount,
-                                     @MaybeNull Object[] stack,
-                                     int changedLocalVariableCount,
-                                     @MaybeNull Object[] changedLocalVariable,
-                                     int fullLocalVariableCount,
-                                     @MaybeNull Object[] fullLocalVariable) {
-                    methodVisitor.visitFrame(type, changedLocalVariableCount, changedLocalVariable, stackCount, stack);
-                }
-            },
 
+                @Override
+                public void generate(MethodVisitor methodVisitor, int type, int stackCount, @MaybeNull Object[] stack, int changedLocalVariableCount, @MaybeNull Object[] changedLocalVariable, int fullLocalVariableCount, @MaybeNull Object[] fullLocalVariable) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * Indicates that frames should be generated and expanded.
              */
             EXPAND(true) {
-                @Override
-                public void generate(MethodVisitor methodVisitor,
-                                     int type,
-                                     int stackCount,
-                                     @MaybeNull Object[] stack,
-                                     int changedLocalVariableCount,
-                                     @MaybeNull Object[] changedLocalVariable,
-                                     int fullLocalVariableCount,
-                                     @MaybeNull Object[] fullLocalVariable) {
-                    methodVisitor.visitFrame(Opcodes.F_NEW, fullLocalVariableCount, fullLocalVariable, stackCount, stack);
-                }
-            },
 
+                @Override
+                public void generate(MethodVisitor methodVisitor, int type, int stackCount, @MaybeNull Object[] stack, int changedLocalVariableCount, @MaybeNull Object[] changedLocalVariable, int fullLocalVariableCount, @MaybeNull Object[] fullLocalVariable) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * Indicates that no frames should be generated.
              */
             DISABLED(false) {
+
                 @Override
-                public void generate(MethodVisitor methodVisitor,
-                                     int type,
-                                     int stackCount,
-                                     @MaybeNull Object[] stack,
-                                     int changedLocalVariableCount,
-                                     @MaybeNull Object[] changedLocalVariable,
-                                     int fullLocalVariableCount,
-                                     @MaybeNull Object[] fullLocalVariable) {
-                    /* do nothing */
+                public void generate(MethodVisitor methodVisitor, int type, int stackCount, @MaybeNull Object[] stack, int changedLocalVariableCount, @MaybeNull Object[] changedLocalVariable, int fullLocalVariableCount, @MaybeNull Object[] fullLocalVariable) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * An empty array to reuse for empty frames.
@@ -648,111 +544,28 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 this.active = active;
             }
 
-            /**
-             * Returns {@code true} if frames should be generated.
-             *
-             * @return {@code true} if frames should be generated.
-             */
             public boolean isActive() {
-                return active;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Inserts a {@link Opcodes#F_SAME} frame.
-             *
-             * @param methodVisitor  The method visitor to write to.
-             * @param localVariables The local variables that are defined at this frame location.
-             */
-            public void same(MethodVisitor methodVisitor,
-                             List<? extends TypeDefinition> localVariables) {
-                generate(methodVisitor,
-                        Opcodes.F_SAME,
-                        EMPTY.length,
-                        EMPTY,
-                        EMPTY.length,
-                        EMPTY,
-                        localVariables.size(),
-                        toStackMapFrames(localVariables));
+            public void same(MethodVisitor methodVisitor, List<? extends TypeDefinition> localVariables) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Inserts a {@link Opcodes#F_SAME1} frame.
-             *
-             * @param methodVisitor  The method visitor to write to.
-             * @param stackValue     The single stack value.
-             * @param localVariables The local variables that are defined at this frame location.
-             */
-            public void same1(MethodVisitor methodVisitor,
-                              TypeDefinition stackValue,
-                              List<? extends TypeDefinition> localVariables) {
-                generate(methodVisitor,
-                        Opcodes.F_SAME1,
-                        1,
-                        new Object[]{toStackMapFrame(stackValue)},
-                        EMPTY.length,
-                        EMPTY,
-                        localVariables.size(),
-                        toStackMapFrames(localVariables));
+            public void same1(MethodVisitor methodVisitor, TypeDefinition stackValue, List<? extends TypeDefinition> localVariables) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Inserts a {@link Opcodes#F_APPEND} frame.
-             *
-             * @param methodVisitor  The method visitor to write to.
-             * @param appended       The appended local variables.
-             * @param localVariables The local variables that are defined at this frame location, excluding the ones appended.
-             */
-            public void append(MethodVisitor methodVisitor,
-                               List<? extends TypeDefinition> appended,
-                               List<? extends TypeDefinition> localVariables) {
-                generate(methodVisitor,
-                        Opcodes.F_APPEND,
-                        EMPTY.length,
-                        EMPTY,
-                        appended.size(),
-                        toStackMapFrames(appended),
-                        localVariables.size() + appended.size(),
-                        toStackMapFrames(CompoundList.of(localVariables, appended)));
+            public void append(MethodVisitor methodVisitor, List<? extends TypeDefinition> appended, List<? extends TypeDefinition> localVariables) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Inserts a {@link Opcodes#F_CHOP} frame.
-             *
-             * @param methodVisitor  The method visitor to write to.
-             * @param chopped        The number of chopped values.
-             * @param localVariables The local variables that are defined at this frame location, excluding the chopped variables.
-             */
-            public void chop(MethodVisitor methodVisitor,
-                             int chopped,
-                             List<? extends TypeDefinition> localVariables) {
-                generate(methodVisitor,
-                        Opcodes.F_CHOP,
-                        EMPTY.length,
-                        EMPTY,
-                        chopped,
-                        EMPTY,
-                        localVariables.size(),
-                        toStackMapFrames(localVariables));
+            public void chop(MethodVisitor methodVisitor, int chopped, List<? extends TypeDefinition> localVariables) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Inserts a {@link Opcodes#F_FULL} frame.
-             *
-             * @param methodVisitor  The method visitor to write to.
-             * @param stackValues    The values on the operand stack.
-             * @param localVariables The local variables that are defined at this frame location.
-             */
-            public void full(MethodVisitor methodVisitor,
-                             List<? extends TypeDefinition> stackValues,
-                             List<? extends TypeDefinition> localVariables) {
-                generate(methodVisitor,
-                        Opcodes.F_FULL,
-                        stackValues.size(),
-                        toStackMapFrames(stackValues),
-                        localVariables.size(),
-                        toStackMapFrames(localVariables),
-                        localVariables.size(),
-                        toStackMapFrames(localVariables));
+            public void full(MethodVisitor methodVisitor, List<? extends TypeDefinition> stackValues, List<? extends TypeDefinition> localVariables) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -769,14 +582,7 @@ public interface Implementation extends InstrumentedType.Prepareable {
              * @param fullLocalVariable         The total number of local variables up to {@code fullLocalVariableCount} or
              *                                  {@code null}, if none.
              */
-            protected abstract void generate(MethodVisitor methodVisitor,
-                                             int type,
-                                             int stackCount,
-                                             @MaybeNull Object[] stack,
-                                             int changedLocalVariableCount,
-                                             @MaybeNull Object[] changedLocalVariable,
-                                             int fullLocalVariableCount,
-                                             @MaybeNull Object[] fullLocalVariable);
+            protected abstract void generate(MethodVisitor methodVisitor, int type, int stackCount, @MaybeNull Object[] stack, int changedLocalVariableCount, @MaybeNull Object[] changedLocalVariable, int fullLocalVariableCount, @MaybeNull Object[] fullLocalVariable);
 
             private static Object[] toStackMapFrames(List<? extends TypeDefinition> typeDefinitions) {
                 Object[] value = typeDefinitions.isEmpty() ? EMPTY : new Object[typeDefinitions.size()];
@@ -787,11 +593,7 @@ public interface Implementation extends InstrumentedType.Prepareable {
             }
 
             private static Object toStackMapFrame(TypeDefinition typeDefinition) {
-                if (typeDefinition.represents(boolean.class)
-                        || typeDefinition.represents(byte.class)
-                        || typeDefinition.represents(short.class)
-                        || typeDefinition.represents(char.class)
-                        || typeDefinition.represents(int.class)) {
+                if (typeDefinition.represents(boolean.class) || typeDefinition.represents(byte.class) || typeDefinition.represents(short.class) || typeDefinition.represents(char.class) || typeDefinition.represents(int.class)) {
                     return Opcodes.INTEGER;
                 } else if (typeDefinition.represents(long.class)) {
                     return Opcodes.LONG;
@@ -871,25 +673,16 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     this.frameGeneration = frameGeneration;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getInstrumentedType() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ClassFileVersion getClassFileVersion() {
-                    return classFileVersion;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public FrameGeneration getFrameGeneration() {
-                    return frameGeneration;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -911,11 +704,7 @@ public interface Implementation extends InstrumentedType.Prepareable {
              * @deprecated Use {@link Implementation.Context.Factory#make(TypeDescription, AuxiliaryType.NamingStrategy, TypeInitializer, ClassFileVersion, ClassFileVersion, Implementation.Context.FrameGeneration)}.
              */
             @Deprecated
-            ExtractableView make(TypeDescription instrumentedType,
-                                 AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                 TypeInitializer typeInitializer,
-                                 ClassFileVersion classFileVersion,
-                                 ClassFileVersion auxiliaryClassFileVersion);
+            ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion);
 
             /**
              * Creates a new implementation context.
@@ -928,12 +717,7 @@ public interface Implementation extends InstrumentedType.Prepareable {
              * @param frameGeneration             Indicates the frame generation being applied.
              * @return An implementation context in its extractable view.
              */
-            ExtractableView make(TypeDescription instrumentedType,
-                                 AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                 TypeInitializer typeInitializer,
-                                 ClassFileVersion classFileVersion,
-                                 ClassFileVersion auxiliaryClassFileVersion,
-                                 FrameGeneration frameGeneration);
+            ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion, FrameGeneration frameGeneration);
         }
 
         /**
@@ -954,60 +738,36 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 super(instrumentedType, classFileVersion, frameGeneration);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isEnabled() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<DynamicType> getAuxiliaryTypes() {
-                return Collections.emptyList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void drain(TypeInitializer.Drain drain, ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                drain.apply(classVisitor, TypeInitializer.None.INSTANCE, this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription register(AuxiliaryType auxiliaryType) {
-                throw new IllegalStateException("Registration of auxiliary types was disabled: " + auxiliaryType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerAccessorFor(SpecialMethodInvocation specialMethodInvocation, AccessType accessType) {
-                throw new IllegalStateException("Registration of method accessors was disabled: " + specialMethodInvocation.getMethodDescription());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerGetterFor(FieldDescription fieldDescription, AccessType accessType) {
-                throw new IllegalStateException("Registration of field accessor was disabled: " + fieldDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerSetterFor(FieldDescription fieldDescription, AccessType accessType) {
-                throw new IllegalStateException("Registration of field accessor was disabled: " + fieldDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription.InDefinedShape cache(StackManipulation fieldValue, TypeDescription fieldType) {
-                throw new IllegalStateException("Field values caching was disabled: " + fieldType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1024,34 +784,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * {@inheritDoc}
                  */
                 @Deprecated
-                public ExtractableView make(TypeDescription instrumentedType,
-                                            AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                            TypeInitializer typeInitializer,
-                                            ClassFileVersion classFileVersion,
-                                            ClassFileVersion auxiliaryClassFileVersion) {
-                    return make(instrumentedType,
-                            auxiliaryTypeNamingStrategy,
-                            typeInitializer,
-                            classFileVersion,
-                            auxiliaryClassFileVersion,
-                            classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                    ? FrameGeneration.GENERATE
-                                    : FrameGeneration.DISABLED);
+                public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion) {
+                    return make(instrumentedType, auxiliaryTypeNamingStrategy, typeInitializer, classFileVersion, auxiliaryClassFileVersion, classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6) ? FrameGeneration.GENERATE : FrameGeneration.DISABLED);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public ExtractableView make(TypeDescription instrumentedType,
-                                            AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                            TypeInitializer typeInitializer,
-                                            ClassFileVersion classFileVersion,
-                                            ClassFileVersion auxiliaryClassFileVersion,
-                                            FrameGeneration frameGeneration) {
-                    if (typeInitializer.isDefined()) {
-                        throw new IllegalStateException("Cannot define type initializer which was explicitly disabled: " + typeInitializer);
-                    }
-                    return new Disabled(instrumentedType, classFileVersion, frameGeneration);
+                public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion, FrameGeneration frameGeneration) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1138,13 +876,7 @@ public interface Implementation extends InstrumentedType.Prepareable {
              * @param frameGeneration             Determines the frame generation to be applied.
              * @param suffix                      The suffix to append to the names of accessor methods.
              */
-            protected Default(TypeDescription instrumentedType,
-                              ClassFileVersion classFileVersion,
-                              AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                              TypeInitializer typeInitializer,
-                              ClassFileVersion auxiliaryClassFileVersion,
-                              FrameGeneration frameGeneration,
-                              String suffix) {
+            protected Default(TypeDescription instrumentedType, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion auxiliaryClassFileVersion, FrameGeneration frameGeneration, String suffix) {
                 super(instrumentedType, classFileVersion, frameGeneration);
                 this.auxiliaryTypeNamingStrategy = auxiliaryTypeNamingStrategy;
                 this.typeInitializer = typeInitializer;
@@ -1159,119 +891,36 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 fieldCacheCanAppendEntries = true;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isEnabled() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerAccessorFor(SpecialMethodInvocation specialMethodInvocation, AccessType accessType) {
-                DelegationRecord record = registeredAccessorMethods.get(specialMethodInvocation);
-                record = record == null
-                        ? new AccessorMethodDelegation(instrumentedType, suffix, accessType, specialMethodInvocation)
-                        : record.with(accessType);
-                registeredAccessorMethods.put(specialMethodInvocation, record);
-                return record.getMethod();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerGetterFor(FieldDescription fieldDescription, AccessType accessType) {
-                DelegationRecord record = registeredGetters.get(fieldDescription);
-                record = record == null
-                        ? new FieldGetterDelegation(instrumentedType, suffix, accessType, fieldDescription)
-                        : record.with(accessType);
-                registeredGetters.put(fieldDescription, record);
-                return record.getMethod();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape registerSetterFor(FieldDescription fieldDescription, AccessType accessType) {
-                DelegationRecord record = registeredSetters.get(fieldDescription);
-                record = record == null
-                        ? new FieldSetterDelegation(instrumentedType, suffix, accessType, fieldDescription)
-                        : record.with(accessType);
-                registeredSetters.put(fieldDescription, record);
-                return record.getMethod();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription register(AuxiliaryType auxiliaryType) {
-                DynamicType dynamicType = auxiliaryTypes.get(auxiliaryType);
-                if (dynamicType == null) {
-                    dynamicType = auxiliaryType.make(auxiliaryTypeNamingStrategy.name(instrumentedType, auxiliaryType),
-                            auxiliaryClassFileVersion,
-                            this);
-                    auxiliaryTypes.put(auxiliaryType, dynamicType);
-                }
-                return dynamicType.getTypeDescription();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<DynamicType> getAuxiliaryTypes() {
-                return new ArrayList<DynamicType>(auxiliaryTypes.values());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription.InDefinedShape cache(StackManipulation fieldValue, TypeDescription fieldType) {
-                FieldCacheEntry fieldCacheEntry = new FieldCacheEntry(fieldValue, fieldType);
-                FieldDescription.InDefinedShape fieldCache = registeredFieldCacheEntries.get(fieldCacheEntry);
-                if (fieldCache != null) {
-                    return fieldCache;
-                }
-                if (!fieldCacheCanAppendEntries) {
-                    throw new IllegalStateException("Cached values cannot be registered after defining the type initializer for " + instrumentedType);
-                }
-                int hashCode = fieldValue.hashCode();
-                do {
-                    fieldCache = new CacheValueField(instrumentedType, fieldType.asGenericType(), suffix, hashCode++);
-                } while (!registeredFieldCacheFields.add(fieldCache));
-                registeredFieldCacheEntries.put(fieldCacheEntry, fieldCache);
-                return fieldCache;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void drain(TypeInitializer.Drain drain,
-                              ClassVisitor classVisitor,
-                              AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                fieldCacheCanAppendEntries = false;
-                TypeInitializer typeInitializer = this.typeInitializer;
-                for (Map.Entry<FieldCacheEntry, FieldDescription.InDefinedShape> entry : registeredFieldCacheEntries.entrySet()) {
-                    FieldVisitor fieldVisitor = classVisitor.visitField(entry.getValue().getModifiers(),
-                            entry.getValue().getInternalName(),
-                            entry.getValue().getDescriptor(),
-                            entry.getValue().getGenericSignature(),
-                            FieldDescription.NO_DEFAULT_VALUE);
-                    if (fieldVisitor != null) {
-                        fieldVisitor.visitEnd();
-                        typeInitializer = typeInitializer.expandWith(entry.getKey().storeIn(entry.getValue()));
-                    }
-                }
-                drain.apply(classVisitor, typeInitializer, this);
-                for (TypeWriter.MethodPool.Record record : registeredAccessorMethods.values()) {
-                    record.apply(classVisitor, this, annotationValueFilterFactory);
-                }
-                for (TypeWriter.MethodPool.Record record : registeredGetters.values()) {
-                    record.apply(classVisitor, this, annotationValueFilterFactory);
-                }
-                for (TypeWriter.MethodPool.Record record : registeredSetters.values()) {
-                    record.apply(classVisitor, this, annotationValueFilterFactory);
-                }
+            public void drain(TypeInitializer.Drain drain, ClassVisitor classVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1308,42 +957,25 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     name = FIELD_CACHE_PREFIX + "$" + suffix + "$" + RandomString.hashOf(hashCode);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getType() {
-                    return fieldType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return Opcodes.ACC_SYNTHETIC | Opcodes.ACC_FINAL | Opcodes.ACC_STATIC | (instrumentedType.isInterface()
-                            ? Opcodes.ACC_PUBLIC
-                            : Opcodes.ACC_PRIVATE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1374,55 +1006,30 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     this.fieldType = fieldType;
                 }
 
-                /**
-                 * Returns a stack manipulation where the represented value is stored in the given field.
-                 *
-                 * @param fieldDescription A static field in which the value is to be stored.
-                 * @return A byte code appender that represents this storage.
-                 */
                 protected ByteCodeAppender storeIn(FieldDescription fieldDescription) {
-                    return new ByteCodeAppender.Simple(this, FieldAccess.forField(fieldDescription).write());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Returns the field type that is represented by this field cache entry.
-                 *
-                 * @return The field type that is represented by this field cache entry.
-                 */
                 protected TypeDescription getFieldType() {
-                    return fieldType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isValid() {
-                    return fieldValue.isValid();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                    return fieldValue.apply(methodVisitor, implementationContext);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public int hashCode() {
-                    int result = fieldValue.hashCode();
-                    result = 31 * result + fieldType.hashCode();
-                    return result;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean equals(@MaybeNull Object other) {
-                    if (this == other) {
-                        return true;
-                    } else if (other == null || getClass() != other.getClass()) {
-                        return false;
-                    }
-                    FieldCacheEntry fieldCacheEntry = (FieldCacheEntry) other;
-                    return fieldValue.equals(fieldCacheEntry.fieldValue) && fieldType.equals(fieldCacheEntry.fieldType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1431,13 +1038,8 @@ public interface Implementation extends InstrumentedType.Prepareable {
              */
             protected abstract static class AbstractPropertyAccessorMethod extends MethodDescription.InDefinedShape.AbstractBase {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return Opcodes.ACC_SYNTHETIC | getBaseModifiers() | (getDeclaringType().isInterface()
-                            ? Opcodes.ACC_PUBLIC
-                            : Opcodes.ACC_FINAL);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1476,81 +1078,49 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * @param typeDescription   The targeted type of the accessor method.
                  * @param suffix            The suffix to append to the accessor method's name.
                  */
-                protected AccessorMethod(TypeDescription instrumentedType,
-                                         MethodDescription methodDescription,
-                                         TypeDescription typeDescription,
-                                         String suffix) {
+                protected AccessorMethod(TypeDescription instrumentedType, MethodDescription methodDescription, TypeDescription typeDescription, String suffix) {
                     this.instrumentedType = instrumentedType;
                     this.methodDescription = methodDescription;
-                    name = methodDescription.getInternalName()
-                            + "$" + ACCESSOR_METHOD_SUFFIX
-                            + "$" + suffix
-                            + (typeDescription.isInterface() ? "$" + RandomString.hashOf(typeDescription.hashCode()) : "");
+                    name = methodDescription.getInternalName() + "$" + ACCESSOR_METHOD_SUFFIX + "$" + suffix + (typeDescription.isInterface() ? "$" + RandomString.hashOf(typeDescription.hashCode()) : "");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReturnType() {
-                    return methodDescription.getReturnType().asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new ParameterList.Explicit.ForTypes(this, methodDescription.getParameters().asTypeList().asRawTypes());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return methodDescription.getExceptionTypes().asRawTypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return AnnotationValue.UNDEFINED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected int getBaseModifiers() {
-                    return methodDescription.isStatic()
-                            ? Opcodes.ACC_STATIC
-                            : EMPTY_MASK;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1587,69 +1157,43 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     name = fieldDescription.getName() + "$" + ACCESSOR_METHOD_SUFFIX + "$" + suffix;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReturnType() {
-                    return fieldDescription.getType().asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new ParameterList.Empty<ParameterDescription.InDefinedShape>();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return AnnotationValue.UNDEFINED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected int getBaseModifiers() {
-                    return fieldDescription.isStatic()
-                            ? Opcodes.ACC_STATIC
-                            : EMPTY_MASK;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1686,69 +1230,43 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     name = fieldDescription.getName() + "$" + ACCESSOR_METHOD_SUFFIX + "$" + suffix;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReturnType() {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new ParameterList.Explicit.ForTypes(this, Collections.singletonList(fieldDescription.getType().asRawType()));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @MaybeNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return AnnotationValue.UNDEFINED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return instrumentedType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected int getBaseModifiers() {
-                    return fieldDescription.isStatic()
-                            ? Opcodes.ACC_STATIC
-                            : EMPTY_MASK;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1787,62 +1305,36 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  */
                 protected abstract DelegationRecord with(AccessType accessType);
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodDescription.InDefinedShape getMethod() {
-                    return methodDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Sort getSort() {
-                    return Sort.IMPLEMENTED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Visibility getVisibility() {
-                    return visibility;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyHead(MethodVisitor methodVisitor) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyBody(MethodVisitor methodVisitor, Context implementationContext, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    methodVisitor.visitCode();
-                    Size size = applyCode(methodVisitor, implementationContext);
-                    methodVisitor.visitMaxs(size.getOperandStackSize(), size.getLocalVariableSize());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void applyAttributes(MethodVisitor methodVisitor, AnnotationValueFilter.Factory annotationValueFilterFactory) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size applyCode(MethodVisitor methodVisitor, Context implementationContext) {
-                    return apply(methodVisitor, implementationContext, getMethod());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeWriter.MethodPool.Record prepend(ByteCodeAppender byteCodeAppender) {
-                    throw new UnsupportedOperationException("Cannot prepend code to a delegation for " + methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1866,14 +1358,8 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * @param accessType              The access type.
                  * @param specialMethodInvocation The actual method's invocation.
                  */
-                protected AccessorMethodDelegation(TypeDescription instrumentedType,
-                                                   String suffix,
-                                                   AccessType accessType,
-                                                   SpecialMethodInvocation specialMethodInvocation) {
-                    this(new AccessorMethod(instrumentedType,
-                            specialMethodInvocation.getMethodDescription(),
-                            specialMethodInvocation.getTypeDescription(),
-                            suffix), accessType.getVisibility(), specialMethodInvocation);
+                protected AccessorMethodDelegation(TypeDescription instrumentedType, String suffix, AccessType accessType, SpecialMethodInvocation specialMethodInvocation) {
+                    this(new AccessorMethod(instrumentedType, specialMethodInvocation.getMethodDescription(), specialMethodInvocation.getTypeDescription(), suffix), accessType.getVisibility(), specialMethodInvocation);
                 }
 
                 /**
@@ -1883,28 +1369,18 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * @param visibility               The method's visibility.
                  * @param accessorMethodInvocation The actual method's invocation.
                  */
-                private AccessorMethodDelegation(MethodDescription.InDefinedShape methodDescription,
-                                                 Visibility visibility,
-                                                 StackManipulation accessorMethodInvocation) {
+                private AccessorMethodDelegation(MethodDescription.InDefinedShape methodDescription, Visibility visibility, StackManipulation accessorMethodInvocation) {
                     super(methodDescription, visibility);
                     this.accessorMethodInvocation = accessorMethodInvocation;
                 }
 
                 @Override
                 protected DelegationRecord with(AccessType accessType) {
-                    return new AccessorMethodDelegation(methodDescription, visibility.expandTo(accessType.getVisibility()), accessorMethodInvocation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                            accessorMethodInvocation,
-                            MethodReturn.of(instrumentedMethod.getReturnType())
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1945,21 +1421,11 @@ public interface Implementation extends InstrumentedType.Prepareable {
 
                 @Override
                 protected DelegationRecord with(AccessType accessType) {
-                    return new FieldGetterDelegation(methodDescription, visibility.expandTo(accessType.getVisibility()), fieldDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            fieldDescription.isStatic()
-                                    ? StackManipulation.Trivial.INSTANCE
-                                    : MethodVariableAccess.loadThis(),
-                            FieldAccess.forField(fieldDescription).read(),
-                            MethodReturn.of(fieldDescription.getType())
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2000,19 +1466,11 @@ public interface Implementation extends InstrumentedType.Prepareable {
 
                 @Override
                 protected DelegationRecord with(AccessType accessType) {
-                    return new FieldSetterDelegation(methodDescription, visibility.expandTo(accessType.getVisibility()), fieldDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            MethodVariableAccess.allArgumentsOf(instrumentedMethod).prependThisReference(),
-                            FieldAccess.forField(fieldDescription).write(),
-                            MethodReturn.VOID
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -2031,37 +1489,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
                  * {@inheritDoc}
                  */
                 @Deprecated
-                public ExtractableView make(TypeDescription instrumentedType,
-                                            AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                            TypeInitializer typeInitializer,
-                                            ClassFileVersion classFileVersion,
-                                            ClassFileVersion auxiliaryClassFileVersion) {
-                    return make(instrumentedType,
-                            auxiliaryTypeNamingStrategy,
-                            typeInitializer,
-                            classFileVersion,
-                            auxiliaryClassFileVersion,
-                            classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                    ? FrameGeneration.GENERATE
-                                    : FrameGeneration.DISABLED);
+                public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion) {
+                    return make(instrumentedType, auxiliaryTypeNamingStrategy, typeInitializer, classFileVersion, auxiliaryClassFileVersion, classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6) ? FrameGeneration.GENERATE : FrameGeneration.DISABLED);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public ExtractableView make(TypeDescription instrumentedType,
-                                            AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                            TypeInitializer typeInitializer,
-                                            ClassFileVersion classFileVersion,
-                                            ClassFileVersion auxiliaryClassFileVersion,
-                                            FrameGeneration frameGeneration) {
-                    return new Default(instrumentedType,
-                            classFileVersion,
-                            auxiliaryTypeNamingStrategy,
-                            typeInitializer,
-                            auxiliaryClassFileVersion,
-                            frameGeneration,
-                            RandomString.make());
+                public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion, FrameGeneration frameGeneration) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2089,37 +1522,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
                      * {@inheritDoc}
                      */
                     @Deprecated
-                    public ExtractableView make(TypeDescription instrumentedType,
-                                                AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                TypeInitializer typeInitializer,
-                                                ClassFileVersion classFileVersion,
-                                                ClassFileVersion auxiliaryClassFileVersion) {
-                        return make(instrumentedType,
-                                auxiliaryTypeNamingStrategy,
-                                typeInitializer,
-                                classFileVersion,
-                                auxiliaryClassFileVersion,
-                                classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6)
-                                        ? FrameGeneration.GENERATE
-                                        : FrameGeneration.DISABLED);
+                    public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion) {
+                        return make(instrumentedType, auxiliaryTypeNamingStrategy, typeInitializer, classFileVersion, auxiliaryClassFileVersion, classFileVersion.isAtLeast(ClassFileVersion.JAVA_V6) ? FrameGeneration.GENERATE : FrameGeneration.DISABLED);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public ExtractableView make(TypeDescription instrumentedType,
-                                                AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                TypeInitializer typeInitializer,
-                                                ClassFileVersion classFileVersion,
-                                                ClassFileVersion auxiliaryClassFileVersion,
-                                                FrameGeneration frameGeneration) {
-                        return new Default(instrumentedType,
-                                classFileVersion,
-                                auxiliaryTypeNamingStrategy,
-                                typeInitializer,
-                                auxiliaryClassFileVersion,
-                                frameGeneration,
-                                suffix);
+                    public ExtractableView make(TypeDescription instrumentedType, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, TypeInitializer typeInitializer, ClassFileVersion classFileVersion, ClassFileVersion auxiliaryClassFileVersion, FrameGeneration frameGeneration) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2171,26 +1579,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
             }
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            for (Implementation implementation : implementations) {
-                instrumentedType = implementation.prepare(instrumentedType);
-            }
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            ByteCodeAppender[] byteCodeAppender = new ByteCodeAppender[implementations.size()];
-            int index = 0;
-            for (Implementation implementation : implementations) {
-                byteCodeAppender[index++] = implementation.appender(implementationTarget);
-            }
-            return new ByteCodeAppender.Compound(byteCodeAppender);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2251,41 +1645,20 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                for (Implementation implementation : implementations) {
-                    instrumentedType = implementation.prepare(instrumentedType);
-                }
-                return composable.prepare(instrumentedType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                ByteCodeAppender[] byteCodeAppender = new ByteCodeAppender[implementations.size() + 1];
-                int index = 0;
-                for (Implementation implementation : implementations) {
-                    byteCodeAppender[index++] = implementation.appender(implementationTarget);
-                }
-                byteCodeAppender[index] = composable.appender(implementationTarget);
-                return new ByteCodeAppender.Compound(byteCodeAppender);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation andThen(Implementation implementation) {
-                return new Compound(CompoundList.of(implementations, composable.andThen(implementation)));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Implementation.Composable andThen(Implementation.Composable implementation) {
-                return new Compound.Composable(implementations, composable.andThen(implementation));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -2325,65 +1698,28 @@ public interface Implementation extends InstrumentedType.Prepareable {
             byteCodeAppender = new ByteCodeAppender.Simple(stackManipulation);
         }
 
-        /**
-         * Resolves a simple implementation that applies the given dispatcher without defining additional local variables.
-         *
-         * @param dispatcher The dispatcher to use.
-         * @return An implementation for the supplied dispatcher.
-         */
         public static Implementation of(Dispatcher dispatcher) {
-            return of(dispatcher, NO_ADDITIONAL_VARIABLES);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a simple implementation that applies the given dispatcher.
-         *
-         * @param dispatcher               The dispatcher to use.
-         * @param additionalVariableLength The amount of additional slots required in the local variable array.
-         * @return An implementation for the supplied dispatcher.
-         */
         public static Implementation of(Dispatcher dispatcher, int additionalVariableLength) {
-            return of(dispatcher, NoOp.INSTANCE, additionalVariableLength);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a simple implementation that applies the given dispatcher without defining additional local variables.
-         *
-         * @param dispatcher  The dispatcher to use.
-         * @param prepareable A preparation of the instrumented type.
-         * @return An implementation for the supplied dispatcher.
-         */
         public static Implementation of(Dispatcher dispatcher, InstrumentedType.Prepareable prepareable) {
-            return of(dispatcher, prepareable, NO_ADDITIONAL_VARIABLES);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves a simple implementation that applies the given dispatcher.
-         *
-         * @param dispatcher               The dispatcher to use.
-         * @param prepareable              A preparation of the instrumented type.
-         * @param additionalVariableLength The amount of additional slots required in the local variable array.
-         * @return An implementation for the supplied dispatcher.
-         */
         public static Implementation of(Dispatcher dispatcher, InstrumentedType.Prepareable prepareable, int additionalVariableLength) {
-            if (additionalVariableLength < NO_ADDITIONAL_VARIABLES) {
-                throw new IllegalArgumentException("Additional variable length cannot be negative: " + additionalVariableLength);
-            }
-            return new ForDispatcher(dispatcher, prepareable, additionalVariableLength);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return byteCodeAppender;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2435,18 +1771,12 @@ public interface Implementation extends InstrumentedType.Prepareable {
                 this.additionalVariableLength = additionalVariableLength;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return prepareable.prepare(instrumentedType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                return new Appender(implementationTarget);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2469,13 +1799,8 @@ public interface Implementation extends InstrumentedType.Prepareable {
                     this.implementationTarget = implementationTarget;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                    return new Size(dispatcher.apply(implementationTarget, instrumentedMethod)
-                            .apply(methodVisitor, implementationContext)
-                            .getMaximalSize(), instrumentedMethod.getStackSize() + additionalVariableLength);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

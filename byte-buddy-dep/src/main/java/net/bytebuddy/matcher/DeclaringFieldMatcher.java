@@ -42,15 +42,12 @@ public class DeclaringFieldMatcher<T extends TypeDefinition> extends ElementMatc
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return matcher.matches(target.getDeclaredFields());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "declaresFields(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

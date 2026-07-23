@@ -40,15 +40,12 @@ public class SuperTypeMatcher<T extends TypeDescription> extends ElementMatcher.
         this.typeDescription = typeDescription;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isAssignableFrom(typeDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isSuperTypeOf(" + typeDescription + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

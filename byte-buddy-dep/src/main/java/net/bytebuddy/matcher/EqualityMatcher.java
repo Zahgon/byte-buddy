@@ -40,15 +40,12 @@ public class EqualityMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> 
         this.value = value;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        return value.equals(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "is(" + value + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

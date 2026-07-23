@@ -22,7 +22,6 @@ import net.bytebuddy.description.method.MethodDescription;
 import net.bytebuddy.description.type.TypeDefinition;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.matcher.ElementMatcher;
-
 import static net.bytebuddy.matcher.ElementMatchers.fieldType;
 import static net.bytebuddy.matcher.ElementMatchers.isGetter;
 import static net.bytebuddy.matcher.ElementMatchers.isSetter;
@@ -81,18 +80,12 @@ public interface FieldLocator {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription getField() {
-                throw new IllegalStateException("Could not locate field");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -116,41 +109,16 @@ public interface FieldLocator {
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * Resolves a field locator for a potential accessor method. If the provided method is not a bean accessor,
-             * an illegal resolution is returned.
-             *
-             * @param fieldLocator      The field locator to use.
-             * @param methodDescription The method description that is the potential accessor.
-             * @return A resolution for a field locator.
-             */
             public static FieldLocator.Resolution ofBeanAccessor(FieldLocator fieldLocator, MethodDescription methodDescription) {
-                String name;
-                if (isSetter().matches(methodDescription)) {
-                    name = methodDescription.getInternalName().substring(3);
-                } else if (isGetter().matches(methodDescription)) {
-                    name = methodDescription.getInternalName().substring(methodDescription.getInternalName().startsWith("is") ? 2 : 3);
-                } else {
-                    return FieldLocator.Resolution.Illegal.INSTANCE;
-                }
-                Resolution resolution = fieldLocator.locate(Character.toLowerCase(name.charAt(0)) + name.substring(1));
-                return resolution.isResolved()
-                        ? resolution
-                        : fieldLocator.locate(Character.toUpperCase(name.charAt(0)) + name.substring(1));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isResolved() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldDescription getField() {
-                return fieldDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -179,25 +147,16 @@ public interface FieldLocator {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldLocator make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) {
-            return Resolution.Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name, TypeDescription type) {
-            return Resolution.Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -221,24 +180,12 @@ public interface FieldLocator {
             this.accessingType = accessingType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name) {
-            FieldList<?> candidates = locate(named(name).and(isVisibleTo(accessingType)));
-            return candidates.size() == 1
-                    ? new Resolution.Simple(candidates.getOnly())
-                    : Resolution.Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution locate(String name, TypeDescription type) {
-            FieldList<?> candidates = locate(named(name).and(fieldType(type)).and(isVisibleTo(accessingType)));
-            return candidates.size() == 1
-                    ? new Resolution.Simple(candidates.getOnly())
-                    : Resolution.Illegal.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -283,7 +230,7 @@ public interface FieldLocator {
 
         @Override
         protected FieldList<?> locate(ElementMatcher<? super FieldDescription> matcher) {
-            return typeDescription.getDeclaredFields().filter(matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -306,11 +253,8 @@ public interface FieldLocator {
                 this.typeDescription = typeDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocator make(TypeDescription typeDescription) {
-                return new ForExactType(this.typeDescription, typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -348,13 +292,7 @@ public interface FieldLocator {
 
         @Override
         protected FieldList<?> locate(ElementMatcher<? super FieldDescription> matcher) {
-            for (TypeDefinition typeDefinition : typeDescription) {
-                FieldList<?> candidates = typeDefinition.getDeclaredFields().filter(matcher);
-                if (!candidates.isEmpty()) {
-                    return candidates;
-                }
-            }
-            return new FieldList.Empty<FieldDescription>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -367,11 +305,8 @@ public interface FieldLocator {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocator make(TypeDescription typeDescription) {
-                return new ForClassHierarchy(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -392,7 +327,7 @@ public interface FieldLocator {
 
         @Override
         protected FieldList<?> locate(ElementMatcher<? super FieldDescription> matcher) {
-            return accessingType.getDeclaredFields().filter(matcher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -405,11 +340,8 @@ public interface FieldLocator {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public FieldLocator make(TypeDescription typeDescription) {
-                return new ForTopLevelType(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

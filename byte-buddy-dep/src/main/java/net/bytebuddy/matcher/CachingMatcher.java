@@ -18,7 +18,6 @@ package net.bytebuddy.matcher;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.build.HashCodeAndEqualsPlugin;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.Iterator;
 import java.util.concurrent.ConcurrentMap;
 
@@ -58,37 +57,18 @@ public class CachingMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> {
         this.map = map;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        Boolean cached = map.get(target == null
-                ? NULL_VALUE
-                : target);
-        if (cached == null) {
-            cached = onCacheMiss(target);
-        }
-        return cached;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invoked if the cache is not hit.
-     *
-     * @param target The element to be matched.
-     * @return {@code true} if the element is matched.
-     */
     @SuppressWarnings("unchecked")
     protected boolean onCacheMiss(@MaybeNull T target) {
-        boolean cached = matcher.matches(target);
-        map.put(target == null
-                ? (T) NULL_VALUE
-                : target, cached);
-        return cached;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "cached(" + matcher + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,17 +97,8 @@ public class CachingMatcher<T> extends ElementMatcher.Junction.AbstractBase<T> {
             this.evictionSize = evictionSize;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected boolean onCacheMiss(@MaybeNull S target) {
-            if (map.size() >= evictionSize) {
-                Iterator<?> iterator = map.entrySet().iterator();
-                iterator.next();
-                iterator.remove();
-            }
-            return super.onCacheMiss(target);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
-

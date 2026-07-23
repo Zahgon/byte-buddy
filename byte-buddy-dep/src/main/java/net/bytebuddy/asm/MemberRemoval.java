@@ -31,10 +31,8 @@ import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import static net.bytebuddy.matcher.ElementMatchers.isConstructor;
 import static net.bytebuddy.matcher.ElementMatchers.isMethod;
 
@@ -78,74 +76,29 @@ public class MemberRemoval extends AsmVisitorWrapper.AbstractBase {
      * @param fieldMatcher  The matcher that decides upon field removal.
      * @param methodMatcher The matcher that decides upon field removal.
      */
-    protected MemberRemoval(ElementMatcher.Junction<FieldDescription.InDefinedShape> fieldMatcher,
-                            ElementMatcher.Junction<MethodDescription> methodMatcher) {
+    protected MemberRemoval(ElementMatcher.Junction<FieldDescription.InDefinedShape> fieldMatcher, ElementMatcher.Junction<MethodDescription> methodMatcher) {
         this.fieldMatcher = fieldMatcher;
         this.methodMatcher = methodMatcher;
     }
 
-    /**
-     * Specifies that any field that matches the specified matcher should be removed.
-     *
-     * @param matcher The matcher that decides upon field removal.
-     * @return A new member removal instance that removes all previously specified members and any fields that match the specified matcher.
-     */
     public MemberRemoval stripFields(ElementMatcher<? super FieldDescription.InDefinedShape> matcher) {
-        return new MemberRemoval(fieldMatcher.or(matcher), methodMatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies that any method that matches the specified matcher should be removed. Note that this implementation will
-     * not strip bridge methods for virtual overrides of generic methods.
-     *
-     * @param matcher The matcher that decides upon method removal.
-     * @return A new member removal instance that removes all previously specified members and any method that matches the specified matcher.
-     */
     public MemberRemoval stripMethods(ElementMatcher<? super MethodDescription> matcher) {
-        return stripInvokables(isMethod().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies that any constructor that matches the specified matcher should be removed.
-     *
-     * @param matcher The matcher that decides upon constructor removal.
-     * @return A new member removal instance that removes all previously specified members and any constructor that matches the specified matcher.
-     */
     public MemberRemoval stripConstructors(ElementMatcher<? super MethodDescription> matcher) {
-        return stripInvokables(isConstructor().and(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specifies that any method or constructor that matches the specified matcher should be removed. Note that this implementation will
-     * not strip bridge methods for virtual overrides of generic methods.
-     *
-     * @param matcher The matcher that decides upon method and constructor removal.
-     * @return A new member removal instance that removes all previously specified members and any method or constructor that matches the specified matcher.
-     */
     public MemberRemoval stripInvokables(ElementMatcher<? super MethodDescription> matcher) {
-        return new MemberRemoval(fieldMatcher, methodMatcher.or(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ClassVisitor wrap(TypeDescription instrumentedType,
-                             ClassVisitor classVisitor,
-                             Implementation.Context implementationContext,
-                             TypePool typePool,
-                             FieldList<FieldDescription.InDefinedShape> fields,
-                             MethodList<?> methods,
-                             int writerFlags,
-                             int readerFlags) {
-        Map<String, FieldDescription.InDefinedShape> mappedFields = new HashMap<String, FieldDescription.InDefinedShape>();
-        for (FieldDescription.InDefinedShape fieldDescription : fields) {
-            mappedFields.put(fieldDescription.getInternalName() + fieldDescription.getDescriptor(), fieldDescription);
-        }
-        Map<String, MethodDescription> mappedMethods = new HashMap<String, MethodDescription>();
-        for (MethodDescription methodDescription : CompoundList.<MethodDescription>of(methods, new MethodDescription.Latent.TypeInitializer(instrumentedType))) {
-            mappedMethods.put(methodDescription.getInternalName() + methodDescription.getDescriptor(), methodDescription);
-        }
-        return new MemberRemovingClassVisitor(classVisitor, fieldMatcher, methodMatcher, mappedFields, mappedMethods);
+    public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,11 +135,7 @@ public class MemberRemoval extends AsmVisitorWrapper.AbstractBase {
          * @param fields        A mapping of field names and descriptors to their description.
          * @param methods       A mapping of method names and descriptors to their description.
          */
-        private MemberRemovingClassVisitor(ClassVisitor classVisitor,
-                                           ElementMatcher.Junction<FieldDescription.InDefinedShape> fieldMatcher,
-                                           ElementMatcher.Junction<MethodDescription> methodMatcher,
-                                           Map<String, FieldDescription.InDefinedShape> fields,
-                                           Map<String, MethodDescription> methods) {
+        private MemberRemovingClassVisitor(ClassVisitor classVisitor, ElementMatcher.Junction<FieldDescription.InDefinedShape> fieldMatcher, ElementMatcher.Junction<MethodDescription> methodMatcher, Map<String, FieldDescription.InDefinedShape> fields, Map<String, MethodDescription> methods) {
             super(OpenedClassReader.ASM_API, classVisitor);
             this.fieldMatcher = fieldMatcher;
             this.methodMatcher = methodMatcher;
@@ -197,19 +146,13 @@ public class MemberRemoval extends AsmVisitorWrapper.AbstractBase {
         @Override
         @MaybeNull
         public FieldVisitor visitField(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-            FieldDescription.InDefinedShape fieldDescription = fields.get(internalName + descriptor);
-            return fieldDescription != null && fieldMatcher.matches(fieldDescription)
-                    ? null
-                    : super.visitField(modifiers, internalName, descriptor, signature, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-            MethodDescription methodDescription = methods.get(internalName + descriptor);
-            return methodDescription != null && methodMatcher.matches(methodDescription)
-                    ? null
-                    : super.visitMethod(modifiers, internalName, descriptor, signature, exception);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

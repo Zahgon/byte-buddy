@@ -39,7 +39,6 @@ import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.pool.TypePool;
 import net.bytebuddy.utility.AsmClassReader;
 import net.bytebuddy.utility.AsmClassWriter;
-
 import java.util.List;
 
 /**
@@ -84,52 +83,13 @@ public abstract class AbstractInliningDynamicTypeBuilder<T> extends DynamicType.
      * @param originalType                 The original type that is being redefined or rebased.
      * @param classFileLocator             The class file locator for locating the original type's class file.
      */
-    protected AbstractInliningDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType,
-                                                 FieldRegistry fieldRegistry,
-                                                 MethodRegistry methodRegistry,
-                                                 RecordComponentRegistry recordComponentRegistry,
-                                                 TypeAttributeAppender typeAttributeAppender,
-                                                 AsmVisitorWrapper asmVisitorWrapper,
-                                                 ClassFileVersion classFileVersion,
-                                                 AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                 AnnotationValueFilter.Factory annotationValueFilterFactory,
-                                                 AnnotationRetention annotationRetention,
-                                                 Implementation.Context.Factory implementationContextFactory,
-                                                 MethodGraph.Compiler methodGraphCompiler,
-                                                 TypeValidation typeValidation,
-                                                 VisibilityBridgeStrategy visibilityBridgeStrategy,
-                                                 AsmClassReader.Factory classReaderFactory,
-                                                 AsmClassWriter.Factory classWriterFactory,
-                                                 LatentMatcher<? super MethodDescription> ignoredMethods,
-                                                 List<? extends DynamicType> auxiliaryTypes,
-                                                 TypeDescription originalType,
-                                                 ClassFileLocator classFileLocator) {
-        super(instrumentedType,
-                fieldRegistry,
-                methodRegistry,
-                recordComponentRegistry,
-                typeAttributeAppender,
-                asmVisitorWrapper,
-                classFileVersion,
-                auxiliaryTypeNamingStrategy,
-                annotationValueFilterFactory,
-                annotationRetention,
-                implementationContextFactory,
-                methodGraphCompiler,
-                typeValidation,
-                visibilityBridgeStrategy,
-                classReaderFactory,
-                classWriterFactory,
-                ignoredMethods,
-                auxiliaryTypes);
+    protected AbstractInliningDynamicTypeBuilder(InstrumentedType.WithFlexibleName instrumentedType, FieldRegistry fieldRegistry, MethodRegistry methodRegistry, RecordComponentRegistry recordComponentRegistry, TypeAttributeAppender typeAttributeAppender, AsmVisitorWrapper asmVisitorWrapper, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, AnnotationValueFilter.Factory annotationValueFilterFactory, AnnotationRetention annotationRetention, Implementation.Context.Factory implementationContextFactory, MethodGraph.Compiler methodGraphCompiler, TypeValidation typeValidation, VisibilityBridgeStrategy visibilityBridgeStrategy, AsmClassReader.Factory classReaderFactory, AsmClassWriter.Factory classWriterFactory, LatentMatcher<? super MethodDescription> ignoredMethods, List<? extends DynamicType> auxiliaryTypes, TypeDescription originalType, ClassFileLocator classFileLocator) {
+        super(instrumentedType, fieldRegistry, methodRegistry, recordComponentRegistry, typeAttributeAppender, asmVisitorWrapper, classFileVersion, auxiliaryTypeNamingStrategy, annotationValueFilterFactory, annotationRetention, implementationContextFactory, methodGraphCompiler, typeValidation, visibilityBridgeStrategy, classReaderFactory, classWriterFactory, ignoredMethods, auxiliaryTypes);
         this.originalType = originalType;
         this.classFileLocator = classFileLocator;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected TypeWriter<T> toTypeWriter() {
-        return toTypeWriter(TypePool.Default.of(classFileLocator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

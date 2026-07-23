@@ -83,7 +83,6 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.TypePath;
-
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
@@ -105,7 +104,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
-
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
@@ -324,11 +322,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
      * @param exceptionHandler The exception handler to apply.
      * @param delegate         The delegate implementation to apply if this advice is used as an instrumentation.
      */
-    private Advice(Dispatcher.Resolved.ForMethodEnter methodEnter,
-                   Dispatcher.Resolved.ForMethodExit methodExit,
-                   Assigner assigner,
-                   ExceptionHandler exceptionHandler,
-                   Implementation delegate) {
+    private Advice(Dispatcher.Resolved.ForMethodEnter methodEnter, Dispatcher.Resolved.ForMethodExit methodExit, Assigner assigner, ExceptionHandler exceptionHandler, Implementation delegate) {
         this.methodEnter = methodEnter;
         this.methodExit = methodExit;
         this.assigner = assigner;
@@ -336,191 +330,44 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
         this.delegate = delegate;
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods. The advices binary representation is
-     * accessed by querying the class loader of the supplied class for a class file.
-     *
-     * @param advice The type declaring the advice.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(Class<?> advice) {
-        return to(advice, ClassFileLocator.ForClassLoader.of(advice.getClassLoader()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods.
-     *
-     * @param advice           The type declaring the advice.
-     * @param classFileLocator The class file locator for locating the advisory class's class file.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(Class<?> advice, ClassFileLocator classFileLocator) {
-        return to(TypeDescription.ForLoadedType.of(advice), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods. Using this method, a non-operational
-     * class file locator is specified for the advice target. This implies that only advice targets with the <i>inline</i> target set
-     * to {@code false} are resolvable by the returned instance.
-     *
-     * @param advice The type declaring the advice.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(TypeDescription advice) {
-        return to(advice, ClassFileLocator.NoOp.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods.
-     *
-     * @param advice           A description of the type declaring the advice.
-     * @param classFileLocator The class file locator for locating the advisory class's class file.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(TypeDescription advice, ClassFileLocator classFileLocator) {
-        return to(advice,
-                PostProcessor.NoOp.INSTANCE,
-                classFileLocator,
-                Collections.<OffsetMapping.Factory<?>>emptyList(),
-                Delegator.ForRegularInvocation.Factory.INSTANCE,
-                AsmClassReader.Factory.Default.IMPLICIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new advice.
-     *
-     * @param advice               A description of the type declaring the advice.
-     * @param postProcessorFactory The post processor factory to use.
-     * @param classFileLocator     The class file locator for locating the advisory class's class file.
-     * @param userFactories        A list of custom factories for user generated offset mappings.
-     * @param delegatorFactory     The delegator factory to use.
-     * @param classReaderFactory   The class reader factory to use.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
-    protected static Advice to(TypeDescription advice,
-                               PostProcessor.Factory postProcessorFactory,
-                               ClassFileLocator classFileLocator,
-                               List<? extends OffsetMapping.Factory<?>> userFactories,
-                               Delegator.Factory delegatorFactory,
-                               AsmClassReader.Factory classReaderFactory) {
-        Dispatcher.Unresolved methodEnter = Dispatcher.Inactive.INSTANCE, methodExit = Dispatcher.Inactive.INSTANCE;
-        for (MethodDescription.InDefinedShape methodDescription : advice.getDeclaredMethods()) {
-            methodEnter = locate(OnMethodEnter.class, INLINE_ENTER, methodEnter, methodDescription, delegatorFactory);
-            methodExit = locate(OnMethodExit.class, INLINE_EXIT, methodExit, methodDescription, delegatorFactory);
-        }
-        if (!methodEnter.isAlive() && !methodExit.isAlive()) {
-            throw new IllegalArgumentException("No advice defined by " + advice);
-        }
-        try {
-            AsmClassReader classReader = methodEnter.isBinary() || methodExit.isBinary()
-                    ? classReaderFactory.make(classFileLocator.locate(advice.getName()).resolve())
-                    : UNDEFINED;
-            return new Advice(methodEnter.asMethodEnter(userFactories, classReader, methodExit, postProcessorFactory),
-                    methodExit.asMethodExit(userFactories, classReader, methodEnter, postProcessorFactory));
-        } catch (IOException exception) {
-            throw new IllegalStateException("Error reading class file of " + advice, exception);
-        }
+    protected static Advice to(TypeDescription advice, PostProcessor.Factory postProcessorFactory, ClassFileLocator classFileLocator, List<? extends OffsetMapping.Factory<?>> userFactories, Delegator.Factory delegatorFactory, AsmClassReader.Factory classReaderFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods. The advices binary representation is
-     * accessed by querying the class loader of the supplied class for a class file.
-     *
-     * @param enterAdvice The type declaring the enter advice.
-     * @param exitAdvice  The type declaring the exit advice.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(Class<?> enterAdvice, Class<?> exitAdvice) {
-        ClassLoader enterLoader = enterAdvice.getClassLoader(), exitLoader = exitAdvice.getClassLoader();
-        return to(enterAdvice, exitAdvice, enterLoader == exitLoader
-                ? ClassFileLocator.ForClassLoader.of(enterLoader)
-                : new ClassFileLocator.Compound(ClassFileLocator.ForClassLoader.of(enterLoader), ClassFileLocator.ForClassLoader.of(exitLoader)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods.
-     *
-     * @param enterAdvice      The type declaring the enter advice.
-     * @param exitAdvice       The type declaring the exit advice.
-     * @param classFileLocator The class file locator for locating the advisory class's class file.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(Class<?> enterAdvice, Class<?> exitAdvice, ClassFileLocator classFileLocator) {
-        return to(TypeDescription.ForLoadedType.of(enterAdvice), TypeDescription.ForLoadedType.of(exitAdvice), classFileLocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods. Using this method, a non-operational
-     * class file locator is specified for the advice target. This implies that only advice targets with the <i>inline</i> target set
-     * to {@code false} are resolvable by the returned instance.
-     *
-     * @param enterAdvice The type declaring the enter advice.
-     * @param exitAdvice  The type declaring the exit advice.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(TypeDescription enterAdvice, TypeDescription exitAdvice) {
-        return to(enterAdvice, exitAdvice, ClassFileLocator.NoOp.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implements advice where every matched method is advised by the given type's advisory methods.
-     *
-     * @param enterAdvice      The type declaring the enter advice.
-     * @param exitAdvice       The type declaring the exit advice.
-     * @param classFileLocator The class file locator for locating the advisory class's class file.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
     public static Advice to(TypeDescription enterAdvice, TypeDescription exitAdvice, ClassFileLocator classFileLocator) {
-        return to(enterAdvice,
-                exitAdvice,
-                PostProcessor.NoOp.INSTANCE,
-                classFileLocator,
-                Collections.<OffsetMapping.Factory<?>>emptyList(),
-                Delegator.ForRegularInvocation.Factory.INSTANCE,
-                AsmClassReader.Factory.Default.IMPLICIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new advice.
-     *
-     * @param enterAdvice          The type declaring the enter advice.
-     * @param exitAdvice           The type declaring the exit advice.
-     * @param postProcessorFactory The post processor factory to use.
-     * @param classFileLocator     The class file locator for locating the advisory class's class file.
-     * @param userFactories        A list of custom factories for user generated offset mappings.
-     * @param delegatorFactory     The delegator factory to use.
-     * @param classReaderFactory   The class reader factory to use.
-     * @return A method visitor wrapper representing the supplied advice.
-     */
-    protected static Advice to(TypeDescription enterAdvice,
-                               TypeDescription exitAdvice,
-                               PostProcessor.Factory postProcessorFactory,
-                               ClassFileLocator classFileLocator,
-                               List<? extends OffsetMapping.Factory<?>> userFactories,
-                               Delegator.Factory delegatorFactory,
-                               AsmClassReader.Factory classReaderFactory) {
-        Dispatcher.Unresolved methodEnter = Dispatcher.Inactive.INSTANCE, methodExit = Dispatcher.Inactive.INSTANCE;
-        for (MethodDescription.InDefinedShape methodDescription : enterAdvice.getDeclaredMethods()) {
-            methodEnter = locate(OnMethodEnter.class, INLINE_ENTER, methodEnter, methodDescription, delegatorFactory);
-        }
-        if (!methodEnter.isAlive()) {
-            throw new IllegalArgumentException("No enter advice defined by " + enterAdvice);
-        }
-        for (MethodDescription.InDefinedShape methodDescription : exitAdvice.getDeclaredMethods()) {
-            methodExit = locate(OnMethodExit.class, INLINE_EXIT, methodExit, methodDescription, delegatorFactory);
-        }
-        if (!methodExit.isAlive()) {
-            throw new IllegalArgumentException("No exit advice defined by " + exitAdvice);
-        }
-        try {
-            return new Advice(methodEnter.asMethodEnter(userFactories, methodEnter.isBinary()
-                    ? classReaderFactory.make(classFileLocator.locate(enterAdvice.getName()).resolve())
-                    : UNDEFINED, methodExit, postProcessorFactory), methodExit.asMethodExit(userFactories, methodExit.isBinary()
-                    ? classReaderFactory.make(classFileLocator.locate(exitAdvice.getName()).resolve())
-                    : UNDEFINED, methodEnter, postProcessorFactory));
-        } catch (IOException exception) {
-            throw new IllegalStateException("Error reading class file of " + enterAdvice + " or " + exitAdvice, exception);
-        }
+    protected static Advice to(TypeDescription enterAdvice, TypeDescription exitAdvice, PostProcessor.Factory postProcessorFactory, ClassFileLocator classFileLocator, List<? extends OffsetMapping.Factory<?>> userFactories, Delegator.Factory delegatorFactory, AsmClassReader.Factory classReaderFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,11 +380,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
      * @param delegatorFactory  The delegator factory to use.
      * @return A resolved dispatcher or the previous dispatcher if none was found.
      */
-    private static Dispatcher.Unresolved locate(Class<? extends Annotation> type,
-                                                MethodDescription.InDefinedShape property,
-                                                Dispatcher.Unresolved dispatcher,
-                                                MethodDescription.InDefinedShape methodDescription,
-                                                Delegator.Factory delegatorFactory) {
+    private static Dispatcher.Unresolved locate(Class<? extends Annotation> type, MethodDescription.InDefinedShape property, Dispatcher.Unresolved dispatcher, MethodDescription.InDefinedShape methodDescription, Delegator.Factory delegatorFactory) {
         AnnotationDescription annotation = methodDescription.getDeclaredAnnotations().ofType(type);
         if (annotation == null) {
             return dispatcher;
@@ -546,168 +389,52 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
         } else if (!methodDescription.isStatic()) {
             throw new IllegalStateException("Advice for " + methodDescription + " is not static");
         } else {
-            return annotation.getValue(property).resolve(Boolean.class)
-                    ? new Dispatcher.Inlining(methodDescription)
-                    : new Dispatcher.Delegating(methodDescription, delegatorFactory);
+            return annotation.getValue(property).resolve(Boolean.class) ? new Dispatcher.Inlining(methodDescription) : new Dispatcher.Delegating(methodDescription, delegatorFactory);
         }
     }
 
-    /**
-     * Allows for the configuration of custom annotations that are then bound to a dynamically computed, constant value.
-     *
-     * @return A builder for an {@link Advice} instrumentation with custom values.
-     * @see OffsetMapping.Factory
-     */
     public static WithCustomMapping withCustomMapping() {
-        return new WithCustomMapping();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an ASM visitor wrapper that matches the given matcher and applies this advice to the matched methods.
-     *
-     * @param matcher The matcher identifying methods to apply the advice to.
-     * @return A suitable ASM visitor wrapper with the <i>compute frames</i> option enabled.
-     */
     public AsmVisitorWrapper.ForDeclaredMethods on(ElementMatcher<? super MethodDescription> matcher) {
-        return new AsmVisitorWrapper.ForDeclaredMethods().invokable(matcher, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public MethodVisitor wrap(TypeDescription instrumentedType,
-                              MethodDescription instrumentedMethod,
-                              MethodVisitor methodVisitor,
-                              Implementation.Context implementationContext,
-                              TypePool typePool,
-                              int writerFlags,
-                              int readerFlags) {
-        return instrumentedMethod.isAbstract() || instrumentedMethod.isNative()
-                ? methodVisitor
-                : doWrap(instrumentedType, instrumentedMethod, methodVisitor, implementationContext, writerFlags, readerFlags);
+    public MethodVisitor wrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, TypePool typePool, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the method visitor to implement this advice.
-     *
-     * @param instrumentedType      The instrumented type.
-     * @param instrumentedMethod    The instrumented method.
-     * @param methodVisitor         The method visitor to write to.
-     * @param implementationContext The implementation context to use.
-     * @param writerFlags           The ASM writer flags to use.
-     * @param readerFlags           The ASM reader flags to use.
-     * @return A method visitor that applies this advice.
-     */
-    protected MethodVisitor doWrap(TypeDescription instrumentedType,
-                                   MethodDescription instrumentedMethod,
-                                   MethodVisitor methodVisitor,
-                                   Implementation.Context implementationContext,
-                                   int writerFlags,
-                                   int readerFlags) {
-        if (methodEnter.isPrependLineNumber()) {
-            methodVisitor = new LineNumberPrependingMethodVisitor(methodVisitor);
-        }
-        if (!methodExit.isAlive()) {
-            return new AdviceVisitor.WithoutExitAdvice(methodVisitor,
-                    implementationContext,
-                    assigner,
-                    exceptionHandler.resolve(instrumentedMethod, instrumentedType),
-                    instrumentedType,
-                    instrumentedMethod,
-                    methodEnter,
-                    writerFlags,
-                    readerFlags);
-        } else if (methodExit.getThrowable().represents(NoExceptionHandler.class)) {
-            return new AdviceVisitor.WithExitAdvice.WithoutExceptionHandling(methodVisitor,
-                    implementationContext,
-                    assigner,
-                    exceptionHandler.resolve(instrumentedMethod, instrumentedType),
-                    instrumentedType,
-                    instrumentedMethod,
-                    methodEnter,
-                    methodExit,
-                    writerFlags,
-                    readerFlags);
-        } else if (instrumentedMethod.isConstructor()) {
-            throw new IllegalStateException("Cannot catch exception during constructor call for " + instrumentedMethod);
-        } else {
-            return new AdviceVisitor.WithExitAdvice.WithExceptionHandling(methodVisitor,
-                    implementationContext,
-                    assigner,
-                    exceptionHandler.resolve(instrumentedMethod, instrumentedType),
-                    instrumentedType,
-                    instrumentedMethod,
-                    methodEnter,
-                    methodExit,
-                    writerFlags,
-                    readerFlags,
-                    methodExit.getThrowable());
-        }
+    protected MethodVisitor doWrap(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public InstrumentedType prepare(InstrumentedType instrumentedType) {
-        return delegate.prepare(instrumentedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ByteCodeAppender appender(Target implementationTarget) {
-        return new Appender(this, implementationTarget, delegate.appender(implementationTarget));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configures this advice to use the specified assigner. Any previous or default assigner is replaced.
-     *
-     * @param assigner The assigner to use,
-     * @return A version of this advice that uses the specified assigner.
-     */
     public Advice withAssigner(Assigner assigner) {
-        return new Advice(methodEnter, methodExit, assigner, exceptionHandler, delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configures this advice to call {@link Throwable#printStackTrace()} upon a suppressed exception.
-     *
-     * @return A version of this advice that prints any suppressed exception.
-     */
     public Advice withExceptionPrinting() {
-        return withExceptionHandler(ExceptionHandler.Default.PRINTING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configures this advice to execute the given stack manipulation upon a suppressed exception. The stack manipulation is executed with a
-     * {@link Throwable} instance on the operand stack. The stack must be empty upon completing the exception handler.
-     *
-     * @param exceptionHandler The exception handler to apply.
-     * @return A version of this advice that applies the supplied exception handler.
-     */
     public Advice withExceptionHandler(StackManipulation exceptionHandler) {
-        return withExceptionHandler(new ExceptionHandler.Simple(exceptionHandler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configures this advice to execute the given exception handler upon a suppressed exception. The stack manipulation is executed with a
-     * {@link Throwable} instance on the operand stack. The stack must be empty upon completing the exception handler.
-     *
-     * @param exceptionHandler The exception handler to apply.
-     * @return A version of this advice that applies the supplied exception handler.
-     */
     public Advice withExceptionHandler(ExceptionHandler exceptionHandler) {
-        return new Advice(methodEnter, methodExit, assigner, exceptionHandler, delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps the supplied implementation to have this advice applied around it.
-     *
-     * @param implementation The implementation to wrap.
-     * @return An implementation that applies the supplied implementation and wraps it with this advice.
-     */
     public Implementation wrap(Implementation implementation) {
-        return new Advice(methodEnter, methodExit, assigner, exceptionHandler, implementation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -725,11 +452,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param sort               The sort of the advice method being resolved.
          * @return A suitable target mapping.
          */
-        Target resolve(TypeDescription instrumentedType,
-                       MethodDescription instrumentedMethod,
-                       Assigner assigner,
-                       ArgumentHandler argumentHandler,
-                       Sort sort);
+        Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort);
 
         /**
          * A target offset of an offset mapping.
@@ -763,18 +486,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             abstract class AbstractReadOnlyAdapter implements Target {
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveWrite() {
-                    throw new IllegalStateException("Cannot write to read-only value");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveIncrement(int value) {
-                    throw new IllegalStateException("Cannot write to read-only value");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -806,11 +523,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.readAssignment = readAssignment;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveRead() {
-                    return new StackManipulation.Compound(DefaultValue.of(typeDefinition), readAssignment);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -837,18 +551,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         super(typeDefinition, readAssignment);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        throw new IllegalStateException("Cannot write to read-only default value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        throw new IllegalStateException("Cannot write to read-only default value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -876,18 +584,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         super(typeDefinition, readAssignment);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        return Removal.of(typeDefinition);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        return StackManipulation.Trivial.INSTANCE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -926,11 +628,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.readAssignment = readAssignment;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveRead() {
-                    return new StackManipulation.Compound(MethodVariableAccess.of(typeDefinition).loadFrom(offset), readAssignment);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -959,18 +658,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         super(typeDefinition, offset, readAssignment);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        throw new IllegalStateException("Cannot write to read-only parameter " + typeDefinition + " at " + offset);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        throw new IllegalStateException("Cannot write to read-only variable " + typeDefinition + " at " + offset);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1008,20 +701,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.writeAssignment = writeAssignment;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        return new StackManipulation.Compound(writeAssignment, MethodVariableAccess.of(typeDefinition).storeAt(offset));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        return typeDefinition.represents(int.class)
-                                ? MethodVariableAccess.of(typeDefinition).increment(offset, value)
-                                : new StackManipulation.Compound(resolveRead(), IntegerConstant.forValue(1), Addition.INTEGER, resolveWrite());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1053,18 +738,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.valueReads = valueReads;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveRead() {
-                    return ArrayFactory.forType(target).withValues(valueReads);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveIncrement(int value) {
-                    throw new IllegalStateException("Cannot increment read-only array value");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1082,11 +761,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         super(target, valueReads);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        throw new IllegalStateException("Cannot write to read-only array value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1108,18 +784,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param valueReads  The stack manipulations to apply upon reading a variable array.
                      * @param valueWrites The stack manipulations to apply upon writing to a variable array.
                      */
-                    public ReadWrite(TypeDescription.Generic target,
-                                     List<? extends StackManipulation> valueReads,
-                                     List<? extends StackManipulation> valueWrites) {
+                    public ReadWrite(TypeDescription.Generic target, List<? extends StackManipulation> valueReads, List<? extends StackManipulation> valueWrites) {
                         super(target, valueReads);
                         this.valueWrites = valueWrites;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        return new StackManipulation.Compound(ArrayAccess.of(target).forEach(valueWrites), Removal.SINGLE);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1151,13 +822,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.readAssignment = readAssignment;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveRead() {
-                    return new StackManipulation.Compound(fieldDescription.isStatic()
-                            ? StackManipulation.Trivial.INSTANCE
-                            : MethodVariableAccess.loadThis(), FieldAccess.forField(fieldDescription).read(), readAssignment);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1184,18 +850,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         super(fieldDescription, readAssignment);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        throw new IllegalStateException("Cannot write to read-only field value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        throw new IllegalStateException("Cannot write to read-only field value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1226,35 +886,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.writeAssignment = writeAssignment;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveRead() {
-                        throw new IllegalStateException("Cannot read write-only field value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        StackManipulation preparation;
-                        if (fieldDescription.isStatic()) {
-                            preparation = StackManipulation.Trivial.INSTANCE;
-                        } else {
-                            preparation = new StackManipulation.Compound(
-                                    MethodVariableAccess.loadThis(),
-                                    Duplication.SINGLE.flipOver(fieldDescription.getType()),
-                                    Removal.SINGLE
-                            );
-                        }
-                        return new StackManipulation.Compound(writeAssignment, preparation, FieldAccess.forField(fieldDescription).write());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        throw new IllegalStateException("Cannot increment write-only field value");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -1290,33 +931,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.writeAssignment = writeAssignment;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        StackManipulation preparation;
-                        if (fieldDescription.isStatic()) {
-                            preparation = StackManipulation.Trivial.INSTANCE;
-                        } else {
-                            preparation = new StackManipulation.Compound(
-                                    MethodVariableAccess.loadThis(),
-                                    Duplication.SINGLE.flipOver(fieldDescription.getType()),
-                                    Removal.SINGLE
-                            );
-                        }
-                        return new StackManipulation.Compound(writeAssignment, preparation, FieldAccess.forField(fieldDescription).write());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        return new StackManipulation.Compound(
-                                resolveRead(),
-                                IntegerConstant.forValue(value),
-                                Addition.INTEGER,
-                                resolveWrite()
-                        );
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1341,57 +961,28 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.stackManipulation = stackManipulation;
                 }
 
-                /**
-                 * Creates a target for a {@link Method} or {@link Constructor} constant.
-                 *
-                 * @param methodDescription The method or constructor to represent.
-                 * @return A mapping for a method or constructor constant.
-                 */
                 public static Target of(MethodDescription.InDefinedShape methodDescription) {
-                    return new ForStackManipulation(MethodConstant.of(methodDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a target for an offset mapping for a type constant.
-                 *
-                 * @param typeDescription The type constant to represent.
-                 * @return A mapping for a type constant.
-                 */
                 public static Target of(TypeDescription typeDescription) {
-                    return new ForStackManipulation(ClassConstant.of(typeDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * Creates a target for an offset mapping for a constant value or {@code null}.
-                 *
-                 * @param value The constant value to represent or {@code null}.
-                 * @return An appropriate target for an offset mapping.
-                 */
                 public static Target of(@MaybeNull Object value) {
-                    return new ForStackManipulation(value == null
-                            ? NullConstant.INSTANCE
-                            : ConstantValue.Simple.wrap(value).toStackManipulation());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveRead() {
-                    return stackManipulation;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveWrite() {
-                    throw new IllegalStateException("Cannot write to constant value: " + stackManipulation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackManipulation resolveIncrement(int value) {
-                    throw new IllegalStateException("Cannot write to constant value: " + stackManipulation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1421,25 +1012,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.write = write;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveRead() {
-                        return read;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveWrite() {
-                        return write;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public StackManipulation resolveIncrement(int value) {
-                        throw new IllegalStateException("Cannot increment mutable constant value: " + write);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1478,7 +1060,6 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * Indicates advice where the invocation is delegated.
                  */
                 DELEGATION(true),
-
                 /**
                  * Indicates advice where the invocation's code is copied into the target method.
                  */
@@ -1498,13 +1079,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.delegation = delegation;
                 }
 
-                /**
-                 * Returns {@code true} if delegation is used.
-                 *
-                 * @return {@code true} if delegation is used.
-                 */
                 public boolean isDelegation() {
-                    return delegation;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1537,18 +1113,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.offsetMapping = offsetMapping;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    return offsetMapping;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -1574,18 +1144,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.annotationType = annotationType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    throw new IllegalStateException("Usage of " + annotationType + " is not allowed on " + target);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1599,21 +1163,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * Indicates that an offset is mapped for an enter advice.
              */
             ENTER {
+
                 @Override
                 public boolean isPremature(MethodDescription methodDescription) {
-                    return methodDescription.isConstructor();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * Indicates that an offset is mapped for an exit advice.
              */
             EXIT {
+
                 @Override
                 public boolean isPremature(MethodDescription methodDescription) {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Checks if an advice is executed in a premature state, i.e. the instrumented method is a constructor where the super constructor is not
@@ -1659,28 +1226,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                ParameterDescription parameterDescription = resolve(instrumentedMethod);
-                StackManipulation readAssignment = assigner.assign(parameterDescription.getType(), target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + parameterDescription + " to " + target);
-                } else if (readOnly) {
-                    return new Target.ForVariable.ReadOnly(parameterDescription.getType(), argumentHandler.argument(parameterDescription.getOffset()), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, parameterDescription.getType(), typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + parameterDescription + " to " + target);
-                    }
-                    return new Target.ForVariable.ReadWrite(parameterDescription.getType(), argumentHandler.argument(parameterDescription.getOffset()), readAssignment,
-                            writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1714,10 +1261,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param annotation The annotation that triggers this binding.
                  */
                 protected Unresolved(TypeDescription.Generic target, AnnotationDescription.Loadable<Argument> annotation) {
-                    this(target, annotation.getValue(Factory.ARGUMENT_READ_ONLY).resolve(Boolean.class),
-                            annotation.getValue(Factory.ARGUMENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                            annotation.getValue(Factory.ARGUMENT_VALUE).resolve(Integer.class),
-                            annotation.getValue(Factory.ARGUMENT_OPTIONAL).resolve(Boolean.class));
+                    this(target, annotation.getValue(Factory.ARGUMENT_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.ARGUMENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(Factory.ARGUMENT_VALUE).resolve(Integer.class), annotation.getValue(Factory.ARGUMENT_OPTIONAL).resolve(Boolean.class));
                 }
 
                 /**
@@ -1758,28 +1302,11 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                 @Override
                 protected ParameterDescription resolve(MethodDescription instrumentedMethod) {
-                    ParameterList<?> parameters = instrumentedMethod.getParameters();
-                    if (parameters.size() <= index) {
-                        throw new IllegalStateException(instrumentedMethod + " does not define an index " + index);
-                    } else {
-                        return parameters.get(index);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Target resolve(TypeDescription instrumentedType,
-                                      MethodDescription instrumentedMethod,
-                                      Assigner assigner,
-                                      ArgumentHandler argumentHandler,
-                                      Sort sort) {
-                    if (optional && instrumentedMethod.getParameters().size() <= index) {
-                        return readOnly
-                                ? new Target.ForDefaultValue.ReadOnly(target)
-                                : new Target.ForDefaultValue.ReadWrite(target);
-                    }
-                    return super.resolve(instrumentedType, instrumentedMethod, assigner, argumentHandler, sort);
+                public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1823,24 +1350,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         ARGUMENT_OPTIONAL = methods.filter(named("optional")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<Argument> getAnnotationType() {
-                        return Argument.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<Argument> annotation,
-                                              AdviceType adviceType) {
-                        if (adviceType.isDelegation() && !annotation.getValue(ARGUMENT_READ_ONLY).resolve(Boolean.class)) {
-                            throw new IllegalStateException("Cannot define writable field access for " + target + " when using delegation");
-                        } else {
-                            return new ForArgument.Unresolved(target.getType(), annotation);
-                        }
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Argument> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1871,10 +1386,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                 @Override
                 protected ParameterDescription resolve(MethodDescription instrumentedMethod) {
-                    if (!parameterDescription.getDeclaringMethod().equals(instrumentedMethod)) {
-                        throw new IllegalStateException(parameterDescription + " is not a parameter of " + instrumentedMethod);
-                    }
-                    return parameterDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -1930,20 +1442,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.typing = typing;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<T> getAnnotationType() {
-                        return annotationType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<T> annotation,
-                                              AdviceType adviceType) {
-                        return new Resolved(target.getType(), readOnly, typing, parameterDescription);
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -1982,10 +1486,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The mapped annotation.
              */
             protected ForThisReference(TypeDescription.Generic target, AnnotationDescription.Loadable<This> annotation) {
-                this(target,
-                        annotation.getValue(Factory.THIS_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.THIS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                        annotation.getValue(Factory.THIS_OPTIONAL).resolve(Boolean.class));
+                this(target, annotation.getValue(Factory.THIS_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.THIS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(Factory.THIS_OPTIONAL).resolve(Boolean.class));
             }
 
             /**
@@ -2003,36 +1504,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.optional = optional;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                if (instrumentedMethod.isStatic() || sort.isPremature(instrumentedMethod)) {
-                    if (optional) {
-                        return readOnly
-                                ? new Target.ForDefaultValue.ReadOnly(instrumentedType)
-                                : new Target.ForDefaultValue.ReadWrite(instrumentedType);
-                    } else {
-                        throw new IllegalStateException("Cannot map this reference for static method or constructor start: " + instrumentedMethod);
-                    }
-                }
-                StackManipulation readAssignment = assigner.assign(instrumentedType.asGenericType(), target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + instrumentedType + " to " + target);
-                } else if (readOnly) {
-                    return new Target.ForVariable.ReadOnly(instrumentedType.asGenericType(), argumentHandler.argument(ArgumentHandler.THIS_REFERENCE), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, instrumentedType.asGenericType(), typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + target + " to " + instrumentedType);
-                    }
-                    return new Target.ForVariable.ReadWrite(instrumentedType.asGenericType(), argumentHandler.argument(ArgumentHandler.THIS_REFERENCE), readAssignment,
-                            writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2070,24 +1543,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     THIS_OPTIONAL = methods.filter(named("optional")).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<This> getAnnotationType() {
-                    return This.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<This> annotation,
-                                          AdviceType adviceType) {
-                    if (adviceType.isDelegation() && !annotation.getValue(THIS_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot write to this reference for " + target + " in read-only context");
-                    } else {
-                        return new ForThisReference(target.getType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<This> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2131,10 +1592,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The mapped annotation.
              */
             protected ForAllArguments(TypeDescription.Generic target, AnnotationDescription.Loadable<AllArguments> annotation) {
-                this(target, annotation.getValue(Factory.ALL_ARGUMENTS_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.ALL_ARGUMENTS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                        annotation.getValue(Factory.ALL_ARGUMENTS_INCLUDE_SELF).resolve(Boolean.class),
-                        annotation.getValue(Factory.ALL_ARGUMENTS_NULL_IF_EMPTY).resolve(Boolean.class));
+                this(target, annotation.getValue(Factory.ALL_ARGUMENTS_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.ALL_ARGUMENTS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(Factory.ALL_ARGUMENTS_INCLUDE_SELF).resolve(Boolean.class), annotation.getValue(Factory.ALL_ARGUMENTS_NULL_IF_EMPTY).resolve(Boolean.class));
             }
 
             /**
@@ -2156,69 +1614,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.nullIfEmpty = nullIfEmpty;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                if (nullIfEmpty && instrumentedMethod.getParameters().isEmpty() && (!includeSelf || instrumentedMethod.isStatic())) {
-                    return readOnly
-                            ? new Target.ForStackManipulation(NullConstant.INSTANCE)
-                            : new Target.ForStackManipulation.Writable(NullConstant.INSTANCE, Removal.SINGLE);
-                }
-                List<StackManipulation> reads = new ArrayList<StackManipulation>((includeSelf && !instrumentedMethod.isStatic()
-                        ? 1
-                        : 0) + instrumentedMethod.getParameters().size());
-                if (includeSelf && !instrumentedMethod.isStatic()) {
-                    if (sort.isPremature(instrumentedMethod) && instrumentedMethod.isConstructor()) {
-                        throw new IllegalStateException("Cannot include self in all arguments array from " + instrumentedMethod);
-                    }
-                    StackManipulation assignment = assigner.assign(instrumentedMethod.getDeclaringType().asGenericType(), target, typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + instrumentedMethod.getDeclaringType() + " to " + target);
-                    }
-                    reads.add(new StackManipulation.Compound(
-                            MethodVariableAccess.REFERENCE.loadFrom(argumentHandler.argument(ArgumentHandler.THIS_REFERENCE)),
-                            assignment));
-                }
-                for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                    StackManipulation assignment = assigner.assign(parameterDescription.getType(), target, typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + parameterDescription + " to " + target);
-                    }
-                    reads.add(new StackManipulation.Compound(
-                            MethodVariableAccess.of(parameterDescription.getType()).loadFrom(argumentHandler.argument(parameterDescription.getOffset())),
-                            assignment));
-                }
-                if (readOnly) {
-                    return new Target.ForArray.ReadOnly(target, reads);
-                } else {
-                    List<StackManipulation> writes = new ArrayList<StackManipulation>(2 * ((includeSelf && !instrumentedMethod.isStatic()
-                            ? 1
-                            : 0) + instrumentedMethod.getParameters().size()));
-                    if (includeSelf && !instrumentedMethod.isStatic()) {
-                        StackManipulation assignment = assigner.assign(target, instrumentedMethod.getDeclaringType().asGenericType(), typing);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + target + " to " + instrumentedMethod.getDeclaringType());
-                        }
-                        writes.add(new StackManipulation.Compound(
-                                assignment,
-                                MethodVariableAccess.REFERENCE.storeAt(argumentHandler.argument(ArgumentHandler.THIS_REFERENCE))));
-                    }
-                    for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                        StackManipulation assignment = assigner.assign(target, parameterDescription.getType(), typing);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + target + " to " + parameterDescription);
-                        }
-                        writes.add(new StackManipulation.Compound(
-                                assignment,
-                                MethodVariableAccess.of(parameterDescription.getType()).storeAt(argumentHandler.argument(parameterDescription.getOffset()))));
-                    }
-                    return new Target.ForArray.ReadWrite(target, reads, writes);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2262,29 +1659,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     ALL_ARGUMENTS_NULL_IF_EMPTY = methods.filter(named("nullIfEmpty")).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<AllArguments> getAnnotationType() {
-                    return AllArguments.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<AllArguments> annotation,
-                                          AdviceType adviceType) {
-                    if (!target.getType().represents(Object.class) && !target.getType().isArray()) {
-                        throw new IllegalStateException("Cannot use AllArguments annotation on a non-array type");
-                    } else if (adviceType.isDelegation() && !annotation.getValue(ALL_ARGUMENTS_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot define writable field access for " + target);
-                    } else {
-                        return new ForAllArguments(target.getType().represents(Object.class)
-                                ? TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)
-                                : target.getType().getComponentType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<AllArguments> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -2299,15 +1680,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                return Target.ForStackManipulation.of(instrumentedType);
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -2320,105 +1694,101 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * A constant that must be a {@link Method} instance.
              */
             METHOD {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return instrumentedMethod.isMethod();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return Target.ForStackManipulation.of(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A constant that must be a {@link Constructor} instance.
              */
             CONSTRUCTOR {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return instrumentedMethod.isConstructor();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return Target.ForStackManipulation.of(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A constant that must be a {@code java.lang.reflect.Executable} instance.
              */
             EXECUTABLE {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return Target.ForStackManipulation.of(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A constant that must be an integer.
              */
             MODIFIERS {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return Target.ForStackManipulation.of(methodDescription.getModifiers());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
-
+            }
+            ,
             /**
              * A constant that must be a {@code java.lang.invoke.MethodHandle} instance.
              */
             METHOD_HANDLE {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return new Target.ForStackManipulation(JavaConstant.MethodHandle.of(methodDescription).toStackManipulation());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * A constant that must be a {@code java.lang.invoke.MethodType} instance.
              */
             METHOD_TYPE {
+
                 @Override
                 protected boolean isRepresentable(MethodDescription instrumentedMethod) {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected Target resolve(MethodDescription.InDefinedShape methodDescription) {
-                    return new Target.ForStackManipulation(JavaConstant.MethodType.of(methodDescription).toStackManipulation());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                if (!isRepresentable(instrumentedMethod)) {
-                    throw new IllegalStateException("Cannot represent " + instrumentedMethod + " as the specified constant");
-                }
-                return resolve(instrumentedMethod.asDefined());
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2503,42 +1873,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                FieldDescription fieldDescription = resolve(instrumentedType, instrumentedMethod);
-                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot access non-static field " + fieldDescription + " from static method " + instrumentedMethod);
-                }
-                if (sort.isPremature(instrumentedMethod) && !fieldDescription.isStatic()) {
-                    if (readOnly) {
-                        throw new IllegalStateException("Cannot read " + fieldDescription + " before super constructor call");
-                    } else {
-                        StackManipulation writeAssignment = assigner.assign(target, fieldDescription.getType(), typing);
-                        if (!writeAssignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + target + " to " + fieldDescription);
-                        }
-                        return new Target.ForField.WriteOnly(fieldDescription.asDefined(), writeAssignment);
-                    }
-                } else {
-                    StackManipulation readAssignment = assigner.assign(fieldDescription.getType(), target, typing);
-                    if (!readAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + fieldDescription + " to " + target);
-                    } else if (readOnly) {
-                        return new Target.ForField.ReadOnly(fieldDescription, readAssignment);
-                    } else {
-                        StackManipulation writeAssignment = assigner.assign(target, fieldDescription.getType(), typing);
-                        if (!writeAssignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + target + " to " + fieldDescription);
-                        }
-                        return new Target.ForField.ReadWrite(fieldDescription.asDefined(), readAssignment, writeAssignment);
-                    }
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2581,15 +1917,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                 @Override
                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                    FieldLocator locator = fieldLocator(instrumentedType);
-                    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
-                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
-                            : locator.locate(name);
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Cannot locate field named " + name + " for " + instrumentedType);
-                    } else {
-                        return resolution.getField();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2612,10 +1940,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param annotation The annotation to represent.
                      */
                     protected WithImplicitType(TypeDescription.Generic target, AnnotationDescription.Loadable<FieldValue> annotation) {
-                        this(target,
-                                annotation.getValue(FIELD_READ_ONLY).resolve(Boolean.class),
-                                annotation.getValue(FIELD_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                annotation.getValue(FIELD_VALUE).resolve(String.class));
+                        this(target, annotation.getValue(FIELD_READ_ONLY).resolve(Boolean.class), annotation.getValue(FIELD_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(FIELD_VALUE).resolve(String.class));
                     }
 
                     /**
@@ -2632,7 +1957,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                     @Override
                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                        return new FieldLocator.ForClassHierarchy(instrumentedType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2654,14 +1979,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param annotation    The annotation to represent.
                      * @param declaringType The field's declaring type.
                      */
-                    protected WithExplicitType(TypeDescription.Generic target,
-                                               AnnotationDescription.Loadable<FieldValue> annotation,
-                                               TypeDescription declaringType) {
-                        this(target,
-                                annotation.getValue(FIELD_READ_ONLY).resolve(Boolean.class),
-                                annotation.getValue(FIELD_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                annotation.getValue(FIELD_VALUE).resolve(String.class),
-                                declaringType);
+                    protected WithExplicitType(TypeDescription.Generic target, AnnotationDescription.Loadable<FieldValue> annotation, TypeDescription declaringType) {
+                        this(target, annotation.getValue(FIELD_READ_ONLY).resolve(Boolean.class), annotation.getValue(FIELD_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class), annotation.getValue(FIELD_VALUE).resolve(String.class), declaringType);
                     }
 
                     /**
@@ -2673,21 +1992,14 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param typing        The typing to apply.
                      * @param declaringType The field's declaring type.
                      */
-                    public WithExplicitType(TypeDescription.Generic target,
-                                            boolean readOnly,
-                                            Assigner.Typing typing,
-                                            String name,
-                                            TypeDescription declaringType) {
+                    public WithExplicitType(TypeDescription.Generic target, boolean readOnly, Assigner.Typing typing, String name, TypeDescription declaringType) {
                         super(target, readOnly, typing, name);
                         this.declaringType = declaringType;
                     }
 
                     @Override
                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                        if (!declaringType.represents(TargetType.class) && !instrumentedType.isAssignableTo(declaringType)) {
-                            throw new IllegalStateException(declaringType + " is no super type of " + instrumentedType);
-                        }
-                        return new FieldLocator.ForExactType(TargetType.resolve(declaringType, instrumentedType));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -2701,27 +2013,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<FieldValue> getAnnotationType() {
-                        return FieldValue.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<FieldValue> annotation,
-                                              AdviceType adviceType) {
-                        if (adviceType.isDelegation() && !annotation.getValue(ForField.FIELD_READ_ONLY).resolve(Boolean.class)) {
-                            throw new IllegalStateException("Cannot write to field for " + target + " in read-only context");
-                        } else {
-                            TypeDescription declaringType = annotation.getValue(FIELD_DECLARING_TYPE).resolve(TypeDescription.class);
-                            return declaringType.represents(void.class)
-                                    ? new WithImplicitType(target.getType(), annotation)
-                                    : new WithExplicitType(target.getType(), annotation, declaringType);
-                        }
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldValue> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2753,12 +2050,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 @Override
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                    if (!fieldDescription.isStatic() && !fieldDescription.getDeclaringType().asErasure().isAssignableFrom(instrumentedType)) {
-                        throw new IllegalStateException(fieldDescription + " is no member of " + instrumentedType);
-                    } else if (!fieldDescription.isVisibleTo(instrumentedType)) {
-                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                    }
-                    return fieldDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2814,20 +2106,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.typing = typing;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<T> getAnnotationType() {
-                        return annotationType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<T> annotation,
-                                              AdviceType adviceType) {
-                        return new Resolved(target.getType(), readOnly, typing, fieldDescription);
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -2853,31 +2137,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.access = access;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                FieldDescription fieldDescription = resolve(instrumentedType, instrumentedMethod);
-                if (!fieldDescription.isStatic() && instrumentedMethod.isStatic()) {
-                    throw new IllegalStateException("Cannot access non-static field " + fieldDescription + " from static method " + instrumentedMethod);
-                }
-                if (sort.isPremature(instrumentedMethod) && !fieldDescription.isStatic()) {
-                    throw new IllegalStateException("Cannot access " + fieldDescription + " before super constructor call");
-                } else if (fieldDescription.isStatic()) {
-                    return new Target.ForStackManipulation(access.resolve(fieldDescription.asDefined()).toStackManipulation());
-                } else {
-                    return new Target.ForStackManipulation(new StackManipulation.Compound(
-                            access.resolve(fieldDescription.asDefined()).toStackManipulation(),
-                            MethodVariableAccess.REFERENCE.loadFrom(argumentHandler.argument(ArgumentHandler.THIS_REFERENCE)),
-                            MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLE.getTypeStub(), new MethodDescription.Token("bindTo",
-                                    Opcodes.ACC_PUBLIC,
-                                    JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                    new TypeList.Generic.Explicit(TypeDefinition.Sort.describe(Object.class)))))));
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -2898,21 +2159,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * Determines the resolution of a getter for the method handle.
                  */
                 GETTER {
+
                     @Override
                     protected JavaConstant.MethodHandle resolve(FieldDescription.InDefinedShape fieldDescription) {
-                        return JavaConstant.MethodHandle.ofGetter(fieldDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * Determines the resolution of a setter for the method handle.
                  */
                 SETTER {
+
                     @Override
                     protected JavaConstant.MethodHandle resolve(FieldDescription.InDefinedShape fieldDescription) {
-                        return JavaConstant.MethodHandle.ofSetter(fieldDescription);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * Returns the appropriate method handle.
@@ -2952,15 +2216,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                 @Override
                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                    FieldLocator locator = fieldLocator(instrumentedType);
-                    FieldLocator.Resolution resolution = name.equals(BEAN_PROPERTY)
-                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
-                            : locator.locate(name);
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Cannot locate field named " + name + " for " + instrumentedType);
-                    } else {
-                        return resolution.getField();
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -2988,7 +2244,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                     @Override
                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                        return new FieldLocator.ForClassHierarchy(instrumentedType);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3017,10 +2273,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                     @Override
                     protected FieldLocator fieldLocator(TypeDescription instrumentedType) {
-                        if (!declaringType.represents(TargetType.class) && !instrumentedType.isAssignableTo(declaringType)) {
-                            throw new IllegalStateException(declaringType + " is no super type of " + instrumentedType);
-                        }
-                        return new FieldLocator.ForExactType(TargetType.resolve(declaringType, instrumentedType));
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3053,26 +2306,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         FIELD_GETTER_HANDLE_DECLARING_TYPE = methods.filter(named("declaringType")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<FieldGetterHandle> getAnnotationType() {
-                        return FieldGetterHandle.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<FieldGetterHandle> annotation,
-                                              AdviceType adviceType) {
-                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                        }
-                        TypeDescription declaringType = annotation.getValue(FIELD_GETTER_HANDLE_DECLARING_TYPE).resolve(TypeDescription.class);
-                        return declaringType.represents(void.class)
-                                ? new ForFieldHandle.Unresolved.WithImplicitType(Access.GETTER, annotation.getValue(FIELD_GETTER_HANDLE_VALUE).resolve(String.class))
-                                : new ForFieldHandle.Unresolved.WithExplicitType(Access.GETTER, annotation.getValue(FIELD_GETTER_HANDLE_VALUE).resolve(String.class), declaringType);
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldGetterHandle> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3105,26 +2344,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         FIELD_SETTER_HANDLE_DECLARING_TYPE = methods.filter(named("declaringType")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<FieldSetterHandle> getAnnotationType() {
-                        return FieldSetterHandle.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<FieldSetterHandle> annotation,
-                                              AdviceType adviceType) {
-                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                        }
-                        TypeDescription declaringType = annotation.getValue(FIELD_SETTER_HANDLE_DECLARING_TYPE).resolve(TypeDescription.class);
-                        return declaringType.represents(void.class)
-                                ? new ForFieldHandle.Unresolved.WithImplicitType(Access.SETTER, annotation.getValue(FIELD_SETTER_HANDLE_VALUE).resolve(String.class))
-                                : new ForFieldHandle.Unresolved.WithExplicitType(Access.SETTER, annotation.getValue(FIELD_SETTER_HANDLE_VALUE).resolve(String.class), declaringType);
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<FieldSetterHandle> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3154,12 +2379,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 @Override
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
                 protected FieldDescription resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                    if (!fieldDescription.isStatic() && !fieldDescription.getDeclaringType().asErasure().isAssignableFrom(instrumentedType)) {
-                        throw new IllegalStateException(fieldDescription + " is no member of " + instrumentedType);
-                    } else if (!fieldDescription.isVisibleTo(instrumentedType)) {
-                        throw new IllegalStateException("Cannot access " + fieldDescription + " from " + instrumentedType);
-                    }
-                    return fieldDescription;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -3198,23 +2418,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.access = access;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<T> getAnnotationType() {
-                        return annotationType;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                              AnnotationDescription.Loadable<T> annotation,
-                                              AdviceType adviceType) {
-                        if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                            throw new IllegalStateException("Cannot assign method handle to " + target);
-                        }
-                        return new Resolved(access, fieldDescription);
+                    public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3250,69 +2459,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.renderers = renderers;
             }
 
-            /**
-             * Parses a pattern of an origin annotation.
-             *
-             * @param pattern The supplied pattern.
-             * @return An appropriate offset mapping.
-             */
             public static OffsetMapping parse(String pattern) {
-                if (pattern.equals(Origin.DEFAULT)) {
-                    return new ForOrigin(Collections.<Renderer>singletonList(Renderer.ForStringRepresentation.INSTANCE));
-                } else {
-                    List<Renderer> renderers = new ArrayList<Renderer>(pattern.length());
-                    int from = 0;
-                    for (int to = pattern.indexOf(DELIMITER); to != -1; to = pattern.indexOf(DELIMITER, from)) {
-                        if (to != 0 && pattern.charAt(to - 1) == ESCAPE && (to == 1 || pattern.charAt(to - 2) != ESCAPE)) {
-                            renderers.add(new Renderer.ForConstantValue(pattern.substring(from, Math.max(0, to - 1)) + DELIMITER));
-                            from = to + 1;
-                            continue;
-                        } else if (pattern.length() == to + 1) {
-                            throw new IllegalStateException("Missing sort descriptor for " + pattern + " at index " + to);
-                        }
-                        renderers.add(new Renderer.ForConstantValue(pattern.substring(from, to).replace("" + ESCAPE + ESCAPE, "" + ESCAPE)));
-                        switch (pattern.charAt(to + 1)) {
-                            case Renderer.ForMethodName.SYMBOL:
-                                renderers.add(Renderer.ForMethodName.INSTANCE);
-                                break;
-                            case Renderer.ForTypeName.SYMBOL:
-                                renderers.add(Renderer.ForTypeName.INSTANCE);
-                                break;
-                            case Renderer.ForDescriptor.SYMBOL:
-                                renderers.add(Renderer.ForDescriptor.INSTANCE);
-                                break;
-                            case Renderer.ForReturnTypeName.SYMBOL:
-                                renderers.add(Renderer.ForReturnTypeName.INSTANCE);
-                                break;
-                            case Renderer.ForJavaSignature.SYMBOL:
-                                renderers.add(Renderer.ForJavaSignature.INSTANCE);
-                                break;
-                            case Renderer.ForPropertyName.SYMBOL:
-                                renderers.add(Renderer.ForPropertyName.INSTANCE);
-                                break;
-                            default:
-                                throw new IllegalStateException("Illegal sort descriptor " + pattern.charAt(to + 1) + " for " + pattern);
-                        }
-                        from = to + 2;
-                    }
-                    renderers.add(new Renderer.ForConstantValue(pattern.substring(from)));
-                    return new ForOrigin(renderers);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StringBuilder stringBuilder = new StringBuilder();
-                for (Renderer renderer : renderers) {
-                    stringBuilder.append(renderer.apply(instrumentedType, instrumentedMethod));
-                }
-                return Target.ForStackManipulation.of(stringBuilder.toString());
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3344,11 +2496,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 'm';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return instrumentedMethod.getInternalName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3367,11 +2516,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 't';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return instrumentedType.getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3390,11 +2536,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 'd';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return instrumentedMethod.getDescriptor();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3413,21 +2556,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 's';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        StringBuilder stringBuilder = new StringBuilder("(");
-                        boolean comma = false;
-                        for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                            if (comma) {
-                                stringBuilder.append(',');
-                            } else {
-                                comma = true;
-                            }
-                            stringBuilder.append(typeDescription.getName());
-                        }
-                        return stringBuilder.append(')').toString();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3446,11 +2576,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 'r';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return instrumentedMethod.getReturnType().asErasure().getName();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3464,11 +2591,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return instrumentedMethod.toString();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3492,11 +2616,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.value = value;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return value;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -3515,11 +2636,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     public static final char SYMBOL = 'p';
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                        return FieldAccessor.FieldNameExtractor.ForBeanProperty.INSTANCE.resolve(instrumentedMethod);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -3537,48 +2655,14 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 /**
                  * A description of the {@link Origin#value()} method.
                  */
-                private static final MethodDescription.InDefinedShape ORIGIN_VALUE = TypeDescription.ForLoadedType.of(Origin.class)
-                        .getDeclaredMethods()
-                        .filter(named("value"))
-                        .getOnly();
+                private static final MethodDescription.InDefinedShape ORIGIN_VALUE = TypeDescription.ForLoadedType.of(Origin.class).getDeclaredMethods().filter(named("value")).getOnly();
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Origin> getAnnotationType() {
-                    return Origin.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Origin> annotation,
-                                          AdviceType adviceType) {
-                    if (target.getType().asErasure().represents(Class.class)) {
-                        return ForInstrumentedType.INSTANCE;
-                    } else if (target.getType().asErasure().represents(Method.class)) {
-                        return ForInstrumentedMethod.METHOD;
-                    } else if (target.getType().asErasure().represents(Constructor.class)) {
-                        return ForInstrumentedMethod.CONSTRUCTOR;
-                    } else if (JavaType.EXECUTABLE.getTypeStub().equals(target.getType().asErasure())) {
-                        return ForInstrumentedMethod.EXECUTABLE;
-                    } else if (target.getType().asErasure().represents(int.class)) {
-                        return ForInstrumentedMethod.MODIFIERS;
-                    } else if (JavaType.METHOD_HANDLE.getTypeStub().equals(target.getType().asErasure())) {
-                        return ForInstrumentedMethod.METHOD_HANDLE;
-                    } else if (JavaType.METHOD_TYPE.getTypeStub().equals(target.getType().asErasure())) {
-                        return ForInstrumentedMethod.METHOD_TYPE;
-                    } else if (JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().equals(target.getType().asErasure())) {
-                        return new OffsetMapping.ForStackManipulation(MethodInvocation.lookup(),
-                                JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().asGenericType(),
-                                target.getType(),
-                                Assigner.Typing.STATIC);
-                    } else if (target.getType().asErasure().isAssignableFrom(String.class)) {
-                        return ForOrigin.parse(annotation.getValue(ORIGIN_VALUE).resolve(String.class));
-                    } else {
-                        throw new IllegalStateException("Non-supported type " + target.getType() + " for @Origin annotation");
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Origin> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3592,65 +2676,27 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * A bound assignment that invokes the instrumented method as is.
              */
             BOUND {
+
                 @Override
                 protected StackManipulation decorate(MethodDescription methodDescription, StackManipulation stackManipulation) {
-                    List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(1
-                            + (methodDescription.isStatic() ? 0 : 2)
-                            + methodDescription.getParameters().size() * 3);
-                    stackManipulations.add(stackManipulation);
-                    if (!methodDescription.isStatic()) {
-                        stackManipulations.add(MethodVariableAccess.loadThis());
-                        stackManipulations.add(MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLE.getTypeStub(), new MethodDescription.Token("bindTo",
-                                Opcodes.ACC_PUBLIC,
-                                JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                new TypeList.Generic.Explicit(TypeDefinition.Sort.describe(Object.class))))));
-                    }
-                    if (!methodDescription.getParameters().isEmpty()) {
-                        List<StackManipulation> values = new ArrayList<StackManipulation>(methodDescription.getParameters().size());
-                        for (ParameterDescription parameterDescription : methodDescription.getParameters()) {
-                            values.add(parameterDescription.getType().isPrimitive() ?
-                                    new StackManipulation.Compound(MethodVariableAccess.load(parameterDescription), Assigner.DEFAULT.assign(parameterDescription.getType(),
-                                            parameterDescription.getType().asErasure().asBoxed().asGenericType(),
-                                            Assigner.Typing.STATIC)) : MethodVariableAccess.load(parameterDescription));
-                        }
-                        stackManipulations.add(IntegerConstant.forValue(0));
-                        stackManipulations.add(ArrayFactory.forType(TypeDescription.ForLoadedType.of(Object.class).asGenericType()).withValues(values));
-                        stackManipulations.add(
-                                MethodInvocation.invoke(new MethodDescription.Latent(JavaType.METHOD_HANDLES.getTypeStub(), new MethodDescription.Token("insertArguments",
-                                        Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
-                                        JavaType.METHOD_HANDLE.getTypeStub().asGenericType(),
-                                        new TypeList.Generic.Explicit(JavaType.METHOD_HANDLE.getTypeStub(), TypeDefinition.Sort.describe(int.class),
-                                                TypeDefinition.Sort.describe(Object[].class))))));
-                    }
-                    return new StackManipulation.Compound(stackManipulations);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            },
-
+            }
+            ,
             /**
              * An unbound self call handle which requires manual assignment of parameters.
              */
             UNBOUND {
+
                 @Override
                 protected StackManipulation decorate(MethodDescription methodDescription, StackManipulation stackManipulation) {
-                    return stackManipulation;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                if (!instrumentedMethod.isMethod()) {
-                    throw new IllegalStateException();
-                }
-                StackManipulation stackManipulation = (instrumentedMethod.isStatic()
-                        ? JavaConstant.MethodHandle.of(instrumentedMethod.asDefined())
-                        : JavaConstant.MethodHandle.ofSpecial(instrumentedMethod.asDefined(), instrumentedType)).toStackManipulation();
-                return new Target.ForStackManipulation(decorate(instrumentedMethod, stackManipulation));
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3675,30 +2721,14 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 /**
                  * The {@code bound} property of the {@link SelfCallHandle} annotation.
                  */
-                private static final MethodDescription.InDefinedShape SELF_CALL_HANDLE_BOUND = TypeDescription.ForLoadedType.of(SelfCallHandle.class)
-                        .getDeclaredMethods()
-                        .filter(named("bound"))
-                        .getOnly();
+                private static final MethodDescription.InDefinedShape SELF_CALL_HANDLE_BOUND = TypeDescription.ForLoadedType.of(SelfCallHandle.class).getDeclaredMethods().filter(named("bound")).getOnly();
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<SelfCallHandle> getAnnotationType() {
-                    return SelfCallHandle.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<SelfCallHandle> annotation,
-                                          AdviceType adviceType) {
-                    if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                        throw new IllegalStateException("Cannot assign a MethodHandle to " + target);
-                    }
-                    return annotation.getValue(SELF_CALL_HANDLE_BOUND).resolve(Boolean.class)
-                            ? ForSelfCallHandle.BOUND
-                            : ForSelfCallHandle.UNBOUND;
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<SelfCallHandle> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3743,11 +2773,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param returnType     The type that is returned from the handle.
              * @param parameterTypes The parameter types required by the handle.
              */
-            protected ForHandle(JavaConstant.MethodHandle.HandleType type,
-                                TypeDescription owner,
-                                String name,
-                                TypeDescription returnType,
-                                List<? extends TypeDescription> parameterTypes) {
+            protected ForHandle(JavaConstant.MethodHandle.HandleType type, TypeDescription owner, String name, TypeDescription returnType, List<? extends TypeDescription> parameterTypes) {
                 this.type = type;
                 this.owner = owner;
                 this.name = name;
@@ -3755,19 +2781,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.parameterTypes = parameterTypes;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                return new Target.ForStackManipulation(new JavaConstantValue(new JavaConstant.MethodHandle(type,
-                        owner.represents(void.class) ? instrumentedType : owner,
-                        name,
-                        returnType,
-                        parameterTypes)));
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -3817,27 +2832,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     PARAMETER_TYPES = methods.filter(named("parameterTypes")).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Handle> getAnnotationType() {
-                    return Handle.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Handle> annotation,
-                                          AdviceType adviceType) {
-                    if (!target.getType().asErasure().isAssignableFrom(JavaType.METHOD_HANDLE.getTypeStub())) {
-                        throw new IllegalStateException("Cannot assign a MethodHandle to " + target);
-                    }
-                    return new ForHandle(annotation.getValue(TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                            annotation.getValue(OWNER).resolve(TypeDescription.class),
-                            annotation.getValue(NAME).resolve(String.class),
-                            annotation.getValue(RETURN_TYPE).resolve(TypeDescription.class),
-                            Arrays.asList(annotation.getValue(PARAMETER_TYPES).resolve(TypeDescription[].class)));
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Handle> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -3893,15 +2893,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             private final boolean invokedynamic;
 
-            public ForDynamicConstant(String name,
-                                      TypeDescription typeDescription,
-                                      JavaConstant.MethodHandle.HandleType bootstrapType,
-                                      TypeDescription bootstrapOwner,
-                                      String bootstrapName,
-                                      TypeDescription bootstrapReturnType,
-                                      List<? extends TypeDescription> bootstrapParameterTypes,
-                                      List<JavaConstant> arguments,
-                                      boolean invokedynamic) {
+            public ForDynamicConstant(String name, TypeDescription typeDescription, JavaConstant.MethodHandle.HandleType bootstrapType, TypeDescription bootstrapOwner, String bootstrapName, TypeDescription bootstrapReturnType, List<? extends TypeDescription> bootstrapParameterTypes, List<JavaConstant> arguments, boolean invokedynamic) {
                 this.name = name;
                 this.typeDescription = typeDescription;
                 this.bootstrapType = bootstrapType;
@@ -3913,34 +2905,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.invokedynamic = invokedynamic;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                TypeDescription bootstrapOwner = this.bootstrapOwner.represents(void.class) ? instrumentedType : this.bootstrapOwner;
-                if (invokedynamic) {
-                    return new Target.ForStackManipulation(new Invokedynamic(name,
-                            JavaConstant.MethodType.of(typeDescription),
-                            new JavaConstant.MethodHandle(bootstrapType,
-                                    bootstrapOwner,
-                                    bootstrapName,
-                                    bootstrapReturnType,
-                                    bootstrapParameterTypes),
-                            arguments));
-                } else {
-                    return new Target.ForStackManipulation(new JavaConstantValue(new JavaConstant.Dynamic(name,
-                            typeDescription,
-                            new JavaConstant.MethodHandle(bootstrapType,
-                                    bootstrapOwner,
-                                    bootstrapName,
-                                    bootstrapReturnType,
-                                    bootstrapParameterTypes),
-                            arguments)));
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4002,28 +2968,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     INVOKEDYNAMIC = methods.filter(named("invokedynamic")).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<DynamicConstant> getAnnotationType() {
-                    return DynamicConstant.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<DynamicConstant> annotation,
-                                          AdviceType adviceType) {
-                    return new ForDynamicConstant(annotation.getValue(NAME).resolve(String.class),
-                            target.getType().asErasure(),
-                            annotation.getValue(BOOTSTRAP_TYPE).resolve(EnumerationDescription.class).load(JavaConstant.MethodHandle.HandleType.class),
-                            annotation.getValue(BOOTSTRAP_OWNER).resolve(TypeDescription.class),
-                            annotation.getValue(BOOTSTRAP_NAME).resolve(String.class),
-                            annotation.getValue(BOOTSTRAP_RETURN_TYPE).resolve(TypeDescription.class),
-                            Arrays.asList(annotation.getValue(BOOTSTRAP_PARAMETER_TYPES).resolve(TypeDescription[].class)),
-                            Collections.<JavaConstant>emptyList(),
-                            annotation.getValue(INVOKEDYNAMIC).resolve(Boolean.class));
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<DynamicConstant> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4048,15 +2998,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.target = target;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                return new Target.ForDefaultValue.ReadWrite(target);
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4069,20 +3012,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Unused> getAnnotationType() {
-                    return Unused.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Unused> annotation,
-                                          AdviceType adviceType) {
-                    return new ForUnusedValue(target.getType());
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Unused> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4098,37 +3033,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                return new Target.ForDefaultValue.ReadOnly(instrumentedMethod.getReturnType(), assigner.assign(instrumentedMethod.getReturnType(),
-                        TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class),
-                        Assigner.Typing.DYNAMIC));
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Class<StubValue> getAnnotationType() {
-                return StubValue.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                      AnnotationDescription.Loadable<StubValue> annotation,
-                                      AdviceType adviceType) {
-                if (!target.getType().represents(Object.class)) {
-                    throw new IllegalStateException("Cannot use StubValue on non-Object parameter type " + target);
-                } else {
-                    return this;
-                }
+            public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<StubValue> annotation, AdviceType adviceType) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -4166,10 +3080,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The represented annotation.
              */
             protected ForEnterValue(TypeDescription.Generic target, TypeDescription.Generic enterType, AnnotationDescription.Loadable<Enter> annotation) {
-                this(target,
-                        enterType,
-                        annotation.getValue(Factory.ENTER_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.ENTER_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                this(target, enterType, annotation.getValue(Factory.ENTER_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.ENTER_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
             }
 
             /**
@@ -4187,26 +3098,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation readAssignment = assigner.assign(enterType, target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + enterType + " to " + target);
-                } else if (readOnly) {
-                    return new Target.ForVariable.ReadOnly(target, argumentHandler.enter(), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, enterType, typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + target + " to " + enterType);
-                    }
-                    return new Target.ForVariable.ReadWrite(target, argumentHandler.enter(), readAssignment, writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4245,36 +3138,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.enterType = enterType;
                 }
 
-                /**
-                 * Creates a new factory for creating a {@link ForEnterValue} offset mapping.
-                 *
-                 * @param typeDefinition The supplied type of the enter advice.
-                 * @return An appropriate offset mapping factory.
-                 */
                 protected static OffsetMapping.Factory<Enter> of(TypeDefinition typeDefinition) {
-                    return typeDefinition.represents(void.class)
-                            ? new Illegal<Enter>(Enter.class)
-                            : new Factory(typeDefinition);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Enter> getAnnotationType() {
-                    return Enter.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Enter> annotation,
-                                          AdviceType adviceType) {
-                    if (adviceType.isDelegation() && !annotation.getValue(ENTER_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot use writable " + target + " on read-only parameter");
-                    } else {
-                        return new ForEnterValue(target.getType(), enterType.asGenericType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Enter> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4313,10 +3186,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The represented annotation.
              */
             protected ForExitValue(TypeDescription.Generic target, TypeDescription.Generic exitType, AnnotationDescription.Loadable<Exit> annotation) {
-                this(target,
-                        exitType,
-                        annotation.getValue(Factory.EXIT_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.EXIT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                this(target, exitType, annotation.getValue(Factory.EXIT_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.EXIT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
             }
 
             /**
@@ -4334,26 +3204,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation readAssignment = assigner.assign(exitType, target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + exitType + " to " + target);
-                } else if (readOnly) {
-                    return new Target.ForVariable.ReadOnly(target, argumentHandler.exit(), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, exitType, typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + target + " to " + exitType);
-                    }
-                    return new Target.ForVariable.ReadWrite(target, argumentHandler.exit(), readAssignment, writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4395,36 +3247,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.exitType = exitType;
                 }
 
-                /**
-                 * Creates a new factory for creating a {@link ForExitValue} offset mapping.
-                 *
-                 * @param typeDefinition The supplied type of the enter method.
-                 * @return An appropriate offset mapping factory.
-                 */
                 protected static OffsetMapping.Factory<Exit> of(TypeDefinition typeDefinition) {
-                    return typeDefinition.represents(void.class)
-                            ? new Illegal<Exit>(Exit.class)
-                            : new Factory(typeDefinition);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Exit> getAnnotationType() {
-                    return Exit.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Exit> annotation,
-                                          AdviceType adviceType) {
-                    if (adviceType.isDelegation() && !annotation.getValue(EXIT_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot use writable " + target + " on read-only parameter");
-                    } else {
-                        return new ForExitValue(target.getType(), exitType.asGenericType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Exit> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4463,21 +3295,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.name = name;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation readAssignment = assigner.assign(localType, target, Assigner.Typing.STATIC);
-                StackManipulation writeAssignment = assigner.assign(target, localType, Assigner.Typing.STATIC);
-                if (!readAssignment.isValid() || !writeAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + localType + " to " + target);
-                } else {
-                    return new Target.ForVariable.ReadWrite(target, argumentHandler.named(name), readAssignment, writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4489,10 +3308,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 /**
                  * A description of the {@link Local#value()} method.
                  */
-                protected static final MethodDescription.InDefinedShape LOCAL_VALUE = TypeDescription.ForLoadedType.of(Local.class)
-                        .getDeclaredMethods()
-                        .filter(named("value"))
-                        .getOnly();
+                protected static final MethodDescription.InDefinedShape LOCAL_VALUE = TypeDescription.ForLoadedType.of(Local.class).getDeclaredMethods().filter(named("value")).getOnly();
 
                 /**
                  * The mapping of type names to their type that are available.
@@ -4508,25 +3324,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.namedTypes = namedTypes;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Local> getAnnotationType() {
-                    return Local.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Local> annotation,
-                                          AdviceType adviceType) {
-                    String name = annotation.getValue(LOCAL_VALUE).resolve(String.class);
-                    TypeDefinition namedType = namedTypes.get(name);
-                    if (namedType == null) {
-                        throw new IllegalStateException("Named local variable is unknown: " + name);
-                    }
-                    return new ForLocalValue(target.getType(), namedType.asGenericType(), name);
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Local> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4559,9 +3362,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The annotation being bound.
              */
             protected ForReturnValue(TypeDescription.Generic target, AnnotationDescription.Loadable<Return> annotation) {
-                this(target,
-                        annotation.getValue(Factory.RETURN_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.RETURN_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                this(target, annotation.getValue(Factory.RETURN_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.RETURN_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
             }
 
             /**
@@ -4577,30 +3378,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation readAssignment = assigner.assign(instrumentedMethod.getReturnType(), target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + instrumentedMethod.getReturnType() + " to " + target);
-                } else if (readOnly) {
-                    return instrumentedMethod.getReturnType().represents(void.class)
-                            ? new Target.ForDefaultValue.ReadOnly(target)
-                            : new Target.ForVariable.ReadOnly(instrumentedMethod.getReturnType(), argumentHandler.returned(), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, instrumentedMethod.getReturnType(), typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + target + " to " + instrumentedMethod.getReturnType());
-                    }
-                    return instrumentedMethod.getReturnType().represents(void.class)
-                            ? new Target.ForDefaultValue.ReadWrite(target)
-                            : new Target.ForVariable.ReadWrite(instrumentedMethod.getReturnType(), argumentHandler.returned(), readAssignment, writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4632,24 +3411,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     RETURN_TYPING = methods.filter(named("typing")).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Return> getAnnotationType() {
-                    return Return.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Return> annotation,
-                                          AdviceType adviceType) {
-                    if (adviceType.isDelegation() && !annotation.getValue(RETURN_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot write return value for " + target + " in read-only context");
-                    } else {
-                        return new ForReturnValue(target.getType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Return> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4682,9 +3449,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param annotation The annotation to bind.
              */
             protected ForThrowable(TypeDescription.Generic target, AnnotationDescription.Loadable<Thrown> annotation) {
-                this(target,
-                        annotation.getValue(Factory.THROWN_READ_ONLY).resolve(Boolean.class),
-                        annotation.getValue(Factory.THROWN_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
+                this(target, annotation.getValue(Factory.THROWN_READ_ONLY).resolve(Boolean.class), annotation.getValue(Factory.THROWN_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class));
             }
 
             /**
@@ -4700,26 +3465,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation readAssignment = assigner.assign(TypeDescription.ForLoadedType.of(Throwable.class).asGenericType(), target, typing);
-                if (!readAssignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign Throwable to " + target);
-                } else if (readOnly) {
-                    return new Target.ForVariable.ReadOnly(TypeDescription.ForLoadedType.of(Throwable.class), argumentHandler.thrown(), readAssignment);
-                } else {
-                    StackManipulation writeAssignment = assigner.assign(target, TypeDescription.ForLoadedType.of(Throwable.class).asGenericType(), typing);
-                    if (!writeAssignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + target + " to Throwable");
-                    }
-                    return new Target.ForVariable.ReadWrite(TypeDescription.ForLoadedType.of(Throwable.class), argumentHandler.thrown(), readAssignment, writeAssignment);
-                }
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4751,39 +3498,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     THROWN_TYPING = methods.filter(named("typing")).getOnly();
                 }
 
-                /**
-                 * Resolves an appropriate offset mapping factory for the {@link Thrown} parameter annotation.
-                 *
-                 * @param adviceMethod The exit advice method, annotated with {@link OnMethodExit}.
-                 * @return An appropriate offset mapping factory.
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
                 protected static OffsetMapping.Factory<?> of(MethodDescription.InDefinedShape adviceMethod) {
-                    return adviceMethod.getDeclaredAnnotations()
-                            .ofType(OnMethodExit.class)
-                            .getValue(ON_THROWABLE)
-                            .resolve(TypeDescription.class)
-                            .represents(NoExceptionHandler.class) ? new OffsetMapping.Factory.Illegal<Thrown>(Thrown.class) : Factory.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<Thrown> getAnnotationType() {
-                    return Thrown.class;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<Thrown> annotation,
-                                          AdviceType adviceType) {
-                    if (adviceType.isDelegation() && !annotation.getValue(THROWN_READ_ONLY).resolve(Boolean.class)) {
-                        throw new IllegalStateException("Cannot use writable " + target + " on read-only parameter");
-                    } else {
-                        return new ForThrowable(target.getType(), annotation);
-                    }
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<Thrown> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -4822,29 +3547,15 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param targetType        The target type of the annotated parameter.
              * @param typing            The typing to apply.
              */
-            public ForStackManipulation(StackManipulation stackManipulation,
-                                        TypeDescription.Generic typeDescription,
-                                        TypeDescription.Generic targetType,
-                                        Assigner.Typing typing) {
+            public ForStackManipulation(StackManipulation stackManipulation, TypeDescription.Generic typeDescription, TypeDescription.Generic targetType, Assigner.Typing typing) {
                 this.stackManipulation = stackManipulation;
                 this.typeDescription = typeDescription;
                 this.targetType = targetType;
                 this.typing = typing;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation assignment = assigner.assign(typeDescription, targetType, typing);
-                if (!assignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + typeDescription + " to " + targetType);
-                }
-                return new Target.ForStackManipulation(new StackManipulation.Compound(stackManipulation, assignment));
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -4913,34 +3624,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.typeDescription = typeDescription;
                 }
 
-                /**
-                 * Creates a binding for a fixed {@link String}, a primitive value or a method handle or type.
-                 *
-                 * @param annotationType The annotation type.
-                 * @param value          The constant value to bind or {@code null} to bind the parameter type's default value.
-                 * @param <S>            The annotation type.
-                 * @return A factory for creating an offset mapping that binds the supplied value.
-                 */
                 public static <S extends Annotation> OffsetMapping.Factory<S> of(Class<S> annotationType, @MaybeNull Object value) {
-                    return value == null
-                            ? new OfDefaultValue<S>(annotationType)
-                            : new Factory<S>(annotationType, ConstantValue.Simple.wrap(value));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public OffsetMapping make(ParameterDescription.InDefinedShape target,
-                                          AnnotationDescription.Loadable<T> annotation,
-                                          AdviceType adviceType) {
-                    return new ForStackManipulation(stackManipulation, typeDescription, target.getType(), Assigner.Typing.STATIC);
+                public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -4966,18 +3659,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.annotationType = annotationType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    return new ForStackManipulation(DefaultValue.of(target.getType()), target.getType(), target.getType(), Assigner.Typing.STATIC);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -5010,44 +3697,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.property = property;
                 }
 
-                /**
-                 * Creates a factory for an offset mapping that binds an annotation property.
-                 *
-                 * @param annotationType The annotation type to bind.
-                 * @param property       The property to bind.
-                 * @param <S>            The annotation type.
-                 * @return A factory for binding a property of the annotation type.
-                 */
                 public static <S extends Annotation> OffsetMapping.Factory<S> of(Class<S> annotationType, String property) {
-                    if (!annotationType.isAnnotation()) {
-                        throw new IllegalArgumentException("Not an annotation type: " + annotationType);
-                    }
-                    try {
-                        return new OfAnnotationProperty<S>(annotationType, new MethodDescription.ForLoadedMethod(annotationType.getMethod(property)));
-                    } catch (NoSuchMethodException exception) {
-                        throw new IllegalArgumentException("Cannot find a property " + property + " on " + annotationType, exception);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    ConstantValue value = ConstantValue.Simple.wrapOrNull(annotation.getValue(property).resolve());
-                    if (value == null) {
-                        throw new IllegalStateException("Property does not represent a constant value: " + property);
-                    }
-                    return new ForStackManipulation(value.toStackManipulation(),
-                            value.getTypeDescription().asGenericType(),
-                            target.getType(),
-                            Assigner.Typing.STATIC);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -5087,32 +3746,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.arguments = arguments;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    if (!target.getType().isInterface()) {
-                        throw new IllegalArgumentException(target.getType() + " is not an interface");
-                    } else if (!target.getType().getInterfaces().isEmpty()) {
-                        throw new IllegalArgumentException(target.getType() + " must not extend other interfaces");
-                    } else if (!target.getType().isPublic()) {
-                        throw new IllegalArgumentException(target.getType() + " is mot public");
-                    }
-                    MethodList<?> methodCandidates = target.getType().getDeclaredMethods().filter(isAbstract());
-                    if (methodCandidates.size() != 1) {
-                        throw new IllegalArgumentException(target.getType() + " must declare exactly one abstract method");
-                    }
-                    return new ForStackManipulation(MethodInvocation.invoke(bootstrapMethod).dynamic(methodCandidates.getOnly().getInternalName(),
-                            target.getType().asErasure(),
-                            Collections.<TypeDescription>emptyList(),
-                            arguments), target.getType(), target.getType(), Assigner.Typing.STATIC);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -5151,19 +3790,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.deserialization = deserialization;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Target resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  Sort sort) {
-                StackManipulation assignment = assigner.assign(typeDescription.asGenericType(), target, Assigner.Typing.DYNAMIC);
-                if (!assignment.isValid()) {
-                    throw new IllegalStateException("Cannot assign " + typeDescription + " to " + target);
-                }
-                return new Target.ForStackManipulation(new StackManipulation.Compound(deserialization, assignment));
+            public Target resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, Sort sort) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -5202,35 +3830,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.deserialization = deserialization;
                 }
 
-                /**
-                 * Creates a factory for an offset mapping that loads the provided value.
-                 *
-                 * @param annotationType The annotation type to be bound.
-                 * @param target         The instance representing the value to be deserialized.
-                 * @param targetType     The target type as which to use the target value.
-                 * @param <S>            The annotation type the created factory binds.
-                 * @param <U>            The type of the -represented constant.
-                 * @return An appropriate offset mapping factory.
-                 */
                 public static <S extends Annotation, U extends Serializable> OffsetMapping.Factory<S> of(Class<S> annotationType, U target, Class<? super U> targetType) {
-                    if (!targetType.isInstance(target)) {
-                        throw new IllegalArgumentException(target + " is no instance of " + targetType);
-                    }
-                    return new Factory<S>(annotationType, TypeDescription.ForLoadedType.of(targetType), SerializedConstant.of(target));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Class<T> getAnnotationType() {
-                    return annotationType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public OffsetMapping make(ParameterDescription.InDefinedShape target, AnnotationDescription.Loadable<T> annotation, AdviceType adviceType) {
-                    return new ForSerializedValue(target.getType(), typeDescription, deserialization);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -5367,90 +3976,43 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param namedTypes         A mapping of all available local variables by their name to their type.
                  * @param enterType          The enter type or {@code void} if no enter type is defined.
                  */
-                protected Default(MethodDescription instrumentedMethod,
-                                  TypeDefinition exitType,
-                                  SortedMap<String, TypeDefinition> namedTypes,
-                                  TypeDefinition enterType) {
+                protected Default(MethodDescription instrumentedMethod, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes, TypeDefinition enterType) {
                     this.instrumentedMethod = instrumentedMethod;
                     this.namedTypes = namedTypes;
                     this.exitType = exitType;
                     this.enterType = enterType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int exit() {
-                    return instrumentedMethod.getStackSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int named(String name) {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.headMap(name).values());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int enter() {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.values());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int returned() {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.values())
-                            + enterType.getStackSize().getSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int thrown() {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.values())
-                            + enterType.getStackSize().getSize()
-                            + instrumentedMethod.getReturnType().getStackSize().getSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ForAdvice bindEnter(MethodDescription.TypeToken typeToken) {
-                    return new ForAdvice.Default.ForMethodEnter(instrumentedMethod, typeToken, exitType, namedTypes);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ForAdvice bindExit(MethodDescription.TypeToken typeToken, boolean skipThrowable) {
-                    return new ForAdvice.Default.ForMethodExit(instrumentedMethod,
-                            typeToken,
-                            exitType,
-                            namedTypes,
-                            enterType,
-                            skipThrowable ? StackSize.ZERO : StackSize.SINGLE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public List<TypeDescription> getNamedTypes() {
-                    List<TypeDescription> namedTypes = new ArrayList<TypeDescription>(this.namedTypes.size());
-                    for (TypeDefinition typeDefinition : this.namedTypes.values()) {
-                        namedTypes.add(typeDefinition.asErasure());
-                    }
-                    return namedTypes;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5467,34 +4029,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param namedTypes         A mapping of all available local variables by their name to their type.
                      * @param enterType          The enter type or {@code void} if no enter type is defined.
                      */
-                    protected Simple(MethodDescription instrumentedMethod,
-                                     TypeDefinition exitType,
-                                     SortedMap<String, TypeDefinition> namedTypes,
-                                     TypeDefinition enterType) {
+                    protected Simple(MethodDescription instrumentedMethod, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes, TypeDefinition enterType) {
                         super(instrumentedMethod, exitType, namedTypes, enterType);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int argument(int offset) {
-                        return offset < instrumentedMethod.getStackSize()
-                                ? offset
-                                : offset + exitType.getStackSize().getSize() + StackSize.of(namedTypes.values()) + enterType.getStackSize().getSize();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isCopyingArguments() {
-                        return false;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int prepare(MethodVisitor methodVisitor) {
-                        return 0;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -5512,57 +4060,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param namedTypes         A mapping of all available local variables by their name to their type.
                      * @param enterType          The enter type or {@code void} if no enter type is defined.
                      */
-                    protected Copying(MethodDescription instrumentedMethod,
-                                      TypeDefinition exitType,
-                                      SortedMap<String, TypeDefinition> namedTypes,
-                                      TypeDefinition enterType) {
+                    protected Copying(MethodDescription instrumentedMethod, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes, TypeDefinition enterType) {
                         super(instrumentedMethod, exitType, namedTypes, enterType);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int argument(int offset) {
-                        return instrumentedMethod.getStackSize()
-                                + exitType.getStackSize().getSize()
-                                + StackSize.of(namedTypes.values())
-                                + enterType.getStackSize().getSize()
-                                + offset;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isCopyingArguments() {
-                        return true;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int prepare(MethodVisitor methodVisitor) {
-                        StackSize stackSize;
-                        if (!instrumentedMethod.isStatic()) {
-                            methodVisitor.visitVarInsn(Opcodes.ALOAD, 0);
-                            methodVisitor.visitVarInsn(Opcodes.ASTORE, instrumentedMethod.getStackSize()
-                                    + exitType.getStackSize().getSize()
-                                    + StackSize.of(namedTypes.values())
-                                    + enterType.getStackSize().getSize());
-                            stackSize = StackSize.SINGLE;
-                        } else {
-                            stackSize = StackSize.ZERO;
-                        }
-                        for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                            Type type = Type.getType(parameterDescription.getType().asErasure().getDescriptor());
-                            methodVisitor.visitVarInsn(type.getOpcode(Opcodes.ILOAD), parameterDescription.getOffset());
-                            methodVisitor.visitVarInsn(type.getOpcode(Opcodes.ISTORE), instrumentedMethod.getStackSize()
-                                    + exitType.getStackSize().getSize()
-                                    + StackSize.of(namedTypes.values())
-                                    + enterType.getStackSize().getSize()
-                                    + parameterDescription.getOffset());
-                            stackSize = stackSize.maximum(parameterDescription.getType().getStackSize());
-                        }
-                        return stackSize.getSize();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -5614,46 +4125,27 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param exitType           The exit type or {@code void} if no exit type is defined.
                  * @param namedTypes         A mapping of all available local variables by their name to their type.
                  */
-                protected Default(MethodDescription instrumentedMethod,
-                                  MethodDescription.TypeToken typeToken,
-                                  TypeDefinition exitType,
-                                  SortedMap<String, TypeDefinition> namedTypes) {
+                protected Default(MethodDescription instrumentedMethod, MethodDescription.TypeToken typeToken, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes) {
                     this.instrumentedMethod = instrumentedMethod;
                     this.typeToken = typeToken;
                     this.exitType = exitType;
                     this.namedTypes = namedTypes;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int argument(int offset) {
-                    return offset;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int exit() {
-                    return instrumentedMethod.getStackSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int named(String name) {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.headMap(name).values());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int enter() {
-                    return instrumentedMethod.getStackSize()
-                            + exitType.getStackSize().getSize()
-                            + StackSize.of(namedTypes.values());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -5670,35 +4162,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exitType           The exit type or {@code void} if no exit type is defined.
                      * @param namedTypes         A mapping of all available local variables by their name to their type.
                      */
-                    protected ForMethodEnter(MethodDescription instrumentedMethod,
-                                             MethodDescription.TypeToken typeToken,
-                                             TypeDefinition exitType,
-                                             SortedMap<String, TypeDefinition> namedTypes) {
+                    protected ForMethodEnter(MethodDescription instrumentedMethod, MethodDescription.TypeToken typeToken, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes) {
                         super(instrumentedMethod, typeToken, exitType, namedTypes);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int returned() {
-                        throw new IllegalStateException("Cannot resolve the return value offset during enter advice");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int thrown() {
-                        throw new IllegalStateException("Cannot resolve the thrown value offset during enter advice");
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int mapped(int offset) {
-                        return instrumentedMethod.getStackSize()
-                                + exitType.getStackSize().getSize()
-                                + StackSize.of(namedTypes.values())
-                                - StackSize.of(typeToken.getParameterTypes()) + offset;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -5728,50 +4205,22 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param enterType          The enter type or {@code void} if no enter type is defined.
                      * @param throwableSize      The stack size of a possibly stored throwable.
                      */
-                    protected ForMethodExit(MethodDescription instrumentedMethod,
-                                            MethodDescription.TypeToken typeToken,
-                                            TypeDefinition exitType,
-                                            SortedMap<String, TypeDefinition> namedTypes,
-                                            TypeDefinition enterType,
-                                            StackSize throwableSize) {
+                    protected ForMethodExit(MethodDescription instrumentedMethod, MethodDescription.TypeToken typeToken, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes, TypeDefinition enterType, StackSize throwableSize) {
                         super(instrumentedMethod, typeToken, exitType, namedTypes);
                         this.enterType = enterType;
                         this.throwableSize = throwableSize;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int returned() {
-                        return instrumentedMethod.getStackSize()
-                                + exitType.getStackSize().getSize()
-                                + StackSize.of(namedTypes.values())
-                                + enterType.getStackSize().getSize();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int thrown() {
-                        return instrumentedMethod.getStackSize()
-                                + exitType.getStackSize().getSize()
-                                + StackSize.of(namedTypes.values())
-                                + enterType.getStackSize().getSize()
-                                + instrumentedMethod.getReturnType().getStackSize().getSize();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int mapped(int offset) {
-                        return instrumentedMethod.getStackSize()
-                                + exitType.getStackSize().getSize()
-                                + StackSize.of(namedTypes.values())
-                                + enterType.getStackSize().getSize()
-                                + instrumentedMethod.getReturnType().getStackSize().getSize()
-                                + throwableSize.getSize()
-                                - StackSize.of(typeToken.getParameterTypes())
-                                + offset;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -5786,33 +4235,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * A factory for creating a simple argument handler.
              */
             SIMPLE {
-                @Override
-                protected ForInstrumentedMethod resolve(MethodDescription instrumentedMethod,
-                                                        TypeDefinition enterType,
-                                                        TypeDefinition exitType,
-                                                        SortedMap<String, TypeDefinition> namedTypes) {
-                    return new ForInstrumentedMethod.Default.Simple(instrumentedMethod,
-                            exitType,
-                            namedTypes,
-                            enterType);
-                }
-            },
 
+                @Override
+                protected ForInstrumentedMethod resolve(MethodDescription instrumentedMethod, TypeDefinition enterType, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * A factory for creating an argument handler that copies all arguments before executing the instrumented method.
              */
             COPYING {
+
                 @Override
-                protected ForInstrumentedMethod resolve(MethodDescription instrumentedMethod,
-                                                        TypeDefinition enterType,
-                                                        TypeDefinition exitType,
-                                                        SortedMap<String, TypeDefinition> namedTypes) {
-                    return new ForInstrumentedMethod.Default.Copying(instrumentedMethod,
-                            exitType,
-                            namedTypes,
-                            enterType);
+                protected ForInstrumentedMethod resolve(MethodDescription instrumentedMethod, TypeDefinition enterType, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-            };
+            }
+            ;
 
             /**
              * Creates an argument handler.
@@ -5823,10 +4263,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param namedTypes         A mapping of all available local variables by their name to their type.
              * @return An argument handler for the instrumented method.
              */
-            protected abstract ForInstrumentedMethod resolve(MethodDescription instrumentedMethod,
-                                                             TypeDefinition enterType,
-                                                             TypeDefinition exitType,
-                                                             SortedMap<String, TypeDefinition> namedTypes);
+            protected abstract ForInstrumentedMethod resolve(MethodDescription instrumentedMethod, TypeDefinition enterType, TypeDefinition exitType, SortedMap<String, TypeDefinition> namedTypes);
         }
     }
 
@@ -5860,12 +4297,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param exceptionHandler     The exception handler that is resolved for the instrumented method.
          * @return The stack manipulation to apply.
          */
-        StackManipulation resolve(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  Assigner assigner,
-                                  ArgumentHandler argumentHandler,
-                                  StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                  StackManipulation exceptionHandler);
+        StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, StackManipulation exceptionHandler);
 
         /**
          * A factory for creating a {@link PostProcessor}.
@@ -5918,15 +4350,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     }
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public PostProcessor make(List<? extends AnnotationDescription> annotations, TypeDescription returnType, boolean exit) {
-                    List<PostProcessor> postProcessors = new ArrayList<PostProcessor>(factories.size());
-                    for (Factory factory : factories) {
-                        postProcessors.add(factory.make(annotations, returnType, exit));
-                    }
-                    return new PostProcessor.Compound(postProcessors);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -5941,23 +4366,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(TypeDescription instrumentedType,
-                                             MethodDescription instrumentedMethod,
-                                             Assigner assigner,
-                                             ArgumentHandler argumentHandler,
-                                             StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                             StackManipulation exceptionHandler) {
-                return StackManipulation.Trivial.INSTANCE;
+            public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, StackManipulation exceptionHandler) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public PostProcessor make(List<? extends AnnotationDescription> annotations, TypeDescription returnType, boolean exit) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -5981,25 +4395,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.postProcessors = postProcessors;
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public StackManipulation resolve(TypeDescription instrumentedType,
-                                             MethodDescription instrumentedMethod,
-                                             Assigner assigner,
-                                             ArgumentHandler argumentHandler,
-                                             StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                             StackManipulation exceptionHandler) {
-                List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(postProcessors.size());
-                for (PostProcessor postProcessor : postProcessors) {
-                    stackManipulations.add(postProcessor.resolve(instrumentedType,
-                            instrumentedMethod,
-                            assigner,
-                            argumentHandler,
-                            stackMapFrameHandler,
-                            exceptionHandler));
-                }
-                return new StackManipulation.Compound(stackManipulations);
+            public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, StackManipulation exceptionHandler) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -6068,27 +4465,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.adviceMethod = adviceMethod;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                return MethodInvocation.invoke(adviceMethod);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.TypeToken getTypeToken() {
-                return adviceMethod.asTypeToken();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void assertVisibility(TypeDescription instrumentedType) {
-                if (!adviceMethod.isVisibleTo(instrumentedType)) {
-                    throw new IllegalStateException(adviceMethod + " is not visible to " + instrumentedType);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6101,11 +4487,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Delegator make(MethodDescription.InDefinedShape adviceMethod, boolean exit) {
-                    return new ForRegularInvocation(adviceMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6138,63 +4521,26 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param signatureToken  The advice method's signature token.
              * @param resolver        A resolver to provide the arguments to the bootstrap method.
              */
-            protected ForDynamicInvocation(MethodDescription.InDefinedShape bootstrapMethod,
-                                           MethodDescription.SignatureToken signatureToken,
-                                           BootstrapArgumentResolver resolver) {
+            protected ForDynamicInvocation(MethodDescription.InDefinedShape bootstrapMethod, MethodDescription.SignatureToken signatureToken, BootstrapArgumentResolver resolver) {
                 this.bootstrapMethod = bootstrapMethod;
                 this.signatureToken = signatureToken;
                 this.resolver = resolver;
             }
 
-            /**
-             * Creates a new dynamic invocation delegator.
-             *
-             * @param bootstrapMethod The bootstrap method or constructor.
-             * @param resolverFactory A resolver factory to provide the arguments to the bootstrap method.
-             * @param visitor         A visitor to apply to the parameter types prior to resolving the {@code MethodType}
-             *                        that is passed to the bootstrap method. The supplied types might not be available
-             *                        to the instrumented type what might make it necessary to camouflage them to avoid
-             *                        class loading errors. The actual type should then rather be passed in a different
-             *                        format by the supplied {@link BootstrapArgumentResolver}.
-             * @return An appropriate delegator.
-             */
-            protected static Delegator.Factory of(MethodDescription.InDefinedShape bootstrapMethod,
-                                                  BootstrapArgumentResolver.Factory resolverFactory,
-                                                  TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-                if (!bootstrapMethod.isInvokeBootstrap()) {
-                    throw new IllegalArgumentException("Not a suitable bootstrap target: " + bootstrapMethod);
-                }
-                return new Factory(bootstrapMethod, resolverFactory, visitor);
+            protected static Delegator.Factory of(MethodDescription.InDefinedShape bootstrapMethod, BootstrapArgumentResolver.Factory resolverFactory, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation apply(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                List<JavaConstant> constants = resolver.resolve(instrumentedType, instrumentedMethod);
-                if (!bootstrapMethod.isInvokeBootstrap(TypeList.Explicit.of(constants))) {
-                    throw new IllegalStateException("Cannot invoke " + bootstrapMethod + " with arguments: " + constants);
-                }
-                return MethodInvocation.invoke(bootstrapMethod).dynamic(signatureToken.getName(),
-                        signatureToken.getReturnType(),
-                        signatureToken.getParameterTypes(),
-                        constants);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.TypeToken getTypeToken() {
-                return signatureToken.asTypeToken();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void assertVisibility(TypeDescription instrumentedType) {
-                if (!bootstrapMethod.isVisibleTo(instrumentedType)) {
-                    throw new IllegalStateException(bootstrapMethod + " is not visible to " + instrumentedType);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6233,23 +4579,14 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  *                        class loading errors. The actual type should then rather be passed in a different
                  *                        format by the supplied {@link BootstrapArgumentResolver}.
                  */
-                protected Factory(MethodDescription.InDefinedShape bootstrapMethod,
-                                  BootstrapArgumentResolver.Factory resolverFactory,
-                                  TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+                protected Factory(MethodDescription.InDefinedShape bootstrapMethod, BootstrapArgumentResolver.Factory resolverFactory, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
                     this.bootstrapMethod = bootstrapMethod;
                     this.resolverFactory = resolverFactory;
                     this.visitor = visitor;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Delegator make(MethodDescription.InDefinedShape adviceMethod, boolean exit) {
-                    return new ForDynamicInvocation(bootstrapMethod,
-                            new MethodDescription.SignatureToken(adviceMethod.getInternalName(),
-                                    adviceMethod.getReturnType().accept(visitor).asErasure(),
-                                    adviceMethod.getParameters().asTypeList().accept(visitor).asErasures()),
-                            resolverFactory.resolve(adviceMethod, exit));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6318,22 +4655,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.exit = exit;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public List<JavaConstant> resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod) {
-                if (instrumentedMethod.isTypeInitializer()) {
-                    return Arrays.asList(JavaConstant.Simple.ofLoaded(adviceMethod.getDeclaringType().getName()),
-                            JavaConstant.Simple.ofLoaded(exit ? 1 : 0),
-                            JavaConstant.Simple.of(instrumentedType),
-                            JavaConstant.Simple.ofLoaded(instrumentedMethod.getInternalName()));
-                } else {
-                    return Arrays.asList(JavaConstant.Simple.ofLoaded(adviceMethod.getDeclaringType().getName()),
-                            JavaConstant.Simple.ofLoaded(exit ? 1 : 0),
-                            JavaConstant.Simple.of(instrumentedType),
-                            JavaConstant.Simple.ofLoaded(instrumentedMethod.getInternalName()),
-                            JavaConstant.MethodHandle.of(instrumentedMethod.asDefined()));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6346,11 +4669,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public BootstrapArgumentResolver resolve(MethodDescription.InDefinedShape adviceMethod, boolean exit) {
-                    return new ForDefaultValues(adviceMethod, exit);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6457,67 +4777,40 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public ForAdvice bindEnter(MethodDescription.TypeToken typeToken) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int compoundStackSize(int stackSize) {
-                return UNDEFINED_SIZE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int compoundLocalVariableLength(int localVariableLength) {
-                return UNDEFINED_SIZE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireStackSize(int stackSize) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireLocalVariableLength(int localVariableLength) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireStackSizePadding(int stackSizePadding) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireLocalVariableLengthPadding(int localVariableLengthPadding) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void recordMaxima(int stackSize, int localVariableLength) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -6564,78 +4857,35 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param preMethodTypes     A list of virtual method arguments that are available before the instrumented method is executed.
              * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
              */
-            protected Default(MethodDescription instrumentedMethod,
-                              List<? extends TypeDescription> initialTypes,
-                              List<? extends TypeDescription> preMethodTypes,
-                              List<? extends TypeDescription> postMethodTypes) {
+            protected Default(MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes) {
                 this.instrumentedMethod = instrumentedMethod;
                 this.initialTypes = initialTypes;
                 this.preMethodTypes = preMethodTypes;
                 this.postMethodTypes = postMethodTypes;
             }
 
-            /**
-             * Creates a method size handler applicable for the given instrumented method.
-             *
-             * @param instrumentedMethod The instrumented method.
-             * @param initialTypes       A list of virtual method arguments that are explicitly added before any code execution.
-             * @param preMethodTypes     A list of virtual method arguments that are available before the instrumented method is executed.
-             * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
-             * @param copyArguments      {@code true} if the original arguments are copied before invoking the instrumented method.
-             * @param writerFlags        The flags supplied to the ASM class writer.
-             * @return An appropriate method size handler.
-             */
-            protected static MethodSizeHandler.ForInstrumentedMethod of(MethodDescription instrumentedMethod,
-                                                                        List<? extends TypeDescription> initialTypes,
-                                                                        List<? extends TypeDescription> preMethodTypes,
-                                                                        List<? extends TypeDescription> postMethodTypes,
-                                                                        boolean copyArguments,
-                                                                        int writerFlags) {
-                if ((writerFlags & (ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES)) != 0) {
-                    return NoOp.INSTANCE;
-                } else if (copyArguments) {
-                    return new WithCopiedArguments(instrumentedMethod, initialTypes, preMethodTypes, postMethodTypes);
-                } else {
-                    return new WithRetainedArguments(instrumentedMethod, initialTypes, preMethodTypes, postMethodTypes);
-                }
+            protected static MethodSizeHandler.ForInstrumentedMethod of(MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean copyArguments, int writerFlags) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodSizeHandler.ForAdvice bindEnter(MethodDescription.TypeToken typeToken) {
-                return new ForAdvice(typeToken, instrumentedMethod.getStackSize() + StackSize.of(initialTypes));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireStackSize(int stackSize) {
-                Default.this.stackSize = Math.max(this.stackSize, stackSize);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void requireLocalVariableLength(int localVariableLength) {
-                this.localVariableLength = Math.max(this.localVariableLength, localVariableLength);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int compoundStackSize(int stackSize) {
-                return Math.max(this.stackSize, stackSize);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int compoundLocalVariableLength(int localVariableLength) {
-                return Math.max(this.localVariableLength, localVariableLength
-                        + StackSize.of(postMethodTypes)
-                        + StackSize.of(initialTypes)
-                        + StackSize.of(preMethodTypes));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -6651,31 +4901,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param preMethodTypes     A list of virtual method arguments that are available before the instrumented method is executed.
                  * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
                  */
-                protected WithRetainedArguments(MethodDescription instrumentedMethod,
-                                                List<? extends TypeDescription> initialTypes,
-                                                List<? extends TypeDescription> preMethodTypes,
-                                                List<? extends TypeDescription> postMethodTypes) {
+                protected WithRetainedArguments(MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes) {
                     super(instrumentedMethod, initialTypes, preMethodTypes, postMethodTypes);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodSizeHandler.ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                    return new ForAdvice(typeToken, instrumentedMethod.getStackSize()
-                            + StackSize.of(postMethodTypes)
-                            + StackSize.of(initialTypes)
-                            + StackSize.of(preMethodTypes));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int compoundLocalVariableLength(int localVariableLength) {
-                    return Math.max(this.localVariableLength, localVariableLength
-                            + StackSize.of(postMethodTypes)
-                            + StackSize.of(initialTypes)
-                            + StackSize.of(preMethodTypes));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6692,32 +4927,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param preMethodTypes     A list of virtual method arguments that are available before the instrumented method is executed.
                  * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
                  */
-                protected WithCopiedArguments(MethodDescription instrumentedMethod,
-                                              List<? extends TypeDescription> initialTypes,
-                                              List<? extends TypeDescription> preMethodTypes,
-                                              List<? extends TypeDescription> postMethodTypes) {
+                protected WithCopiedArguments(MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes) {
                     super(instrumentedMethod, initialTypes, preMethodTypes, postMethodTypes);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public MethodSizeHandler.ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                    return new ForAdvice(typeToken, 2 * instrumentedMethod.getStackSize()
-                            + StackSize.of(initialTypes)
-                            + StackSize.of(preMethodTypes)
-                            + StackSize.of(postMethodTypes));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int compoundLocalVariableLength(int localVariableLength) {
-                    return Math.max(this.localVariableLength, localVariableLength
-                            + instrumentedMethod.getStackSize()
-                            + StackSize.of(postMethodTypes)
-                            + StackSize.of(initialTypes)
-                            + StackSize.of(preMethodTypes));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -6758,43 +4977,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.baseLocalVariableLength = baseLocalVariableLength;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void requireStackSize(int stackSize) {
-                    Default.this.requireStackSize(stackSize);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void requireLocalVariableLength(int localVariableLength) {
-                    Default.this.requireLocalVariableLength(localVariableLength);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void requireStackSizePadding(int stackSizePadding) {
-                    this.stackSizePadding = Math.max(this.stackSizePadding, stackSizePadding);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void requireLocalVariableLengthPadding(int localVariableLengthPadding) {
-                    this.localVariableLengthPadding = Math.max(this.localVariableLengthPadding, localVariableLengthPadding);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void recordMaxima(int stackSize, int localVariableLength) {
-                    Default.this.requireStackSize(stackSize + stackSizePadding);
-                    Default.this.requireLocalVariableLength(localVariableLength
-                            - StackSize.of(typeToken.getParameterTypes())
-                            + baseLocalVariableLength
-                            + localVariableLengthPadding);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -6815,12 +5015,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param stackSize           The size of the operand stack.
          * @param stack               An array containing the types of the current operand stack.
          */
-        void translateFrame(MethodVisitor methodVisitor,
-                            int type,
-                            int localVariableLength,
-                            @MaybeNull Object[] localVariable,
-                            int stackSize,
-                            @MaybeNull Object[] stack);
+        void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack);
 
         /**
          * Injects a frame indicating the beginning of a return value handler for the currently handled method.
@@ -6925,86 +5120,48 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public StackMapFrameHandler.ForAdvice bindEnter(MethodDescription.TypeToken typeToken) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackMapFrameHandler.ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getReaderHint() {
-                return ClassReader.SKIP_FRAMES;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public void translateFrame(MethodVisitor methodVisitor,
-                                       int type,
-                                       int localVariableLength,
-                                       @MaybeNull Object[] localVariable,
-                                       int stackSize,
-                                       @MaybeNull Object[] stack) {
-                /* do nothing */
+            public void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectReturnFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectExceptionFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectCompletionFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectInitializationFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectStartFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectPostCompletionFrame(MethodVisitor methodVisitor) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void injectIntermediateFrame(MethodVisitor methodVisitor, List<? extends TypeDescription> stack) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -7069,13 +5226,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
              * @param expandFrames       {@code true} if the meta data handler is expected to expand its frames.
              */
-            protected Default(TypeDescription instrumentedType,
-                              MethodDescription instrumentedMethod,
-                              List<? extends TypeDescription> initialTypes,
-                              List<? extends TypeDescription> latentTypes,
-                              List<? extends TypeDescription> preMethodTypes,
-                              List<? extends TypeDescription> postMethodTypes,
-                              boolean expandFrames) {
+            protected Default(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> latentTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean expandFrames) {
                 this.instrumentedType = instrumentedType;
                 this.instrumentedMethod = instrumentedMethod;
                 this.initialTypes = initialTypes;
@@ -7085,193 +5236,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.expandFrames = expandFrames;
             }
 
-            /**
-             * Creates an appropriate stack map frame handler for an instrumented method.
-             *
-             * @param instrumentedType   The instrumented type.
-             * @param instrumentedMethod The instrumented method.
-             * @param initialTypes       A list of virtual method arguments that are explicitly added before any code execution.
-             * @param latentTypes        A list of virtual arguments that are available after the enter advice method is executed.
-             * @param preMethodTypes     A list of virtual method arguments that are available before the instrumented method is executed.
-             * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
-             * @param exitAdvice         {@code true} if the current advice implies exit advice.
-             * @param copyArguments      {@code true} if the original arguments are copied before invoking the instrumented method.
-             * @param classFileVersion   The instrumented type's class file version.
-             * @param writerFlags        The flags supplied to the ASM writer.
-             * @param readerFlags        The reader flags supplied to the ASM reader.
-             * @return An appropriate stack map frame handler for an instrumented method.
-             */
-            protected static ForInstrumentedMethod of(TypeDescription instrumentedType,
-                                                      MethodDescription instrumentedMethod,
-                                                      List<? extends TypeDescription> initialTypes,
-                                                      List<? extends TypeDescription> latentTypes,
-                                                      List<? extends TypeDescription> preMethodTypes,
-                                                      List<? extends TypeDescription> postMethodTypes,
-                                                      boolean exitAdvice,
-                                                      boolean copyArguments,
-                                                      ClassFileVersion classFileVersion,
-                                                      int writerFlags,
-                                                      int readerFlags) {
-                if ((writerFlags & ClassWriter.COMPUTE_FRAMES) != 0 || classFileVersion.isLessThan(ClassFileVersion.JAVA_V6)) {
-                    return NoOp.INSTANCE;
-                } else if (!exitAdvice && initialTypes.isEmpty()) {
-                    return new Trivial(instrumentedType,
-                            instrumentedMethod,
-                            latentTypes,
-                            (readerFlags & ClassReader.EXPAND_FRAMES) != 0);
-                } else if (copyArguments) {
-                    return new WithPreservedArguments.WithArgumentCopy(instrumentedType,
-                            instrumentedMethod,
-                            initialTypes,
-                            latentTypes,
-                            preMethodTypes,
-                            postMethodTypes,
-                            (readerFlags & ClassReader.EXPAND_FRAMES) != 0);
-                } else {
-                    return new WithPreservedArguments.WithoutArgumentCopy(instrumentedType,
-                            instrumentedMethod,
-                            initialTypes,
-                            latentTypes,
-                            preMethodTypes,
-                            postMethodTypes,
-                            (readerFlags & ClassReader.EXPAND_FRAMES) != 0,
-                            !instrumentedMethod.isConstructor());
-                }
+            protected static ForInstrumentedMethod of(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> latentTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean exitAdvice, boolean copyArguments, ClassFileVersion classFileVersion, int writerFlags, int readerFlags) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackMapFrameHandler.ForAdvice bindEnter(MethodDescription.TypeToken typeToken) {
-                return new ForAdvice(typeToken, initialTypes, latentTypes, preMethodTypes, TranslationMode.ENTER, instrumentedMethod.isConstructor()
-                        ? Initialization.UNITIALIZED
-                        : Initialization.INITIALIZED);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getReaderHint() {
-                return expandFrames
-                        ? ClassReader.EXPAND_FRAMES
-                        : AsmVisitorWrapper.NO_FLAGS;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Translates a frame.
-             *
-             * @param methodVisitor       The method visitor to write the frame to.
-             * @param translationMode     The translation mode to apply.
-             * @param isStatic            {@code true} if the targeted type token represents a static method.
-             * @param typeToken           A type token for the method description for which the frame is written.
-             * @param additionalTypes     The additional types to consider part of the instrumented method's parameters.
-             * @param type                The frame's type.
-             * @param localVariableLength The local variable length.
-             * @param localVariable       An array containing the types of the current local variables.
-             * @param stackSize           The size of the operand stack.
-             * @param stack               An array containing the types of the current operand stack.
-             */
-            protected void translateFrame(MethodVisitor methodVisitor,
-                                          TranslationMode translationMode,
-                                          boolean isStatic,
-                                          MethodDescription.TypeToken typeToken,
-                                          List<? extends TypeDescription> additionalTypes,
-                                          int type,
-                                          int localVariableLength,
-                                          @MaybeNull Object[] localVariable,
-                                          int stackSize,
-                                          @MaybeNull Object[] stack) {
-                switch (type) {
-                    case Opcodes.F_SAME:
-                    case Opcodes.F_SAME1:
-                        break;
-                    case Opcodes.F_APPEND:
-                        currentFrameDivergence += localVariableLength;
-                        break;
-                    case Opcodes.F_CHOP:
-                        currentFrameDivergence -= localVariableLength;
-                        if (currentFrameDivergence < 0) {
-                            throw new IllegalStateException(typeToken + " dropped " + Math.abs(currentFrameDivergence) + " implicit frames");
-                        }
-                        break;
-                    case Opcodes.F_FULL:
-                    case Opcodes.F_NEW:
-                        if (typeToken.getParameterTypes().size() + (isStatic ? 0 : 1) > localVariableLength) {
-                            throw new IllegalStateException("Inconsistent frame length for " + typeToken + ": " + localVariableLength);
-                        }
-                        int offset;
-                        if (isStatic) {
-                            offset = 0;
-                        } else {
-                            if (!translationMode.isPossibleThisFrameValue(instrumentedType, instrumentedMethod, localVariable[0])) {
-                                throw new IllegalStateException(typeToken + " is inconsistent for 'this' reference: " + localVariable[0]);
-                            }
-                            offset = 1;
-                        }
-                        for (int index = 0; index < typeToken.getParameterTypes().size(); index++) {
-                            if (!Initialization.INITIALIZED.toFrame(typeToken.getParameterTypes().get(index)).equals(localVariable[index + offset])) {
-                                throw new IllegalStateException(typeToken + " is inconsistent at " + index + ": " + localVariable[index + offset]);
-                            }
-                        }
-                        Object[] translated = new Object[localVariableLength
-                                - (isStatic ? 0 : 1)
-                                - typeToken.getParameterTypes().size()
-                                + (instrumentedMethod.isStatic() ? 0 : 1)
-                                + instrumentedMethod.getParameters().size()
-                                + additionalTypes.size()];
-                        int index = translationMode.copy(instrumentedType, instrumentedMethod, localVariable, translated);
-                        for (TypeDescription typeDescription : additionalTypes) {
-                            translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                        }
-                        if (translated.length != index) {
-                            System.arraycopy(localVariable,
-                                    typeToken.getParameterTypes().size() + (isStatic ? 0 : 1),
-                                    translated,
-                                    index,
-                                    translated.length - index);
-                        }
-                        localVariableLength = translated.length;
-                        localVariable = translated;
-                        currentFrameDivergence = translated.length - index;
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Unexpected frame type: " + type);
-                }
-                methodVisitor.visitFrame(type, localVariableLength, localVariable, stackSize, stack);
+            protected void translateFrame(MethodVisitor methodVisitor, TranslationMode translationMode, boolean isStatic, MethodDescription.TypeToken typeToken, List<? extends TypeDescription> additionalTypes, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Injects a full stack map frame after the instrumented method has completed.
-             *
-             * @param methodVisitor  The method visitor onto which to write the stack map frame.
-             * @param initialization The initialization to apply when resolving a reference to the instance on which a non-static method is invoked.
-             * @param typesInArray   The types that were added to the local variable array additionally to the values of the instrumented method.
-             * @param typesOnStack   The types currently on the operand stack.
-             */
-            protected void injectFullFrame(MethodVisitor methodVisitor,
-                                           Initialization initialization,
-                                           List<? extends TypeDescription> typesInArray,
-                                           List<? extends TypeDescription> typesOnStack) {
-                Object[] localVariable = new Object[instrumentedMethod.getParameters().size()
-                        + (instrumentedMethod.isStatic() ? 0 : 1)
-                        + typesInArray.size()];
-                int index = 0;
-                if (!instrumentedMethod.isStatic()) {
-                    localVariable[index++] = initialization.toFrame(instrumentedType);
-                }
-                for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                }
-                for (TypeDescription typeDescription : typesInArray) {
-                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                }
-                index = 0;
-                Object[] stackType = new Object[typesOnStack.size()];
-                for (TypeDescription typeDescription : typesOnStack) {
-                    stackType[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                }
-                methodVisitor.visitFrame(expandFrames ? Opcodes.F_NEW : Opcodes.F_FULL, localVariable.length, localVariable, stackType.length, stackType);
-                currentFrameDivergence = 0;
+            protected void injectFullFrame(MethodVisitor methodVisitor, Initialization initialization, List<? extends TypeDescription> typesInArray, List<? extends TypeDescription> typesOnStack) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -7283,75 +5265,50 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * A translation mode that simply copies the original frames which are available when translating frames of the instrumented method.
                  */
                 COPY {
+
                     @Override
-                    protected int copy(TypeDescription instrumentedType,
-                                       MethodDescription instrumentedMethod,
-                                       Object[] localVariable,
-                                       Object[] translated) {
-                        int length = instrumentedMethod.getParameters().size() + (instrumentedMethod.isStatic() ? 0 : 1);
-                        System.arraycopy(localVariable, 0, translated, 0, length);
-                        return length;
+                    protected int copy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object[] localVariable, Object[] translated) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected boolean isPossibleThisFrameValue(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object frame) {
-                        return instrumentedMethod.isConstructor() && Opcodes.UNINITIALIZED_THIS.equals(frame) || Initialization.INITIALIZED.toFrame(instrumentedType).equals(frame);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A translation mode for the enter advice that considers that the {@code this} reference might not be initialized for a constructor.
                  */
                 ENTER {
+
                     @Override
-                    protected int copy(TypeDescription instrumentedType,
-                                       MethodDescription instrumentedMethod,
-                                       Object[] localVariable,
-                                       Object[] translated) {
-                        int index = 0;
-                        if (!instrumentedMethod.isStatic()) {
-                            translated[index++] = instrumentedMethod.isConstructor()
-                                    ? Opcodes.UNINITIALIZED_THIS
-                                    : Initialization.INITIALIZED.toFrame(instrumentedType);
-                        }
-                        for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                            translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                        }
-                        return index;
+                    protected int copy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object[] localVariable, Object[] translated) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected boolean isPossibleThisFrameValue(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object frame) {
-                        return instrumentedMethod.isConstructor()
-                                ? Opcodes.UNINITIALIZED_THIS.equals(frame)
-                                : Initialization.INITIALIZED.toFrame(instrumentedType).equals(frame);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A translation mode for an exit advice where the {@code this} reference is always initialized.
                  */
                 EXIT {
+
                     @Override
-                    protected int copy(TypeDescription instrumentedType,
-                                       MethodDescription instrumentedMethod,
-                                       Object[] localVariable,
-                                       Object[] translated) {
-                        int index = 0;
-                        if (!instrumentedMethod.isStatic()) {
-                            translated[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                        }
-                        for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                            translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                        }
-                        return index;
+                    protected int copy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object[] localVariable, Object[] translated) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected boolean isPossibleThisFrameValue(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object frame) {
-                        return Initialization.INITIALIZED.toFrame(instrumentedType).equals(frame);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * Copies the fixed parameters of the instrumented method onto the operand stack.
@@ -7362,10 +5319,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param translated         The array containing the translated frames.
                  * @return The amount of frames added to the translated frame array.
                  */
-                protected abstract int copy(TypeDescription instrumentedType,
-                                            MethodDescription instrumentedMethod,
-                                            Object[] localVariable,
-                                            Object[] translated);
+                protected abstract int copy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Object[] localVariable, Object[] translated);
 
                 /**
                  * Checks if a variable value in a stack map frame is a legal value for describing a {@code this} reference.
@@ -7387,42 +5341,22 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * Represents an uninitialized frame value within a constructor before invoking the super constructor.
                  */
                 UNITIALIZED {
-                    /**
-                     * {@inheritDoc}
-                     */
-                    protected Object toFrame(TypeDescription typeDescription) {
-                        if (typeDescription.isPrimitive()) {
-                            throw new IllegalArgumentException("Cannot assume primitive uninitialized value: " + typeDescription);
-                        }
-                        return Opcodes.UNINITIALIZED_THIS;
-                    }
-                },
 
+                    protected Object toFrame(TypeDescription typeDescription) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
+                    }
+                }
+                ,
                 /**
                  * Represents an initialized frame value.
                  */
                 INITIALIZED {
-                    /**
-                     * {@inheritDoc}
-                     */
+
                     protected Object toFrame(TypeDescription typeDescription) {
-                        if (typeDescription.represents(boolean.class)
-                                || typeDescription.represents(byte.class)
-                                || typeDescription.represents(short.class)
-                                || typeDescription.represents(char.class)
-                                || typeDescription.represents(int.class)) {
-                            return Opcodes.INTEGER;
-                        } else if (typeDescription.represents(long.class)) {
-                            return Opcodes.LONG;
-                        } else if (typeDescription.represents(float.class)) {
-                            return Opcodes.FLOAT;
-                        } else if (typeDescription.represents(double.class)) {
-                            return Opcodes.DOUBLE;
-                        } else {
-                            return typeDescription.getInternalName();
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * Initializes a frame value to its frame type.
@@ -7447,74 +5381,39 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param expandFrames       {@code true} if the meta data handler is expected to expand its frames.
                  */
                 protected Trivial(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> latentTypes, boolean expandFrames) {
-                    super(instrumentedType,
-                            instrumentedMethod,
-                            Collections.<TypeDescription>emptyList(),
-                            latentTypes,
-                            Collections.<TypeDescription>emptyList(),
-                            Collections.<TypeDescription>emptyList(),
-                            expandFrames);
+                    super(instrumentedType, instrumentedMethod, Collections.<TypeDescription>emptyList(), latentTypes, Collections.<TypeDescription>emptyList(), Collections.<TypeDescription>emptyList(), expandFrames);
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void translateFrame(MethodVisitor methodVisitor,
-                                           int type,
-                                           int localVariableLength,
-                                           @MaybeNull Object[] localVariable,
-                                           int stackSize,
-                                           @MaybeNull Object[] stack) {
-                    methodVisitor.visitFrame(type, localVariableLength, localVariable, stackSize, stack);
+                public void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackMapFrameHandler.ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                    throw new IllegalStateException("Did not expect exit advice " + typeToken + " for " + instrumentedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectReturnFrame(MethodVisitor methodVisitor) {
-                    throw new IllegalStateException("Did not expect return frame for " + instrumentedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectExceptionFrame(MethodVisitor methodVisitor) {
-                    throw new IllegalStateException("Did not expect exception frame for " + instrumentedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectCompletionFrame(MethodVisitor methodVisitor) {
-                    throw new IllegalStateException("Did not expect completion frame for " + instrumentedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectPostCompletionFrame(MethodVisitor methodVisitor) {
-                    throw new IllegalStateException("Did not expect post completion frame for " + instrumentedMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectInitializationFrame(MethodVisitor methodVisitor) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectStartFrame(MethodVisitor methodVisitor) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -7540,146 +5439,39 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param expandFrames                {@code true} if the meta data handler is expected to expand its frames.
                  * @param allowCompactCompletionFrame {@code true} if a completion frame for the method bust be a full frame to reflect an initialization change.
                  */
-                protected WithPreservedArguments(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 List<? extends TypeDescription> initialTypes,
-                                                 List<? extends TypeDescription> latentTypes,
-                                                 List<? extends TypeDescription> preMethodTypes,
-                                                 List<? extends TypeDescription> postMethodTypes,
-                                                 boolean expandFrames,
-                                                 boolean allowCompactCompletionFrame) {
+                protected WithPreservedArguments(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> latentTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean expandFrames, boolean allowCompactCompletionFrame) {
                     super(instrumentedType, instrumentedMethod, initialTypes, latentTypes, preMethodTypes, postMethodTypes, expandFrames);
                     this.allowCompactCompletionFrame = allowCompactCompletionFrame;
                 }
 
                 @Override
                 @SuppressFBWarnings(value = "RC_REF_COMPARISON_BAD_PRACTICE", justification = "ASM models frames by reference identity.")
-                protected void translateFrame(MethodVisitor methodVisitor,
-                                              TranslationMode translationMode,
-                                              boolean isStatic,
-                                              MethodDescription.TypeToken typeToken,
-                                              List<? extends TypeDescription> additionalTypes,
-                                              int type,
-                                              int localVariableLength,
-                                              @MaybeNull Object[] localVariable,
-                                              int stackSize,
-                                              @MaybeNull Object[] stack) {
-                    if (type == Opcodes.F_FULL && localVariableLength > 0 && localVariable[0] != Opcodes.UNINITIALIZED_THIS) {
-                        allowCompactCompletionFrame = true;
-                    }
-                    super.translateFrame(methodVisitor, translationMode, isStatic, typeToken, additionalTypes, type, localVariableLength, localVariable, stackSize, stack);
+                protected void translateFrame(MethodVisitor methodVisitor, TranslationMode translationMode, boolean isStatic, MethodDescription.TypeToken typeToken, List<? extends TypeDescription> additionalTypes, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public StackMapFrameHandler.ForAdvice bindExit(MethodDescription.TypeToken typeToken) {
-                    return new ForAdvice(typeToken,
-                            CompoundList.of(initialTypes, preMethodTypes, postMethodTypes),
-                            Collections.<TypeDescription>emptyList(),
-                            Collections.<TypeDescription>emptyList(),
-                            TranslationMode.EXIT,
-                            Initialization.INITIALIZED);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectReturnFrame(MethodVisitor methodVisitor) {
-                    if (!expandFrames && currentFrameDivergence == 0) {
-                        if (instrumentedMethod.getReturnType().represents(void.class)) {
-                            methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                        } else {
-                            methodVisitor.visitFrame(Opcodes.F_SAME1,
-                                    EMPTY.length,
-                                    EMPTY,
-                                    1,
-                                    new Object[]{Initialization.INITIALIZED.toFrame(instrumentedMethod.getReturnType().asErasure())});
-                        }
-                    } else {
-                        injectFullFrame(methodVisitor, Initialization.INITIALIZED, CompoundList.of(initialTypes, preMethodTypes),
-                                instrumentedMethod.getReturnType().represents(void.class)
-                                        ? Collections.<TypeDescription>emptyList()
-                                        : Collections.singletonList(instrumentedMethod.getReturnType().asErasure()));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectExceptionFrame(MethodVisitor methodVisitor) {
-                    if (!expandFrames && currentFrameDivergence == 0) {
-                        methodVisitor.visitFrame(Opcodes.F_SAME1, EMPTY.length, EMPTY, 1, new Object[]{Type.getInternalName(Throwable.class)});
-                    } else {
-                        injectFullFrame(methodVisitor, Initialization.INITIALIZED, CompoundList.of(initialTypes, preMethodTypes),
-                                Collections.singletonList(TypeDescription.ForLoadedType.of(Throwable.class)));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectCompletionFrame(MethodVisitor methodVisitor) {
-                    if (allowCompactCompletionFrame && !expandFrames && currentFrameDivergence == 0 && postMethodTypes.size() < 4) {
-                        if (postMethodTypes.isEmpty()) {
-                            methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                        } else {
-                            Object[] local = new Object[postMethodTypes.size()];
-                            int index = 0;
-                            for (TypeDescription typeDescription : postMethodTypes) {
-                                local[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            methodVisitor.visitFrame(Opcodes.F_APPEND, local.length, local, EMPTY.length, EMPTY);
-                        }
-                    } else {
-                        injectFullFrame(methodVisitor, Initialization.INITIALIZED, CompoundList.of(initialTypes, preMethodTypes, postMethodTypes),
-                                Collections.<TypeDescription>emptyList());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectPostCompletionFrame(MethodVisitor methodVisitor) {
-                    if (!expandFrames && currentFrameDivergence == 0) {
-                        methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                    } else {
-                        injectFullFrame(methodVisitor, Initialization.INITIALIZED, CompoundList.of(initialTypes, preMethodTypes, postMethodTypes),
-                                Collections.<TypeDescription>emptyList());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectInitializationFrame(MethodVisitor methodVisitor) {
-                    if (!initialTypes.isEmpty()) {
-                        if (!expandFrames && initialTypes.size() < 4) {
-                            Object[] localVariable = new Object[initialTypes.size()];
-                            int index = 0;
-                            for (TypeDescription typeDescription : initialTypes) {
-                                localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            methodVisitor.visitFrame(Opcodes.F_APPEND, localVariable.length, localVariable, EMPTY.length, EMPTY);
-                        } else {
-                            Object[] localVariable = new Object[(instrumentedMethod.isStatic() ? 0 : 1)
-                                    + instrumentedMethod.getParameters().size()
-                                    + initialTypes.size()];
-                            int index = 0;
-                            if (instrumentedMethod.isConstructor()) {
-                                localVariable[index++] = Opcodes.UNINITIALIZED_THIS;
-                            } else if (!instrumentedMethod.isStatic()) {
-                                localVariable[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                            }
-                            for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                                localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            for (TypeDescription typeDescription : initialTypes) {
-                                localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            methodVisitor.visitFrame(expandFrames ? Opcodes.F_NEW : Opcodes.F_FULL, localVariable.length, localVariable, EMPTY.length, EMPTY);
-                        }
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -7699,43 +5491,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param expandFrames                {@code true} if the meta data handler is expected to expand its frames.
                      * @param allowCompactCompletionFrame {@code true} if a completion frame for the method bust be a full frame to reflect an initialization change.
                      */
-                    protected WithoutArgumentCopy(TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  List<? extends TypeDescription> initialTypes,
-                                                  List<? extends TypeDescription> latentTypes,
-                                                  List<? extends TypeDescription> preMethodTypes,
-                                                  List<? extends TypeDescription> postMethodTypes,
-                                                  boolean expandFrames,
-                                                  boolean allowCompactCompletionFrame) {
+                    protected WithoutArgumentCopy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> latentTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean expandFrames, boolean allowCompactCompletionFrame) {
                         super(instrumentedType, instrumentedMethod, initialTypes, latentTypes, preMethodTypes, postMethodTypes, expandFrames, allowCompactCompletionFrame);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void injectStartFrame(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void translateFrame(MethodVisitor methodVisitor,
-                                               int type,
-                                               int localVariableLength,
-                                               @MaybeNull Object[] localVariable,
-                                               int stackSize,
-                                               @MaybeNull Object[] stack) {
-                        translateFrame(methodVisitor,
-                                TranslationMode.COPY,
-                                instrumentedMethod.isStatic(),
-                                instrumentedMethod.asTypeToken(),
-                                CompoundList.of(initialTypes, preMethodTypes),
-                                type,
-                                localVariableLength,
-                                localVariable,
-                                stackSize,
-                                stack);
+                    public void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -7755,130 +5520,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param postMethodTypes    A list of virtual method arguments that are available after the instrumented method has completed.
                      * @param expandFrames       {@code true} if the meta data handler is expected to expand its frames.
                      */
-                    protected WithArgumentCopy(TypeDescription instrumentedType,
-                                               MethodDescription instrumentedMethod,
-                                               List<? extends TypeDescription> initialTypes,
-                                               List<? extends TypeDescription> latentTypes,
-                                               List<? extends TypeDescription> preMethodTypes,
-                                               List<? extends TypeDescription> postMethodTypes,
-                                               boolean expandFrames) {
+                    protected WithArgumentCopy(TypeDescription instrumentedType, MethodDescription instrumentedMethod, List<? extends TypeDescription> initialTypes, List<? extends TypeDescription> latentTypes, List<? extends TypeDescription> preMethodTypes, List<? extends TypeDescription> postMethodTypes, boolean expandFrames) {
                         super(instrumentedType, instrumentedMethod, initialTypes, latentTypes, preMethodTypes, postMethodTypes, expandFrames, true);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void injectStartFrame(MethodVisitor methodVisitor) {
-                        if (!instrumentedMethod.isStatic() || !instrumentedMethod.getParameters().isEmpty()) {
-                            if (!expandFrames && (instrumentedMethod.isStatic() ? 0 : 1) + instrumentedMethod.getParameters().size() < 4) {
-                                Object[] localVariable = new Object[(instrumentedMethod.isStatic() ? 0 : 1) + instrumentedMethod.getParameters().size()];
-                                int index = 0;
-                                if (instrumentedMethod.isConstructor()) {
-                                    localVariable[index++] = Opcodes.UNINITIALIZED_THIS;
-                                } else if (!instrumentedMethod.isStatic()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                                }
-                                for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                methodVisitor.visitFrame(Opcodes.F_APPEND, localVariable.length, localVariable, EMPTY.length, EMPTY);
-                            } else {
-                                Object[] localVariable = new Object[(instrumentedMethod.isStatic() ? 0 : 2)
-                                        + instrumentedMethod.getParameters().size() * 2
-                                        + initialTypes.size()
-                                        + preMethodTypes.size()];
-                                int index = 0;
-                                if (instrumentedMethod.isConstructor()) {
-                                    localVariable[index++] = Opcodes.UNINITIALIZED_THIS;
-                                } else if (!instrumentedMethod.isStatic()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                                }
-                                for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                for (TypeDescription typeDescription : initialTypes) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                for (TypeDescription typeDescription : preMethodTypes) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                if (instrumentedMethod.isConstructor()) {
-                                    localVariable[index++] = Opcodes.UNINITIALIZED_THIS;
-                                } else if (!instrumentedMethod.isStatic()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                                }
-                                for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                                    localVariable[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                methodVisitor.visitFrame(expandFrames ? Opcodes.F_NEW : Opcodes.F_FULL, localVariable.length, localVariable, EMPTY.length, EMPTY);
-                            }
-                        }
-                        currentFrameDivergence = (instrumentedMethod.isStatic() ? 0 : 1) + instrumentedMethod.getParameters().size();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "RC_REF_COMPARISON_BAD_PRACTICE", justification = "ASM models frames by reference identity.")
-                    public void translateFrame(MethodVisitor methodVisitor,
-                                               int type,
-                                               int localVariableLength,
-                                               @MaybeNull Object[] localVariable,
-                                               int stackSize,
-                                               @MaybeNull Object[] stack) {
-                        switch (type) {
-                            case Opcodes.F_SAME:
-                            case Opcodes.F_SAME1:
-                                break;
-                            case Opcodes.F_APPEND:
-                                currentFrameDivergence += localVariableLength;
-                                break;
-                            case Opcodes.F_CHOP:
-                                currentFrameDivergence -= localVariableLength;
-                                break;
-                            case Opcodes.F_FULL:
-                            case Opcodes.F_NEW:
-                                Object[] translated = new Object[localVariableLength
-                                        + (instrumentedMethod.isStatic() ? 0 : 1)
-                                        + instrumentedMethod.getParameters().size()
-                                        + initialTypes.size()
-                                        + preMethodTypes.size()];
-                                int index = 0;
-                                if (instrumentedMethod.isConstructor()) {
-                                    Initialization initialization = Initialization.INITIALIZED;
-                                    for (int variableIndex = 0; variableIndex < localVariableLength; variableIndex++) {
-                                        if (localVariable[variableIndex] == Opcodes.UNINITIALIZED_THIS) {
-                                            initialization = Initialization.UNITIALIZED;
-                                            break;
-                                        }
-                                    }
-                                    translated[index++] = initialization.toFrame(instrumentedType);
-                                } else if (!instrumentedMethod.isStatic()) {
-                                    translated[index++] = Initialization.INITIALIZED.toFrame(instrumentedType);
-                                }
-                                for (TypeDescription typeDescription : instrumentedMethod.getParameters().asTypeList().asErasures()) {
-                                    translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                for (TypeDescription typeDescription : initialTypes) {
-                                    translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                for (TypeDescription typeDescription : preMethodTypes) {
-                                    translated[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                                }
-                                if (localVariableLength > 0) {
-                                    System.arraycopy(localVariable, 0, translated, index, localVariableLength);
-                                }
-                                localVariableLength = translated.length;
-                                localVariable = translated;
-                                currentFrameDivergence = localVariableLength;
-                                break;
-                            default:
-                                throw new IllegalArgumentException("Unexpected frame type: " + type);
-                        }
-                        if (instrumentedMethod.isConstructor() && currentFrameDivergence < instrumentedMethod.getStackSize()) {
-                            throw new IllegalStateException(instrumentedMethod + " dropped implicit 'this' frame");
-                        }
-                        methodVisitor.visitFrame(type, localVariableLength, localVariable, stackSize, stack);
+                    public void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -7934,12 +5586,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  *                          either {@link TranslationMode#ENTER} or {@link TranslationMode#EXIT}.
                  * @param initialization    The initialization to apply when resolving a reference to the instance on which a non-static method is invoked.
                  */
-                protected ForAdvice(MethodDescription.TypeToken typeToken,
-                                    List<? extends TypeDescription> startTypes,
-                                    List<? extends TypeDescription> intermediateTypes,
-                                    List<? extends TypeDescription> endTypes,
-                                    TranslationMode translationMode,
-                                    Initialization initialization) {
+                protected ForAdvice(MethodDescription.TypeToken typeToken, List<? extends TypeDescription> startTypes, List<? extends TypeDescription> intermediateTypes, List<? extends TypeDescription> endTypes, TranslationMode translationMode, Initialization initialization) {
                     this.typeToken = typeToken;
                     this.startTypes = startTypes;
                     this.intermediateTypes = intermediateTypes;
@@ -7949,120 +5596,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     intermediate = false;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void translateFrame(MethodVisitor methodVisitor,
-                                           int type,
-                                           int localVariableLength,
-                                           @MaybeNull Object[] localVariable,
-                                           int stackSize,
-                                           @MaybeNull Object[] stack) {
-                    Default.this.translateFrame(methodVisitor,
-                            translationMode,
-                            true,
-                            typeToken,
-                            startTypes,
-                            type,
-                            localVariableLength,
-                            localVariable,
-                            stackSize,
-                            stack);
+                public void translateFrame(MethodVisitor methodVisitor, int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectReturnFrame(MethodVisitor methodVisitor) {
-                    if (!expandFrames && currentFrameDivergence == 0) {
-                        if (typeToken.getReturnType().represents(void.class)) {
-                            methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                        } else {
-                            methodVisitor.visitFrame(Opcodes.F_SAME1,
-                                    EMPTY.length,
-                                    EMPTY,
-                                    1,
-                                    new Object[]{Initialization.INITIALIZED.toFrame(typeToken.getReturnType())});
-                        }
-                    } else {
-                        injectFullFrame(methodVisitor, initialization, startTypes, typeToken.getReturnType().represents(void.class)
-                                ? Collections.<TypeDescription>emptyList()
-                                : Collections.singletonList(typeToken.getReturnType()));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectExceptionFrame(MethodVisitor methodVisitor) {
-                    if (!expandFrames && currentFrameDivergence == 0) {
-                        methodVisitor.visitFrame(Opcodes.F_SAME1, EMPTY.length, EMPTY, 1, new Object[]{Type.getInternalName(Throwable.class)});
-                    } else {
-                        injectFullFrame(methodVisitor, initialization, startTypes, Collections.singletonList(TypeDescription.ForLoadedType.of(Throwable.class)));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectCompletionFrame(MethodVisitor methodVisitor) {
-                    if (expandFrames) {
-                        injectFullFrame(methodVisitor, initialization, CompoundList.of(startTypes, endTypes), Collections.<TypeDescription>emptyList());
-                    } else if (currentFrameDivergence == 0 && (intermediate || endTypes.size() < 4)) {
-                        if (intermediate || endTypes.isEmpty()) {
-                            methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                        } else {
-                            Object[] local = new Object[endTypes.size()];
-                            int index = 0;
-                            for (TypeDescription typeDescription : endTypes) {
-                                local[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            methodVisitor.visitFrame(Opcodes.F_APPEND, local.length, local, EMPTY.length, EMPTY);
-                        }
-                    } else if (currentFrameDivergence < 3 && endTypes.isEmpty()) {
-                        methodVisitor.visitFrame(Opcodes.F_CHOP, currentFrameDivergence, EMPTY, EMPTY.length, EMPTY);
-                        currentFrameDivergence = 0;
-                    } else {
-                        injectFullFrame(methodVisitor, initialization, CompoundList.of(startTypes, endTypes), Collections.<TypeDescription>emptyList());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void injectIntermediateFrame(MethodVisitor methodVisitor, List<? extends TypeDescription> stack) {
-                    if (expandFrames) {
-                        injectFullFrame(methodVisitor, initialization, CompoundList.of(startTypes, intermediateTypes), stack);
-                    } else if (intermediate && stack.size() < 2) {
-                        if (stack.isEmpty()) {
-                            methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                        } else {
-                            methodVisitor.visitFrame(Opcodes.F_SAME1, EMPTY.length, EMPTY, 1, new Object[]{Initialization.INITIALIZED.toFrame(stack.get(0))});
-                        }
-                    } else if (currentFrameDivergence == 0
-                            && intermediateTypes.size() < 4
-                            && (stack.isEmpty() || stack.size() < 2 && intermediateTypes.isEmpty())) {
-                        if (intermediateTypes.isEmpty()) {
-                            if (stack.isEmpty()) {
-                                methodVisitor.visitFrame(Opcodes.F_SAME, EMPTY.length, EMPTY, EMPTY.length, EMPTY);
-                            } else {
-                                methodVisitor.visitFrame(Opcodes.F_SAME1, EMPTY.length, EMPTY, 1, new Object[]{Initialization.INITIALIZED.toFrame(stack.get(0))});
-                            }
-                        } else {
-                            Object[] local = new Object[intermediateTypes.size()];
-                            int index = 0;
-                            for (TypeDescription typeDescription : intermediateTypes) {
-                                local[index++] = Initialization.INITIALIZED.toFrame(typeDescription);
-                            }
-                            methodVisitor.visitFrame(Opcodes.F_APPEND, local.length, local, EMPTY.length, EMPTY);
-                        }
-                    } else if (currentFrameDivergence < 3 && intermediateTypes.isEmpty() && stack.isEmpty()) {
-                        methodVisitor.visitFrame(Opcodes.F_CHOP, currentFrameDivergence, EMPTY, EMPTY.length, EMPTY);
-                    } else {
-                        injectFullFrame(methodVisitor, initialization, CompoundList.of(startTypes, intermediateTypes), stack);
-                    }
-                    currentFrameDivergence = intermediateTypes.size() - endTypes.size();
-                    intermediate = true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -8091,37 +5642,34 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * An exception handler the suppresses the exception.
              */
             SUPPRESSING {
-                /** {@inheritDoc} */
-                public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
-                    return Removal.SINGLE;
-                }
-            },
 
+                public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * An exception handler that invokes {@link Throwable#printStackTrace()}.
              */
             PRINTING {
-                /** {@inheritDoc} */
-                public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
-                    try {
-                        return MethodInvocation.invoke(new MethodDescription.ForLoadedMethod(Throwable.class.getMethod("printStackTrace")));
-                    } catch (NoSuchMethodException exception) {
-                        throw new IllegalStateException("Cannot locate Throwable::printStackTrace");
-                    }
-                }
-            },
 
+                public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
+            }
+            ,
             /**
              * An exception handler that rethrows any suppressed {@link Throwable}. Normally, it is preferable to avoid suppression
              * altogether rather then to rethrow them. It can however be desired to make this behavior configurable where using this
              * handler allows to effectively disable the suppression.
              */
             RETHROWING {
-                /** {@inheritDoc} */
+
                 public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
-                    return Throw.INSTANCE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
+
         }
 
         /**
@@ -8144,11 +5692,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.stackManipulation = stackManipulation;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public StackManipulation resolve(MethodDescription instrumentedMethod, TypeDescription instrumentedType) {
-                return stackManipulation;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -8212,10 +5757,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param postProcessorFactory The post processor factory to use.
              * @return This dispatcher as a dispatcher for entering a method.
              */
-            Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                  @MaybeNull AsmClassReader classReader,
-                                                  Unresolved methodExit,
-                                                  PostProcessor.Factory postProcessorFactory);
+            Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodExit, PostProcessor.Factory postProcessorFactory);
 
             /**
              * Resolves this dispatcher as a dispatcher for exiting a method.
@@ -8226,10 +5768,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param postProcessorFactory The post processor factory to use.
              * @return This dispatcher as a dispatcher for exiting a method.
              */
-            Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                @MaybeNull AsmClassReader classReader,
-                                                Unresolved methodEnter,
-                                                PostProcessor.Factory postProcessorFactory);
+            Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodEnter, PostProcessor.Factory postProcessorFactory);
         }
 
         /**
@@ -8273,11 +5812,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param stackMapFrameHandler  A handler for translating and injecting stack map frames.
                  * @param returnType            The return type of the advice method.
                  */
-                void onEnd(MethodVisitor methodVisitor,
-                           Implementation.Context implementationContext,
-                           MethodSizeHandler.ForAdvice methodSizeHandler,
-                           StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                           TypeDefinition returnType);
+                void onEnd(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType);
 
                 /**
                  * Invoked at the end of a method if the exception handler should be wrapped in a skipping block.
@@ -8288,11 +5823,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param stackMapFrameHandler  A handler for translating and injecting stack map frames.
                  * @param returnType            The return type of the advice method.
                  */
-                void onEndWithSkip(MethodVisitor methodVisitor,
-                                   Implementation.Context implementationContext,
-                                   MethodSizeHandler.ForAdvice methodSizeHandler,
-                                   StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                   TypeDefinition returnType);
+                void onEndWithSkip(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType);
             }
 
             /**
@@ -8305,47 +5836,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Bound bind(StackManipulation exceptionHandler) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onPrepare(MethodVisitor methodVisitor) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public void onStart(MethodVisitor methodVisitor) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void onEnd(MethodVisitor methodVisitor,
-                                  Implementation.Context implementationContext,
-                                  MethodSizeHandler.ForAdvice methodSizeHandler,
-                                  StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                  TypeDefinition returnType) {
-                    /* do nothing */
+                public void onEnd(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public void onEndWithSkip(MethodVisitor methodVisitor,
-                                          Implementation.Context implementationContext,
-                                          MethodSizeHandler.ForAdvice methodSizeHandler,
-                                          StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                          TypeDefinition returnType) {
-                    /* do nothing */
+                public void onEndWithSkip(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8369,23 +5877,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.suppressedType = suppressedType;
                 }
 
-                /**
-                 * Resolves an appropriate suppression handler.
-                 *
-                 * @param suppressedType The suppressed type or {@link NoExceptionHandler} if no type should be suppressed.
-                 * @return An appropriate suppression handler.
-                 */
                 protected static SuppressionHandler of(TypeDescription suppressedType) {
-                    return suppressedType.represents(NoExceptionHandler.class)
-                            ? NoOp.INSTANCE
-                            : new Suppressing(suppressedType);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public SuppressionHandler.Bound bind(StackManipulation exceptionHandler) {
-                    return new Bound(suppressedType, exceptionHandler);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -8426,61 +5923,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         endOfMethod = new Label();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onPrepare(MethodVisitor methodVisitor) {
-                        methodVisitor.visitTryCatchBlock(startOfMethod, endOfMethod, endOfMethod, suppressedType.getInternalName());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void onStart(MethodVisitor methodVisitor) {
-                        methodVisitor.visitLabel(startOfMethod);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void onEnd(MethodVisitor methodVisitor,
-                                      Implementation.Context implementationContext,
-                                      MethodSizeHandler.ForAdvice methodSizeHandler,
-                                      StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                      TypeDefinition returnType) {
-                        methodVisitor.visitLabel(endOfMethod);
-                        stackMapFrameHandler.injectExceptionFrame(methodVisitor);
-                        methodSizeHandler.requireStackSize(1 + exceptionHandler.apply(methodVisitor, implementationContext).getMaximalSize());
-                        if (returnType.represents(boolean.class)
-                                || returnType.represents(byte.class)
-                                || returnType.represents(short.class)
-                                || returnType.represents(char.class)
-                                || returnType.represents(int.class)) {
-                            methodVisitor.visitInsn(Opcodes.ICONST_0);
-                        } else if (returnType.represents(long.class)) {
-                            methodVisitor.visitInsn(Opcodes.LCONST_0);
-                        } else if (returnType.represents(float.class)) {
-                            methodVisitor.visitInsn(Opcodes.FCONST_0);
-                        } else if (returnType.represents(double.class)) {
-                            methodVisitor.visitInsn(Opcodes.DCONST_0);
-                        } else if (!returnType.represents(void.class)) {
-                            methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                        }
+                    public void onEnd(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public void onEndWithSkip(MethodVisitor methodVisitor,
-                                              Implementation.Context implementationContext,
-                                              MethodSizeHandler.ForAdvice methodSizeHandler,
-                                              StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                              TypeDefinition returnType) {
-                        Label skipExceptionHandler = new Label();
-                        methodVisitor.visitJumpInsn(Opcodes.GOTO, skipExceptionHandler);
-                        onEnd(methodVisitor, implementationContext, methodSizeHandler, stackMapFrameHandler, returnType);
-                        methodVisitor.visitLabel(skipExceptionHandler);
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
+                    public void onEndWithSkip(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDefinition returnType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -8532,11 +5988,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.label = label;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply(MethodVisitor methodVisitor) {
-                        methodVisitor.visitJumpInsn(Opcodes.GOTO, label);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -8572,18 +6025,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Bound bind(MethodDescription instrumentedMethod, Relocation relocation) {
-                    return this;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, int offset) {
-                    return NO_REQUIRED_SIZE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -8596,93 +6043,101 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * A relocation handler for an {@code int} type or any compatible type.
                  */
                 BOOLEAN(Opcodes.ILOAD, Opcodes.BALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for an {@code int} type or any compatible type.
                  */
                 BYTE(Opcodes.ILOAD, Opcodes.BALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for an {@code short} type or any compatible type.
                  */
                 SHORT(Opcodes.ILOAD, Opcodes.SALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for an {@code char} type or any compatible type.
                  */
                 CHARACTER(Opcodes.ILOAD, Opcodes.CALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for an {@code int} type or any compatible type.
                  */
                 INTEGER(Opcodes.ILOAD, Opcodes.IALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for a {@code long} type.
                  */
                 LONG(Opcodes.LLOAD, Opcodes.LALOAD, Opcodes.IFNE, Opcodes.IFEQ, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        methodVisitor.visitInsn(Opcodes.L2I);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for a {@code float} type.
                  */
                 FLOAT(Opcodes.FLOAD, Opcodes.FALOAD, Opcodes.IFNE, Opcodes.IFEQ, 2) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        methodVisitor.visitInsn(Opcodes.FCONST_0);
-                        methodVisitor.visitInsn(Opcodes.FCMPL);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for a {@code double} type.
                  */
                 DOUBLE(Opcodes.DLOAD, Opcodes.DALOAD, Opcodes.IFNE, Opcodes.IFEQ, 4) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        methodVisitor.visitInsn(Opcodes.DCONST_0);
-                        methodVisitor.visitInsn(Opcodes.DCMPL);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A relocation handler for a reference type.
                  */
                 REFERENCE(Opcodes.ALOAD, Opcodes.AALOAD, Opcodes.IFNONNULL, Opcodes.IFNULL, 0) {
+
                     @Override
                     protected void convertValue(MethodVisitor methodVisitor) {
-                        /* do nothing */
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * An opcode for loading a value of the represented type from the local variable array.
@@ -8726,40 +6181,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.requiredSize = requiredSize;
                 }
 
-                /**
-                 * Resolves a relocation handler for a given type.
-                 *
-                 * @param typeDefinition The type to be resolved for a relocation attempt.
-                 * @param index          The index in the array returned by the advice method that contains the value to be checked.
-                 * @param inverted       {@code true} if the relocation should be applied for any non-default value of a type.
-                 * @return An appropriate relocation handler.
-                 */
                 protected static RelocationHandler of(TypeDefinition typeDefinition, int index, boolean inverted) {
-                    ForValue skipDispatcher;
-                    if (typeDefinition.represents(boolean.class)) {
-                        skipDispatcher = BOOLEAN;
-                    } else if (typeDefinition.represents(byte.class)) {
-                        skipDispatcher = BYTE;
-                    } else if (typeDefinition.represents(short.class)) {
-                        skipDispatcher = SHORT;
-                    } else if (typeDefinition.represents(char.class)) {
-                        skipDispatcher = CHARACTER;
-                    } else if (typeDefinition.represents(int.class)) {
-                        skipDispatcher = INTEGER;
-                    } else if (typeDefinition.represents(long.class)) {
-                        skipDispatcher = LONG;
-                    } else if (typeDefinition.represents(float.class)) {
-                        skipDispatcher = FLOAT;
-                    } else if (typeDefinition.represents(double.class)) {
-                        skipDispatcher = DOUBLE;
-                    } else if (typeDefinition.represents(void.class)) {
-                        throw new IllegalStateException("Cannot skip on default value for void return type");
-                    } else {
-                        skipDispatcher = REFERENCE;
-                    }
-                    return inverted
-                            ? skipDispatcher.new OfNonDefault(index)
-                            : skipDispatcher.new OfDefault(index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -8789,11 +6212,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Bound bind(MethodDescription instrumentedMethod, Relocation relocation) {
-                        return new ForValue.Bound(instrumentedMethod, relocation, index, false);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8817,11 +6237,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.index = index;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Bound bind(MethodDescription instrumentedMethod, Relocation relocation) {
-                        return new ForValue.Bound(instrumentedMethod, relocation, index, true);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -8866,34 +6283,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.inverted = inverted;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, int offset) {
-                        if (instrumentedMethod.isConstructor()) {
-                            throw new IllegalStateException("Cannot skip code execution from constructor: " + instrumentedMethod);
-                        }
-                        Label noSkip = new Label();
-                        int size;
-                        if (index < 0) {
-                            size = requiredSize;
-                            methodVisitor.visitVarInsn(load, offset);
-                        } else {
-                            methodVisitor.visitVarInsn(Opcodes.ALOAD, offset);
-                            methodVisitor.visitJumpInsn(Opcodes.IFNULL, noSkip);
-                            methodVisitor.visitVarInsn(Opcodes.ALOAD, offset);
-                            size = Math.max(requiredSize, IntegerConstant.forValue(index)
-                                    .apply(methodVisitor, implementationContext)
-                                    .getMaximalSize() + 1);
-                            methodVisitor.visitInsn(arrayLoad);
-                        }
-                        convertValue(methodVisitor);
-                        methodVisitor.visitJumpInsn(inverted
-                                ? nonDefaultJump
-                                : defaultJump, noSkip);
-                        relocation.apply(methodVisitor);
-                        methodVisitor.visitLabel(noSkip);
-                        return size;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -8925,42 +6316,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.index = index;
                 }
 
-                /**
-                 * Resolves a relocation handler that is triggered if the checked instance is of a given type.
-                 *
-                 * @param typeDescription The type that triggers a relocation.
-                 * @param index           The array index of the value that is returned.
-                 * @param returnedType    The type that is returned by the advice method.
-                 * @return An appropriate relocation handler.
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
                 protected static RelocationHandler of(TypeDescription typeDescription, int index, TypeDefinition returnedType) {
-                    TypeDefinition targetType;
-                    if (index < 0) {
-                        targetType = returnedType;
-                    } else if (returnedType.isArray()) {
-                        targetType = returnedType.getComponentType();
-                    } else {
-                        throw new IllegalStateException(returnedType + " is not an array type but an index for a relocation is defined");
-                    }
-                    if (typeDescription.represents(void.class)) {
-                        return Disabled.INSTANCE;
-                    } else if (typeDescription.represents(OnDefaultValue.class)) {
-                        return ForValue.of(targetType, index, false);
-                    } else if (typeDescription.represents(OnNonDefaultValue.class)) {
-                        return ForValue.of(targetType, index, true);
-                    } else if (typeDescription.isPrimitive() || targetType.isPrimitive()) {
-                        throw new IllegalStateException("Cannot relocate execution by instance type for primitive type");
-                    } else {
-                        return new ForType(typeDescription, index);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public RelocationHandler.Bound bind(MethodDescription instrumentedMethod, Relocation relocation) {
-                    return new Bound(instrumentedMethod, relocation);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -8990,31 +6352,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.relocation = relocation;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public int apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, int offset) {
-                        if (instrumentedMethod.isConstructor()) {
-                            throw new IllegalStateException("Cannot skip code execution from constructor: " + instrumentedMethod);
-                        }
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, offset);
-                        Label noSkip = new Label();
-                        int size;
-                        if (index < 0) {
-                            size = NO_REQUIRED_SIZE;
-                        } else {
-                            methodVisitor.visitJumpInsn(Opcodes.IFNULL, noSkip);
-                            methodVisitor.visitVarInsn(Opcodes.ALOAD, offset);
-                            size = IntegerConstant.forValue(index)
-                                    .apply(methodVisitor, implementationContext)
-                                    .getMaximalSize() + 1;
-                            methodVisitor.visitInsn(Opcodes.AALOAD);
-                        }
-                        methodVisitor.visitTypeInsn(Opcodes.INSTANCEOF, typeDescription.getInternalName());
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, noSkip);
-                        relocation.apply(methodVisitor);
-                        methodVisitor.visitLabel(noSkip);
-                        return size;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -9047,16 +6386,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param relocation            A relocation to use with a relocation handler.
              * @return A dispatcher that is bound to the instrumented method.
              */
-            Bound bind(TypeDescription instrumentedType,
-                       MethodDescription instrumentedMethod,
-                       MethodVisitor methodVisitor,
-                       Implementation.Context implementationContext,
-                       Assigner assigner,
-                       ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                       MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                       StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                       StackManipulation exceptionHandler,
-                       RelocationHandler.Relocation relocation);
+            Bound bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation);
 
             /**
              * Represents a resolved dispatcher for entering a method.
@@ -9136,13 +6466,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param relocatableIndex The index within an array that is returned by the advice method, indicating the value to consider for relocation.
                  * @param adviceType       The applied advice type.
                  */
-                protected AbstractBase(MethodDescription.InDefinedShape adviceMethod,
-                                       PostProcessor postProcessor,
-                                       List<? extends OffsetMapping.Factory<?>> factories,
-                                       TypeDescription throwableType,
-                                       TypeDescription relocatableType,
-                                       int relocatableIndex,
-                                       OffsetMapping.Factory.AdviceType adviceType) {
+                protected AbstractBase(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> factories, TypeDescription throwableType, TypeDescription relocatableType, int relocatableIndex, OffsetMapping.Factory.AdviceType adviceType) {
                     this.postProcessor = postProcessor;
                     Map<TypeDescription, OffsetMapping.Factory<?>> offsetMappings = new HashMap<TypeDescription, OffsetMapping.Factory<?>>();
                     for (OffsetMapping.Factory<?> factory : factories) {
@@ -9155,9 +6479,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                             OffsetMapping.Factory<?> factory = offsetMappings.get(annotationDescription.getAnnotationType());
                             if (factory != null) {
                                 @SuppressWarnings("unchecked")
-                                OffsetMapping current = factory.make(parameterDescription,
-                                        (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()),
-                                        adviceType);
+                                OffsetMapping current = factory.make(parameterDescription, (AnnotationDescription.Loadable) annotationDescription.prepare(factory.getAnnotationType()), adviceType);
                                 if (offsetMapping == null) {
                                     offsetMapping = current;
                                 } else {
@@ -9165,19 +6487,14 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                                 }
                             }
                         }
-                        this.offsetMappings.put(parameterDescription.getOffset(), offsetMapping == null
-                                ? new OffsetMapping.ForArgument.Unresolved(parameterDescription)
-                                : offsetMapping);
+                        this.offsetMappings.put(parameterDescription.getOffset(), offsetMapping == null ? new OffsetMapping.ForArgument.Unresolved(parameterDescription) : offsetMapping);
                     }
                     suppressionHandler = SuppressionHandler.Suppressing.of(throwableType);
                     relocationHandler = RelocationHandler.ForType.of(relocatableType, relocatableIndex, adviceMethod.getReturnType());
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isAlive() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -9213,117 +6530,60 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAlive() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isBinary() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getAdviceType() {
-                return TypeDescription.ForLoadedType.of(void.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isPrependLineNumber() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDefinition getActualAdviceType() {
-                return TypeDescription.ForLoadedType.of(void.class);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<String, TypeDefinition> getNamedTypes() {
-                return Collections.emptyMap();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getThrowable() {
-                return NoExceptionHandler.DESCRIPTION;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ArgumentHandler.Factory getArgumentHandlerFactory() {
-                return ArgumentHandler.Factory.SIMPLE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                         @MaybeNull AsmClassReader classReader,
-                                                         Unresolved methodExit,
-                                                         PostProcessor.Factory postProcessorFactory) {
-                return this;
+            public Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodExit, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                       @MaybeNull AsmClassReader classReader,
-                                                       Unresolved methodEnter,
-                                                       PostProcessor.Factory postProcessorFactory) {
-                return this;
+            public Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodEnter, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void prepare() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void initialize() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void apply() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Bound bind(TypeDescription instrumentedType,
-                              MethodDescription instrumentedMethod,
-                              MethodVisitor methodVisitor,
-                              Implementation.Context implementationContext,
-                              Assigner assigner,
-                              ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                              MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                              StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                              StackManipulation exceptionHandler,
-                              RelocationHandler.Relocation relocation) {
-                return this;
+            public Bound bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -9363,78 +6623,33 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAlive() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isBinary() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription getAdviceType() {
-                return adviceMethod.getReturnType().asErasure();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<String, TypeDefinition> getNamedTypes() {
-                return namedTypes;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Dispatcher.Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                    @MaybeNull AsmClassReader classReader,
-                                                                    Unresolved methodExit,
-                                                                    PostProcessor.Factory postProcessorFactory) {
-                if (classReader == null) {
-                    throw new IllegalStateException("Class reader not expected null");
-                }
-                return Resolved.ForMethodEnter.of(adviceMethod,
-                        postProcessorFactory.make(adviceMethod.getDeclaredAnnotations(), adviceMethod.getReturnType().asErasure(), false),
-                        namedTypes,
-                        userFactories,
-                        methodExit.getAdviceType(),
-                        classReader,
-                        methodExit.isAlive());
+            public Dispatcher.Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodExit, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Dispatcher.Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                  @MaybeNull AsmClassReader classReader,
-                                                                  Unresolved methodEnter,
-                                                                  PostProcessor.Factory postProcessorFactory) {
-                Map<String, TypeDefinition> namedTypes = new HashMap<String, TypeDefinition>(methodEnter.getNamedTypes()), uninitializedNamedTypes = new HashMap<String, TypeDefinition>();
-                for (Map.Entry<String, TypeDefinition> entry : this.namedTypes.entrySet()) {
-                    TypeDefinition typeDefinition = namedTypes.get(entry.getKey()), uninitializedTypeDefinition = uninitializedNamedTypes.get(entry.getKey());
-                    if (typeDefinition == null && uninitializedTypeDefinition == null) {
-                        namedTypes.put(entry.getKey(), entry.getValue());
-                        uninitializedNamedTypes.put(entry.getKey(), entry.getValue());
-                    } else if (!(typeDefinition == null ? uninitializedTypeDefinition : typeDefinition).equals(entry.getValue())) {
-                        throw new IllegalStateException("Local variable for " + entry.getKey() + " is defined with inconsistent types");
-                    }
-                }
-                return Resolved.ForMethodExit.of(adviceMethod, postProcessorFactory.make(adviceMethod.getDeclaredAnnotations(),
-                        adviceMethod.getReturnType().asErasure(),
-                        true), namedTypes, uninitializedNamedTypes, userFactories, classReader, methodEnter.getAdviceType());
+            public Dispatcher.Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodEnter, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "Delegate to " + adviceMethod;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -9464,13 +6679,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param relocatableIndex The index within an array that is returned by the advice method, indicating the value to consider for relocation.
                  * @param classReader      A class reader to query for the class file of the advice method.
                  */
-                protected Resolved(MethodDescription.InDefinedShape adviceMethod,
-                                   PostProcessor postProcessor,
-                                   List<? extends OffsetMapping.Factory<?>> factories,
-                                   TypeDescription throwableType,
-                                   TypeDescription relocatableType,
-                                   int relocatableIndex,
-                                   AsmClassReader classReader) {
+                protected Resolved(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> factories, TypeDescription throwableType, TypeDescription relocatableType, int relocatableIndex, AsmClassReader classReader) {
                     super(adviceMethod, postProcessor, factories, throwableType, relocatableType, relocatableIndex, OffsetMapping.Factory.AdviceType.INLINING);
                     this.adviceMethod = adviceMethod;
                     this.classReader = classReader;
@@ -9500,17 +6709,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                  * @return A method visitor for visiting the advice method's byte code.
                  */
-                protected abstract MethodVisitor apply(MethodVisitor methodVisitor,
-                                                       Implementation.Context implementationContext,
-                                                       Assigner assigner,
-                                                       ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                                       MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                                       StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                                       TypeDescription instrumentedType,
-                                                       MethodDescription instrumentedMethod,
-                                                       SuppressionHandler.Bound suppressionHandler,
-                                                       RelocationHandler.Bound relocationHandler,
-                                                       StackManipulation exceptionHandler);
+                protected abstract MethodVisitor apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler);
 
                 /**
                  * A bound advice method that copies the code by first extracting the exception table and later appending the
@@ -9599,18 +6798,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                      * @param classReader           A class reader for parsing the class file containing the represented advice method.
                      */
-                    protected AdviceMethodInliner(TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  MethodVisitor methodVisitor,
-                                                  Implementation.Context implementationContext,
-                                                  Assigner assigner,
-                                                  ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                                  MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                                  StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                                  SuppressionHandler.Bound suppressionHandler,
-                                                  RelocationHandler.Bound relocationHandler,
-                                                  StackManipulation exceptionHandler,
-                                                  AsmClassReader classReader) {
+                    protected AdviceMethodInliner(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler, AsmClassReader classReader) {
                         super(OpenedClassReader.ASM_API);
                         this.instrumentedType = instrumentedType;
                         this.instrumentedMethod = instrumentedMethod;
@@ -9627,65 +6815,22 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         labels = new ArrayList<Label>();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void prepare() {
-                        classReader.accept(new ExceptionTableExtractor(), ClassReader.SKIP_FRAMES | ClassReader.SKIP_DEBUG);
-                        suppressionHandler.onPrepare(methodVisitor);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void initialize() {
-                        for (Map.Entry<Integer, TypeDefinition> typeDefinition : resolveInitializationTypes(argumentHandler).entrySet()) {
-                            if (typeDefinition.getValue().represents(boolean.class)
-                                    || typeDefinition.getValue().represents(byte.class)
-                                    || typeDefinition.getValue().represents(short.class)
-                                    || typeDefinition.getValue().represents(char.class)
-                                    || typeDefinition.getValue().represents(int.class)) {
-                                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.ISTORE, typeDefinition.getKey());
-                            } else if (typeDefinition.getValue().represents(long.class)) {
-                                methodVisitor.visitInsn(Opcodes.LCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.LSTORE, typeDefinition.getKey());
-                            } else if (typeDefinition.getValue().represents(float.class)) {
-                                methodVisitor.visitInsn(Opcodes.FCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.FSTORE, typeDefinition.getKey());
-                            } else if (typeDefinition.getValue().represents(double.class)) {
-                                methodVisitor.visitInsn(Opcodes.DCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.DSTORE, typeDefinition.getKey());
-                            } else {
-                                methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                                methodVisitor.visitVarInsn(Opcodes.ASTORE, typeDefinition.getKey());
-                            }
-                            methodSizeHandler.requireStackSize(typeDefinition.getValue().getStackSize().getSize());
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply() {
-                        classReader.accept(this, ClassReader.SKIP_DEBUG | stackMapFrameHandler.getReaderHint());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     @MaybeNull
                     public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-                        return adviceMethod.getInternalName().equals(internalName) && adviceMethod.getDescriptor().equals(descriptor)
-                                ? new ExceptionTableSubstitutor(Inlining.Resolved.this.apply(methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                instrumentedType,
-                                instrumentedMethod,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler)) : IGNORE_METHOD;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -9703,9 +6848,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         @Override
                         @MaybeNull
                         public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exception) {
-                            return adviceMethod.getInternalName().equals(internalName) && adviceMethod.getDescriptor().equals(descriptor)
-                                    ? new ExceptionTableCollector(methodVisitor)
-                                    : IGNORE_METHOD;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -9732,14 +6875,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                         @Override
                         public void visitTryCatchBlock(Label start, Label end, Label handler, @MaybeNull String type) {
-                            methodVisitor.visitTryCatchBlock(start, end, handler, type);
-                            labels.addAll(Arrays.asList(start, end, handler));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitTryCatchAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                            return methodVisitor.visitTryCatchAnnotation(typeReference, typePath, descriptor, visible);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -9773,37 +6915,33 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                         @Override
                         public void visitTryCatchBlock(Label start, Label end, Label handler, String type) {
-                            substitutions.put(start, labels.get(index++));
-                            substitutions.put(end, labels.get(index++));
-                            Label actualHandler = labels.get(index++);
-                            substitutions.put(handler, actualHandler);
-                            ((CodeTranslationVisitor) mv).propagateHandler(actualHandler);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         @MaybeNull
                         public AnnotationVisitor visitTryCatchAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                            return IGNORE_ANNOTATION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitLabel(Label label) {
-                            super.visitLabel(resolve(label));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitJumpInsn(int opcode, Label label) {
-                            super.visitJumpInsn(opcode, resolve(label));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitTableSwitchInsn(int minimum, int maximum, Label defaultOption, Label... label) {
-                            super.visitTableSwitchInsn(minimum, maximum, defaultOption, resolve(label));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         public void visitLookupSwitchInsn(Label defaultOption, int[] keys, Label[] label) {
-                            super.visitLookupSwitchInsn(resolve(defaultOption), keys, resolve(label));
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         /**
@@ -9829,9 +6967,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          */
                         private Label resolve(Label label) {
                             Label substitution = substitutions.get(label);
-                            return substitution == null
-                                    ? label
-                                    : substitution;
+                            return substitution == null ? label : substitution;
                         }
                     }
                 }
@@ -9862,206 +6998,53 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exitType      The exit type or {@code void} if no exit type is defined.
                      * @param classReader   A class reader to query for the class file of the advice method.
                      */
-                    @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                    // In absence of @SafeVarargs
+                    @SuppressWarnings("unchecked")
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected ForMethodEnter(MethodDescription.InDefinedShape adviceMethod,
-                                             PostProcessor postProcessor,
-                                             Map<String, TypeDefinition> namedTypes,
-                                             List<? extends OffsetMapping.Factory<?>> userFactories,
-                                             TypeDefinition exitType,
-                                             AsmClassReader classReader) {
-                        super(adviceMethod,
-                                postProcessor,
-                                CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForAllArguments.Factory.INSTANCE,
-                                        OffsetMapping.ForThisReference.Factory.INSTANCE,
-                                        OffsetMapping.ForField.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE,
-                                        OffsetMapping.ForOrigin.Factory.INSTANCE,
-                                        OffsetMapping.ForSelfCallHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForDynamicConstant.Factory.INSTANCE,
-                                        OffsetMapping.ForUnusedValue.Factory.INSTANCE,
-                                        OffsetMapping.ForStubValue.INSTANCE,
-                                        OffsetMapping.ForThrowable.Factory.INSTANCE,
-                                        OffsetMapping.ForExitValue.Factory.of(exitType),
-                                        new OffsetMapping.ForLocalValue.Factory(namedTypes),
-                                        new OffsetMapping.Factory.Illegal<Thrown>(Thrown.class),
-                                        new OffsetMapping.Factory.Illegal<Enter>(Enter.class),
-                                        new OffsetMapping.Factory.Illegal<Return>(Return.class)), userFactories),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SUPPRESS_ENTER).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON_INDEX).resolve(Integer.class),
-                                classReader);
+                    protected ForMethodEnter(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, AsmClassReader classReader) {
+                        super(adviceMethod, postProcessor, CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE, OffsetMapping.ForAllArguments.Factory.INSTANCE, OffsetMapping.ForThisReference.Factory.INSTANCE, OffsetMapping.ForField.Unresolved.Factory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE, OffsetMapping.ForOrigin.Factory.INSTANCE, OffsetMapping.ForSelfCallHandle.Factory.INSTANCE, OffsetMapping.ForHandle.Factory.INSTANCE, OffsetMapping.ForDynamicConstant.Factory.INSTANCE, OffsetMapping.ForUnusedValue.Factory.INSTANCE, OffsetMapping.ForStubValue.INSTANCE, OffsetMapping.ForThrowable.Factory.INSTANCE, OffsetMapping.ForExitValue.Factory.of(exitType), new OffsetMapping.ForLocalValue.Factory(namedTypes), new OffsetMapping.Factory.Illegal<Thrown>(Thrown.class), new OffsetMapping.Factory.Illegal<Enter>(Enter.class), new OffsetMapping.Factory.Illegal<Return>(Return.class)), userFactories), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SUPPRESS_ENTER).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON_INDEX).resolve(Integer.class), classReader);
                         this.namedTypes = namedTypes;
                         prependLineNumber = adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(PREPEND_LINE_NUMBER).resolve(Boolean.class);
                     }
 
-                    /**
-                     * Resolves enter advice that only exposes the enter type if this is necessary.
-                     *
-                     * @param adviceMethod  The advice method.
-                     * @param postProcessor The post processor to apply.
-                     * @param namedTypes    A mapping of all available local variables by their name to their type.
-                     * @param userFactories A list of user-defined factories for offset mappings.
-                     * @param exitType      The exit type or {@code void} if no exit type is defined.
-                     * @param classReader   The class reader for parsing the advice method's class file.
-                     * @param methodExit    {@code true} if exit advice is applied.
-                     * @return An appropriate enter handler.
-                     */
-                    protected static Resolved.ForMethodEnter of(MethodDescription.InDefinedShape adviceMethod,
-                                                                PostProcessor postProcessor,
-                                                                Map<String, TypeDefinition> namedTypes,
-                                                                List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                TypeDefinition exitType,
-                                                                AsmClassReader classReader,
-                                                                boolean methodExit) {
-                        return methodExit
-                                ? new WithRetainedEnterType(adviceMethod, postProcessor, namedTypes, userFactories, exitType, classReader)
-                                : new WithDiscardedEnterType(adviceMethod, postProcessor, namedTypes, userFactories, exitType, classReader);
+                    protected static Resolved.ForMethodEnter of(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, AsmClassReader classReader, boolean methodExit) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Map<Integer, TypeDefinition> resolveInitializationTypes(ArgumentHandler argumentHandler) {
-                        SortedMap<Integer, TypeDefinition> resolved = new TreeMap<Integer, TypeDefinition>();
-                        for (Map.Entry<String, TypeDefinition> entry : namedTypes.entrySet()) {
-                            resolved.put(argumentHandler.named(entry.getKey()), entry.getValue());
-                        }
-                        return resolved;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Bound bind(TypeDescription instrumentedType,
-                                      MethodDescription instrumentedMethod,
-                                      MethodVisitor methodVisitor,
-                                      Implementation.Context implementationContext,
-                                      Assigner assigner,
-                                      ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                      MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                      StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                      StackManipulation exceptionHandler,
-                                      RelocationHandler.Relocation relocation) {
-                        return new AdviceMethodInliner(instrumentedType,
-                                instrumentedMethod,
-                                methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                suppressionHandler.bind(exceptionHandler),
-                                relocationHandler.bind(instrumentedMethod, relocation),
-                                exceptionHandler,
-                                classReader);
+                    public Bound bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrependLineNumber() {
-                        return prependLineNumber;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDefinition getActualAdviceType() {
-                        return adviceMethod.getReturnType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Map<String, TypeDefinition> getNamedTypes() {
-                        return namedTypes;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected MethodVisitor apply(MethodVisitor methodVisitor,
-                                                  Context implementationContext,
-                                                  Assigner assigner,
-                                                  ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                                  MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                                  StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                                  TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  SuppressionHandler.Bound suppressionHandler,
-                                                  RelocationHandler.Bound relocationHandler,
-                                                  StackManipulation exceptionHandler) {
-                        MethodDescription.TypeToken typeToken = adviceMethod.asTypeToken();
-                        return doApply(methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler.bindEnter(typeToken),
-                                methodSizeHandler.bindEnter(typeToken),
-                                stackMapFrameHandler.bindEnter(typeToken),
-                                instrumentedType,
-                                instrumentedMethod,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler);
+                    protected MethodVisitor apply(MethodVisitor methodVisitor, Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Applies a resolution for a given instrumented method.
-                     *
-                     * @param instrumentedType      A description of the instrumented type.
-                     * @param instrumentedMethod    The instrumented method that is being bound.
-                     * @param methodVisitor         The method visitor for writing to the instrumented method.
-                     * @param implementationContext The implementation context to use.
-                     * @param assigner              The assigner to use.
-                     * @param argumentHandler       A handler for accessing values on the local variable array.
-                     * @param methodSizeHandler     A handler for computing the method size requirements.
-                     * @param stackMapFrameHandler  A handler for translating and injecting stack map frames.
-                     * @param suppressionHandler    The bound suppression handler to use.
-                     * @param relocationHandler     The bound relocation handler to use.
-                     * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
-                     * @return A method visitor for visiting the advice method's byte code.
-                     */
-                    protected MethodVisitor doApply(MethodVisitor methodVisitor,
-                                                    Implementation.Context implementationContext,
-                                                    Assigner assigner,
-                                                    ArgumentHandler.ForAdvice argumentHandler,
-                                                    MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                    StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                    TypeDescription instrumentedType,
-                                                    MethodDescription instrumentedMethod,
-                                                    SuppressionHandler.Bound suppressionHandler,
-                                                    RelocationHandler.Bound relocationHandler,
-                                                    StackManipulation exceptionHandler) {
-                        Map<Integer, OffsetMapping.Target> offsetMappings = new HashMap<Integer, OffsetMapping.Target>();
-                        for (Map.Entry<Integer, OffsetMapping> entry : this.offsetMappings.entrySet()) {
-                            offsetMappings.put(entry.getKey(), entry.getValue().resolve(instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    argumentHandler,
-                                    OffsetMapping.Sort.ENTER));
-                        }
-                        return new CodeTranslationVisitor(methodVisitor,
-                                implementationContext,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                instrumentedType,
-                                instrumentedMethod,
-                                assigner,
-                                adviceMethod,
-                                offsetMappings,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler,
-                                postProcessor,
-                                false);
+                    protected MethodVisitor doApply(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
                      * Implementation of an advice that does expose an enter type.
                      */
                     protected static class WithRetainedEnterType extends Inlining.Resolved.ForMethodEnter {
-
 
                         /**
                          * Creates a new resolved dispatcher for implementing method enter advice that does expose the enter type.
@@ -10073,20 +7056,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exitType      The exit type or {@code void} if no exit type is defined.
                          * @param classReader   A class reader to query for the class file of the advice method.
                          */
-                        protected WithRetainedEnterType(MethodDescription.InDefinedShape adviceMethod,
-                                                        PostProcessor postProcessor,
-                                                        Map<String, TypeDefinition> namedTypes,
-                                                        List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                        TypeDefinition exitType,
-                                                        AsmClassReader classReader) {
+                        protected WithRetainedEnterType(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, AsmClassReader classReader) {
                             super(adviceMethod, postProcessor, namedTypes, userFactories, exitType, classReader);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDefinition getAdviceType() {
-                            return adviceMethod.getReturnType();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -10105,48 +7080,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exitType      The exit type or {@code void} if no exit type is defined.
                          * @param classReader   A class reader to query for the class file of the advice method.
                          */
-                        protected WithDiscardedEnterType(MethodDescription.InDefinedShape adviceMethod,
-                                                         PostProcessor postProcessor,
-                                                         Map<String, TypeDefinition> namedTypes,
-                                                         List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                         TypeDefinition exitType,
-                                                         AsmClassReader classReader) {
+                        protected WithDiscardedEnterType(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, AsmClassReader classReader) {
                             super(adviceMethod, postProcessor, namedTypes, userFactories, exitType, classReader);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDefinition getAdviceType() {
-                            return TypeDescription.ForLoadedType.of(void.class);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        protected MethodVisitor doApply(MethodVisitor methodVisitor,
-                                                        Context implementationContext,
-                                                        Assigner assigner,
-                                                        ArgumentHandler.ForAdvice argumentHandler,
-                                                        MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                        StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                        TypeDescription instrumentedType,
-                                                        MethodDescription instrumentedMethod,
-                                                        SuppressionHandler.Bound suppressionHandler,
-                                                        RelocationHandler.Bound relocationHandler,
-                                                        StackManipulation exceptionHandler) {
-                            methodSizeHandler.requireLocalVariableLengthPadding(adviceMethod.getReturnType().getStackSize().getSize());
-                            return super.doApply(methodVisitor,
-                                    implementationContext,
-                                    assigner,
-                                    argumentHandler,
-                                    methodSizeHandler,
-                                    stackMapFrameHandler,
-                                    instrumentedType,
-                                    instrumentedMethod,
-                                    suppressionHandler,
-                                    relocationHandler,
-                                    exceptionHandler);
+                        protected MethodVisitor doApply(MethodVisitor methodVisitor, Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -10180,112 +7123,29 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     @SuppressWarnings("unchecked")
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected ForMethodExit(MethodDescription.InDefinedShape adviceMethod,
-                                            PostProcessor postProcessor,
-                                            Map<String, TypeDefinition> namedTypes,
-                                            Map<String, TypeDefinition> uninitializedNamedTypes,
-                                            List<? extends OffsetMapping.Factory<?>> userFactories,
-                                            AsmClassReader classReader,
-                                            TypeDefinition enterType) {
-                        super(adviceMethod,
-                                postProcessor,
-                                CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForAllArguments.Factory.INSTANCE,
-                                        OffsetMapping.ForThisReference.Factory.INSTANCE,
-                                        OffsetMapping.ForField.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE,
-                                        OffsetMapping.ForOrigin.Factory.INSTANCE,
-                                        OffsetMapping.ForSelfCallHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForDynamicConstant.Factory.INSTANCE,
-                                        OffsetMapping.ForUnusedValue.Factory.INSTANCE,
-                                        OffsetMapping.ForStubValue.INSTANCE,
-                                        OffsetMapping.ForEnterValue.Factory.of(enterType),
-                                        OffsetMapping.ForExitValue.Factory.of(adviceMethod.getReturnType()),
-                                        new OffsetMapping.ForLocalValue.Factory(namedTypes),
-                                        OffsetMapping.ForReturnValue.Factory.INSTANCE,
-                                        OffsetMapping.ForThrowable.Factory.of(adviceMethod)
-                                ), userFactories),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(SUPPRESS_EXIT).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON_INDEX).resolve(Integer.class),
-                                classReader);
+                    protected ForMethodExit(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, Map<String, TypeDefinition> uninitializedNamedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, AsmClassReader classReader, TypeDefinition enterType) {
+                        super(adviceMethod, postProcessor, CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE, OffsetMapping.ForAllArguments.Factory.INSTANCE, OffsetMapping.ForThisReference.Factory.INSTANCE, OffsetMapping.ForField.Unresolved.Factory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE, OffsetMapping.ForOrigin.Factory.INSTANCE, OffsetMapping.ForSelfCallHandle.Factory.INSTANCE, OffsetMapping.ForHandle.Factory.INSTANCE, OffsetMapping.ForDynamicConstant.Factory.INSTANCE, OffsetMapping.ForUnusedValue.Factory.INSTANCE, OffsetMapping.ForStubValue.INSTANCE, OffsetMapping.ForEnterValue.Factory.of(enterType), OffsetMapping.ForExitValue.Factory.of(adviceMethod.getReturnType()), new OffsetMapping.ForLocalValue.Factory(namedTypes), OffsetMapping.ForReturnValue.Factory.INSTANCE, OffsetMapping.ForThrowable.Factory.of(adviceMethod)), userFactories), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(SUPPRESS_EXIT).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON_INDEX).resolve(Integer.class), classReader);
                         this.uninitializedNamedTypes = uninitializedNamedTypes;
                         backupArguments = adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(BACKUP_ARGUMENTS).resolve(Boolean.class);
                     }
 
-                    /**
-                     * Resolves exit advice that handles exceptions depending on the specification of the exit advice.
-                     *
-                     * @param adviceMethod            The advice method.
-                     * @param postProcessor           The post processor to apply.
-                     * @param namedTypes              A mapping of all available local variables by their name to their type.
-                     * @param uninitializedNamedTypes A mapping of all uninitialized local variables by their name to their type.
-                     * @param userFactories           A list of user-defined factories for offset mappings.
-                     * @param classReader             The class reader for parsing the advice method's class file.
-                     * @param enterType               The type of the value supplied by the enter advice method or {@code void} if no such value exists.
-                     * @return An appropriate exit handler.
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected static Resolved.ForMethodExit of(MethodDescription.InDefinedShape adviceMethod,
-                                                               PostProcessor postProcessor,
-                                                               Map<String, TypeDefinition> namedTypes,
-                                                               Map<String, TypeDefinition> uninitializedNamedTypes,
-                                                               List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                               AsmClassReader classReader,
-                                                               TypeDefinition enterType) {
-                        TypeDescription throwable = adviceMethod.getDeclaredAnnotations()
-                                .ofType(OnMethodExit.class)
-                                .getValue(ON_THROWABLE).resolve(TypeDescription.class);
-                        return throwable.represents(NoExceptionHandler.class)
-                                ? new WithoutExceptionHandler(adviceMethod, postProcessor, namedTypes, uninitializedNamedTypes, userFactories, classReader, enterType)
-                                : new WithExceptionHandler(adviceMethod, postProcessor, namedTypes, uninitializedNamedTypes, userFactories, classReader, enterType, throwable);
+                    protected static Resolved.ForMethodExit of(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, Map<String, TypeDefinition> uninitializedNamedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, AsmClassReader classReader, TypeDefinition enterType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Map<String, TypeDefinition> getNamedTypes() {
-                        return uninitializedNamedTypes;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     protected Map<Integer, TypeDefinition> resolveInitializationTypes(ArgumentHandler argumentHandler) {
-                        SortedMap<Integer, TypeDefinition> resolved = new TreeMap<Integer, TypeDefinition>();
-                        for (Map.Entry<String, TypeDefinition> entry : uninitializedNamedTypes.entrySet()) {
-                            resolved.put(argumentHandler.named(entry.getKey()), entry.getValue());
-                        }
-                        if (!adviceMethod.getReturnType().represents(void.class)) {
-                            resolved.put(argumentHandler.exit(), adviceMethod.getReturnType());
-                        }
-                        return resolved;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected MethodVisitor apply(MethodVisitor methodVisitor,
-                                                  Implementation.Context implementationContext,
-                                                  Assigner assigner,
-                                                  ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                                  MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                                  StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                                  TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  SuppressionHandler.Bound suppressionHandler,
-                                                  RelocationHandler.Bound relocationHandler,
-                                                  StackManipulation exceptionHandler) {
-                        MethodDescription.TypeToken typeToken = adviceMethod.asTypeToken();
-                        return doApply(methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler.bindExit(typeToken, getThrowable().represents(NoExceptionHandler.class)),
-                                methodSizeHandler.bindExit(typeToken),
-                                stackMapFrameHandler.bindExit(typeToken),
-                                instrumentedType,
-                                instrumentedMethod,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler);
+                    protected MethodVisitor apply(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -10304,83 +7164,24 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                      * @return A method visitor for visiting the advice method's byte code.
                      */
-                    private MethodVisitor doApply(MethodVisitor methodVisitor,
-                                                  Implementation.Context implementationContext,
-                                                  Assigner assigner,
-                                                  ArgumentHandler.ForAdvice argumentHandler,
-                                                  MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                  StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                  TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  SuppressionHandler.Bound suppressionHandler,
-                                                  RelocationHandler.Bound relocationHandler,
-                                                  StackManipulation exceptionHandler) {
+                    private MethodVisitor doApply(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
                         Map<Integer, OffsetMapping.Target> offsetMappings = new HashMap<Integer, OffsetMapping.Target>();
                         for (Map.Entry<Integer, OffsetMapping> entry : this.offsetMappings.entrySet()) {
-                            offsetMappings.put(entry.getKey(), entry.getValue().resolve(instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    argumentHandler,
-                                    OffsetMapping.Sort.EXIT));
+                            offsetMappings.put(entry.getKey(), entry.getValue().resolve(instrumentedType, instrumentedMethod, assigner, argumentHandler, OffsetMapping.Sort.EXIT));
                         }
-                        return new CodeTranslationVisitor(methodVisitor,
-                                implementationContext,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                instrumentedType,
-                                instrumentedMethod,
-                                assigner,
-                                adviceMethod,
-                                offsetMappings,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler,
-                                postProcessor,
-                                true);
+                        return new CodeTranslationVisitor(methodVisitor, implementationContext, argumentHandler, methodSizeHandler, stackMapFrameHandler, instrumentedType, instrumentedMethod, assigner, adviceMethod, offsetMappings, suppressionHandler, relocationHandler, exceptionHandler, postProcessor, true);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ArgumentHandler.Factory getArgumentHandlerFactory() {
-                        return backupArguments
-                                ? ArgumentHandler.Factory.COPYING
-                                : ArgumentHandler.Factory.SIMPLE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDefinition getAdviceType() {
-                        return adviceMethod.getReturnType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public Bound bind(TypeDescription instrumentedType,
-                                      MethodDescription instrumentedMethod,
-                                      MethodVisitor methodVisitor,
-                                      Implementation.Context implementationContext,
-                                      Assigner assigner,
-                                      ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                      MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                      StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                      StackManipulation exceptionHandler,
-                                      RelocationHandler.Relocation relocation) {
-                        return new AdviceMethodInliner(instrumentedType,
-                                instrumentedMethod,
-                                methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                suppressionHandler.bind(exceptionHandler),
-                                relocationHandler.bind(instrumentedMethod, relocation),
-                                exceptionHandler,
-                                classReader);
+                    public Bound bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -10407,23 +7208,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          *                                a description of {@code void} if no such value exists.
                          * @param throwable               The type of the handled throwable type for which this advice is invoked.
                          */
-                        protected WithExceptionHandler(MethodDescription.InDefinedShape adviceMethod,
-                                                       PostProcessor postProcessor,
-                                                       Map<String, TypeDefinition> namedTypes,
-                                                       Map<String, TypeDefinition> uninitializedNamedTypes,
-                                                       List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                       AsmClassReader classReader,
-                                                       TypeDefinition enterType,
-                                                       TypeDescription throwable) {
+                        protected WithExceptionHandler(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, Map<String, TypeDefinition> uninitializedNamedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, AsmClassReader classReader, TypeDefinition enterType, TypeDescription throwable) {
                             super(adviceMethod, postProcessor, namedTypes, uninitializedNamedTypes, userFactories, classReader, enterType);
                             this.throwable = throwable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription getThrowable() {
-                            return throwable;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -10444,21 +7235,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param enterType               The type of the value supplied by the enter advice method or
                          *                                a description of {@code void} if no such value exists.
                          */
-                        protected WithoutExceptionHandler(MethodDescription.InDefinedShape adviceMethod,
-                                                          PostProcessor postProcessor,
-                                                          Map<String, TypeDefinition> namedTypes,
-                                                          Map<String, TypeDefinition> uninitializedNamedTypes,
-                                                          List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                          AsmClassReader classReader,
-                                                          TypeDefinition enterType) {
+                        protected WithoutExceptionHandler(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, Map<String, TypeDefinition> uninitializedNamedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, AsmClassReader classReader, TypeDefinition enterType) {
                             super(adviceMethod, postProcessor, namedTypes, uninitializedNamedTypes, userFactories, classReader, enterType);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription getThrowable() {
-                            return NoExceptionHandler.DESCRIPTION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -10568,21 +7350,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param postProcessor         The post processor to apply.
                  * @param exit                  {@code true} if this visitor is for exit advice.
                  */
-                protected CodeTranslationVisitor(MethodVisitor methodVisitor,
-                                                 Context implementationContext,
-                                                 ArgumentHandler.ForAdvice argumentHandler,
-                                                 MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                 StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                 TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 MethodDescription.InDefinedShape adviceMethod,
-                                                 Map<Integer, OffsetMapping.Target> offsetMappings,
-                                                 SuppressionHandler.Bound suppressionHandler,
-                                                 RelocationHandler.Bound relocationHandler,
-                                                 StackManipulation exceptionHandler,
-                                                 PostProcessor postProcessor,
-                                                 boolean exit) {
+                protected CodeTranslationVisitor(MethodVisitor methodVisitor, Context implementationContext, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, MethodDescription.InDefinedShape adviceMethod, Map<Integer, OffsetMapping.Target> offsetMappings, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler, PostProcessor postProcessor, boolean exit) {
                     super(OpenedClassReader.ASM_API, StackAwareMethodVisitor.of(methodVisitor, instrumentedMethod));
                     this.methodVisitor = methodVisitor;
                     this.implementationContext = implementationContext;
@@ -10602,174 +7370,82 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     endOfMethod = new Label();
                 }
 
-                /**
-                 * Propagates a label for an exception handler that is typically suppressed by the overlaying
-                 * {@link Resolved.AdviceMethodInliner.ExceptionTableSubstitutor}.
-                 *
-                 * @param label The label to register as a target for an exception handler.
-                 */
                 protected void propagateHandler(Label label) {
-                    ((StackAwareMethodVisitor) mv).register(label, Collections.singletonList(StackSize.SINGLE));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitParameter(@MaybeNull String name, int modifiers) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitAnnotableParameterCount(int count, boolean visible) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitAnnotationDefault() {
-                    return IGNORE_ANNOTATION;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                    return IGNORE_ANNOTATION;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                    return IGNORE_ANNOTATION;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 @MaybeNull
                 public AnnotationVisitor visitParameterAnnotation(int index, String descriptor, boolean visible) {
-                    return IGNORE_ANNOTATION;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitAttribute(Attribute attribute) {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitCode() {
-                    suppressionHandler.onStart(methodVisitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitFrame(int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
-                    stackMapFrameHandler.translateFrame(methodVisitor, type, localVariableLength, localVariable, stackSize, stack);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitVarInsn(int opcode, int offset) {
-                    OffsetMapping.Target target = offsetMappings.get(offset);
-                    if (target != null) {
-                        StackManipulation stackManipulation;
-                        StackSize expectedGrowth;
-                        switch (opcode) {
-                            case Opcodes.ILOAD:
-                            case Opcodes.FLOAD:
-                            case Opcodes.ALOAD:
-                                stackManipulation = target.resolveRead();
-                                expectedGrowth = StackSize.SINGLE;
-                                break;
-                            case Opcodes.DLOAD:
-                            case Opcodes.LLOAD:
-                                stackManipulation = target.resolveRead();
-                                expectedGrowth = StackSize.DOUBLE;
-                                break;
-                            case Opcodes.ISTORE:
-                            case Opcodes.FSTORE:
-                            case Opcodes.ASTORE:
-                            case Opcodes.LSTORE:
-                            case Opcodes.DSTORE:
-                                stackManipulation = target.resolveWrite();
-                                expectedGrowth = StackSize.ZERO;
-                                break;
-                            default:
-                                throw new IllegalStateException("Unexpected opcode: " + opcode);
-                        }
-                        methodSizeHandler.requireStackSizePadding(stackManipulation.apply(mv, implementationContext).getMaximalSize() - expectedGrowth.getSize());
-                    } else {
-                        mv.visitVarInsn(opcode, argumentHandler.mapped(offset));
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitIincInsn(int offset, int value) {
-                    OffsetMapping.Target target = offsetMappings.get(offset);
-                    if (target != null) {
-                        methodSizeHandler.requireStackSizePadding(target.resolveIncrement(value).apply(mv, implementationContext).getMaximalSize());
-                    } else {
-                        mv.visitIincInsn(argumentHandler.mapped(offset), value);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitInsn(int opcode) {
-                    switch (opcode) {
-                        case Opcodes.RETURN:
-                            ((StackAwareMethodVisitor) mv).drainStack();
-                            break;
-                        case Opcodes.IRETURN:
-                            methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.ISTORE, Opcodes.ILOAD, StackSize.SINGLE));
-                            break;
-                        case Opcodes.ARETURN:
-                            methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.ASTORE, Opcodes.ALOAD, StackSize.SINGLE));
-                            break;
-                        case Opcodes.FRETURN:
-                            methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.FSTORE, Opcodes.FLOAD, StackSize.SINGLE));
-                            break;
-                        case Opcodes.LRETURN:
-                            methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.LSTORE, Opcodes.LLOAD, StackSize.DOUBLE));
-                            break;
-                        case Opcodes.DRETURN:
-                            methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.DSTORE, Opcodes.DLOAD, StackSize.DOUBLE));
-                            break;
-                        default:
-                            mv.visitInsn(opcode);
-                            return;
-                    }
-                    mv.visitJumpInsn(Opcodes.GOTO, endOfMethod);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitEnd() {
-                    suppressionHandler.onEnd(methodVisitor, implementationContext, methodSizeHandler, stackMapFrameHandler, adviceMethod.getReturnType());
-                    methodVisitor.visitLabel(endOfMethod);
-                    if (adviceMethod.getReturnType().represents(boolean.class)
-                            || adviceMethod.getReturnType().represents(byte.class)
-                            || adviceMethod.getReturnType().represents(short.class)
-                            || adviceMethod.getReturnType().represents(char.class)
-                            || adviceMethod.getReturnType().represents(int.class)) {
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
-                        methodVisitor.visitVarInsn(Opcodes.ISTORE, exit ? argumentHandler.exit() : argumentHandler.enter());
-                    } else if (adviceMethod.getReturnType().represents(long.class)) {
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
-                        methodVisitor.visitVarInsn(Opcodes.LSTORE, exit ? argumentHandler.exit() : argumentHandler.enter());
-                    } else if (adviceMethod.getReturnType().represents(float.class)) {
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
-                        methodVisitor.visitVarInsn(Opcodes.FSTORE, exit ? argumentHandler.exit() : argumentHandler.enter());
-                    } else if (adviceMethod.getReturnType().represents(double.class)) {
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
-                        methodVisitor.visitVarInsn(Opcodes.DSTORE, exit ? argumentHandler.exit() : argumentHandler.enter());
-                    } else if (!adviceMethod.getReturnType().represents(void.class)) {
-                        stackMapFrameHandler.injectReturnFrame(methodVisitor);
-                        methodVisitor.visitVarInsn(Opcodes.ASTORE, exit ? argumentHandler.exit() : argumentHandler.enter());
-                    }
-                    methodSizeHandler.requireStackSize(postProcessor
-                            .resolve(instrumentedType, instrumentedMethod, assigner, argumentHandler, stackMapFrameHandler, exceptionHandler)
-                            .apply(methodVisitor, implementationContext).getMaximalSize());
-                    methodSizeHandler.requireStackSize(relocationHandler.apply(methodVisitor,
-                            implementationContext,
-                            exit ? argumentHandler.exit() : argumentHandler.enter()));
-                    stackMapFrameHandler.injectCompletionFrame(methodVisitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void visitMaxs(int stackSize, int localVariableLength) {
-                    methodSizeHandler.recordMaxima(stackSize, localVariableLength);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -10801,82 +7477,33 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.delegatorFactory = delegatorFactory;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isAlive() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isBinary() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDefinition getAdviceType() {
-                return adviceMethod.getReturnType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Map<String, TypeDefinition> getNamedTypes() {
-                return Collections.emptyMap();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Dispatcher.Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                    @MaybeNull AsmClassReader classReader,
-                                                                    Unresolved methodExit,
-                                                                    PostProcessor.Factory postProcessorFactory) {
-                Delegator delegator = delegatorFactory.make(adviceMethod, false);
-                return Resolved.ForMethodEnter.of(adviceMethod,
-                        postProcessorFactory.make(adviceMethod.getDeclaredAnnotations(), delegator.getTypeToken().getReturnType(), false),
-                        delegator,
-                        userFactories,
-                        methodExit.getAdviceType(),
-                        methodExit.isAlive());
+            public Dispatcher.Resolved.ForMethodEnter asMethodEnter(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodExit, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public Dispatcher.Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                  @MaybeNull AsmClassReader classReader,
-                                                                  Unresolved methodEnter,
-                                                                  PostProcessor.Factory postProcessorFactory) {
-                Map<String, TypeDefinition> namedTypes = methodEnter.getNamedTypes();
-                for (ParameterDescription parameterDescription : adviceMethod.getParameters()) {
-                    AnnotationDescription.Loadable<Local> annotationDescription = parameterDescription.getDeclaredAnnotations().ofType(Local.class);
-                    if (annotationDescription != null) {
-                        String name = annotationDescription.getValue(OffsetMapping.ForLocalValue.Factory.LOCAL_VALUE).resolve(String.class);
-                        TypeDefinition typeDefinition = namedTypes.get(name);
-                        if (typeDefinition == null) {
-                            throw new IllegalStateException(adviceMethod + " attempts use of undeclared local variable " + name);
-                        } else if (!typeDefinition.equals(parameterDescription.getType())) {
-                            throw new IllegalStateException(adviceMethod + " does not read variable " + name + " as " + typeDefinition);
-                        }
-                    }
-                }
-                Delegator delegator = delegatorFactory.make(adviceMethod, true);
-                return Resolved.ForMethodExit.of(adviceMethod,
-                        postProcessorFactory.make(adviceMethod.getDeclaredAnnotations(), delegator.getTypeToken().getReturnType(), true),
-                        delegator,
-                        namedTypes,
-                        userFactories,
-                        methodEnter.getAdviceType());
+            public Dispatcher.Resolved.ForMethodExit asMethodExit(List<? extends OffsetMapping.Factory<?>> userFactories, @MaybeNull AsmClassReader classReader, Unresolved methodEnter, PostProcessor.Factory postProcessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String toString() {
-                return "Delegate to " + adviceMethod;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -10901,48 +7528,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param relocatableIndex The index within an array that is returned by the advice method, indicating the value to consider for relocation.
                  * @param delegator        The delegator to use.
                  */
-                protected Resolved(MethodDescription.InDefinedShape adviceMethod,
-                                   PostProcessor postProcessor,
-                                   List<? extends OffsetMapping.Factory<?>> factories,
-                                   TypeDescription throwableType,
-                                   TypeDescription relocatableType,
-                                   int relocatableIndex,
-                                   Delegator delegator) {
+                protected Resolved(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> factories, TypeDescription throwableType, TypeDescription relocatableType, int relocatableIndex, Delegator delegator) {
                     super(adviceMethod, postProcessor, factories, throwableType, relocatableType, relocatableIndex, OffsetMapping.Factory.AdviceType.DELEGATION);
                     this.delegator = delegator;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public Map<String, TypeDefinition> getNamedTypes() {
-                    return Collections.emptyMap();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Bound bind(TypeDescription instrumentedType,
-                                  MethodDescription instrumentedMethod,
-                                  MethodVisitor methodVisitor,
-                                  Implementation.Context implementationContext,
-                                  Assigner assigner,
-                                  ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                  MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                  StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                  StackManipulation exceptionHandler,
-                                  RelocationHandler.Relocation relocation) {
-                    delegator.assertVisibility(instrumentedType);
-                    return resolve(instrumentedType,
-                            instrumentedMethod,
-                            methodVisitor,
-                            implementationContext,
-                            assigner,
-                            argumentHandler,
-                            methodSizeHandler,
-                            stackMapFrameHandler,
-                            exceptionHandler,
-                            relocation);
+                public Bound bind(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -10960,16 +7556,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param relocation            A relocation to use with a relocation handler.
                  * @return An appropriate bound advice dispatcher.
                  */
-                protected abstract Bound resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 MethodVisitor methodVisitor,
-                                                 Implementation.Context implementationContext,
-                                                 Assigner assigner,
-                                                 ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                                 MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                                 StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                                 StackManipulation exceptionHandler,
-                                                 RelocationHandler.Relocation relocation);
+                protected abstract Bound resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation);
 
                 /**
                  * A bound advice method that copies the code by first extracting the exception table and later appending the
@@ -11071,21 +7658,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                      * @param delegator             The delegator to use.
                      */
-                    protected AdviceMethodWriter(MethodDescription.TypeToken typeToken,
-                                                 TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 PostProcessor postProcessor,
-                                                 List<OffsetMapping.Target> offsetMappings,
-                                                 MethodVisitor methodVisitor,
-                                                 Context implementationContext,
-                                                 ArgumentHandler.ForAdvice argumentHandler,
-                                                 MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                 StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                 SuppressionHandler.Bound suppressionHandler,
-                                                 RelocationHandler.Bound relocationHandler,
-                                                 StackManipulation exceptionHandler,
-                                                 Delegator delegator) {
+                    protected AdviceMethodWriter(MethodDescription.TypeToken typeToken, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, PostProcessor postProcessor, List<OffsetMapping.Target> offsetMappings, MethodVisitor methodVisitor, Context implementationContext, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler, Delegator delegator) {
                         this.typeToken = typeToken;
                         this.instrumentedType = instrumentedType;
                         this.instrumentedMethod = instrumentedMethod;
@@ -11103,59 +7676,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.delegator = delegator;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void prepare() {
-                        suppressionHandler.onPrepare(methodVisitor);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public void apply() {
-                        suppressionHandler.onStart(methodVisitor);
-                        int index = 0, currentStackSize = 0, maximumStackSize = 0;
-                        for (OffsetMapping.Target offsetMapping : offsetMappings) {
-                            currentStackSize += typeToken.getParameterTypes().get(index++).getStackSize().getSize();
-                            maximumStackSize = Math.max(maximumStackSize, currentStackSize + offsetMapping.resolveRead()
-                                    .apply(methodVisitor, implementationContext)
-                                    .getMaximalSize());
-                        }
-                        maximumStackSize = Math.max(maximumStackSize, delegator.apply(instrumentedType, instrumentedMethod)
-                                .apply(methodVisitor, implementationContext)
-                                .getMaximalSize());
-                        suppressionHandler.onEndWithSkip(methodVisitor,
-                                implementationContext,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                typeToken.getReturnType());
-                        if (typeToken.getReturnType().represents(boolean.class)
-                                || typeToken.getReturnType().represents(byte.class)
-                                || typeToken.getReturnType().represents(short.class)
-                                || typeToken.getReturnType().represents(char.class)
-                                || typeToken.getReturnType().represents(int.class)) {
-                            methodVisitor.visitVarInsn(Opcodes.ISTORE, isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter());
-                        } else if (typeToken.getReturnType().represents(long.class)) {
-                            methodVisitor.visitVarInsn(Opcodes.LSTORE, isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter());
-                        } else if (typeToken.getReturnType().represents(float.class)) {
-                            methodVisitor.visitVarInsn(Opcodes.FSTORE, isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter());
-                        } else if (typeToken.getReturnType().represents(double.class)) {
-                            methodVisitor.visitVarInsn(Opcodes.DSTORE, isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter());
-                        } else if (typeToken.getReturnType().represents(void.class)) {
-                            methodVisitor.visitInsn(Opcodes.NOP);
-                        } else {
-                            methodVisitor.visitVarInsn(Opcodes.ASTORE, isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter());
-                        }
-                        methodSizeHandler.requireStackSize(postProcessor
-                                .resolve(instrumentedType, instrumentedMethod, assigner, argumentHandler, stackMapFrameHandler, exceptionHandler)
-                                .apply(methodVisitor, implementationContext).getMaximalSize());
-                        methodSizeHandler.requireStackSize(relocationHandler.apply(methodVisitor,
-                                implementationContext,
-                                isExitAdvice() ? argumentHandler.exit() : argumentHandler.enter()));
-                        stackMapFrameHandler.injectCompletionFrame(methodVisitor);
-                        methodSizeHandler.requireStackSize(Math.max(maximumStackSize, typeToken.getReturnType().getStackSize().getSize()));
-                        methodSizeHandler.requireLocalVariableLength(instrumentedMethod.getStackSize() + typeToken.getReturnType().getStackSize().getSize());
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -11189,48 +7715,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                          * @param delegator             The delegator to use.
                          */
-                        protected ForMethodEnter(MethodDescription.TypeToken typeToken,
-                                                 TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 PostProcessor postProcessor,
-                                                 List<OffsetMapping.Target> offsetMappings,
-                                                 MethodVisitor methodVisitor,
-                                                 Implementation.Context implementationContext,
-                                                 ArgumentHandler.ForAdvice argumentHandler,
-                                                 MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                 StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                 SuppressionHandler.Bound suppressionHandler,
-                                                 RelocationHandler.Bound relocationHandler,
-                                                 StackManipulation exceptionHandler,
-                                                 Delegator delegator) {
-                            super(typeToken,
-                                    instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    postProcessor,
-                                    offsetMappings,
-                                    methodVisitor,
-                                    implementationContext,
-                                    argumentHandler,
-                                    methodSizeHandler,
-                                    stackMapFrameHandler,
-                                    suppressionHandler,
-                                    relocationHandler,
-                                    exceptionHandler,
-                                    delegator);
+                        protected ForMethodEnter(MethodDescription.TypeToken typeToken, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, PostProcessor postProcessor, List<OffsetMapping.Target> offsetMappings, MethodVisitor methodVisitor, Implementation.Context implementationContext, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler, Delegator delegator) {
+                            super(typeToken, instrumentedType, instrumentedMethod, assigner, postProcessor, offsetMappings, methodVisitor, implementationContext, argumentHandler, methodSizeHandler, stackMapFrameHandler, suppressionHandler, relocationHandler, exceptionHandler, delegator);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void initialize() {
-                            /* do nothing */
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected boolean isExitAdvice() {
-                            return false;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -11258,68 +7753,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                          * @param delegator             The delegator to use.
                          */
-                        protected ForMethodExit(MethodDescription.TypeToken typeToken,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod,
-                                                Assigner assigner,
-                                                PostProcessor postProcessor,
-                                                List<OffsetMapping.Target> offsetMappings,
-                                                MethodVisitor methodVisitor,
-                                                Implementation.Context implementationContext,
-                                                ArgumentHandler.ForAdvice argumentHandler,
-                                                MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                SuppressionHandler.Bound suppressionHandler,
-                                                RelocationHandler.Bound relocationHandler,
-                                                StackManipulation exceptionHandler,
-                                                Delegator delegator) {
-                            super(typeToken,
-                                    instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    postProcessor,
-                                    offsetMappings,
-                                    methodVisitor,
-                                    implementationContext,
-                                    argumentHandler,
-                                    methodSizeHandler,
-                                    stackMapFrameHandler,
-                                    suppressionHandler,
-                                    relocationHandler,
-                                    exceptionHandler,
-                                    delegator);
+                        protected ForMethodExit(MethodDescription.TypeToken typeToken, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, PostProcessor postProcessor, List<OffsetMapping.Target> offsetMappings, MethodVisitor methodVisitor, Implementation.Context implementationContext, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler, Delegator delegator) {
+                            super(typeToken, instrumentedType, instrumentedMethod, assigner, postProcessor, offsetMappings, methodVisitor, implementationContext, argumentHandler, methodSizeHandler, stackMapFrameHandler, suppressionHandler, relocationHandler, exceptionHandler, delegator);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public void initialize() {
-                            if (typeToken.getReturnType().represents(boolean.class)
-                                    || typeToken.getReturnType().represents(byte.class)
-                                    || typeToken.getReturnType().represents(short.class)
-                                    || typeToken.getReturnType().represents(char.class)
-                                    || typeToken.getReturnType().represents(int.class)) {
-                                methodVisitor.visitInsn(Opcodes.ICONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.ISTORE, argumentHandler.exit());
-                            } else if (typeToken.getReturnType().represents(long.class)) {
-                                methodVisitor.visitInsn(Opcodes.LCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.LSTORE, argumentHandler.exit());
-                            } else if (typeToken.getReturnType().represents(float.class)) {
-                                methodVisitor.visitInsn(Opcodes.FCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.FSTORE, argumentHandler.exit());
-                            } else if (typeToken.getReturnType().represents(double.class)) {
-                                methodVisitor.visitInsn(Opcodes.DCONST_0);
-                                methodVisitor.visitVarInsn(Opcodes.DSTORE, argumentHandler.exit());
-                            } else if (!typeToken.getReturnType().represents(void.class)) {
-                                methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                                methodVisitor.visitVarInsn(Opcodes.ASTORE, argumentHandler.exit());
-                            }
-                            methodSizeHandler.requireStackSize(typeToken.getReturnType().getStackSize().getSize());
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
                         @Override
                         protected boolean isExitAdvice() {
-                            return true;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -11344,149 +7788,33 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exitType      The exit type or {@code void} if no exit type is defined.
                      * @param delegator     The delegator to use.
                      */
-                    @SuppressWarnings("unchecked") // In absence of @SafeVarargs
+                    // In absence of @SafeVarargs
+                    @SuppressWarnings("unchecked")
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected ForMethodEnter(MethodDescription.InDefinedShape adviceMethod,
-                                             PostProcessor postProcessor,
-                                             List<? extends OffsetMapping.Factory<?>> userFactories,
-                                             TypeDefinition exitType,
-                                             Delegator delegator) {
-                        super(adviceMethod,
-                                postProcessor,
-                                CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForAllArguments.Factory.INSTANCE,
-                                        OffsetMapping.ForThisReference.Factory.INSTANCE,
-                                        OffsetMapping.ForField.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE,
-                                        OffsetMapping.ForOrigin.Factory.INSTANCE,
-                                        OffsetMapping.ForSelfCallHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForDynamicConstant.Factory.INSTANCE,
-                                        OffsetMapping.ForUnusedValue.Factory.INSTANCE,
-                                        OffsetMapping.ForStubValue.INSTANCE,
-                                        OffsetMapping.ForExitValue.Factory.of(exitType),
-                                        new OffsetMapping.Factory.Illegal<Thrown>(Thrown.class),
-                                        new OffsetMapping.Factory.Illegal<Enter>(Enter.class),
-                                        new OffsetMapping.Factory.Illegal<Local>(Local.class),
-                                        new OffsetMapping.Factory.Illegal<Return>(Return.class)), userFactories),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SUPPRESS_ENTER).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON_INDEX).resolve(Integer.class),
-                                delegator);
+                    protected ForMethodEnter(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, Delegator delegator) {
+                        super(adviceMethod, postProcessor, CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE, OffsetMapping.ForAllArguments.Factory.INSTANCE, OffsetMapping.ForThisReference.Factory.INSTANCE, OffsetMapping.ForField.Unresolved.Factory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE, OffsetMapping.ForOrigin.Factory.INSTANCE, OffsetMapping.ForSelfCallHandle.Factory.INSTANCE, OffsetMapping.ForHandle.Factory.INSTANCE, OffsetMapping.ForDynamicConstant.Factory.INSTANCE, OffsetMapping.ForUnusedValue.Factory.INSTANCE, OffsetMapping.ForStubValue.INSTANCE, OffsetMapping.ForExitValue.Factory.of(exitType), new OffsetMapping.Factory.Illegal<Thrown>(Thrown.class), new OffsetMapping.Factory.Illegal<Enter>(Enter.class), new OffsetMapping.Factory.Illegal<Local>(Local.class), new OffsetMapping.Factory.Illegal<Return>(Return.class)), userFactories), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SUPPRESS_ENTER).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(SKIP_ON_INDEX).resolve(Integer.class), delegator);
                         prependLineNumber = adviceMethod.getDeclaredAnnotations().ofType(OnMethodEnter.class).getValue(PREPEND_LINE_NUMBER).resolve(Boolean.class);
                     }
 
-                    /**
-                     * Resolves enter advice that only exposes the enter type if this is necessary.
-                     *
-                     * @param adviceMethod  The advice method.
-                     * @param postProcessor The post processor to apply.
-                     * @param delegator     The delegator to use.
-                     * @param userFactories A list of user-defined factories for offset mappings.
-                     * @param exitType      The exit type or {@code void} if no exit type is defined.
-                     * @param methodExit    {@code true} if exit advice is applied.
-                     * @return An appropriate enter handler.
-                     */
-                    protected static Resolved.ForMethodEnter of(MethodDescription.InDefinedShape adviceMethod,
-                                                                PostProcessor postProcessor,
-                                                                Delegator delegator,
-                                                                List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                                TypeDefinition exitType,
-                                                                boolean methodExit) {
-                        return methodExit
-                                ? new WithRetainedEnterType(adviceMethod, postProcessor, userFactories, exitType, delegator)
-                                : new WithDiscardedEnterType(adviceMethod, postProcessor, userFactories, exitType, delegator);
+                    protected static Resolved.ForMethodEnter of(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Delegator delegator, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, boolean methodExit) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public boolean isPrependLineNumber() {
-                        return prependLineNumber;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDefinition getActualAdviceType() {
-                        return delegator.getTypeToken().getReturnType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected Bound resolve(TypeDescription instrumentedType,
-                                            MethodDescription instrumentedMethod,
-                                            MethodVisitor methodVisitor,
-                                            Implementation.Context implementationContext,
-                                            Assigner assigner,
-                                            ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                            MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                            StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                            StackManipulation exceptionHandler,
-                                            RelocationHandler.Relocation relocation) {
-                        return doResolve(instrumentedType,
-                                instrumentedMethod,
-                                methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler.bindEnter(delegator.getTypeToken()),
-                                methodSizeHandler.bindEnter(delegator.getTypeToken()),
-                                stackMapFrameHandler.bindEnter(delegator.getTypeToken()),
-                                suppressionHandler.bind(exceptionHandler),
-                                relocationHandler.bind(instrumentedMethod, relocation),
-                                exceptionHandler);
+                    protected Bound resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * Binds this dispatcher for resolution to a specific method.
-                     *
-                     * @param instrumentedType      A description of the instrumented type.
-                     * @param instrumentedMethod    The instrumented method that is being bound.
-                     * @param methodVisitor         The method visitor for writing to the instrumented method.
-                     * @param implementationContext The implementation context to use.
-                     * @param assigner              The assigner to use.
-                     * @param argumentHandler       A handler for accessing values on the local variable array.
-                     * @param methodSizeHandler     A handler for computing the method size requirements.
-                     * @param stackMapFrameHandler  A handler for translating and injecting stack map frames.
-                     * @param suppressionHandler    The bound suppression handler to use.
-                     * @param relocationHandler     The bound relocation handler to use.
-                     * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
-                     * @return An appropriate bound advice dispatcher.
-                     */
-                    protected Bound doResolve(TypeDescription instrumentedType,
-                                              MethodDescription instrumentedMethod,
-                                              MethodVisitor methodVisitor,
-                                              Implementation.Context implementationContext,
-                                              Assigner assigner,
-                                              ArgumentHandler.ForAdvice argumentHandler,
-                                              MethodSizeHandler.ForAdvice methodSizeHandler,
-                                              StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                              SuppressionHandler.Bound suppressionHandler,
-                                              RelocationHandler.Bound relocationHandler,
-                                              StackManipulation exceptionHandler) {
-                        List<OffsetMapping.Target> offsetMappings = new ArrayList<OffsetMapping.Target>(this.offsetMappings.size());
-                        for (OffsetMapping offsetMapping : this.offsetMappings.values()) {
-                            offsetMappings.add(offsetMapping.resolve(instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    argumentHandler,
-                                    OffsetMapping.Sort.ENTER));
-                        }
-                        return new AdviceMethodWriter.ForMethodEnter(delegator.getTypeToken(),
-                                instrumentedType,
-                                instrumentedMethod,
-                                assigner,
-                                postProcessor,
-                                offsetMappings,
-                                methodVisitor,
-                                implementationContext,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler,
-                                delegator);
+                    protected Bound doResolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -11503,19 +7831,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exitType      The exit type or {@code void} if no exit type is defined.
                          * @param delegator     The delegator to use.
                          */
-                        protected WithRetainedEnterType(MethodDescription.InDefinedShape adviceMethod,
-                                                        PostProcessor postProcessor,
-                                                        List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                        TypeDefinition exitType,
-                                                        Delegator delegator) {
+                        protected WithRetainedEnterType(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, Delegator delegator) {
                             super(adviceMethod, postProcessor, userFactories, exitType, delegator);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDefinition getAdviceType() {
-                            return delegator.getTypeToken().getReturnType();
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -11533,47 +7854,16 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param exitType      The exit type or {@code void} if no exit type is defined.
                          * @param delegator     The delegator to use.
                          */
-                        protected WithDiscardedEnterType(MethodDescription.InDefinedShape adviceMethod,
-                                                         PostProcessor postProcessor,
-                                                         List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                         TypeDefinition exitType,
-                                                         Delegator delegator) {
+                        protected WithDiscardedEnterType(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition exitType, Delegator delegator) {
                             super(adviceMethod, postProcessor, userFactories, exitType, delegator);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDefinition getAdviceType() {
-                            return TypeDescription.ForLoadedType.of(void.class);
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
-                        protected Bound doResolve(TypeDescription instrumentedType,
-                                                  MethodDescription instrumentedMethod,
-                                                  MethodVisitor methodVisitor,
-                                                  Context implementationContext,
-                                                  Assigner assigner,
-                                                  ArgumentHandler.ForAdvice argumentHandler,
-                                                  MethodSizeHandler.ForAdvice methodSizeHandler,
-                                                  StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                                  SuppressionHandler.Bound suppressionHandler,
-                                                  RelocationHandler.Bound relocationHandler,
-                                                  StackManipulation exceptionHandler) {
-                            methodSizeHandler.requireLocalVariableLengthPadding(delegator.getTypeToken().getReturnType().getStackSize().getSize());
-                            return super.doResolve(instrumentedType,
-                                    instrumentedMethod,
-                                    methodVisitor,
-                                    implementationContext,
-                                    assigner,
-                                    argumentHandler,
-                                    methodSizeHandler,
-                                    stackMapFrameHandler,
-                                    suppressionHandler,
-                                    relocationHandler,
-                                    exceptionHandler);
+                        protected Bound doResolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -11601,88 +7891,19 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     @SuppressWarnings("unchecked")
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected ForMethodExit(MethodDescription.InDefinedShape adviceMethod,
-                                            PostProcessor postProcessor,
-                                            Map<String, TypeDefinition> namedTypes,
-                                            List<? extends OffsetMapping.Factory<?>> userFactories,
-                                            TypeDefinition enterType,
-                                            Delegator delegator) {
-                        super(adviceMethod,
-                                postProcessor,
-                                CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForAllArguments.Factory.INSTANCE,
-                                        OffsetMapping.ForThisReference.Factory.INSTANCE,
-                                        OffsetMapping.ForField.Unresolved.Factory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE,
-                                        OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE,
-                                        OffsetMapping.ForOrigin.Factory.INSTANCE,
-                                        OffsetMapping.ForSelfCallHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForHandle.Factory.INSTANCE,
-                                        OffsetMapping.ForDynamicConstant.Factory.INSTANCE,
-                                        OffsetMapping.ForUnusedValue.Factory.INSTANCE,
-                                        OffsetMapping.ForStubValue.INSTANCE,
-                                        OffsetMapping.ForEnterValue.Factory.of(enterType),
-                                        OffsetMapping.ForExitValue.Factory.of(adviceMethod.getReturnType()),
-                                        new OffsetMapping.ForLocalValue.Factory(namedTypes),
-                                        OffsetMapping.ForReturnValue.Factory.INSTANCE,
-                                        OffsetMapping.ForThrowable.Factory.of(adviceMethod)
-                                ), userFactories),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(SUPPRESS_EXIT).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON).resolve(TypeDescription.class),
-                                adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON_INDEX).resolve(Integer.class),
-                                delegator);
+                    protected ForMethodExit(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition enterType, Delegator delegator) {
+                        super(adviceMethod, postProcessor, CompoundList.of(Arrays.asList(OffsetMapping.ForArgument.Unresolved.Factory.INSTANCE, OffsetMapping.ForAllArguments.Factory.INSTANCE, OffsetMapping.ForThisReference.Factory.INSTANCE, OffsetMapping.ForField.Unresolved.Factory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.ReaderFactory.INSTANCE, OffsetMapping.ForFieldHandle.Unresolved.WriterFactory.INSTANCE, OffsetMapping.ForOrigin.Factory.INSTANCE, OffsetMapping.ForSelfCallHandle.Factory.INSTANCE, OffsetMapping.ForHandle.Factory.INSTANCE, OffsetMapping.ForDynamicConstant.Factory.INSTANCE, OffsetMapping.ForUnusedValue.Factory.INSTANCE, OffsetMapping.ForStubValue.INSTANCE, OffsetMapping.ForEnterValue.Factory.of(enterType), OffsetMapping.ForExitValue.Factory.of(adviceMethod.getReturnType()), new OffsetMapping.ForLocalValue.Factory(namedTypes), OffsetMapping.ForReturnValue.Factory.INSTANCE, OffsetMapping.ForThrowable.Factory.of(adviceMethod)), userFactories), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(SUPPRESS_EXIT).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON).resolve(TypeDescription.class), adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(REPEAT_ON_INDEX).resolve(Integer.class), delegator);
                         backupArguments = adviceMethod.getDeclaredAnnotations().ofType(OnMethodExit.class).getValue(BACKUP_ARGUMENTS).resolve(Boolean.class);
                     }
 
-                    /**
-                     * Resolves exit advice that handles exceptions depending on the specification of the exit advice.
-                     *
-                     * @param adviceMethod  The advice method.
-                     * @param postProcessor The post processor to apply.
-                     * @param delegator     The delegator to use.
-                     * @param namedTypes    A mapping of all available local variables by their name to their type.
-                     * @param userFactories A list of user-defined factories for offset mappings.
-                     * @param enterType     The type of the value supplied by the enter advice method or {@code void} if no such value exists.
-                     * @return An appropriate exit handler.
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    protected static Resolved.ForMethodExit of(MethodDescription.InDefinedShape adviceMethod,
-                                                               PostProcessor postProcessor,
-                                                               Delegator delegator,
-                                                               Map<String, TypeDefinition> namedTypes,
-                                                               List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                               TypeDefinition enterType) {
-                        TypeDescription throwable = adviceMethod.getDeclaredAnnotations()
-                                .ofType(OnMethodExit.class)
-                                .getValue(ON_THROWABLE)
-                                .resolve(TypeDescription.class);
-                        return throwable.represents(NoExceptionHandler.class)
-                                ? new WithoutExceptionHandler(adviceMethod, postProcessor, namedTypes, userFactories, enterType, delegator)
-                                : new WithExceptionHandler(adviceMethod, postProcessor, namedTypes, userFactories, enterType, throwable, delegator);
+                    protected static Resolved.ForMethodExit of(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Delegator delegator, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition enterType) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
-                    protected Bound resolve(TypeDescription instrumentedType,
-                                            MethodDescription instrumentedMethod,
-                                            MethodVisitor methodVisitor,
-                                            Implementation.Context implementationContext,
-                                            Assigner assigner,
-                                            ArgumentHandler.ForInstrumentedMethod argumentHandler,
-                                            MethodSizeHandler.ForInstrumentedMethod methodSizeHandler,
-                                            StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler,
-                                            StackManipulation exceptionHandler,
-                                            RelocationHandler.Relocation relocation) {
-                        return doResolve(instrumentedType,
-                                instrumentedMethod,
-                                methodVisitor,
-                                implementationContext,
-                                assigner,
-                                argumentHandler.bindExit(delegator.getTypeToken(), getThrowable().represents(NoExceptionHandler.class)),
-                                methodSizeHandler.bindExit(delegator.getTypeToken()),
-                                stackMapFrameHandler.bindExit(delegator.getTypeToken()),
-                                suppressionHandler.bind(exceptionHandler),
-                                relocationHandler.bind(instrumentedMethod, relocation),
-                                exceptionHandler);
+                    protected Bound resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForInstrumentedMethod argumentHandler, MethodSizeHandler.ForInstrumentedMethod methodSizeHandler, StackMapFrameHandler.ForInstrumentedMethod stackMapFrameHandler, StackManipulation exceptionHandler, RelocationHandler.Relocation relocation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -11701,56 +7922,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * @param exceptionHandler      The exception handler that is resolved for the instrumented method.
                      * @return An appropriate bound advice dispatcher.
                      */
-                    private Bound doResolve(TypeDescription instrumentedType,
-                                            MethodDescription instrumentedMethod,
-                                            MethodVisitor methodVisitor,
-                                            Implementation.Context implementationContext,
-                                            Assigner assigner,
-                                            ArgumentHandler.ForAdvice argumentHandler,
-                                            MethodSizeHandler.ForAdvice methodSizeHandler,
-                                            StackMapFrameHandler.ForAdvice stackMapFrameHandler,
-                                            SuppressionHandler.Bound suppressionHandler,
-                                            RelocationHandler.Bound relocationHandler,
-                                            StackManipulation exceptionHandler) {
+                    private Bound doResolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, ArgumentHandler.ForAdvice argumentHandler, MethodSizeHandler.ForAdvice methodSizeHandler, StackMapFrameHandler.ForAdvice stackMapFrameHandler, SuppressionHandler.Bound suppressionHandler, RelocationHandler.Bound relocationHandler, StackManipulation exceptionHandler) {
                         List<OffsetMapping.Target> offsetMappings = new ArrayList<OffsetMapping.Target>(this.offsetMappings.size());
                         for (OffsetMapping offsetMapping : this.offsetMappings.values()) {
-                            offsetMappings.add(offsetMapping.resolve(instrumentedType,
-                                    instrumentedMethod,
-                                    assigner,
-                                    argumentHandler,
-                                    OffsetMapping.Sort.EXIT));
+                            offsetMappings.add(offsetMapping.resolve(instrumentedType, instrumentedMethod, assigner, argumentHandler, OffsetMapping.Sort.EXIT));
                         }
-                        return new AdviceMethodWriter.ForMethodExit(delegator.getTypeToken(),
-                                instrumentedType,
-                                instrumentedMethod,
-                                assigner,
-                                postProcessor,
-                                offsetMappings,
-                                methodVisitor,
-                                implementationContext,
-                                argumentHandler,
-                                methodSizeHandler,
-                                stackMapFrameHandler,
-                                suppressionHandler,
-                                relocationHandler,
-                                exceptionHandler,
-                                delegator);
+                        return new AdviceMethodWriter.ForMethodExit(delegator.getTypeToken(), instrumentedType, instrumentedMethod, assigner, postProcessor, offsetMappings, methodVisitor, implementationContext, argumentHandler, methodSizeHandler, stackMapFrameHandler, suppressionHandler, relocationHandler, exceptionHandler, delegator);
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public ArgumentHandler.Factory getArgumentHandlerFactory() {
-                        return backupArguments
-                                ? ArgumentHandler.Factory.COPYING
-                                : ArgumentHandler.Factory.SIMPLE;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeDefinition getAdviceType() {
-                        return delegator.getTypeToken().getReturnType();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     /**
@@ -11776,22 +7961,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          * @param throwable     The type of the handled throwable type for which this advice is invoked.
                          * @param delegator     The delegator to use.
                          */
-                        protected WithExceptionHandler(MethodDescription.InDefinedShape adviceMethod,
-                                                       PostProcessor postProcessor,
-                                                       Map<String, TypeDefinition> namedTypes,
-                                                       List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                       TypeDefinition enterType,
-                                                       TypeDescription throwable,
-                                                       Delegator delegator) {
+                        protected WithExceptionHandler(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition enterType, TypeDescription throwable, Delegator delegator) {
                             super(adviceMethod, postProcessor, namedTypes, userFactories, enterType, delegator);
                             this.throwable = throwable;
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription getThrowable() {
-                            return throwable;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
 
@@ -11811,20 +7987,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                          *                      a description of {@code void} if no such value exists.
                          * @param delegator     The delegator to use.
                          */
-                        protected WithoutExceptionHandler(MethodDescription.InDefinedShape adviceMethod,
-                                                          PostProcessor postProcessor,
-                                                          Map<String, TypeDefinition> namedTypes,
-                                                          List<? extends OffsetMapping.Factory<?>> userFactories,
-                                                          TypeDefinition enterType,
-                                                          Delegator delegator) {
+                        protected WithoutExceptionHandler(MethodDescription.InDefinedShape adviceMethod, PostProcessor postProcessor, Map<String, TypeDefinition> namedTypes, List<? extends OffsetMapping.Factory<?>> userFactories, TypeDefinition enterType, Delegator delegator) {
                             super(adviceMethod, postProcessor, namedTypes, userFactories, enterType, delegator);
                         }
 
-                        /**
-                         * {@inheritDoc}
-                         */
                         public TypeDescription getThrowable() {
-                            return NoExceptionHandler.DESCRIPTION;
+                            throw new UnsupportedOperationException("STUB: not implemented");
                         }
                     }
                 }
@@ -11898,89 +8066,26 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param readerFlags           The ASM reader flags that were set.
          */
         @SuppressFBWarnings(value = "MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR", justification = "Self reference is not used before constructor completion.")
-        protected AdviceVisitor(MethodVisitor methodVisitor,
-                                Context implementationContext,
-                                Assigner assigner,
-                                StackManipulation exceptionHandler,
-                                TypeDescription instrumentedType,
-                                MethodDescription instrumentedMethod,
-                                Dispatcher.Resolved.ForMethodEnter methodEnter,
-                                Dispatcher.Resolved.ForMethodExit methodExit,
-                                List<? extends TypeDescription> postMethodTypes,
-                                int writerFlags,
-                                int readerFlags) {
+        protected AdviceVisitor(MethodVisitor methodVisitor, Context implementationContext, Assigner assigner, StackManipulation exceptionHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Dispatcher.Resolved.ForMethodEnter methodEnter, Dispatcher.Resolved.ForMethodExit methodExit, List<? extends TypeDescription> postMethodTypes, int writerFlags, int readerFlags) {
             super(OpenedClassReader.ASM_API, methodVisitor);
             this.instrumentedMethod = instrumentedMethod;
             preparationStart = new Label();
             SortedMap<String, TypeDefinition> namedTypes = new TreeMap<String, TypeDefinition>();
             namedTypes.putAll(methodEnter.getNamedTypes());
             namedTypes.putAll(methodExit.getNamedTypes());
-            argumentHandler = methodExit.getArgumentHandlerFactory().resolve(instrumentedMethod,
-                    methodEnter.getAdviceType(),
-                    methodExit.getAdviceType(),
-                    namedTypes);
-            List<TypeDescription> initialTypes = CompoundList.of(methodExit.getAdviceType().represents(void.class)
-                    ? Collections.<TypeDescription>emptyList()
-                    : Collections.singletonList(methodExit.getAdviceType().asErasure()), argumentHandler.getNamedTypes());
-            List<TypeDescription> latentTypes = methodEnter.getActualAdviceType().represents(void.class)
-                    ? Collections.<TypeDescription>emptyList()
-                    : Collections.singletonList(methodEnter.getActualAdviceType().asErasure());
-            List<TypeDescription> preMethodTypes = methodEnter.getAdviceType().represents(void.class)
-                    ? Collections.<TypeDescription>emptyList()
-                    : Collections.singletonList(methodEnter.getAdviceType().asErasure());
-            methodSizeHandler = MethodSizeHandler.Default.of(instrumentedMethod,
-                    initialTypes,
-                    preMethodTypes,
-                    postMethodTypes,
-                    argumentHandler.isCopyingArguments(),
-                    writerFlags);
-            stackMapFrameHandler = StackMapFrameHandler.Default.of(instrumentedType,
-                    instrumentedMethod,
-                    initialTypes,
-                    latentTypes,
-                    preMethodTypes,
-                    postMethodTypes,
-                    methodExit.isAlive(),
-                    argumentHandler.isCopyingArguments(),
-                    implementationContext.getClassFileVersion(),
-                    writerFlags,
-                    readerFlags);
-            this.methodEnter = methodEnter.bind(instrumentedType,
-                    instrumentedMethod,
-                    methodVisitor,
-                    implementationContext,
-                    assigner,
-                    argumentHandler,
-                    methodSizeHandler,
-                    stackMapFrameHandler,
-                    exceptionHandler,
-                    this);
-            this.methodExit = methodExit.bind(instrumentedType,
-                    instrumentedMethod,
-                    methodVisitor,
-                    implementationContext,
-                    assigner,
-                    argumentHandler,
-                    methodSizeHandler,
-                    stackMapFrameHandler,
-                    exceptionHandler,
-                    new ForLabel(preparationStart));
+            argumentHandler = methodExit.getArgumentHandlerFactory().resolve(instrumentedMethod, methodEnter.getAdviceType(), methodExit.getAdviceType(), namedTypes);
+            List<TypeDescription> initialTypes = CompoundList.of(methodExit.getAdviceType().represents(void.class) ? Collections.<TypeDescription>emptyList() : Collections.singletonList(methodExit.getAdviceType().asErasure()), argumentHandler.getNamedTypes());
+            List<TypeDescription> latentTypes = methodEnter.getActualAdviceType().represents(void.class) ? Collections.<TypeDescription>emptyList() : Collections.singletonList(methodEnter.getActualAdviceType().asErasure());
+            List<TypeDescription> preMethodTypes = methodEnter.getAdviceType().represents(void.class) ? Collections.<TypeDescription>emptyList() : Collections.singletonList(methodEnter.getAdviceType().asErasure());
+            methodSizeHandler = MethodSizeHandler.Default.of(instrumentedMethod, initialTypes, preMethodTypes, postMethodTypes, argumentHandler.isCopyingArguments(), writerFlags);
+            stackMapFrameHandler = StackMapFrameHandler.Default.of(instrumentedType, instrumentedMethod, initialTypes, latentTypes, preMethodTypes, postMethodTypes, methodExit.isAlive(), argumentHandler.isCopyingArguments(), implementationContext.getClassFileVersion(), writerFlags, readerFlags);
+            this.methodEnter = methodEnter.bind(instrumentedType, instrumentedMethod, methodVisitor, implementationContext, assigner, argumentHandler, methodSizeHandler, stackMapFrameHandler, exceptionHandler, this);
+            this.methodExit = methodExit.bind(instrumentedType, instrumentedMethod, methodVisitor, implementationContext, assigner, argumentHandler, methodSizeHandler, stackMapFrameHandler, exceptionHandler, new ForLabel(preparationStart));
         }
 
         @Override
         protected void onAfterExceptionTable() {
-            methodEnter.prepare();
-            onUserPrepare();
-            methodExit.prepare();
-            methodEnter.initialize();
-            methodExit.initialize();
-            stackMapFrameHandler.injectInitializationFrame(mv);
-            methodEnter.apply();
-            mv.visitLabel(preparationStart);
-            methodSizeHandler.requireStackSize(argumentHandler.prepare(mv));
-            stackMapFrameHandler.injectStartFrame(mv);
-            mv.visitInsn(Opcodes.NOP);
-            onUserStart();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -11995,46 +8100,32 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
         @Override
         protected void onVisitVarInsn(int opcode, int offset) {
-            mv.visitVarInsn(opcode, argumentHandler.argument(offset));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void onVisitIincInsn(int offset, int increment) {
-            mv.visitIincInsn(argumentHandler.argument(offset), increment);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onVisitFrame(int type, int localVariableLength, @MaybeNull Object[] localVariable, int stackSize, @MaybeNull Object[] stack) {
-            stackMapFrameHandler.translateFrame(mv, type, localVariableLength, localVariable, stackSize, stack);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitMaxs(int stackSize, int localVariableLength) {
-            onUserEnd();
-            mv.visitMaxs(methodSizeHandler.compoundStackSize(stackSize), methodSizeHandler.compoundLocalVariableLength(localVariableLength));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitLocalVariable(String name, String descriptor, String signature, Label start, Label end, int offset) {
-            // The 'this' variable is exempt from remapping as it is assumed immutable and remapping it confuses debuggers to not display the variable.
-            mv.visitLocalVariable(name, descriptor, signature, start, end, offset == THIS_VARIABLE_INDEX && THIS_VARIABLE_NAME.equals(name)
-                    ? offset
-                    : argumentHandler.argument(offset));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public AnnotationVisitor visitLocalVariableAnnotation(int typeReference,
-                                                              TypePath typePath,
-                                                              Label[] start,
-                                                              Label[] end,
-                                                              int[] offset,
-                                                              String descriptor,
-                                                              boolean visible) {
-            int[] translated = new int[offset.length];
-            for (int index = 0; index < offset.length; index++) {
-                translated[index] = argumentHandler.argument(offset[index]);
-            }
-            return mv.visitLocalVariableAnnotation(typeReference, typePath, start, end, translated, descriptor, visible);
+        public AnnotationVisitor visitLocalVariableAnnotation(int typeReference, TypePath typePath, Label[] start, Label[] end, int[] offset, String descriptor, boolean visible) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -12060,69 +8151,27 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param writerFlags           The ASM writer flags that were set.
              * @param readerFlags           The ASM reader flags that were set.
              */
-            protected WithoutExitAdvice(MethodVisitor methodVisitor,
-                                        Implementation.Context implementationContext,
-                                        Assigner assigner,
-                                        StackManipulation exceptionHandler,
-                                        TypeDescription instrumentedType,
-                                        MethodDescription instrumentedMethod,
-                                        Dispatcher.Resolved.ForMethodEnter methodEnter,
-                                        int writerFlags,
-                                        int readerFlags) {
-                super(methodVisitor,
-                        implementationContext,
-                        assigner,
-                        exceptionHandler,
-                        instrumentedType,
-                        instrumentedMethod,
-                        methodEnter,
-                        Dispatcher.Inactive.INSTANCE,
-                        Collections.<TypeDescription>emptyList(),
-                        writerFlags,
-                        readerFlags);
+            protected WithoutExitAdvice(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, StackManipulation exceptionHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Dispatcher.Resolved.ForMethodEnter methodEnter, int writerFlags, int readerFlags) {
+                super(methodVisitor, implementationContext, assigner, exceptionHandler, instrumentedType, instrumentedMethod, methodEnter, Dispatcher.Inactive.INSTANCE, Collections.<TypeDescription>emptyList(), writerFlags, readerFlags);
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void apply(MethodVisitor methodVisitor) {
-                if (instrumentedMethod.getReturnType().represents(boolean.class)
-                        || instrumentedMethod.getReturnType().represents(byte.class)
-                        || instrumentedMethod.getReturnType().represents(short.class)
-                        || instrumentedMethod.getReturnType().represents(char.class)
-                        || instrumentedMethod.getReturnType().represents(int.class)) {
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                    methodVisitor.visitInsn(Opcodes.IRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                    methodVisitor.visitInsn(Opcodes.LCONST_0);
-                    methodVisitor.visitInsn(Opcodes.LRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                    methodVisitor.visitInsn(Opcodes.FCONST_0);
-                    methodVisitor.visitInsn(Opcodes.FRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                    methodVisitor.visitInsn(Opcodes.DCONST_0);
-                    methodVisitor.visitInsn(Opcodes.DRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(void.class)) {
-                    methodVisitor.visitInsn(Opcodes.RETURN);
-                } else {
-                    methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                    methodVisitor.visitInsn(Opcodes.ARETURN);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void onUserPrepare() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void onUserStart() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void onUserEnd() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -12151,111 +8200,23 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param writerFlags           The ASM writer flags that were set.
              * @param readerFlags           The ASM reader flags that were set.
              */
-            protected WithExitAdvice(MethodVisitor methodVisitor,
-                                     Implementation.Context implementationContext,
-                                     Assigner assigner,
-                                     StackManipulation exceptionHandler,
-                                     TypeDescription instrumentedType,
-                                     MethodDescription instrumentedMethod,
-                                     Dispatcher.Resolved.ForMethodEnter methodEnter,
-                                     Dispatcher.Resolved.ForMethodExit methodExit,
-                                     List<? extends TypeDescription> postMethodTypes,
-                                     int writerFlags,
-                                     int readerFlags) {
-                super(StackAwareMethodVisitor.of(methodVisitor, instrumentedMethod),
-                        implementationContext,
-                        assigner,
-                        exceptionHandler,
-                        instrumentedType,
-                        instrumentedMethod,
-                        methodEnter,
-                        methodExit,
-                        postMethodTypes,
-                        writerFlags,
-                        readerFlags);
+            protected WithExitAdvice(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, StackManipulation exceptionHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Dispatcher.Resolved.ForMethodEnter methodEnter, Dispatcher.Resolved.ForMethodExit methodExit, List<? extends TypeDescription> postMethodTypes, int writerFlags, int readerFlags) {
+                super(StackAwareMethodVisitor.of(methodVisitor, instrumentedMethod), implementationContext, assigner, exceptionHandler, instrumentedType, instrumentedMethod, methodEnter, methodExit, postMethodTypes, writerFlags, readerFlags);
                 returnHandler = new Label();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void apply(MethodVisitor methodVisitor) {
-                if (instrumentedMethod.getReturnType().represents(boolean.class)
-                        || instrumentedMethod.getReturnType().represents(byte.class)
-                        || instrumentedMethod.getReturnType().represents(short.class)
-                        || instrumentedMethod.getReturnType().represents(char.class)
-                        || instrumentedMethod.getReturnType().represents(int.class)) {
-                    methodVisitor.visitInsn(Opcodes.ICONST_0);
-                } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                    methodVisitor.visitInsn(Opcodes.LCONST_0);
-                } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                    methodVisitor.visitInsn(Opcodes.FCONST_0);
-                } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                    methodVisitor.visitInsn(Opcodes.DCONST_0);
-                } else if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                    methodVisitor.visitInsn(Opcodes.ACONST_NULL);
-                }
-                methodVisitor.visitJumpInsn(Opcodes.GOTO, returnHandler);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void onVisitInsn(int opcode) {
-                switch (opcode) {
-                    case Opcodes.RETURN:
-                        ((StackAwareMethodVisitor) mv).drainStack();
-                        break;
-                    case Opcodes.IRETURN:
-                        methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.ISTORE, Opcodes.ILOAD, StackSize.SINGLE));
-                        break;
-                    case Opcodes.FRETURN:
-                        methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.FSTORE, Opcodes.FLOAD, StackSize.SINGLE));
-                        break;
-                    case Opcodes.DRETURN:
-                        methodSizeHandler.requireLocalVariableLength(((StackAwareMethodVisitor) mv).drainStack(Opcodes.DSTORE, Opcodes.DLOAD, StackSize.DOUBLE));
-                        break;
-                    case Opcodes.LRETURN:
-                        methodSizeHandler.requireLocalVariableLength((((StackAwareMethodVisitor) mv).drainStack(Opcodes.LSTORE, Opcodes.LLOAD, StackSize.DOUBLE)));
-                        break;
-                    case Opcodes.ARETURN:
-                        methodSizeHandler.requireLocalVariableLength((((StackAwareMethodVisitor) mv).drainStack(Opcodes.ASTORE, Opcodes.ALOAD, StackSize.SINGLE)));
-                        break;
-                    default:
-                        mv.visitInsn(opcode);
-                        return;
-                }
-                mv.visitJumpInsn(Opcodes.GOTO, returnHandler);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected void onUserEnd() {
-                mv.visitLabel(returnHandler);
-                onUserReturn();
-                stackMapFrameHandler.injectCompletionFrame(mv);
-                methodExit.apply();
-                onExitAdviceReturn();
-                if (instrumentedMethod.getReturnType().represents(boolean.class)
-                        || instrumentedMethod.getReturnType().represents(byte.class)
-                        || instrumentedMethod.getReturnType().represents(short.class)
-                        || instrumentedMethod.getReturnType().represents(char.class)
-                        || instrumentedMethod.getReturnType().represents(int.class)) {
-                    mv.visitVarInsn(Opcodes.ILOAD, argumentHandler.returned());
-                    mv.visitInsn(Opcodes.IRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                    mv.visitVarInsn(Opcodes.LLOAD, argumentHandler.returned());
-                    mv.visitInsn(Opcodes.LRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                    mv.visitVarInsn(Opcodes.FLOAD, argumentHandler.returned());
-                    mv.visitInsn(Opcodes.FRETURN);
-                } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                    mv.visitVarInsn(Opcodes.DLOAD, argumentHandler.returned());
-                    mv.visitInsn(Opcodes.DRETURN);
-                } else if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                    mv.visitVarInsn(Opcodes.ALOAD, argumentHandler.returned());
-                    mv.visitInsn(Opcodes.ARETURN);
-                } else {
-                    mv.visitInsn(Opcodes.RETURN);
-                }
-                methodSizeHandler.requireStackSize(instrumentedMethod.getReturnType().getStackSize().getSize());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -12287,68 +8248,28 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param writerFlags           The ASM writer flags that were set.
                  * @param readerFlags           The ASM reader flags that were set.
                  */
-                protected WithoutExceptionHandling(MethodVisitor methodVisitor,
-                                                   Implementation.Context implementationContext,
-                                                   Assigner assigner,
-                                                   StackManipulation exceptionHandler,
-                                                   TypeDescription instrumentedType,
-                                                   MethodDescription instrumentedMethod,
-                                                   Dispatcher.Resolved.ForMethodEnter methodEnter,
-                                                   Dispatcher.Resolved.ForMethodExit methodExit,
-                                                   int writerFlags,
-                                                   int readerFlags) {
-                    super(methodVisitor,
-                            implementationContext,
-                            assigner,
-                            exceptionHandler,
-                            instrumentedType,
-                            instrumentedMethod,
-                            methodEnter,
-                            methodExit,
-                            instrumentedMethod.getReturnType().represents(void.class)
-                                    ? Collections.<TypeDescription>emptyList()
-                                    : Collections.singletonList(instrumentedMethod.getReturnType().asErasure()),
-                            writerFlags,
-                            readerFlags);
+                protected WithoutExceptionHandling(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, StackManipulation exceptionHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Dispatcher.Resolved.ForMethodEnter methodEnter, Dispatcher.Resolved.ForMethodExit methodExit, int writerFlags, int readerFlags) {
+                    super(methodVisitor, implementationContext, assigner, exceptionHandler, instrumentedType, instrumentedMethod, methodEnter, methodExit, instrumentedMethod.getReturnType().represents(void.class) ? Collections.<TypeDescription>emptyList() : Collections.singletonList(instrumentedMethod.getReturnType().asErasure()), writerFlags, readerFlags);
                 }
 
                 @Override
                 protected void onUserPrepare() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onUserStart() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onUserReturn() {
-                    if (instrumentedMethod.getReturnType().represents(boolean.class)
-                            || instrumentedMethod.getReturnType().represents(byte.class)
-                            || instrumentedMethod.getReturnType().represents(short.class)
-                            || instrumentedMethod.getReturnType().represents(char.class)
-                            || instrumentedMethod.getReturnType().represents(int.class)) {
-                        stackMapFrameHandler.injectReturnFrame(mv);
-                        mv.visitVarInsn(Opcodes.ISTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                        stackMapFrameHandler.injectReturnFrame(mv);
-                        mv.visitVarInsn(Opcodes.LSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                        stackMapFrameHandler.injectReturnFrame(mv);
-                        mv.visitVarInsn(Opcodes.FSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                        stackMapFrameHandler.injectReturnFrame(mv);
-                        mv.visitVarInsn(Opcodes.DSTORE, argumentHandler.returned());
-                    } else if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                        stackMapFrameHandler.injectReturnFrame(mv);
-                        mv.visitVarInsn(Opcodes.ASTORE, argumentHandler.returned());
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onExitAdviceReturn() {
-                    /* do nothing */
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -12387,30 +8308,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param readerFlags           The ASM reader flags that were set.
                  * @param throwable             The type of the handled throwable type for which this advice is invoked.
                  */
-                protected WithExceptionHandling(MethodVisitor methodVisitor,
-                                                Implementation.Context implementationContext,
-                                                Assigner assigner,
-                                                StackManipulation exceptionHandler,
-                                                TypeDescription instrumentedType,
-                                                MethodDescription instrumentedMethod,
-                                                Dispatcher.Resolved.ForMethodEnter methodEnter,
-                                                Dispatcher.Resolved.ForMethodExit methodExit,
-                                                int writerFlags,
-                                                int readerFlags,
-                                                TypeDescription throwable) {
-                    super(methodVisitor,
-                            implementationContext,
-                            assigner,
-                            exceptionHandler,
-                            instrumentedType,
-                            instrumentedMethod,
-                            methodEnter,
-                            methodExit,
-                            instrumentedMethod.getReturnType().represents(void.class)
-                                    ? Collections.singletonList(TypeDescription.ForLoadedType.of(Throwable.class))
-                                    : Arrays.asList(instrumentedMethod.getReturnType().asErasure(), TypeDescription.ForLoadedType.of(Throwable.class)),
-                            writerFlags,
-                            readerFlags);
+                protected WithExceptionHandling(MethodVisitor methodVisitor, Implementation.Context implementationContext, Assigner assigner, StackManipulation exceptionHandler, TypeDescription instrumentedType, MethodDescription instrumentedMethod, Dispatcher.Resolved.ForMethodEnter methodEnter, Dispatcher.Resolved.ForMethodExit methodExit, int writerFlags, int readerFlags, TypeDescription throwable) {
+                    super(methodVisitor, implementationContext, assigner, exceptionHandler, instrumentedType, instrumentedMethod, methodEnter, methodExit, instrumentedMethod.getReturnType().represents(void.class) ? Collections.singletonList(TypeDescription.ForLoadedType.of(Throwable.class)) : Arrays.asList(instrumentedMethod.getReturnType().asErasure(), TypeDescription.ForLoadedType.of(Throwable.class)), writerFlags, readerFlags);
                     this.throwable = throwable;
                     this.exceptionHandler = new Label();
                     userStart = new Label();
@@ -12418,72 +8317,22 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
                 @Override
                 protected void onUserPrepare() {
-                    mv.visitTryCatchBlock(userStart, returnHandler, exceptionHandler, throwable.getInternalName());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onUserStart() {
-                    mv.visitLabel(userStart);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onUserReturn() {
-                    stackMapFrameHandler.injectReturnFrame(mv);
-                    if (instrumentedMethod.getReturnType().represents(boolean.class)
-                            || instrumentedMethod.getReturnType().represents(byte.class)
-                            || instrumentedMethod.getReturnType().represents(short.class)
-                            || instrumentedMethod.getReturnType().represents(char.class)
-                            || instrumentedMethod.getReturnType().represents(int.class)) {
-                        mv.visitVarInsn(Opcodes.ISTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                        mv.visitVarInsn(Opcodes.LSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                        mv.visitVarInsn(Opcodes.FSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                        mv.visitVarInsn(Opcodes.DSTORE, argumentHandler.returned());
-                    } else if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                        mv.visitVarInsn(Opcodes.ASTORE, argumentHandler.returned());
-                    }
-                    mv.visitInsn(Opcodes.ACONST_NULL);
-                    mv.visitVarInsn(Opcodes.ASTORE, argumentHandler.thrown());
-                    Label endOfHandler = new Label();
-                    mv.visitJumpInsn(Opcodes.GOTO, endOfHandler);
-                    mv.visitLabel(exceptionHandler);
-                    stackMapFrameHandler.injectExceptionFrame(mv);
-                    mv.visitVarInsn(Opcodes.ASTORE, argumentHandler.thrown());
-                    if (instrumentedMethod.getReturnType().represents(boolean.class)
-                            || instrumentedMethod.getReturnType().represents(byte.class)
-                            || instrumentedMethod.getReturnType().represents(short.class)
-                            || instrumentedMethod.getReturnType().represents(char.class)
-                            || instrumentedMethod.getReturnType().represents(int.class)) {
-                        mv.visitInsn(Opcodes.ICONST_0);
-                        mv.visitVarInsn(Opcodes.ISTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(long.class)) {
-                        mv.visitInsn(Opcodes.LCONST_0);
-                        mv.visitVarInsn(Opcodes.LSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(float.class)) {
-                        mv.visitInsn(Opcodes.FCONST_0);
-                        mv.visitVarInsn(Opcodes.FSTORE, argumentHandler.returned());
-                    } else if (instrumentedMethod.getReturnType().represents(double.class)) {
-                        mv.visitInsn(Opcodes.DCONST_0);
-                        mv.visitVarInsn(Opcodes.DSTORE, argumentHandler.returned());
-                    } else if (!instrumentedMethod.getReturnType().represents(void.class)) {
-                        mv.visitInsn(Opcodes.ACONST_NULL);
-                        mv.visitVarInsn(Opcodes.ASTORE, argumentHandler.returned());
-                    }
-                    mv.visitLabel(endOfHandler);
-                    methodSizeHandler.requireStackSize(StackSize.SINGLE.getSize());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected void onExitAdviceReturn() {
-                    mv.visitVarInsn(Opcodes.ALOAD, argumentHandler.thrown());
-                    Label endOfHandler = new Label();
-                    mv.visitJumpInsn(Opcodes.IFNULL, endOfHandler);
-                    mv.visitVarInsn(Opcodes.ALOAD, argumentHandler.thrown());
-                    mv.visitInsn(Opcodes.ATHROW);
-                    mv.visitLabel(endOfHandler);
-                    stackMapFrameHandler.injectPostCompletionFrame(mv);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -12523,18 +8372,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
             this.delegate = delegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-            EmulatingMethodVisitor emulatingMethodVisitor = new EmulatingMethodVisitor(methodVisitor, delegate);
-            methodVisitor = advice.doWrap(implementationTarget.getInstrumentedType(),
-                    instrumentedMethod,
-                    emulatingMethodVisitor,
-                    implementationContext,
-                    AsmVisitorWrapper.NO_FLAGS,
-                    AsmVisitorWrapper.NO_FLAGS);
-            return emulatingMethodVisitor.resolve(methodVisitor, implementationContext, instrumentedMethod);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -12569,38 +8408,23 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.delegate = delegate;
             }
 
-            /**
-             * Resolves this this advice emulating method visitor for its delegate.
-             *
-             * @param methodVisitor         The method visitor to apply.
-             * @param implementationContext The implementation context to apply.
-             * @param instrumentedMethod    The instrumented method.
-             * @return The resulting size of the implemented method.
-             */
-            protected ByteCodeAppender.Size resolve(MethodVisitor methodVisitor,
-                                                    Implementation.Context implementationContext,
-                                                    MethodDescription instrumentedMethod) {
-                methodVisitor.visitCode();
-                Size size = delegate.apply(methodVisitor, implementationContext, instrumentedMethod);
-                methodVisitor.visitMaxs(size.getOperandStackSize(), size.getLocalVariableSize());
-                methodVisitor.visitEnd();
-                return new ByteCodeAppender.Size(stackSize, localVariableLength);
+            protected ByteCodeAppender.Size resolve(MethodVisitor methodVisitor, Implementation.Context implementationContext, MethodDescription instrumentedMethod) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitCode() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitMaxs(int stackSize, int localVariableLength) {
-                this.stackSize = stackSize;
-                this.localVariableLength = localVariableLength;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitEnd() {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -13518,7 +9342,6 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
     @Retention(RetentionPolicy.RUNTIME)
     @java.lang.annotation.Target(ElementType.PARAMETER)
     public @interface StubValue {
-        /* empty */
     }
 
     /**
@@ -13540,7 +9363,6 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
     @Retention(RetentionPolicy.RUNTIME)
     @java.lang.annotation.Target(ElementType.PARAMETER)
     public @interface Unused {
-        /* empty */
     }
 
     /**
@@ -13600,40 +9422,15 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param exit                    {@code true} if this post processor is used within exit advice.
          * @param skipOnDefaultValue      {@code true} if a default value indicates that no assignment should be conducted.
          */
-        protected AssignReturned(TypeDescription typeDescription,
-                                 ExceptionHandler.Factory exceptionHandlerFactory,
-                                 boolean exit,
-                                 boolean skipOnDefaultValue) {
+        protected AssignReturned(TypeDescription typeDescription, ExceptionHandler.Factory exceptionHandlerFactory, boolean exit, boolean skipOnDefaultValue) {
             this.typeDescription = typeDescription;
             this.exceptionHandlerFactory = exceptionHandlerFactory;
             this.exit = exit;
             this.skipOnDefaultValue = skipOnDefaultValue;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public StackManipulation resolve(TypeDescription instrumentedType,
-                                         MethodDescription instrumentedMethod,
-                                         Assigner assigner,
-                                         ArgumentHandler argumentHandler,
-                                         StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                         StackManipulation exceptionHandler) {
-            List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(getHandlers().size());
-            for (Handler handler : getHandlers()) {
-                stackManipulations.add(handler.resolve(instrumentedType,
-                        instrumentedMethod,
-                        assigner,
-                        argumentHandler,
-                        getType(),
-                        toLoadInstruction(handler, exit ? argumentHandler.exit() : argumentHandler.enter())));
-            }
-            StackManipulation stackManipulation = exceptionHandlerFactory.wrap(new StackManipulation.Compound(stackManipulations),
-                    exceptionHandler,
-                    stackMapFrameHandler);
-            return skipOnDefaultValue
-                    ? DefaultValueSkip.of(stackManipulation, stackMapFrameHandler, exit ? argumentHandler.exit() : argumentHandler.enter(), typeDescription)
-                    : stackManipulation;
+        public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, StackManipulation exceptionHandler) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -13764,35 +9561,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    if (instrumentedMethod.getParameters().size() < this.value) {
-                        throw new IllegalStateException(instrumentedMethod + " declares less then " + this.value + " parameters");
-                    }
-                    StackManipulation assignment = assigner.assign(type.asGenericType(),
-                            instrumentedMethod.getParameters().get(this.value).getType(),
-                            typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + type + " to " + instrumentedMethod.getParameters().get(this.value).getType());
-                    }
-                    return new StackManipulation.Compound(value,
-                            assignment,
-                            MethodVariableAccess.of(instrumentedMethod.getParameters().get(this.value).getType())
-                                    .storeAt(argumentHandler.argument(instrumentedMethod.getParameters().get(this.value).getOffset())));
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -13829,40 +9603,19 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * Resolves annotation properties.
                      */
                     static {
-                        TO_ARGUMENTS_VALUE = TypeDescription.ForLoadedType.of(ToArguments.class)
-                                .getDeclaredMethods()
-                                .filter(named("value"))
-                                .getOnly();
+                        TO_ARGUMENTS_VALUE = TypeDescription.ForLoadedType.of(ToArguments.class).getDeclaredMethods().filter(named("value")).getOnly();
                         MethodList<MethodDescription.InDefinedShape> methods = TypeDescription.ForLoadedType.of(ToArgument.class).getDeclaredMethods();
                         TO_ARGUMENT_VALUE = methods.filter(named("value")).getOnly();
                         TO_ARGUMENT_INDEX = methods.filter(named("index")).getOnly();
                         TO_ARGUMENT_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToArguments> getAnnotationType() {
-                        return ToArguments.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<AssignReturned.Handler> make(TypeDescription returnType,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToArguments> annotation) {
-                        List<AssignReturned.Handler> handlers = new ArrayList<AssignReturned.Handler>();
-                        for (AnnotationDescription argument : annotation.getValue(TO_ARGUMENTS_VALUE).resolve(AnnotationDescription[].class)) {
-                            int value = argument.getValue(TO_ARGUMENT_VALUE).resolve(Integer.class);
-                            if (value < 0) {
-                                throw new IllegalStateException("An argument cannot have a negative index for " + returnType);
-                            }
-                            handlers.add(new Handler(value,
-                                    argument.getValue(TO_ARGUMENT_INDEX).resolve(Integer.class),
-                                    argument.getValue(TO_ARGUMENT_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class)));
-                        }
-                        return handlers;
+                    public List<AssignReturned.Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends ToArguments> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -13930,41 +9683,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(instrumentedMethod.getParameters().size());
-                    if (!type.isArray()) {
-                        StackManipulation assignment = assigner.assign(type.asGenericType(), TypeDefinition.Sort.describe(Object[].class), typing);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + type + " to " + Object[].class);
-                        }
-                        type = TypeDescription.ForLoadedType.of(Object[].class);
-                        value = new StackManipulation.Compound(value, assignment);
-                    }
-                    for (ParameterDescription parameterDescription : instrumentedMethod.getParameters()) {
-                        StackManipulation assignment = assigner.assign(type.getComponentType().asGenericType(), parameterDescription.getType(), typing);
-                        if (!assignment.isValid()) {
-                            throw new IllegalStateException("Cannot assign " + type.getComponentType() + " to " + parameterDescription);
-                        }
-                        stackManipulations.add(new StackManipulation.Compound(assignment, MethodVariableAccess.of(parameterDescription.getType())
-                                .storeAt(argumentHandler.argument(parameterDescription.getOffset()))));
-                    }
-                    return new StackManipulation.Compound(value, ArrayAccess.of(type.getComponentType()).forEach(stackManipulations), Removal.SINGLE);
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -13996,21 +9721,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         TO_ALL_ARGUMENTS_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToAllArguments> getAnnotationType() {
-                        return ToAllArguments.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<AssignReturned.Handler> make(TypeDescription typeDescription,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToAllArguments> annotation) {
-                        return Collections.<AssignReturned.Handler>singletonList(new Handler(annotation.getValue(TO_ALL_ARGUMENTS_INDEX).resolve(Integer.class),
-                                annotation.getValue(TO_ALL_ARGUMENTS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class)));
+                    public List<AssignReturned.Handler> make(TypeDescription typeDescription, boolean exit, AnnotationDescription.Loadable<? extends ToAllArguments> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -14080,36 +9796,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.exit = exit;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    if (instrumentedMethod.isStatic()) {
-                        throw new IllegalStateException("Cannot assign this reference for static method " + instrumentedMethod);
-                    } else if (!exit && instrumentedMethod.isConstructor()) {
-                        throw new IllegalStateException("Cannot assign this reference in constructor prior to initialization for " + instrumentedMethod);
-                    }
-                    StackManipulation assignment = assigner.assign(type.asGenericType(),
-                            instrumentedType.asGenericType(),
-                            typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + type + " to " + instrumentedType);
-                    }
-                    return new StackManipulation.Compound(value,
-                            assignment,
-                            MethodVariableAccess.REFERENCE.storeAt(argumentHandler.argument(0)));
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -14142,22 +9834,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         TO_THIS_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToThis> getAnnotationType() {
-                        return ToThis.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<AssignReturned.Handler> make(TypeDescription returnType,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToThis> annotation) {
-                        return Collections.<AssignReturned.Handler>singletonList(new Handler(annotation.getValue(TO_THIS_INDEX).resolve(Integer.class),
-                                annotation.getValue(TO_THIS_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class),
-                                exit));
+                    public List<AssignReturned.Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends ToThis> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -14264,63 +9946,20 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  *                      the instrumented type's hierarchy.
                  * @param typing        The typing to apply when assigning the returned value to the targeted value.
                  */
-                protected Handler(int index,
-                                  String name,
-                                  TypeDescription declaringType,
-                                  Assigner.Typing typing) {
+                protected Handler(int index, String name, TypeDescription declaringType, Assigner.Typing typing) {
                     this.index = index;
                     this.name = name;
                     this.declaringType = declaringType;
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    FieldLocator locator = declaringType.represents(void.class)
-                            ? new FieldLocator.ForClassHierarchy(instrumentedType)
-                            : new FieldLocator.ForExactType(declaringType);
-                    FieldLocator.Resolution resolution = name.equals(OffsetMapping.ForField.Unresolved.BEAN_PROPERTY)
-                            ? FieldLocator.Resolution.Simple.ofBeanAccessor(locator, instrumentedMethod)
-                            : locator.locate(name);
-                    StackManipulation stackManipulation;
-                    if (!resolution.isResolved()) {
-                        throw new IllegalStateException("Cannot resolve field " + name + " for " + instrumentedType);
-                    } else if (!resolution.getField().isVisibleTo(instrumentedType)) {
-                        throw new IllegalStateException(resolution.getField() + " is not visible to " + instrumentedType);
-                    } else if (resolution.getField().isStatic()) {
-                        stackManipulation = StackManipulation.Trivial.INSTANCE;
-                    } else if (instrumentedMethod.isStatic()) {
-                        throw new IllegalStateException("Cannot access member field " + resolution.getField() + " from static " + instrumentedMethod);
-                    } else if (!instrumentedType.isAssignableTo(resolution.getField().getDeclaringType().asErasure())) {
-                        throw new IllegalStateException(instrumentedType + " does not define " + resolution.getField());
-                    } else {
-                        stackManipulation = MethodVariableAccess.loadThis();
-                    }
-                    StackManipulation assignment = assigner.assign(type.asGenericType(),
-                            resolution.getField().getType(),
-                            typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + type + " to " + resolution.getField());
-                    }
-                    return new StackManipulation.Compound(stackManipulation,
-                            value,
-                            assignment,
-                            FieldAccess.forField(resolution.getField()).write());
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -14362,10 +10001,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      * Resolves annotation properties.
                      */
                     static {
-                        TO_FIELDS_VALUE = TypeDescription.ForLoadedType.of(ToFields.class)
-                                .getDeclaredMethods()
-                                .filter(named("value"))
-                                .getOnly();
+                        TO_FIELDS_VALUE = TypeDescription.ForLoadedType.of(ToFields.class).getDeclaredMethods().filter(named("value")).getOnly();
                         MethodList<MethodDescription.InDefinedShape> methods = TypeDescription.ForLoadedType.of(ToField.class).getDeclaredMethods();
                         TO_FIELD_VALUE = methods.filter(named("value")).getOnly();
                         TO_FIELD_INDEX = methods.filter(named("index")).getOnly();
@@ -14373,27 +10009,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         TO_FIELD_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToFields> getAnnotationType() {
-                        return ToFields.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<AssignReturned.Handler> make(TypeDescription returnType,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToFields> annotation) {
-                        List<AssignReturned.Handler> handlers = new ArrayList<AssignReturned.Handler>();
-                        for (AnnotationDescription field : annotation.getValue(TO_FIELDS_VALUE).resolve(AnnotationDescription[].class)) {
-                            handlers.add(new Handler(field.getValue(TO_FIELD_INDEX).resolve(Integer.class),
-                                    field.getValue(TO_FIELD_VALUE).resolve(String.class),
-                                    field.getValue(TO_FIELD_DECLARING_TYPE).resolve(TypeDescription.class),
-                                    field.getValue(TO_FIELD_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class)));
-                        }
-                        return handlers;
+                    public List<AssignReturned.Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends ToFields> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -14457,32 +10078,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    if (instrumentedMethod.getReturnType().represents(void.class)) {
-                        return StackManipulation.Trivial.INSTANCE;
-                    }
-                    StackManipulation assignment = assigner.assign(type.asGenericType(), instrumentedMethod.getReturnType(), typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + type + " to " + instrumentedMethod.getReturnType());
-                    }
-                    return new StackManipulation.Compound(value,
-                            assignment,
-                            MethodVariableAccess.of(instrumentedMethod.getReturnType()).storeAt(argumentHandler.returned()));
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -14514,24 +10115,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         TO_RETURNED_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToReturned> getAnnotationType() {
-                        return ToReturned.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<AssignReturned.Handler> make(TypeDescription returnType,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToReturned> annotation) {
-                        if (!exit) {
-                            throw new IllegalStateException("Cannot write returned value from enter advice for " + returnType);
-                        }
-                        return Collections.<AssignReturned.Handler>singletonList(new ToReturned.Handler(annotation.getValue(TO_RETURNED_INDEX).resolve(Integer.class),
-                                annotation.getValue(TO_RETURNED_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class)));
+                    public List<AssignReturned.Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends ToReturned> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -14597,29 +10186,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                     this.typing = typing;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getIndex() {
-                    return index;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public StackManipulation resolve(TypeDescription instrumentedType,
-                                                 MethodDescription instrumentedMethod,
-                                                 Assigner assigner,
-                                                 ArgumentHandler argumentHandler,
-                                                 TypeDescription type,
-                                                 StackManipulation value) {
-                    StackManipulation assignment = assigner.assign(type.asGenericType(), TypeDefinition.Sort.describe(Throwable.class), typing);
-                    if (!assignment.isValid()) {
-                        throw new IllegalStateException("Cannot assign " + type + " to " + Throwable.class.getName());
-                    }
-                    return new StackManipulation.Compound(value,
-                            assignment,
-                            MethodVariableAccess.REFERENCE.storeAt(argumentHandler.thrown()));
+                public StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -14651,25 +10223,13 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         TO_THROWN_TYPING = methods.filter(named("typing")).getOnly();
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<ToThrown> getAnnotationType() {
-                        return ToThrown.class;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming annotation for exit advice.")
-                    public List<AssignReturned.Handler> make(TypeDescription returnType,
-                                                             boolean exit,
-                                                             AnnotationDescription.Loadable<? extends ToThrown> annotation) {
-                        if (!exit) {
-                            throw new IllegalStateException("Cannot assign thrown value from enter advice for " + returnType); // TODO
-                        }
-                        return Collections.<AssignReturned.Handler>singletonList(new ToThrown.Handler(annotation.getValue(TO_THROWN_INDEX).resolve(Integer.class),
-                                annotation.getValue(TO_THROWN_TYPING).resolve(EnumerationDescription.class).load(Assigner.Typing.class)));
+                    public List<AssignReturned.Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends ToThrown> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -14694,10 +10254,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param exit                    {@code true} if the post processor is applied to exit advice.
              * @param handlers                The handlers to apply.
              */
-            protected ForArray(TypeDescription typeDescription,
-                               ExceptionHandler.Factory exceptionHandlerFactory,
-                               boolean exit,
-                               Collection<List<Handler>> handlers) {
+            protected ForArray(TypeDescription typeDescription, ExceptionHandler.Factory exceptionHandlerFactory, boolean exit, Collection<List<Handler>> handlers) {
                 super(typeDescription, exceptionHandlerFactory, exit, true);
                 this.handlers = new LinkedHashMap<Handler, Integer>();
                 for (List<Handler> collection : handlers) {
@@ -14714,20 +10271,18 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
             @Override
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             protected TypeDescription getType() {
-                return typeDescription.getComponentType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Collection<Handler> getHandlers() {
-                return handlers.keySet();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming component type for array type.")
             protected StackManipulation toLoadInstruction(Handler handler, int offset) {
-                return new StackManipulation.Compound(MethodVariableAccess.REFERENCE.loadFrom(offset),
-                        IntegerConstant.forValue(handlers.get(handler)),
-                        ArrayAccess.of(typeDescription.getComponentType()).load());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -14751,11 +10306,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param skipOnDefaultValue      {@code true} if a default value indicates that no assignment should be conducted.
              * @param handlers                The handlers to apply.
              */
-            protected ForScalar(TypeDescription typeDescription,
-                                ExceptionHandler.Factory exceptionHandlerFactory,
-                                boolean exit,
-                                boolean skipOnDefaultValue,
-                                Collection<List<Handler>> handlers) {
+            protected ForScalar(TypeDescription typeDescription, ExceptionHandler.Factory exceptionHandlerFactory, boolean exit, boolean skipOnDefaultValue, Collection<List<Handler>> handlers) {
                 super(typeDescription, exceptionHandlerFactory, exit, skipOnDefaultValue);
                 this.handlers = new ArrayList<Handler>();
                 for (List<Handler> collection : handlers) {
@@ -14771,17 +10322,17 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
 
             @Override
             protected TypeDescription getType() {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected Collection<Handler> getHandlers() {
-                return handlers;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             protected StackManipulation toLoadInstruction(Handler handler, int offset) {
-                return MethodVariableAccess.of(typeDescription).loadFrom(offset);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -14820,70 +10371,23 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param offset               The offset of the value of the returned type.
              * @param dispatcher           The dispatcher to use.
              */
-            protected DefaultValueSkip(StackManipulation stackManipulation,
-                                       StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                       int offset,
-                                       Dispatcher dispatcher) {
+            protected DefaultValueSkip(StackManipulation stackManipulation, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, int offset, Dispatcher dispatcher) {
                 this.stackManipulation = stackManipulation;
                 this.stackMapFrameHandler = stackMapFrameHandler;
                 this.offset = offset;
                 this.dispatcher = dispatcher;
             }
 
-            /**
-             * Resolves a skipping stack manipulation for the supplied type.
-             *
-             * @param stackManipulation    The stack manipulation to wrap.
-             * @param stackMapFrameHandler The stack map frame handler to use.
-             * @param offset               The offset of the value of the returned type.
-             * @param typeDefinition       The type that is returned by the advice method.
-             * @return A suitable stack manipulation.
-             */
-            protected static StackManipulation of(StackManipulation stackManipulation,
-                                                  StackMapFrameHandler.ForPostProcessor stackMapFrameHandler,
-                                                  int offset,
-                                                  TypeDefinition typeDefinition) {
-                Dispatcher dispatcher;
-                if (typeDefinition.isPrimitive()) {
-                    if (typeDefinition.represents(boolean.class)
-                            || typeDefinition.represents(byte.class)
-                            || typeDefinition.represents(short.class)
-                            || typeDefinition.represents(char.class)
-                            || typeDefinition.represents(int.class)) {
-                        dispatcher = Dispatcher.INTEGER;
-                    } else if (typeDefinition.represents(long.class)) {
-                        dispatcher = Dispatcher.LONG;
-                    } else if (typeDefinition.represents(float.class)) {
-                        dispatcher = Dispatcher.FLOAT;
-                    } else if (typeDefinition.represents(double.class)) {
-                        dispatcher = Dispatcher.DOUBLE;
-                    } else {
-                        throw new IllegalArgumentException("Cannot apply skip for " + typeDefinition);
-                    }
-                } else {
-                    dispatcher = Dispatcher.REFERENCE;
-                }
-                return new DefaultValueSkip(stackManipulation, stackMapFrameHandler, offset, dispatcher);
+            protected static StackManipulation of(StackManipulation stackManipulation, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler, int offset, TypeDefinition typeDefinition) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return stackManipulation.isValid();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                Label label = new Label();
-                Size size = dispatcher.apply(methodVisitor, offset, label).aggregate(stackManipulation.apply(methodVisitor, implementationContext));
-                methodVisitor.visitInsn(Opcodes.NOP);
-                methodVisitor.visitLabel(label);
-                stackMapFrameHandler.injectIntermediateFrame(methodVisitor, Collections.<TypeDescription>emptyList());
-                methodVisitor.visitInsn(Opcodes.NOP);
-                return size;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -14895,67 +10399,57 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * A dispatcher for integer types.
                  */
                 INTEGER {
+
                     @Override
                     protected Size apply(MethodVisitor methodVisitor, int offset, Label label) {
-                        methodVisitor.visitVarInsn(Opcodes.ILOAD, offset);
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, label);
-                        return new Size(0, 1);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A dispatcher for {@code long}.
                  */
                 LONG {
+
                     @Override
                     protected Size apply(MethodVisitor methodVisitor, int offset, Label label) {
-                        methodVisitor.visitVarInsn(Opcodes.LLOAD, offset);
-                        methodVisitor.visitInsn(Opcodes.LCONST_0);
-                        methodVisitor.visitInsn(Opcodes.LCMP);
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, label);
-                        return new Size(0, 4);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A dispatcher for {@code float}.
                  */
                 FLOAT {
+
                     @Override
                     protected Size apply(MethodVisitor methodVisitor, int offset, Label label) {
-                        methodVisitor.visitVarInsn(Opcodes.FLOAD, offset);
-                        methodVisitor.visitInsn(Opcodes.FCONST_0);
-                        methodVisitor.visitInsn(Opcodes.FCMPL);
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, label);
-                        return new Size(0, 2);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A dispatcher for {@code double}.
                  */
                 DOUBLE {
+
                     @Override
                     protected Size apply(MethodVisitor methodVisitor, int offset, Label label) {
-                        methodVisitor.visitVarInsn(Opcodes.DLOAD, offset);
-                        methodVisitor.visitInsn(Opcodes.DCONST_0);
-                        methodVisitor.visitInsn(Opcodes.DCMPL);
-                        methodVisitor.visitJumpInsn(Opcodes.IFEQ, label);
-                        return new Size(0, 4);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                },
-
+                }
+                ,
                 /**
                  * A dispatcher for reference types.
                  */
                 REFERENCE {
+
                     @Override
                     protected Size apply(MethodVisitor methodVisitor, int offset, Label label) {
-                        methodVisitor.visitVarInsn(Opcodes.ALOAD, offset);
-                        methodVisitor.visitJumpInsn(Opcodes.IFNULL, label);
-                        return new Size(0, 2);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-                };
+                }
+                ;
 
                 /**
                  * Applies this jump.
@@ -15003,38 +10497,19 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param exceptionType        The exception type to handle.
              * @param stackMapFrameHandler The stack map frame handler to use.
              */
-            protected ExceptionHandler(StackManipulation stackManipulation,
-                                       StackManipulation exceptionHandler,
-                                       TypeDescription exceptionType,
-                                       StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
+            protected ExceptionHandler(StackManipulation stackManipulation, StackManipulation exceptionHandler, TypeDescription exceptionType, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
                 this.stackManipulation = stackManipulation;
                 this.exceptionHandler = exceptionHandler;
                 this.exceptionType = exceptionType;
                 this.stackMapFrameHandler = stackMapFrameHandler;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isValid() {
-                return stackManipulation.isValid() && exceptionHandler.isValid();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext) {
-                Label start = new Label(), handler = new Label(), end = new Label();
-                methodVisitor.visitTryCatchBlock(start, handler, handler, exceptionType.getInternalName());
-                methodVisitor.visitLabel(start);
-                Size size = stackManipulation.apply(methodVisitor, implementationContext);
-                methodVisitor.visitJumpInsn(Opcodes.GOTO, end);
-                methodVisitor.visitLabel(handler);
-                stackMapFrameHandler.injectIntermediateFrame(methodVisitor, Collections.singletonList(exceptionType));
-                size = exceptionHandler.apply(methodVisitor, implementationContext).aggregate(size);
-                methodVisitor.visitLabel(end);
-                stackMapFrameHandler.injectIntermediateFrame(methodVisitor, Collections.<TypeDescription>emptyList());
-                return size;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -15050,9 +10525,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param stackMapFrameHandler The stack map frame handler to use.
                  * @return The resolved stack manipulation.
                  */
-                StackManipulation wrap(StackManipulation stackManipulation,
-                                       StackManipulation exceptionHandler,
-                                       StackMapFrameHandler.ForPostProcessor stackMapFrameHandler);
+                StackManipulation wrap(StackManipulation stackManipulation, StackManipulation exceptionHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler);
 
                 /**
                  * A non-operational factory that does not produce an exception handler.
@@ -15064,13 +10537,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                      */
                     INSTANCE;
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public StackManipulation wrap(StackManipulation stackManipulation,
-                                                  StackManipulation exceptionHandler,
-                                                  StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
-                        return stackManipulation;
+                    public StackManipulation wrap(StackManipulation stackManipulation, StackManipulation exceptionHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -15094,13 +10562,8 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.exceptionType = exceptionType;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public StackManipulation wrap(StackManipulation stackManipulation,
-                                                  StackManipulation exceptionHandler,
-                                                  StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
-                        return new ExceptionHandler(stackManipulation, exceptionHandler, exceptionType, stackMapFrameHandler);
+                    public StackManipulation wrap(StackManipulation stackManipulation, StackManipulation exceptionHandler, StackMapFrameHandler.ForPostProcessor stackMapFrameHandler) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -15132,12 +10595,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              * @param value              An instruction to load the handled value onto the operand stack.
              * @return The stack manipulation resolved by this handler.
              */
-            StackManipulation resolve(TypeDescription instrumentedType,
-                                      MethodDescription instrumentedMethod,
-                                      Assigner assigner,
-                                      ArgumentHandler argumentHandler,
-                                      TypeDescription type,
-                                      StackManipulation value);
+            StackManipulation resolve(TypeDescription instrumentedType, MethodDescription instrumentedMethod, Assigner assigner, ArgumentHandler argumentHandler, TypeDescription type, StackManipulation value);
 
             /**
              * A factory for resolving a handler for a given advice method.
@@ -15161,9 +10619,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                  * @param annotation The annotation that activated this handler factory.
                  * @return A list of handlers to apply.
                  */
-                List<Handler> make(TypeDescription returnType,
-                                   boolean exit,
-                                   AnnotationDescription.Loadable<? extends T> annotation);
+                List<Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends T> annotation);
 
                 /**
                  * A simple implementation of a {@link Handler.Factory} that resolves a given list of {@link Handler}s.
@@ -15194,20 +10650,12 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                         this.handlers = handlers;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Class<S> getAnnotationType() {
-                        return type;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
-                    public List<Handler> make(TypeDescription returnType,
-                                              boolean exit,
-                                              AnnotationDescription.Loadable<? extends S> annotation) {
-                        return handlers;
+                    public List<Handler> make(TypeDescription returnType, boolean exit, AnnotationDescription.Loadable<? extends S> annotation) {
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -15223,10 +10671,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
             /**
              * A description of the {@link AsScalar#skipOnDefaultValue()} method.
              */
-            private static final MethodDescription.InDefinedShape SKIP_ON_DEFAULT_VALUE = TypeDescription.ForLoadedType.of(AsScalar.class)
-                    .getDeclaredMethods()
-                    .filter(named("skipOnDefaultValue"))
-                    .getOnly();
+            private static final MethodDescription.InDefinedShape SKIP_ON_DEFAULT_VALUE = TypeDescription.ForLoadedType.of(AsScalar.class).getDeclaredMethods().filter(named("skipOnDefaultValue")).getOnly();
 
             /**
              * The handler factories to apply.
@@ -15243,12 +10688,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
              */
             @SuppressWarnings("unchecked")
             public Factory() {
-                this(Arrays.asList(ToArguments.Handler.Factory.INSTANCE,
-                        ToAllArguments.Handler.Factory.INSTANCE,
-                        ToThis.Handler.Factory.INSTANCE,
-                        ToFields.Handler.Factory.INSTANCE,
-                        ToReturned.Handler.Factory.INSTANCE,
-                        ToThrown.Handler.Factory.INSTANCE), ExceptionHandler.Factory.NoOp.INSTANCE);
+                this(Arrays.asList(ToArguments.Handler.Factory.INSTANCE, ToAllArguments.Handler.Factory.INSTANCE, ToThis.Handler.Factory.INSTANCE, ToFields.Handler.Factory.INSTANCE, ToReturned.Handler.Factory.INSTANCE, ToThrown.Handler.Factory.INSTANCE), ExceptionHandler.Factory.NoOp.INSTANCE);
             }
 
             /**
@@ -15262,102 +10702,30 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
                 this.exceptionHandlerFactory = exceptionHandlerFactory;
             }
 
-            /**
-             * Includes a list of handlers upon discovering an annotation of a given type.
-             *
-             * @param type    The annotation type that activates the handler factory.
-             * @param handler The handlers to use upon discovery.
-             * @return A new {@link AssignReturned.Factory} that includes the provided handlers.
-             */
             public Factory with(Class<? extends Annotation> type, Handler... handler) {
-                return with(type, Arrays.asList(handler));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Includes a list of handlers upon discovering an annotation of a given type.
-             *
-             * @param type     The annotation type that activates the handler factory.
-             * @param handlers The handlers to use upon discovery.
-             * @return A new {@link AssignReturned.Factory} that includes the provided handlers.
-             */
-            @SuppressWarnings({"rawtypes", "unchecked"})
+            @SuppressWarnings({ "rawtypes", "unchecked" })
             public Factory with(Class<? extends Annotation> type, List<Handler> handlers) {
-                return with(new Handler.Factory.Simple(type, handlers));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Includes the provided handler factory.
-             *
-             * @param factory The handler factory to include.
-             * @return new {@link AssignReturned.Factory} that includes the provided handler factory.
-             */
             public Factory with(Handler.Factory<?> factory) {
-                return new Factory(CompoundList.of(factories, factory), exceptionHandlerFactory);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Configures this post processor to handle exceptions during assignment with the advice's {@link Advice.ExceptionHandler}.
-             *
-             * @param exceptionType The {@link Throwable} type to handle.
-             * @return A new assigning post processor that handles the specified exception types.
-             */
             public PostProcessor.Factory withSuppressed(Class<? extends Throwable> exceptionType) {
-                return withSuppressed(TypeDescription.ForLoadedType.of(exceptionType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Configures this post processor to handle exceptions during assignment with the advice's {@link Advice.ExceptionHandler}.
-             *
-             * @param exceptionType The {@link Throwable} type to handle.
-             * @return A new assigning post processor that handles the specified exception types.
-             */
             public PostProcessor.Factory withSuppressed(TypeDescription exceptionType) {
-                if (!exceptionType.isAssignableTo(Throwable.class)) {
-                    throw new IllegalArgumentException(exceptionType + " is not a throwable type");
-                }
-                return new Factory(factories, new ExceptionHandler.Factory.Enabled(exceptionType));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             @SuppressWarnings("unchecked")
-            public PostProcessor make(List<? extends AnnotationDescription> annotations,
-                                      TypeDescription returnType,
-                                      boolean exit) {
-                if (returnType.represents(void.class)) {
-                    return NoOp.INSTANCE;
-                }
-                Map<String, Handler.Factory<?>> factories = new HashMap<String, Handler.Factory<?>>();
-                for (Handler.Factory<?> factory : this.factories) {
-                    if (factories.put(factory.getAnnotationType().getName(), factory) != null) {
-                        throw new IllegalStateException("Duplicate registration of handler for " + factory.getAnnotationType());
-                    }
-                }
-                Map<Class<?>, List<Handler>> handlers = new LinkedHashMap<Class<?>, List<Handler>>();
-                boolean scalar = false, skipOnDefaultValue = true;
-                for (AnnotationDescription annotation : annotations) {
-                    if (annotation.getAnnotationType().represents(AsScalar.class)) {
-                        scalar = true;
-                        skipOnDefaultValue = annotation.getValue(SKIP_ON_DEFAULT_VALUE).resolve(Boolean.class);
-                        continue;
-                    }
-                    Handler.Factory<?> factory = factories.get(annotation.getAnnotationType().getName());
-                    if (factory != null) {
-                        if (handlers.put(factory.getAnnotationType(), factory.make(returnType,
-                                exit,
-                                (AnnotationDescription.Loadable) annotation.prepare(factory.getAnnotationType()))) != null) {
-                            throw new IllegalStateException("Duplicate handler registration for " + annotation.getAnnotationType());
-                        }
-                    }
-                }
-                if (handlers.isEmpty()) {
-                    return NoOp.INSTANCE;
-                } else {
-                    return !scalar && returnType.isArray()
-                            ? new ForArray(returnType, exceptionHandlerFactory, exit, handlers.values())
-                            : new ForScalar(returnType, exceptionHandlerFactory, exit, skipOnDefaultValue, handlers.values());
-                }
+            public PostProcessor make(List<? extends AnnotationDescription> annotations, TypeDescription returnType, boolean exit) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -15392,10 +10760,7 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * Creates a new custom mapping builder step without including any custom mappings.
          */
         protected WithCustomMapping() {
-            this(PostProcessor.NoOp.INSTANCE,
-                    Collections.<Class<? extends Annotation>, OffsetMapping.Factory<?>>emptyMap(),
-                    Delegator.ForRegularInvocation.Factory.INSTANCE,
-                    AsmClassReader.Factory.Default.IMPLICIT);
+            this(PostProcessor.NoOp.INSTANCE, Collections.<Class<? extends Annotation>, OffsetMapping.Factory<?>>emptyMap(), Delegator.ForRegularInvocation.Factory.INSTANCE, AsmClassReader.Factory.Default.IMPLICIT);
         }
 
         /**
@@ -15406,745 +10771,204 @@ public class Advice implements AsmVisitorWrapper.ForDeclaredMethods.MethodVisito
          * @param delegatorFactory     The delegator factory to use.
          * @param classReaderFactory   The class reader factory to use.
          */
-        protected WithCustomMapping(PostProcessor.Factory postProcessorFactory,
-                                    Map<Class<? extends Annotation>, OffsetMapping.Factory<?>> offsetMappings,
-                                    Delegator.Factory delegatorFactory,
-                                    AsmClassReader.Factory classReaderFactory) {
+        protected WithCustomMapping(PostProcessor.Factory postProcessorFactory, Map<Class<? extends Annotation>, OffsetMapping.Factory<?>> offsetMappings, Delegator.Factory delegatorFactory, AsmClassReader.Factory classReaderFactory) {
             this.postProcessorFactory = postProcessorFactory;
             this.offsetMappings = offsetMappings;
             this.delegatorFactory = delegatorFactory;
             this.classReaderFactory = classReaderFactory;
         }
 
-        /**
-         * Binds the supplied annotation to a type constant of the supplied value. Constants can be strings, method handles, method types
-         * and any primitive or the value {@code null}.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The value to bind to the annotation or {@code null} to bind the parameter type's default value.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, @MaybeNull Object value) {
-            return bind(OffsetMapping.ForStackManipulation.Factory.of(type, value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the value of the supplied field. The field must be visible by the
-         * instrumented type and must be declared by a super type of the instrumented field.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param field The field to bind to this annotation.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Field field) {
-            return bind(type, new FieldDescription.ForLoadedField(field));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the value of the supplied field. The field must be visible by the
-         * instrumented type and must be declared by a super type of the instrumented field. The binding is defined
-         * as read-only and applied static typing.
-         *
-         * @param type             The type of the annotation being bound.
-         * @param fieldDescription The field to bind to this annotation.
-         * @param <T>              The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, FieldDescription fieldDescription) {
-            return bind(new OffsetMapping.ForField.Resolved.Factory<T>(type, fieldDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied parameter's argument.
-         *
-         * @param type   The type of the annotation being bound.
-         * @param method The method that defines the parameter.
-         * @param index  The index of the parameter.
-         * @param <T>    The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Method method, int index) {
-            if (index < 0) {
-                throw new IllegalArgumentException("A parameter cannot be negative: " + index);
-            } else if (method.getParameterTypes().length <= index) {
-                throw new IllegalArgumentException(method + " does not declare a parameter with index " + index);
-            }
-            return bind(type, new MethodDescription.ForLoadedMethod(method).getParameters().get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied parameter's argument.
-         *
-         * @param type        The type of the annotation being bound.
-         * @param constructor The constructor that defines the parameter.
-         * @param index       The index of the parameter.
-         * @param <T>         The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Constructor<?> constructor, int index) {
-            if (index < 0) {
-                throw new IllegalArgumentException("A parameter cannot be negative: " + index);
-            } else if (constructor.getParameterTypes().length <= index) {
-                throw new IllegalArgumentException(constructor + " does not declare a parameter with index " + index);
-            }
-            return bind(type, new MethodDescription.ForLoadedConstructor(constructor).getParameters().get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied parameter's argument. The binding is declared read-only and
-         * applies static typing.
-         *
-         * @param type                 The type of the annotation being bound.
-         * @param parameterDescription The parameter for which to bind an argument.
-         * @param <T>                  The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, ParameterDescription parameterDescription) {
-            return bind(new OffsetMapping.ForArgument.Resolved.Factory<T>(type, parameterDescription));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied type constant.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The type constant to bind.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Class<?> value) {
-            return bind(type, TypeDescription.ForLoadedType.of(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied type constant.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The type constant to bind.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, TypeDescription value) {
-            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied enumeration constant.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The enumeration constant to bind.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, Enum<?> value) {
-            return bind(type, new EnumerationDescription.ForLoadedEnumeration(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied enumeration constant.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The enumeration constant to bind.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, EnumerationDescription value) {
-            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied fixed value.
-         *
-         * @param type  The type of the annotation being bound.
-         * @param value The value to bind to this annotation.
-         * @param <T>   The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         @SuppressWarnings("unchecked")
         public <T extends Annotation> WithCustomMapping bindSerialized(Class<T> type, Serializable value) {
-            return bindSerialized(type, value, (Class<Serializable>) value.getClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the supplied fixed value.
-         *
-         * @param type       The type of the annotation being bound.
-         * @param value      The value to bind to this annotation.
-         * @param targetType The type of {@code value} as which the instance should be treated.
-         * @param <T>        The annotation type.
-         * @param <S>        The type of the serialized instance.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public <T extends Annotation, S extends Serializable> WithCustomMapping bindSerialized(Class<T> type, S value, Class<? super S> targetType) {
-            return bind(OffsetMapping.ForSerializedValue.Factory.of(type, value, targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the annotation's property of the specified name.
-         *
-         * @param type     The type of the annotation being bound.
-         * @param property The name of the annotation property to be bound.
-         * @param <T>      The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindProperty(Class<T> type, String property) {
-            return bind(OffsetMapping.ForStackManipulation.OfAnnotationProperty.of(type, property));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the given Java constant.
-         *
-         * @param type     The type of the annotation being bound.
-         * @param constant The Java constant that is bound.
-         * @param <T>      The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, JavaConstant constant) {
-            return bind(type, (ConstantValue) constant);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the given Java constant.
-         *
-         * @param type     The type of the annotation being bound.
-         * @param constant The constant value that is bound.
-         * @param <T>      The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, ConstantValue constant) {
-            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, constant.toStackManipulation(), constant.getTypeDescription().asGenericType()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the annotation's property of the specified name.
-         *
-         * @param type              The type of the annotation being bound.
-         * @param stackManipulation The stack manipulation loading the bound value.
-         * @param targetType        The type of the loaded value.
-         * @param <T>               The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, StackManipulation stackManipulation, java.lang.reflect.Type targetType) {
-            return bind(type, stackManipulation, TypeDefinition.Sort.describe(targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the annotation's property of the specified name.
-         *
-         * @param type              The type of the annotation being bound.
-         * @param stackManipulation The stack manipulation loading the bound value.
-         * @param targetType        The type of the loaded value.
-         * @param <T>               The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, StackManipulation stackManipulation, TypeDescription.Generic targetType) {
-            return bind(new OffsetMapping.ForStackManipulation.Factory<T>(type, stackManipulation, targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param constructor         The constructor being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   Constructor<?> constructor,
-                                                                   Class<?> functionalInterface) {
-            return bindLambda(type,
-                    new MethodDescription.ForLoadedConstructor(constructor),
-                    TypeDescription.ForLoadedType.of(functionalInterface));
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Constructor<?> constructor, Class<?> functionalInterface) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param constructor         The constructor being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   Constructor<?> constructor,
-                                                                   Class<?> functionalInterface,
-                                                                   MethodGraph.Compiler methodGraphCompiler) {
-            return bindLambda(type,
-                    new MethodDescription.ForLoadedConstructor(constructor),
-                    TypeDescription.ForLoadedType.of(functionalInterface),
-                    methodGraphCompiler);
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Constructor<?> constructor, Class<?> functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param method              The method being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   Method method,
-                                                                   Class<?> functionalInterface) {
-            return bindLambda(type,
-                    new MethodDescription.ForLoadedMethod(method),
-                    TypeDescription.ForLoadedType.of(functionalInterface));
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Method method, Class<?> functionalInterface) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param method              The method being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   Method method,
-                                                                   Class<?> functionalInterface,
-                                                                   MethodGraph.Compiler methodGraphCompiler) {
-            return bindLambda(type,
-                    new MethodDescription.ForLoadedMethod(method),
-                    TypeDescription.ForLoadedType.of(functionalInterface),
-                    methodGraphCompiler);
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, Method method, Class<?> functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param methodDescription   The method or constructor being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   MethodDescription.InDefinedShape methodDescription,
-                                                                   TypeDescription functionalInterface) {
-            return bindLambda(type, methodDescription, functionalInterface, MethodGraph.Compiler.DEFAULT);
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, MethodDescription.InDefinedShape methodDescription, TypeDescription functionalInterface) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation as a lambda expression via the JVM's lambda metafactory.
-         *
-         * @param type                The type of the annotation being bound.
-         * @param methodDescription   The method or constuctor being bound as the lambda expression's implementation.
-         * @param functionalInterface The functional interface that represents the lambda expression.
-         * @param methodGraphCompiler The method graph compiler that resolves the functional method of the function interface.
-         * @param <T>                 The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
-        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type,
-                                                                   MethodDescription.InDefinedShape methodDescription,
-                                                                   TypeDescription functionalInterface,
-                                                                   MethodGraph.Compiler methodGraphCompiler) {
-            if (!functionalInterface.isInterface()) {
-                throw new IllegalArgumentException(functionalInterface + " is not an interface type");
-            }
-            MethodList<?> methods = methodGraphCompiler.compile((TypeDefinition) functionalInterface)
-                    .listNodes()
-                    .asMethodList()
-                    .filter(isAbstract());
-            if (methods.size() != 1) {
-                throw new IllegalArgumentException(functionalInterface + " does not define exactly one abstract method: " + methods);
-            }
-            return bindDynamic(type, new MethodDescription.Latent(new TypeDescription.Latent("java.lang.invoke.LambdaMetafactory",
-                            Opcodes.ACC_PUBLIC,
-                            TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)),
-                            "metafactory",
-                            Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC,
-                            Collections.<TypeVariableToken>emptyList(),
-                            JavaType.CALL_SITE.getTypeStub().asGenericType(),
-                            Arrays.asList(new ParameterDescription.Token(JavaType.METHOD_HANDLES_LOOKUP.getTypeStub().asGenericType()),
-                                    new ParameterDescription.Token(TypeDescription.ForLoadedType.of(String.class).asGenericType()),
-                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType()),
-                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType()),
-                                    new ParameterDescription.Token(JavaType.METHOD_HANDLE.getTypeStub().asGenericType()),
-                                    new ParameterDescription.Token(JavaType.METHOD_TYPE.getTypeStub().asGenericType())),
-                            Collections.<TypeDescription.Generic>emptyList(),
-                            Collections.<AnnotationDescription>emptyList(),
-                            AnnotationValue.UNDEFINED,
-                            TypeDescription.Generic.UNDEFINED),
-                    JavaConstant.MethodType.ofSignature(methods.asDefined().getOnly()),
-                    JavaConstant.MethodHandle.of(methodDescription),
-                    JavaConstant.MethodType.ofSignature(methods.asDefined().getOnly()));
+        public <T extends Annotation> WithCustomMapping bindLambda(Class<T> type, MethodDescription.InDefinedShape methodDescription, TypeDescription functionalInterface, MethodGraph.Compiler methodGraphCompiler) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap method returning the call site.
-         * @param constant        The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Method bootstrapMethod, Object... constant) {
-            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap method returning the call site.
-         * @param constants       The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Method bootstrapMethod, List<?> constants) {
-            return bindDynamic(type, new MethodDescription.ForLoadedMethod(bootstrapMethod), constants);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap constructor returning the call site.
-         * @param constant        The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Constructor<?> bootstrapMethod, Object... constant) {
-            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap constructor returning the call site.
-         * @param constants       The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, Constructor<?> bootstrapMethod, List<?> constants) {
-            return bindDynamic(type, new MethodDescription.ForLoadedConstructor(bootstrapMethod), constants);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap method or constructor returning the call site.
-         * @param constant        The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, MethodDescription.InDefinedShape bootstrapMethod, Object... constant) {
-            return bindDynamic(type, bootstrapMethod, Arrays.asList(constant));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to a dynamically bootstrapped value.
-         *
-         * @param type            The type of the annotation being bound.
-         * @param bootstrapMethod The bootstrap method or constructor returning the call site.
-         * @param constants       The arguments supplied to the bootstrap method.
-         * @param <T>             The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bindDynamic(Class<T> type, MethodDescription.InDefinedShape bootstrapMethod, List<?> constants) {
-            List<JavaConstant> arguments = JavaConstant.Simple.wrap(constants);
-            if (!bootstrapMethod.isInvokeBootstrap(TypeList.Explicit.of(arguments))) {
-                throw new IllegalArgumentException("Not a valid bootstrap method " + bootstrapMethod + " for " + arguments);
-            }
-            return bind(new OffsetMapping.ForStackManipulation.OfDynamicInvocation<T>(type, bootstrapMethod, arguments));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds the supplied annotation to the annotation's property of the specified name.
-         *
-         * @param type          The type of the annotation being bound.
-         * @param offsetMapping The offset mapping being bound.
-         * @param <T>           The annotation type.
-         * @return A new builder for an advice that considers the supplied annotation during binding.
-         */
         public <T extends Annotation> WithCustomMapping bind(Class<T> type, OffsetMapping offsetMapping) {
-            return bind(new OffsetMapping.Factory.Simple<T>(type, offsetMapping));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Binds an annotation to a dynamically computed value. Whenever the {@link Advice} component discovers the given annotation on
-         * a parameter of an advice method, the dynamic value is asked to provide a value that is then assigned to the parameter in question.
-         *
-         * @param offsetMapping The dynamic value that is computed for binding the parameter to a value.
-         * @return A new builder for an advice that considers the supplied annotation type during binding.
-         */
         public WithCustomMapping bind(OffsetMapping.Factory<?> offsetMapping) {
-            Map<Class<? extends Annotation>, OffsetMapping.Factory<?>> offsetMappings = new LinkedHashMap<Class<? extends Annotation>, OffsetMapping.Factory<?>>(this.offsetMappings);
-            if (!offsetMapping.getAnnotationType().isAnnotation()) {
-                throw new IllegalArgumentException("Not an annotation type: " + offsetMapping.getAnnotationType());
-            } else if (offsetMappings.put(offsetMapping.getAnnotationType(), offsetMapping) != null) {
-                throw new IllegalArgumentException("Annotation type already mapped: " + offsetMapping.getAnnotationType());
-            }
-            return new WithCustomMapping(postProcessorFactory, offsetMappings, delegatorFactory, classReaderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are:
-         * <ul>
-         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-         * <li>A {@link String} representing the constructor's internal name {@code <init>}.</li>
-         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-         * <li>A {@link String} of the target's binary class name.</li>
-         * <li>A {@code int} with value {@code 0} for an enter advice and {code 1} for an exist advice.</li>
-         * <li>A {@link Class} representing the class implementing the instrumented method.</li>
-         * <li>A {@link String} with the name of the instrumented method.</li>
-         * <li>A {@code java.lang.invoke.MethodHandle} representing the instrumented method unless the target is the type's static initializer.</li>
-         * </ul>
-         *
-         * @param constructor The bootstrap constructor.
-         * @return A new builder for an advice that uses the supplied constructor for bootstrapping.
-         */
         public WithCustomMapping bootstrap(Constructor<?> constructor) {
-            return bootstrap(new MethodDescription.ForLoadedConstructor(constructor));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are provided explicitly by the supplied resolver.
-         *
-         * @param constructor     The bootstrap constructor.
-         * @param resolverFactory A resolver factory to provide the arguments to the bootstrap method.
-         * @return A new builder for an advice that uses the supplied constructor for bootstrapping.
-         */
         public WithCustomMapping bootstrap(Constructor<?> constructor, BootstrapArgumentResolver.Factory resolverFactory) {
-            return bootstrap(new MethodDescription.ForLoadedConstructor(constructor), resolverFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are:
-         * <ul>
-         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-         * <li>A {@link String} representing the method's name.</li>
-         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-         * <li>A {@link String} of the target's binary class name.</li>
-         * <li>A {@code int} with value {@code 0} for an enter advice and {code 1} for an exist advice.</li>
-         * <li>A {@link Class} representing the class implementing the instrumented method.</li>
-         * <li>A {@link String} with the name of the instrumented method.</li>
-         * <li>A {@code java.lang.invoke.MethodHandle} representing the instrumented method unless the target is the type's static initializer.</li>
-         * </ul>
-         *
-         * @param method The bootstrap method.
-         * @return A new builder for an advice that uses the supplied method for bootstrapping.
-         */
         public WithCustomMapping bootstrap(Method method) {
-            return bootstrap(new MethodDescription.ForLoadedMethod(method));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are provided explicitly by the supplied resolver.
-         *
-         * @param method   The bootstrap method.
-         * @param resolver A resolver to provide the arguments to the bootstrap method.
-         * @return A new builder for an advice that uses the supplied method for bootstrapping.
-         */
         public WithCustomMapping bootstrap(Method method, BootstrapArgumentResolver.Factory resolver) {
-            return bootstrap(new MethodDescription.ForLoadedMethod(method), resolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are provided explicitly by the supplied resolver.
-         *
-         * @param method   The bootstrap method.
-         * @param resolver A resolver to provide the arguments to the bootstrap method.
-         * @param visitor  A visitor to apply to the parameter types prior to resolving the {@code MethodType}
-         *                 that is passed to the bootstrap method. The supplied types might not be available
-         *                 to the instrumented type what might make it necessary to camouflage them to avoid
-         *                 class loading errors. The actual type should then rather be passed in a different
-         *                 format by the supplied {@link BootstrapArgumentResolver}.
-         * @return A new builder for an advice that uses the supplied method for bootstrapping.
-         */
-        public WithCustomMapping bootstrap(Method method,
-                                           BootstrapArgumentResolver.Factory resolver,
-                                           TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-            return bootstrap(new MethodDescription.ForLoadedMethod(method), resolver, visitor);
+        public WithCustomMapping bootstrap(Method method, BootstrapArgumentResolver.Factory resolver, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method or constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are:
-         * <ul>
-         * <li>A {@code java.lang.invoke.MethodHandles.Lookup} representing the source method.</li>
-         * <li>A {@link String} representing the method's name or constructor's internal name {@code <init>}.</li>
-         * <li>A {@code java.lang.invoke.MethodType} representing the type that is requested for binding.</li>
-         * <li>A {@link String} of the target's binary class name.</li>
-         * <li>A {@code int} with value {@code 0} for an enter advice and {code 1} for an exist advice.</li>
-         * <li>A {@link Class} representing the class implementing the instrumented method.</li>
-         * <li>A {@link String} with the name of the instrumented method.</li>
-         * <li>A {@code java.lang.invoke.MethodHandle} representing the instrumented method unless the target is the type's static initializer.</li>
-         * </ul>
-         *
-         * @param bootstrap The bootstrap method or constructor.
-         * @return A new builder for an advice that uses the supplied method or constructor for bootstrapping.
-         */
         public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap) {
-            return bootstrap(bootstrap, BootstrapArgumentResolver.ForDefaultValues.Factory.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method or constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are provided explicitly by the supplied resolver.
-         *
-         * @param bootstrap       The bootstrap method or constructor.
-         * @param resolverFactory A factory for a resolver to provide arguments to the bootstrap method.
-         * @return A new builder for an advice that uses the supplied method or constructor for bootstrapping.
-         */
         public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap, BootstrapArgumentResolver.Factory resolverFactory) {
-            return bootstrap(bootstrap, resolverFactory, TypeDescription.Generic.Visitor.NoOp.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the supplied method or constructor as a dynamic invocation bootstrap target for delegating advice methods. The bootstrap
-         * method arguments are provided explicitly by the supplied resolver.
-         *
-         * @param bootstrap       The bootstrap method or constructor.
-         * @param resolverFactory A factory for a resolver to provide arguments to the bootstrap method.
-         * @param visitor         A visitor to apply to the parameter types prior to resolving the {@code MethodType}
-         *                        that is passed to the bootstrap method. The supplied types might not be available
-         *                        to the instrumented type what might make it necessary to camouflage them to avoid
-         *                        class loading errors. The actual type should then rather be passed in a different
-         *                        format by the supplied {@link BootstrapArgumentResolver}.
-         * @return A new builder for an advice that uses the supplied method or constructor for bootstrapping.
-         */
-        public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap,
-                                           BootstrapArgumentResolver.Factory resolverFactory,
-                                           TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-            return new WithCustomMapping(postProcessorFactory,
-                    offsetMappings,
-                    Delegator.ForDynamicInvocation.of(bootstrap, resolverFactory, visitor),
-                    classReaderFactory);
+        public WithCustomMapping bootstrap(MethodDescription.InDefinedShape bootstrap, BootstrapArgumentResolver.Factory resolverFactory, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the supplied post processor factory for advice method post processing.
-         *
-         * @param postProcessorFactory The post processor factory to add.
-         * @return A new builder for an advice that applies the supplied post processor factory.
-         */
         public WithCustomMapping with(PostProcessor.Factory postProcessorFactory) {
-            return new WithCustomMapping(new PostProcessor.Factory.Compound(this.postProcessorFactory, postProcessorFactory),
-                    offsetMappings,
-                    delegatorFactory,
-                    classReaderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the factory for producing class readers.
-         *
-         * @param classReaderFactory The class reader factory to use.
-         * @return A new builder for an advice that applies the supplied post processor factory.
-         */
         public WithCustomMapping with(AsmClassReader.Factory classReaderFactory) {
-            return new WithCustomMapping(postProcessorFactory, offsetMappings, delegatorFactory, classReaderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods. The advices binary representation is
-         * accessed by querying the class loader of the supplied class for a class file.
-         *
-         * @param advice The type declaring the advice.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(Class<?> advice) {
-            return to(advice, ClassFileLocator.ForClassLoader.of(advice.getClassLoader()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods.
-         *
-         * @param advice           The type declaring the advice.
-         * @param classFileLocator The class file locator for locating the advisory class's class file.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(Class<?> advice, ClassFileLocator classFileLocator) {
-            return to(TypeDescription.ForLoadedType.of(advice), classFileLocator);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods.
-         *
-         * @param advice           A description of the type declaring the advice.
-         * @param classFileLocator The class file locator for locating the advisory class's class file.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(TypeDescription advice, ClassFileLocator classFileLocator) {
-            return Advice.to(advice,
-                    postProcessorFactory,
-                    classFileLocator,
-                    new ArrayList<OffsetMapping.Factory<?>>(offsetMappings.values()),
-                    delegatorFactory,
-                    classReaderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods. The advices binary representation is
-         * accessed by querying the class loader of the supplied class for a class file.
-         *
-         * @param enterAdvice The type declaring the enter advice.
-         * @param exitAdvice  The type declaring the exit advice.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(Class<?> enterAdvice, Class<?> exitAdvice) {
-            ClassLoader enterLoader = enterAdvice.getClassLoader(), exitLoader = exitAdvice.getClassLoader();
-            return to(enterAdvice, exitAdvice, enterLoader == exitLoader
-                    ? ClassFileLocator.ForClassLoader.of(enterLoader)
-                    : new ClassFileLocator.Compound(ClassFileLocator.ForClassLoader.of(enterLoader), ClassFileLocator.ForClassLoader.of(exitLoader)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods.
-         *
-         * @param enterAdvice      The type declaring the enter advice.
-         * @param exitAdvice       The type declaring the exit advice.
-         * @param classFileLocator The class file locator for locating the advisory class's class file.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(Class<?> enterAdvice, Class<?> exitAdvice, ClassFileLocator classFileLocator) {
-            return to(TypeDescription.ForLoadedType.of(enterAdvice), TypeDescription.ForLoadedType.of(exitAdvice), classFileLocator);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods. Using this method, a non-operational
-         * class file locator is specified for the advice target. This implies that only advice targets with the <i>inline</i> target set
-         * to {@code false} are resolvable by the returned instance.
-         *
-         * @param enterAdvice The type declaring the enter advice.
-         * @param exitAdvice  The type declaring the exit advice.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(TypeDescription enterAdvice, TypeDescription exitAdvice) {
-            return to(enterAdvice, exitAdvice, ClassFileLocator.NoOp.INSTANCE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Implements advice where every matched method is advised by the given type's advisory methods.
-         *
-         * @param enterAdvice      The type declaring the enter advice.
-         * @param exitAdvice       The type declaring the exit advice.
-         * @param classFileLocator The class file locator for locating the advisory class's class file.
-         * @return A method visitor wrapper representing the supplied advice.
-         */
         public Advice to(TypeDescription enterAdvice, TypeDescription exitAdvice, ClassFileLocator classFileLocator) {
-            return Advice.to(enterAdvice,
-                    exitAdvice,
-                    postProcessorFactory,
-                    classFileLocator,
-                    new ArrayList<OffsetMapping.Factory<?>>(offsetMappings.values()),
-                    delegatorFactory,
-                    classReaderFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

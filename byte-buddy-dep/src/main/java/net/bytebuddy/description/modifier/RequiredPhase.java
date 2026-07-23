@@ -26,7 +26,6 @@ public enum RequiredPhase implements ModifierContributor.ForModule.OfRequire {
      * Modifier for requiring another module during all phases. (This is the default modifier.)
      */
     ALWAYS(EMPTY_MASK),
-
     /**
      * Modifier for requiring another module only during assembly.
      */
@@ -46,33 +45,19 @@ public enum RequiredPhase implements ModifierContributor.ForModule.OfRequire {
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_STATIC_PHASE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == ALWAYS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes static phase requirement.
-     *
-     * @return {@code true} if the current state is a static phase requirement.
-     */
     public boolean isStatic() {
-        return this == STATIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,7 +25,6 @@ import org.gradle.api.GradleException;
 import org.gradle.api.Project;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.Optional;
-
 import javax.inject.Inject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -82,143 +81,51 @@ public class Transformation {
         arguments = new ArrayList<PluginArgument>();
     }
 
-    /**
-     * Returns a list of arguments that are provided to the plugin for construction.
-     *
-     * @return A list of arguments that are provided to the plugin for construction.
-     */
     @Input
     public List<PluginArgument> getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a plugin argument to consider during instantiation.
-     *
-     * @param closure The closure for configuring the argument.
-     */
     public void argument(Closure<?> closure) {
-        getArguments().add((PluginArgument) project.configure(new PluginArgument(getArguments().size()), closure));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a plugin argument to consider during instantiation.
-     *
-     * @param action The action for configuring the argument.
-     */
     public void argument(Action<PluginArgument> action) {
-        PluginArgument argument = new PluginArgument(getArguments().size());
-        action.execute(argument);
-        getArguments().add(argument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates the argument resolvers for the plugin's constructor by transforming the plugin arguments.
-     *
-     * @return A list of argument resolvers.
-     */
     protected List<Plugin.Factory.UsingReflection.ArgumentResolver> makeArgumentResolvers() {
-        List<Plugin.Factory.UsingReflection.ArgumentResolver> argumentResolvers = new ArrayList<Plugin.Factory.UsingReflection.ArgumentResolver>();
-        for (PluginArgument argument : getArguments()) {
-            argumentResolvers.add(argument.toArgumentResolver());
-        }
-        return argumentResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the plugin type to apply.
-     *
-     * @return The plugin type to apply.
-     */
     @Input
     @MaybeNull
     @Optional
     public Class<? extends Plugin> getPlugin() {
-        return plugin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the plugin type to apply.
-     *
-     * @param plugin The plugin type to apply.
-     */
     public void setPlugin(@MaybeNull Class<? extends Plugin> plugin) {
-        this.plugin = plugin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the fully-qualified name of the plugin type to apply.
-     *
-     * @return The fully-qualified name of the plugin type to apply.
-     */
     @Input
     @MaybeNull
     @Optional
     public String getPluginName() {
-        return pluginName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the fully-qualified name of the plugin type to apply.
-     *
-     * @param pluginName The fully-qualified name of the plugin type to apply.
-     */
     public void setPluginName(@MaybeNull String pluginName) {
-        this.pluginName = pluginName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves the plugin type.
-     *
-     * @param classLoader The class loader to load a plugin from, if appropriate.
-     * @return The loaded plugin type.
-     */
     protected Class<? extends Plugin> toPlugin(@MaybeNull ClassLoader classLoader) {
-        if (plugin != null) {
-            if (pluginName != null && !plugin.getName().equals(pluginName)) {
-                throw new GradleException("Defined both plugin (" + plugin + ") and plugin name (" + pluginName + ") but they are not equal");
-            }
-            if (Plugin.class.isAssignableFrom(plugin)) {
-                return plugin;
-            }
-            @SuppressWarnings("unchecked")
-            Class<? extends Plugin> type = (Class<? extends Plugin>) PluginResolvingClassLoader.wrap(getClass().getClassLoader(), plugin);
-            if (!Plugin.class.isAssignableFrom(type)) {
-                throw new GradleException(type.getName() + " does not implement " + Plugin.class.getName());
-            }
-            return type;
-        } else if (pluginName != null) {
-            try {
-                @SuppressWarnings("unchecked")
-                Class<? extends Plugin> type = (Class<? extends Plugin>) Class.forName(pluginName, false, classLoader);
-                if (!Plugin.class.isAssignableFrom(type)) {
-                    throw new GradleException(type.getName() + " does not implement " + Plugin.class.getName());
-                }
-                return type;
-            } catch (ClassNotFoundException exception) {
-                throw new GradleException("Cannot locate plugin class " + pluginName + " by its name", exception);
-            }
-        } else {
-            throw new GradleException("No plugin or plugin name defined for transformation");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves the name of the plugin.
-     *
-     * @return The name of the plugin.
-     */
     protected String toPluginName() {
-        if (plugin != null) {
-            if (pluginName != null && !plugin.getName().equals(pluginName)) {
-                throw new GradleException("Defined both plugin (" + plugin + ") and plugin name (" + pluginName + ") but they are not equal");
-            }
-            return plugin.getName();
-        } else if (pluginName != null) {
-            return pluginName;
-        } else {
-            throw new GradleException("No plugin or plugin name defined for transformation");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,52 +157,12 @@ public class Transformation {
             this.protectionDomain = protectionDomain;
         }
 
-        /**
-         * Wraps a plugin type with a class loader that resolves Byte Buddy via the Byte Buddy plugin's class loader.
-         *
-         * @param parent The parent class loader.
-         * @param type   The supplied type.
-         * @return The wrapped type.
-         */
         public static Class<?> wrap(ClassLoader parent, Class<?> type) {
-            try {
-                return Class.forName(type.getName(),
-                    false,
-                    new PluginResolvingClassLoader(parent, type.getClassLoader(), type.getProtectionDomain()));
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalStateException("Failed to wrap plugin type " + type.getName(), exception);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         protected Class<?> findClass(String name) throws ClassNotFoundException {
-            if (!name.startsWith("net.bytebuddy.")) {
-                InputStream inputStream = classLoader.getResourceAsStream(name.replace('.', '/') + ClassFileLocator.CLASS_FILE_EXTENSION);
-                if (inputStream == null) {
-                    return super.findClass(name);
-                }
-                byte[] binaryRepresentation;
-                try {
-                    ByteArrayOutputStream outputStream;
-                    try {
-                        outputStream = new ByteArrayOutputStream();
-                        byte[] buffer = new byte[1024];
-                        int length;
-                        while ((length = inputStream.read(buffer)) != -1) {
-                            outputStream.write(buffer, 0, length);
-                        }
-                    } finally {
-                        inputStream.close();
-                    }
-                    binaryRepresentation = outputStream.toByteArray();
-                } catch (IOException exception) {
-                    throw new IllegalStateException(exception);
-                }
-                return defineClass(name, binaryRepresentation, 0, binaryRepresentation.length, protectionDomain);
-            }
-            return super.findClass(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

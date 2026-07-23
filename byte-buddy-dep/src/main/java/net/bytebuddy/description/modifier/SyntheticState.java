@@ -20,20 +20,12 @@ import org.objectweb.asm.Opcodes;
 /**
  * Defines if a type or member is supposed to be marked as synthetic.
  */
-public enum SyntheticState implements ModifierContributor.ForType,
-        ModifierContributor.ForModule,
-        ModifierContributor.ForModule.OfRequire,
-        ModifierContributor.ForModule.OfExport,
-        ModifierContributor.ForModule.OfOpen,
-        ModifierContributor.ForMethod,
-        ModifierContributor.ForField,
-        ModifierContributor.ForParameter {
+public enum SyntheticState implements ModifierContributor.ForType, ModifierContributor.ForModule, ModifierContributor.ForModule.OfRequire, ModifierContributor.ForModule.OfExport, ModifierContributor.ForModule.OfOpen, ModifierContributor.ForMethod, ModifierContributor.ForField, ModifierContributor.ForParameter {
 
     /**
      * Modifier for not marking a type member as synthetic. (This is the default modifier.)
      */
     PLAIN(EMPTY_MASK),
-
     /**
      * Modifier for marking a type member as synthetic.
      */
@@ -53,33 +45,19 @@ public enum SyntheticState implements ModifierContributor.ForType,
         this.mask = mask;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public int getRange() {
-        return Opcodes.ACC_SYNTHETIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDefault() {
-        return this == PLAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current state describes the synthetic state.
-     *
-     * @return {@code true} if the current state is synthetic.
-     */
     public boolean isSynthetic() {
-        return this == SYNTHETIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

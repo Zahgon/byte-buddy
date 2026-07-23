@@ -25,7 +25,6 @@ import net.bytebuddy.description.type.PackageDescription;
 import net.bytebuddy.utility.dispatcher.JavaDispatcher;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.AnnotatedElement;
@@ -79,169 +78,78 @@ public class JavaModule implements NamedElement.WithOptionalName, AnnotationSour
         return action.run();
     }
 
-    /**
-     * Returns a representation of the supplied type's {@code java.lang.Module} or {@code null} if the current VM does not support modules.
-     *
-     * @param type The type for which to describe the module.
-     * @return A representation of the type's module or {@code null} if the current VM does not support modules.
-     */
     @MaybeNull
     public static JavaModule ofType(Class<?> type) {
-        Object module = RESOLVER.getModule(type);
-        return module == null
-                ? UNSUPPORTED
-                : new JavaModule((AnnotatedElement) module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Represents the supplied {@code java.lang.Module} as an instance of this class and validates that the
-     * supplied instance really represents a Java {@code Module}.
-     *
-     * @param module The module to represent.
-     * @return A representation of the supplied Java module.
-     */
     public static JavaModule of(Object module) {
-        if (!MODULE.isInstance(module)) {
-            throw new IllegalArgumentException("Not a Java module: " + module);
-        }
-        return new JavaModule((AnnotatedElement) module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the current VM supports the {@code java.lang.Module} API.
-     *
-     * @return {@code true} if the current VM supports modules.
-     */
     public static boolean isSupported() {
-        return ClassFileVersion.ofThisVm(ClassFileVersion.JAVA_V5).isAtLeast(ClassFileVersion.JAVA_V9);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isNamed() {
-        return MODULE.isNamed(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getActualName() {
-        return MODULE.getName(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the packages of this module.
-     *
-     * @return A set of the names of the packages that are defined by this module.
-     */
     public Set<String> getPackages() {
-        return MODULE.getPackages(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a resource stream for this module for a resource of the given name or {@code null} if such a resource does not exist.
-     *
-     * @param name The name of the resource.
-     * @return An input stream for the resource or {@code null} if it does not exist.
-     * @throws IOException If an I/O exception occurs.
-     */
     @MaybeNull
     public InputStream getResourceAsStream(String name) throws IOException {
-        return MODULE.getResourceAsStream(module, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the class loader of this module.
-     *
-     * @return The class loader of the represented module.
-     */
     @MaybeNull
     public ClassLoader getClassLoader() {
-        return MODULE.getClassLoader(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unwraps this instance to a {@code java.lang.Module}.
-     *
-     * @return The represented {@code java.lang.Module}.
-     */
     public Object unwrap() {
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if this module can read the exported packages of the supplied module.
-     *
-     * @param module The module to check for its readability by this module.
-     * @return {@code true} if this module can read the supplied module.
-     */
     public boolean canRead(JavaModule module) {
-        return MODULE.canRead(this.module, module.unwrap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this module exports the supplied package to this module.
-     *
-     * @param packageDescription The package to check for
-     * @param module             The target module.
-     * @return {@code true} if this module exports the supplied package to this module.
-     */
     public boolean isExported(@MaybeNull PackageDescription packageDescription, JavaModule module) {
-        return packageDescription == null
-                || packageDescription.isDefault()
-                || MODULE.isExported(this.module, packageDescription.getName(), module.unwrap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this module opens the supplied package to this module.
-     *
-     * @param packageDescription The package to check for.
-     * @param module             The target module.
-     * @return {@code true} if this module opens the supplied package to this module.
-     */
     public boolean isOpened(@MaybeNull PackageDescription packageDescription, JavaModule module) {
-        return packageDescription == null
-                || packageDescription.isDefault()
-                || MODULE.isOpen(this.module, packageDescription.getName(), module.unwrap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public AnnotationList getDeclaredAnnotations() {
-        return new AnnotationList.ForLoadedAnnotations(module.getDeclaredAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a description of the module if the current module is a named module. Otherwise,
-     * an exception is thrown.
-     *
-     * @return A description of the current module.
-     */
     public ModuleDescription toDescription() {
-        return ModuleDescription.ForLoadedModule.of(module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return module.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@MaybeNull Object other) {
-        if (this == other) {
-            return true;
-        } else if (!(other instanceof JavaModule)) {
-            return false;
-        }
-        JavaModule javaModule = (JavaModule) other;
-        return module.equals(javaModule.module);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return module.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

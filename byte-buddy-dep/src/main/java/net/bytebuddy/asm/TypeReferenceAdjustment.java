@@ -37,11 +37,9 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.RecordComponentVisitor;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.TypePath;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-
 import static net.bytebuddy.matcher.ElementMatchers.none;
 
 /**
@@ -74,48 +72,20 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
         this.filter = filter;
     }
 
-    /**
-     * Creates a strict type reference adjustment that throws an exception if a type reference cannot be resolved
-     * in the supplied type pool.
-     *
-     * @return A strict type reference adjustment.
-     */
     public static TypeReferenceAdjustment strict() {
-        return new TypeReferenceAdjustment(true, none());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a strict type reference adjustment that ignores type references that cannot be resolved
-     * in the supplied type pool.
-     *
-     * @return A relaxed type reference adjustment.
-     */
     public static TypeReferenceAdjustment relaxed() {
-        return new TypeReferenceAdjustment(false, none());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Excludes all matched types from being added as an attribute.
-     *
-     * @param filter A filter for excluding types from the attribute generation.
-     * @return A new type reference adjustment that uses the supplied filter for excluding types.
-     */
     public TypeReferenceAdjustment filter(ElementMatcher<? super TypeDescription> filter) {
-        return new TypeReferenceAdjustment(strict, this.filter.<TypeDescription>or(filter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public ClassVisitor wrap(TypeDescription instrumentedType,
-                             ClassVisitor classVisitor,
-                             Implementation.Context implementationContext,
-                             TypePool typePool,
-                             FieldList<FieldDescription.InDefinedShape> fields,
-                             MethodList<?> methods,
-                             int writerFlags,
-                             int readerFlags) {
-        return new TypeReferenceClassVisitor(classVisitor, strict, filter, typePool);
+    public ClassVisitor wrap(TypeDescription instrumentedType, ClassVisitor classVisitor, Implementation.Context implementationContext, TypePool typePool, FieldList<FieldDescription.InDefinedShape> fields, MethodList<?> methods, int writerFlags, int readerFlags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,192 +154,76 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
         }
 
         @Override
-        public void visit(int version,
-                          int modifiers,
-                          String internalName,
-                          @MaybeNull String genericSignature,
-                          @MaybeNull String superClassInternalName,
-                          @MaybeNull String[] interfaceInternalName) {
-            if (superClassInternalName != null) {
-                observedTypes.add(superClassInternalName);
-            }
-            if (interfaceInternalName != null) {
-                observedTypes.addAll(Arrays.asList(interfaceInternalName));
-            }
-            super.visit(version, modifiers, internalName, genericSignature, superClassInternalName, interfaceInternalName);
+        public void visit(int version, int modifiers, String internalName, @MaybeNull String genericSignature, @MaybeNull String superClassInternalName, @MaybeNull String[] interfaceInternalName) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitNestHost(String nestHost) {
-            observedTypes.add(nestHost);
-            super.visitNestHost(nestHost);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitOuterClass(String ownerTypeInternalName, String methodName, String methodDescriptor) {
-            observedTypes.add(ownerTypeInternalName);
-            super.visitOuterClass(ownerTypeInternalName, methodName, methodDescriptor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitNestMember(String nestMember) {
-            observedTypes.add(nestMember);
-            super.visitNestMember(nestMember);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitInnerClass(String internalName, String outerName, String innerName, int modifiers) {
-            visitedInnerTypes.add(internalName);
-            super.visitInnerClass(internalName, outerName, innerName, modifiers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public RecordComponentVisitor visitRecordComponent(String name, String descriptor, @MaybeNull String signature) {
-            observedTypes.add(Type.getType(descriptor).getInternalName());
-            return super.visitRecordComponent(name, descriptor, signature);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-            observedTypes.add(Type.getType(descriptor).getInternalName());
-            AnnotationVisitor annotationVisitor = super.visitAnnotation(descriptor, visible);
-            if (annotationVisitor != null) {
-                return new TypeReferenceAnnotationVisitor(annotationVisitor);
-            } else {
-                return IGNORE_ANNOTATION;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-            observedTypes.add(Type.getType(descriptor).getInternalName());
-            AnnotationVisitor annotationVisitor = super.visitTypeAnnotation(typeReference, typePath, descriptor, visible);
-            if (annotationVisitor != null) {
-                return new TypeReferenceAnnotationVisitor(annotationVisitor);
-            } else {
-                return IGNORE_ANNOTATION;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public FieldVisitor visitField(int modifiers, String name, String descriptor, @MaybeNull String signature, @MaybeNull Object value) {
-            FieldVisitor fieldVisitor = super.visitField(modifiers, name, descriptor, signature, value);
-            if (fieldVisitor != null) {
-                resolve(Type.getType(descriptor));
-                return new TypeReferenceFieldVisitor(fieldVisitor);
-            } else {
-                return IGNORE_FIELD;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @MaybeNull
         public MethodVisitor visitMethod(int modifiers, String internalName, String descriptor, @MaybeNull String signature, @MaybeNull String[] exceptionInternalName) {
-            MethodVisitor methodVisitor = super.visitMethod(modifiers, internalName, descriptor, signature, exceptionInternalName);
-            if (methodVisitor != null) {
-                resolve(Type.getType(descriptor));
-                if (exceptionInternalName != null) {
-                    observedTypes.addAll(Arrays.asList(exceptionInternalName));
-                }
-                return new TypeReferenceMethodVisitor(methodVisitor);
-            } else {
-                return IGNORE_METHOD;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Assuming declaring type for type member.")
         public void visitEnd() {
-            for (String observedType : observedTypes) {
-                if (visitedInnerTypes.add(observedType)) {
-                    TypePool.Resolution resolution = typePool.describe(observedType.replace('/', '.'));
-                    if (resolution.isResolved()) {
-                        TypeDescription typeDescription = resolution.resolve();
-                        if (!filter.matches(typeDescription)) {
-                            while (typeDescription != null && typeDescription.isNestedClass()) {
-                                super.visitInnerClass(typeDescription.getInternalName(),
-                                        typeDescription.isMemberType()
-                                                ? typeDescription.getDeclaringType().getInternalName()
-                                                : null,
-                                        typeDescription.isAnonymousType()
-                                                ? null
-                                                : typeDescription.getSimpleName(),
-                                        typeDescription.getModifiers());
-                                try {
-                                    do {
-                                        typeDescription = typeDescription.getEnclosingType();
-                                    } while (typeDescription != null && !visitedInnerTypes.add(typeDescription.getInternalName()));
-                                } catch (RuntimeException exception) {
-                                    if (strict) {
-                                        throw exception;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    } else if (strict) {
-                        throw new IllegalStateException("Could not locate type for: " + observedType.replace('/', '.'));
-                    }
-                }
-            }
-            super.visitEnd();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves all type references that are referenced by a {@link Type} value.
-         *
-         * @param type The type to resolve.
-         */
         protected void resolve(Type type) {
-            if (type.getSort() == Type.METHOD) {
-                resolve(type.getReturnType());
-                for (Type argumentType : type.getArgumentTypes()) {
-                    resolve(argumentType);
-                }
-            } else {
-                while (type.getSort() == Type.ARRAY) {
-                    type = type.getElementType();
-                }
-                if (type.getSort() == Type.OBJECT) {
-                    observedTypes.add(type.getInternalName());
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves all type references that are referenced by a {@link Handle} value.
-         *
-         * @param handle The handle to resolve.
-         */
         protected void resolve(Handle handle) {
-            observedTypes.add(handle.getOwner());
-            Type methodType = Type.getType(handle.getDesc());
-            resolve(methodType.getReturnType());
-            for (Type type : methodType.getArgumentTypes()) {
-                resolve(type);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Resolves all type references that are referenced by a {@link ConstantDynamic} value.
-         *
-         * @param constant The dynamic constant to resolve.
-         */
         protected void resolve(ConstantDynamic constant) {
-            Type methodType = Type.getType(constant.getDescriptor());
-            resolve(methodType.getReturnType());
-            for (Type type : methodType.getArgumentTypes()) {
-                resolve(type);
-            }
-            resolve(constant.getBootstrapMethod());
-            for (int index = 0; index < constant.getBootstrapMethodArgumentCount(); index++) {
-                resolve(constant.getBootstrapMethodArgument(index));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -385,19 +239,8 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
             observedTypes.add(internalName);
         }
 
-        /**
-         * Resolves all type references that are referenced by any ASM constant value.
-         *
-         * @param value The unknown constant value to resolve.
-         */
         protected void resolve(Object value) {
-            if (value instanceof Type) {
-                resolve((Type) value);
-            } else if (value instanceof Handle) {
-                resolve((Handle) value);
-            } else if (value instanceof ConstantDynamic) {
-                resolve((ConstantDynamic) value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -416,37 +259,24 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
 
             @Override
             public void visit(String name, Object value) {
-                resolve(value);
-                super.visit(name, value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitEnum(String name, String descriptor, String value) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                super.visitEnum(name, descriptor, value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitAnnotation(String name, String descriptor) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitAnnotation(name, descriptor);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitArray(String name) {
-                AnnotationVisitor annotationVisitor = super.visitArray(name);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -467,13 +297,7 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
             @Override
             @MaybeNull
             public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitAnnotation(descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -494,140 +318,78 @@ public class TypeReferenceAdjustment extends AsmVisitorWrapper.AbstractBase {
             @Override
             @MaybeNull
             public AnnotationVisitor visitAnnotationDefault() {
-                AnnotationVisitor annotationVisitor = super.visitAnnotationDefault();
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitAnnotation(descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitTypeAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitTypeAnnotation(typeReference, typePath, descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitParameterAnnotation(int index, String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitParameterAnnotation(index, descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitInsnAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitInsnAnnotation(typeReference, typePath, descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
             public AnnotationVisitor visitTryCatchAnnotation(int typeReference, @MaybeNull TypePath typePath, String descriptor, boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitTryCatchAnnotation(typeReference, typePath, descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             @MaybeNull
-            public AnnotationVisitor visitLocalVariableAnnotation(int typeReference,
-                                                                  @MaybeNull TypePath typePath,
-                                                                  Label[] start,
-                                                                  Label[] end,
-                                                                  int[] offset,
-                                                                  String descriptor,
-                                                                  boolean visible) {
-                observedTypes.add(Type.getType(descriptor).getInternalName());
-                AnnotationVisitor annotationVisitor = super.visitLocalVariableAnnotation(typeReference, typePath, start, end, offset, descriptor, visible);
-                if (annotationVisitor != null) {
-                    return new TypeReferenceAnnotationVisitor(annotationVisitor);
-                } else {
-                    return IGNORE_ANNOTATION;
-                }
+            public AnnotationVisitor visitLocalVariableAnnotation(int typeReference, @MaybeNull TypePath typePath, Label[] start, Label[] end, int[] offset, String descriptor, boolean visible) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitTypeInsn(int opcode, String internalName) {
-                observeInternalName(internalName);
-                super.visitTypeInsn(opcode, internalName);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitFieldInsn(int opcode, String ownerInternalName, String name, String descriptor) {
-                observeInternalName(ownerInternalName);
-                resolve(Type.getType(descriptor));
-                super.visitFieldInsn(opcode, ownerInternalName, name, descriptor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitMethodInsn(int opcode, String ownerInternalName, String name, String descriptor, boolean isInterface) {
-                observeInternalName(ownerInternalName);
-                resolve(Type.getType(descriptor));
-                super.visitMethodInsn(opcode, ownerInternalName, name, descriptor, isInterface);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitInvokeDynamicInsn(String name, String descriptor, Handle handle, Object... argument) {
-                resolve(Type.getType(descriptor));
-                resolve(handle);
-                for (Object anArgument : argument) {
-                    resolve(anArgument);
-                }
-                super.visitInvokeDynamicInsn(name, descriptor, handle, argument);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitLdcInsn(Object value) {
-                resolve(value);
-                super.visitLdcInsn(value);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitMultiANewArrayInsn(String descriptor, int dimension) {
-                resolve(Type.getType(descriptor));
-                super.visitMultiANewArrayInsn(descriptor, dimension);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void visitTryCatchBlock(Label start, Label end, Label handler, @MaybeNull String typeInternalName) {
-                if (typeInternalName != null) {
-                    observedTypes.add(typeInternalName);
-                }
-                super.visitTryCatchBlock(start, end, handler, typeInternalName);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

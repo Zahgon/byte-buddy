@@ -34,37 +34,30 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
      * The unboxing delegate for {@code Boolean} types.
      */
     BOOLEAN(Boolean.class, boolean.class, StackSize.ZERO, "booleanValue", "()Z"),
-
     /**
      * The unboxing delegate for {@code Byte} types.
      */
     BYTE(Byte.class, byte.class, StackSize.ZERO, "byteValue", "()B"),
-
     /**
      * The unboxing delegate for {@code Short} types.
      */
     SHORT(Short.class, short.class, StackSize.ZERO, "shortValue", "()S"),
-
     /**
      * The unboxing delegate for {@code Character} types.
      */
     CHARACTER(Character.class, char.class, StackSize.ZERO, "charValue", "()C"),
-
     /**
      * The unboxing delegate for {@code Integer} types.
      */
     INTEGER(Integer.class, int.class, StackSize.ZERO, "intValue", "()I"),
-
     /**
      * The unboxing delegate for {@code Long} types.
      */
     LONG(Long.class, long.class, StackSize.SINGLE, "longValue", "()J"),
-
     /**
      * The unboxing delegate for {@code Float} types.
      */
     FLOAT(Float.class, float.class, StackSize.ZERO, "floatValue", "()F"),
-
     /**
      * The unboxing delegate for {@code Double} types.
      */
@@ -104,11 +97,7 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
      * @param unboxingMethodName       The name of the method for unboxing a wrapper value to its primitive value.
      * @param unboxingMethodDescriptor The descriptor of the method for unboxing a wrapper value to its primitive value.
      */
-    PrimitiveUnboxingDelegate(Class<?> wrapperType,
-                              Class<?> primitiveType,
-                              StackSize sizeDifference,
-                              String unboxingMethodName,
-                              String unboxingMethodDescriptor) {
+    PrimitiveUnboxingDelegate(Class<?> wrapperType, Class<?> primitiveType, StackSize sizeDifference, String unboxingMethodName, String unboxingMethodDescriptor) {
         this.size = sizeDifference.toIncreasingSize();
         this.wrapperType = TypeDescription.ForLoadedType.of(wrapperType);
         this.primitiveType = TypeDescription.ForLoadedType.of(primitiveType);
@@ -116,98 +105,24 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
         this.unboxingMethodDescriptor = unboxingMethodDescriptor;
     }
 
-    /**
-     * Locates a primitive unboxing delegate for a given primitive type.
-     *
-     * @param typeDefinition A description of the primitive type.
-     * @return A corresponding primitive unboxing delegate.
-     */
     public static PrimitiveUnboxingDelegate forPrimitive(TypeDefinition typeDefinition) {
-        if (typeDefinition.represents(boolean.class)) {
-            return BOOLEAN;
-        } else if (typeDefinition.represents(byte.class)) {
-            return BYTE;
-        } else if (typeDefinition.represents(short.class)) {
-            return SHORT;
-        } else if (typeDefinition.represents(char.class)) {
-            return CHARACTER;
-        } else if (typeDefinition.represents(int.class)) {
-            return INTEGER;
-        } else if (typeDefinition.represents(long.class)) {
-            return LONG;
-        } else if (typeDefinition.represents(float.class)) {
-            return FLOAT;
-        } else if (typeDefinition.represents(double.class)) {
-            return DOUBLE;
-        } else {
-            throw new IllegalArgumentException("Expected non-void primitive type instead of " + typeDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an unboxing responsible that is capable of unboxing a wrapper type.
-     * <ol>
-     * <li>If the reference type represents a wrapper type, the wrapper type will simply be unboxed.</li>
-     * <li>If the reference type does not represent a wrapper type, the wrapper type will be inferred by the primitive target
-     * type that is later given to the
-     * {@link net.bytebuddy.implementation.bytecode.assign.primitive.PrimitiveUnboxingDelegate.UnboxingResponsible}
-     * in order to then check if the given type is assignable to the inferred wrapper type.</li>
-     * </ol>
-     *
-     * @param typeDefinition A non-primitive type.
-     * @return An unboxing responsible capable of performing an unboxing operation while considering a further assignment
-     * of the unboxed value.
-     */
     public static UnboxingResponsible forReferenceType(TypeDefinition typeDefinition) {
-        if (typeDefinition.isPrimitive()) {
-            throw new IllegalArgumentException("Expected reference type instead of " + typeDefinition);
-        } else if (typeDefinition.represents(Boolean.class)) {
-            return ExplicitlyTypedUnboxingResponsible.BOOLEAN;
-        } else if (typeDefinition.represents(Byte.class)) {
-            return ExplicitlyTypedUnboxingResponsible.BYTE;
-        } else if (typeDefinition.represents(Short.class)) {
-            return ExplicitlyTypedUnboxingResponsible.SHORT;
-        } else if (typeDefinition.represents(Character.class)) {
-            return ExplicitlyTypedUnboxingResponsible.CHARACTER;
-        } else if (typeDefinition.represents(Integer.class)) {
-            return ExplicitlyTypedUnboxingResponsible.INTEGER;
-        } else if (typeDefinition.represents(Long.class)) {
-            return ExplicitlyTypedUnboxingResponsible.LONG;
-        } else if (typeDefinition.represents(Float.class)) {
-            return ExplicitlyTypedUnboxingResponsible.FLOAT;
-        } else if (typeDefinition.represents(Double.class)) {
-            return ExplicitlyTypedUnboxingResponsible.DOUBLE;
-        } else {
-            return new ImplicitlyTypedUnboxingResponsible(typeDefinition.asGenericType());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the wrapper type that this unboxing delegate represents.
-     *
-     * @return A generic version of this delegate's wrapper type.
-     */
     protected TypeDescription.Generic getWrapperType() {
-        return wrapperType.asGenericType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                wrapperType.asErasure().getInternalName(),
-                unboxingMethodName,
-                unboxingMethodDescriptor,
-                false);
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,37 +134,30 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
          * An unboxing responsible for unboxing a {@link java.lang.Boolean} type.
          */
         BOOLEAN(PrimitiveUnboxingDelegate.BOOLEAN),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Byte} type.
          */
         BYTE(PrimitiveUnboxingDelegate.BYTE),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Short} type.
          */
         SHORT(PrimitiveUnboxingDelegate.SHORT),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Character} type.
          */
         CHARACTER(PrimitiveUnboxingDelegate.CHARACTER),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Integer} type.
          */
         INTEGER(PrimitiveUnboxingDelegate.INTEGER),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Long} type.
          */
         LONG(PrimitiveUnboxingDelegate.LONG),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Float} type.
          */
         FLOAT(PrimitiveUnboxingDelegate.FLOAT),
-
         /**
          * An unboxing responsible for unboxing a {@link java.lang.Double} type.
          */
@@ -269,13 +177,8 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
             this.primitiveUnboxingDelegate = primitiveUnboxingDelegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation assignUnboxedTo(TypeDescription.Generic targetType, Assigner assigner, Assigner.Typing typing) {
-            return new Compound(
-                    primitiveUnboxingDelegate,
-                    PrimitiveWideningDelegate.forPrimitive(primitiveUnboxingDelegate.primitiveType).widenTo(targetType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -319,14 +222,8 @@ public enum PrimitiveUnboxingDelegate implements StackManipulation {
             this.originalType = originalType;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public StackManipulation assignUnboxedTo(TypeDescription.Generic target, Assigner assigner, Assigner.Typing typing) {
-            PrimitiveUnboxingDelegate primitiveUnboxingDelegate = PrimitiveUnboxingDelegate.forPrimitive(target);
-            return new Compound(
-                    assigner.assign(originalType, primitiveUnboxingDelegate.getWrapperType(), typing),
-                    primitiveUnboxingDelegate);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

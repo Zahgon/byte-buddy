@@ -24,13 +24,11 @@ import net.bytebuddy.implementation.attribute.AnnotationValueFilter;
 import net.bytebuddy.implementation.attribute.MethodAttributeAppender;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.MethodVisitor;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import static net.bytebuddy.matcher.ElementMatchers.declaresMethod;
 import static net.bytebuddy.matcher.ElementMatchers.isAnnotatedWith;
 
@@ -49,37 +47,25 @@ public class SafeVarargsPlugin extends Plugin.ForElementMatcher implements Plugi
         super(declaresMethod(isAnnotatedWith(Enhance.class)));
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Plugin make() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, TypeDescription typeDescription, ClassFileLocator classFileLocator) {
-        return builder.visit(new MemberAttributeExtension.ForMethod()
-                .attribute(SafeVarargsAppender.INSTANCE)
-                .on(isAnnotatedWith(Enhance.class)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void close() {
-        /* do nothing */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Defines a safe-varargs annotation.
      */
     @Documented
-    @Target({ElementType.CONSTRUCTOR, ElementType.METHOD})
+    @Target({ ElementType.CONSTRUCTOR, ElementType.METHOD })
     @Retention(RetentionPolicy.RUNTIME)
     public @interface Enhance {
-        /* empty */
     }
 
     /**
@@ -92,26 +78,12 @@ public class SafeVarargsPlugin extends Plugin.ForElementMatcher implements Plugi
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public MethodAttributeAppender make(TypeDescription typeDescription) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void apply(MethodVisitor methodVisitor, MethodDescription methodDescription, AnnotationValueFilter annotationValueFilter) {
-            if (!methodDescription.isVarArgs()) {
-                throw new IllegalStateException(methodDescription + " does not have variable arguments");
-            } else if (!methodDescription.isConstructor() && !methodDescription.isStatic() && !methodDescription.isFinal()) {
-                throw new IllegalStateException(methodDescription + " is neither a constructor or final and cannot declare safe varargs");
-            }
-            AnnotationVisitor visitor = methodVisitor.visitAnnotation("Ljava/lang/SafeVarargs;", true);
-            if (visitor != null) {
-                visitor.visitEnd();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

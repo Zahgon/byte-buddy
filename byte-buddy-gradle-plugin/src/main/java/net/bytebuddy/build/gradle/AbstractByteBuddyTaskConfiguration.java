@@ -31,9 +31,7 @@ import org.gradle.api.tasks.compile.AbstractCompile;
  * @param <T> The Byte Buddy task type.
  * @param <S> The Byte Buddy extension type.
  */
-public abstract class AbstractByteBuddyTaskConfiguration<
-        T extends AbstractByteBuddyTask,
-        S extends AbstractByteBuddyTaskExtension<T>> implements Action<Project> {
+public abstract class AbstractByteBuddyTaskConfiguration<T extends AbstractByteBuddyTask, S extends AbstractByteBuddyTaskExtension<T>> implements Action<Project> {
 
     /**
      * The folder name suffix for untransformed classes.
@@ -61,36 +59,8 @@ public abstract class AbstractByteBuddyTaskConfiguration<
         this.sourceSet = sourceSet;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void execute(Project project) {
-        @SuppressWarnings("unchecked")
-        S extension = (S) project.getExtensions().getByName(name);
-        if (extension.getTransformations().isEmpty() && (extension.getDiscovery() == Discovery.NONE || extension.isEmptyDiscovery())) {
-            project.getLogger().debug("Not configuring task for source set '{}' as no transformations are defined and discovery is disabled", sourceSet.getName());
-        } else {
-            project.getLogger().debug("Configuring Byte Buddy task for source set '{}' as '{}'", sourceSet.getName(), name);
-            AbstractCompile compileTask = (AbstractCompile) project.getTasks().getByName(sourceSet.getCompileJavaTaskName());
-            T byteBuddyTask = project.getTasks().create(name, extension.toType());
-            byteBuddyTask.setGroup("Byte Buddy");
-            byteBuddyTask.setDescription("Transforms the classes compiled by " + compileTask.getName());
-            byteBuddyTask.dependsOn(compileTask);
-            extension.configure(byteBuddyTask);
-            configureDirectories(sourceSet.getJava(), compileTask, byteBuddyTask);
-            Action<TaskExecutionGraph> action = new TaskExecutionGraphAdjustmentAction(project,
-                    name,
-                    extension.getAdjustment(),
-                    extension.getAdjustmentErrorHandler(),
-                    extension.getAdjustmentPostProcessor(),
-                    byteBuddyTask,
-                    compileTask);
-            if (extension.isLazy()) {
-                project.getGradle().getTaskGraph().whenReady(new TaskExecutionGraphClosure(action, project.getGradle().getTaskGraph()));
-            } else {
-                action.execute(project.getGradle().getTaskGraph());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,13 +124,7 @@ public abstract class AbstractByteBuddyTaskConfiguration<
          * @param byteBuddyTask           The Byte Buddy task that is injected.
          * @param compileTask             The compile task to which the Byte Buddy task is appended to.
          */
-        protected TaskExecutionGraphAdjustmentAction(Project project,
-                                                     String name,
-                                                     Adjustment adjustment,
-                                                     Adjustment.ErrorHandler adjustmentErrorHandler,
-                                                     Action<Task> adjustmentPostProcessor,
-                                                     Task byteBuddyTask,
-                                                     Task compileTask) {
+        protected TaskExecutionGraphAdjustmentAction(Project project, String name, Adjustment adjustment, Adjustment.ErrorHandler adjustmentErrorHandler, Action<Task> adjustmentPostProcessor, Task byteBuddyTask, Task compileTask) {
             this.project = project;
             this.name = name;
             this.adjustment = adjustment;
@@ -170,27 +134,8 @@ public abstract class AbstractByteBuddyTaskConfiguration<
             this.compileTask = compileTask;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(TaskExecutionGraph graph) {
-            for (Task task : adjustment.resolve(project, graph)) {
-                try {
-                    if (!(task.getName().equals(name)
-                            && task.getProject().equals(project))
-                            && task.getTaskDependencies().getDependencies(task).contains(compileTask)) {
-                        task.dependsOn(byteBuddyTask);
-                        project.getLogger().debug("Altered task '{}' of project '{}' to depend on '{}' of project '{}'",
-                                task.getName(),
-                                task.getProject().getName(),
-                                name,
-                                project.getName());
-                    }
-                } catch (RuntimeException exception) {
-                    adjustmentErrorHandler.apply(project, name, task, exception);
-                }
-            }
-            adjustmentPostProcessor.execute(byteBuddyTask);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -228,13 +173,9 @@ public abstract class AbstractByteBuddyTaskConfiguration<
             this.taskExecutionGraph = taskExecutionGraph;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public Void call(Object... argument) {
-            action.execute(taskExecutionGraph);
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,9 +24,7 @@ import net.bytebuddy.dynamic.scaffold.MethodGraph;
 import net.bytebuddy.dynamic.scaffold.TypeValidation;
 import net.bytebuddy.dynamic.scaffold.inline.MethodNameTransformer;
 import net.bytebuddy.implementation.Implementation;
-
 import java.io.Serializable;
-
 import static net.bytebuddy.matcher.ElementMatchers.isDeclaredBy;
 import static net.bytebuddy.matcher.ElementMatchers.not;
 
@@ -52,10 +50,7 @@ public interface EntryPoint extends Serializable {
      * @param methodNameTransformer The Method name transformer to use.
      * @return A builder for the dynamic type to create.
      */
-    DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                     ByteBuddy byteBuddy,
-                                     ClassFileLocator classFileLocator,
-                                     MethodNameTransformer methodNameTransformer);
+    DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer);
 
     /**
      * Default implementations for an entry point.
@@ -66,93 +61,60 @@ public interface EntryPoint extends Serializable {
          * An entry point that rebases a type.
          */
         REBASE {
-            /**
-             * {@inheritDoc}
-             * */
+
             public ByteBuddy byteBuddy(ClassFileVersion classFileVersion) {
-                return new ByteBuddy(classFileVersion);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             * */
-            public DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                                    ByteBuddy byteBuddy,
-                                                    ClassFileLocator classFileLocator,
-                                                    MethodNameTransformer methodNameTransformer) {
-                return byteBuddy.rebase(typeDescription, classFileLocator, methodNameTransformer);
+            public DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * An entry point that redefines a type.
          */
         REDEFINE {
-            /**
-             * {@inheritDoc}
-             * */
+
             public ByteBuddy byteBuddy(ClassFileVersion classFileVersion) {
-                return new ByteBuddy(classFileVersion);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             * */
-            public DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                                    ByteBuddy byteBuddy,
-                                                    ClassFileLocator classFileLocator,
-                                                    MethodNameTransformer methodNameTransformer) {
-                return byteBuddy.redefine(typeDescription, classFileLocator);
+            public DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * An entry point that redefines a type and which does not change the dynamic type's shape, i.e. does
          * not add any methods or considers intercepting inherited methods.
          */
         REDEFINE_LOCAL {
-            /**
-             * {@inheritDoc}
-             * */
+
             public ByteBuddy byteBuddy(ClassFileVersion classFileVersion) {
-                return new ByteBuddy(classFileVersion).with(Implementation.Context.Disabled.Factory.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             * */
-            public DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                                    ByteBuddy byteBuddy,
-                                                    ClassFileLocator classFileLocator,
-                                                    MethodNameTransformer methodNameTransformer) {
-                return byteBuddy.redefine(typeDescription, classFileLocator).ignoreAlso(not(isDeclaredBy(typeDescription)));
+            public DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * An entry point that decorates a type and which only offers limited support for transformation by only allowing
          * for the application of {@link net.bytebuddy.asm.AsmVisitorWrapper}s while improving performance.
          */
         DECORATE {
-            /**
-             * {@inheritDoc}
-             * */
+
             public ByteBuddy byteBuddy(ClassFileVersion classFileVersion) {
-                return new ByteBuddy(classFileVersion)
-                        .with(MethodGraph.Compiler.ForDeclaredMethods.INSTANCE)
-                        .with(Implementation.Context.Disabled.Factory.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             * */
-            public DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                                    ByteBuddy byteBuddy,
-                                                    ClassFileLocator classFileLocator,
-                                                    MethodNameTransformer methodNameTransformer) {
-                return byteBuddy.decorate(typeDescription, classFileLocator);
+            public DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+
     }
 
     /**
@@ -180,26 +142,17 @@ public interface EntryPoint extends Serializable {
             this.delegate = delegate;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteBuddy byteBuddy(ClassFileVersion classFileVersion) {
-            return delegate.byteBuddy(classFileVersion).with(TypeValidation.DISABLED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public DynamicType.Builder<?> transform(TypeDescription typeDescription,
-                                                ByteBuddy byteBuddy,
-                                                ClassFileLocator classFileLocator,
-                                                MethodNameTransformer methodNameTransformer) {
-            return delegate.transform(typeDescription, byteBuddy, classFileLocator, methodNameTransformer);
+        public DynamicType.Builder<?> transform(TypeDescription typeDescription, ByteBuddy byteBuddy, ClassFileLocator classFileLocator, MethodNameTransformer methodNameTransformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Unvalidated:" + delegate;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -30,7 +30,6 @@ import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
 import org.objectweb.asm.Type;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.GenericDeclaration;
 import java.lang.reflect.Method;
@@ -54,7 +53,7 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
      * Represents that a type list does not contain any values for ASM interoperability which is represented by {@code null}.
      */
     @AlwaysNull
-    @SuppressFBWarnings(value = {"MS_MUTABLE_ARRAY", "MS_OOI_PKGPROTECT"}, justification = "Null reference cannot be mutated.")
+    @SuppressFBWarnings(value = { "MS_MUTABLE_ARRAY", "MS_OOI_PKGPROTECT" }, justification = "Null reference cannot be mutated.")
     String[] NO_INTERFACES = null;
 
     /**
@@ -86,36 +85,20 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
 
         @Override
         protected TypeList wrap(List<TypeDescription> values) {
-            return new Explicit(values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getStackSize() {
-            return StackSize.of(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String[] toInternalNames() {
-            String[] internalNames = new String[size()];
-            int i = 0;
-            for (TypeDescription typeDescription : this) {
-                internalNames[i++] = typeDescription.getInternalName();
-            }
-            return internalNames.length == 0
-                    ? NO_INTERFACES
-                    : internalNames;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Generic asGenericTypes() {
-            return new Generic.Explicit(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -147,33 +130,17 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
             this.types = types;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription get(int index) {
-            return TypeDescription.ForLoadedType.of(types.get(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return types.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public String[] toInternalNames() {
-            String[] internalNames = new String[types.size()];
-            int i = 0;
-            for (Class<?> type : types) {
-                internalNames[i++] = Type.getInternalName(type);
-            }
-            return internalNames.length == 0
-                    ? NO_INTERFACES
-                    : internalNames;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -205,32 +172,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
             this.typeDescriptions = typeDescriptions;
         }
 
-        /**
-         * Returns a list of types of the supplied Java constants.
-         *
-         * @param constants The Java constants to represent as type descriptions.
-         * @return A list of type descriptions for the supplied constants.
-         */
         public static TypeList of(List<? extends JavaConstant> constants) {
-            List<TypeDescription> typeDescriptions = new ArrayList<TypeDescription>(constants.size());
-            for (JavaConstant constant : constants) {
-                typeDescriptions.add(constant.getTypeDescription());
-            }
-            return new Explicit(typeDescriptions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription get(int index) {
-            return typeDescriptions.get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int size() {
-            return typeDescriptions.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -239,26 +190,17 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
      */
     class Empty extends FilterableList.Empty<TypeDescription, TypeList> implements TypeList {
 
-        /**
-         * {@inheritDoc}
-         */
         @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "Value is null")
         public String[] toInternalNames() {
-            return NO_INTERFACES;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public int getStackSize() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Generic asGenericTypes() {
-            return new Generic.Empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -312,62 +254,27 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
 
             @Override
             protected Generic wrap(List<TypeDescription.Generic> values) {
-                return new Explicit(values);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-                List<TypeDescription.Generic> visited = new ArrayList<TypeDescription.Generic>(size());
-                for (TypeDescription.Generic typeDescription : this) {
-                    visited.add(typeDescription.accept(visitor));
-                }
-                return new Explicit(visited);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeElement.Token.TokenList<TypeVariableToken> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-                List<TypeVariableToken> tokens = new ArrayList<TypeVariableToken>(size());
-                for (TypeDescription.Generic typeVariable : this) {
-                    tokens.add(TypeVariableToken.of(typeVariable, matcher));
-                }
-                return new ByteCodeElement.Token.TokenList<TypeVariableToken>(tokens);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getStackSize() {
-                int stackSize = 0;
-                for (TypeDescription.Generic typeDescription : this) {
-                    stackSize += typeDescription.getStackSize().getSize();
-                }
-                return stackSize;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList asErasures() {
-                List<TypeDescription> typeDescriptions = new ArrayList<TypeDescription>(size());
-                for (TypeDescription.Generic typeDescription : this) {
-                    typeDescriptions.add(typeDescription.asErasure());
-                }
-                return new TypeList.Explicit(typeDescriptions);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic asRawTypes() {
-                List<TypeDescription.Generic> typeDescriptions = new ArrayList<TypeDescription.Generic>(size());
-                for (TypeDescription.Generic typeDescription : this) {
-                    typeDescriptions.add(typeDescription.asRawType());
-                }
-                return new Explicit(typeDescriptions);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -399,18 +306,12 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 this.typeDefinitions = typeDefinitions;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return typeDefinitions.get(index).asGenericType();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return typeDefinitions.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -442,18 +343,12 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 this.types = types;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return TypeDefinition.Sort.describe(types.get(index));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return types.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -484,29 +379,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                     this.typeVariables = typeVariables;
                 }
 
-                /**
-                 * Creates a list of the type variables of the supplied generic declaration.
-                 *
-                 * @param genericDeclaration The generic declaration to represent.
-                 * @return A generic type list for the returned generic declaration.
-                 */
                 public static Generic of(GenericDeclaration genericDeclaration) {
-                    return new OfTypeVariables(genericDeclaration.getTypeParameters());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic get(int index) {
-                    TypeVariable<?> typeVariable = typeVariables.get(index);
-                    return TypeDefinition.Sort.describe(typeVariable, new TypeDescription.Generic.AnnotationReader.Delegator.ForLoadedTypeVariable(typeVariable));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return typeVariables.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -532,79 +414,37 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
              * @param detachedTypes The detached types this list represents.
              * @param visitor       The visitor to use for attaching the detached types.
              */
-            public ForDetachedTypes(List<? extends TypeDescription.Generic> detachedTypes,
-                                    TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+            public ForDetachedTypes(List<? extends TypeDescription.Generic> detachedTypes, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
                 this.detachedTypes = detachedTypes;
                 this.visitor = visitor;
             }
 
-            /**
-             * Creates a list of type variables that are attached to the provided type.
-             *
-             * @param typeDescription       The type to which the type variables are to be attached to.
-             * @param detachedTypeVariables A mapping of type variable symbols to their detached type variable bounds.
-             * @return A type list representing the symbolic type variables in their attached state to the given type description.
-             */
             public static Generic attachVariables(TypeDescription typeDescription, List<? extends TypeVariableToken> detachedTypeVariables) {
-                return new OfTypeVariables(typeDescription, detachedTypeVariables, TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(typeDescription));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a list of types that are attached to the provided field.
-             *
-             * @param fieldDescription The field to which the detached variables are attached to.
-             * @param detachedTypes    The detached types.
-             * @return A type list representing the detached types being attached to the provided field description.
-             */
             public static Generic attach(FieldDescription fieldDescription, List<? extends TypeDescription.Generic> detachedTypes) {
-                return new ForDetachedTypes(detachedTypes, TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(fieldDescription));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a list of types that are attached to the provided method.
-             *
-             * @param methodDescription The method to which the detached variables are attached to.
-             * @param detachedTypes     The detached types.
-             * @return A type list representing the detached types being attached to the provided method description.
-             */
             public static Generic attach(MethodDescription methodDescription, List<? extends TypeDescription.Generic> detachedTypes) {
-                return new ForDetachedTypes(detachedTypes, TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(methodDescription));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a list of type variables that are attached to the provided method.
-             *
-             * @param methodDescription     The method to which the type variables are to be attached to.
-             * @param detachedTypeVariables A mapping of type variable symbols to their detached type variable bounds.
-             * @return A type list representing the symbolic type variables in their attached state to the given method description.
-             */
             public static Generic attachVariables(MethodDescription methodDescription, List<? extends TypeVariableToken> detachedTypeVariables) {
-                return new OfTypeVariables(methodDescription, detachedTypeVariables, TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(methodDescription));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Creates a list of types that are attached to the provided parameter.
-             *
-             * @param parameterDescription The parameter to which the detached variables are attached to.
-             * @param detachedTypes        The detached types.
-             * @return A type list representing the detached types being attached to the provided parameter description.
-             */
             public static Generic attach(ParameterDescription parameterDescription, List<? extends TypeDescription.Generic> detachedTypes) {
-                return new ForDetachedTypes(detachedTypes, TypeDescription.Generic.Visitor.Substitutor.ForAttachment.of(parameterDescription));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return detachedTypes.get(index).accept(visitor);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return detachedTypes.size();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -629,24 +469,17 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                  * @param detachedTypes The detached types this list represents.
                  * @param visitor       The visitor to use for attaching the detached types.
                  */
-                public WithResolvedErasure(List<? extends TypeDescription.Generic> detachedTypes,
-                                           TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+                public WithResolvedErasure(List<? extends TypeDescription.Generic> detachedTypes, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
                     this.detachedTypes = detachedTypes;
                     this.visitor = visitor;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic get(int index) {
-                    return new TypeDescription.Generic.LazyProjection.WithResolvedErasure(detachedTypes.get(index), visitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return detachedTypes.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -677,26 +510,18 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                  * @param detachedTypeVariables A token representing the type variable in its detached state.
                  * @param visitor               A visitor for attaching the type variable's bounds.
                  */
-                public OfTypeVariables(TypeVariableSource typeVariableSource,
-                                       List<? extends TypeVariableToken> detachedTypeVariables,
-                                       TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+                public OfTypeVariables(TypeVariableSource typeVariableSource, List<? extends TypeVariableToken> detachedTypeVariables, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
                     this.typeVariableSource = typeVariableSource;
                     this.detachedTypeVariables = detachedTypeVariables;
                     this.visitor = visitor;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic get(int index) {
-                    return new AttachedTypeVariable(typeVariableSource, detachedTypeVariables.get(index), visitor);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int size() {
-                    return detachedTypeVariables.size();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 /**
@@ -726,40 +551,26 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                      * @param typeVariableToken  A token representing the type variable in its detached state.
                      * @param visitor            A visitor for attaching the type variable's bounds.
                      */
-                    protected AttachedTypeVariable(TypeVariableSource typeVariableSource,
-                                                   TypeVariableToken typeVariableToken,
-                                                   TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
+                    protected AttachedTypeVariable(TypeVariableSource typeVariableSource, TypeVariableToken typeVariableToken, TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
                         this.typeVariableSource = typeVariableSource;
                         this.typeVariableToken = typeVariableToken;
                         this.visitor = visitor;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public Generic getUpperBounds() {
-                        return typeVariableToken.getBounds().accept(visitor);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public TypeVariableSource getTypeVariableSource() {
-                        return typeVariableSource;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public String getSymbol() {
-                        return typeVariableToken.getSymbol();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public AnnotationList getDeclaredAnnotations() {
-                        return typeVariableToken.getAnnotations();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -784,25 +595,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 this.type = type;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return new OfLoadedInterfaceTypes.TypeProjection(type, index, type.getInterfaces());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return type.getInterfaces().length;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList asErasures() {
-                return new TypeList.ForLoadedTypes(type.getInterfaces());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -841,22 +643,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected TypeDescription.Generic resolve() {
-                    java.lang.reflect.Type[] type = this.type.getGenericInterfaces();
-                    return erasure.length == type.length
-                            ? Sort.describeOrNull(type[index], getAnnotationReader())
-                            : asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedInterface(type, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -880,25 +676,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 this.constructor = constructor;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return new OfConstructorExceptionTypes.TypeProjection(constructor, index, constructor.getExceptionTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return constructor.getExceptionTypes().length;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList asErasures() {
-                return new TypeList.ForLoadedTypes(constructor.getExceptionTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -937,22 +724,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected TypeDescription.Generic resolve() {
-                    java.lang.reflect.Type[] type = constructor.getGenericExceptionTypes();
-                    return erasure.length == type.length
-                            ? Sort.describeOrNull(type[index], getAnnotationReader())
-                            : asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedExecutableExceptionType(constructor, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -976,25 +757,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 this.method = method;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeDescription.Generic get(int index) {
-                return new OfMethodExceptionTypes.TypeProjection(method, index, method.getExceptionTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int size() {
-                return method.getExceptionTypes().length;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList asErasures() {
-                return new TypeList.ForLoadedTypes(method.getExceptionTypes());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1033,22 +805,16 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
                 @Override
                 @CachedReturnPlugin.Enhance("resolved")
                 protected TypeDescription.Generic resolve() {
-                    java.lang.reflect.Type[] type = method.getGenericExceptionTypes();
-                    return erasure.length == type.length
-                            ? Sort.describeOrNull(type[index], getAnnotationReader())
-                            : asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription asErasure() {
-                    return TypeDescription.ForLoadedType.of(erasure[index]);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 protected AnnotationReader getAnnotationReader() {
-                    return new AnnotationReader.Delegator.ForLoadedExecutableExceptionType(method, index);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -1058,39 +824,24 @@ public interface TypeList extends FilterableList<TypeDescription, TypeList> {
          */
         class Empty extends FilterableList.Empty<TypeDescription.Generic, Generic> implements Generic {
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList asErasures() {
-                return new TypeList.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic asRawTypes() {
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Generic accept(TypeDescription.Generic.Visitor<? extends TypeDescription.Generic> visitor) {
-                return new Generic.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeElement.Token.TokenList<TypeVariableToken> asTokenList(ElementMatcher<? super TypeDescription> matcher) {
-                return new ByteCodeElement.Token.TokenList<TypeVariableToken>();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public int getStackSize() {
-                return 0;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

@@ -26,41 +26,46 @@ public enum Discovery {
      * Attempts discovery of plugins even if they are explicitly registered.
      */
     ALL(false) {
+
         @Override
         protected boolean isDiscover(List<ByteBuddyMojo.Transformer> transformers) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Attempts discovery of plugins but does not discover plugins that are explicitly registered.
      */
     UNIQUE(true) {
+
         @Override
         protected boolean isDiscover(List<ByteBuddyMojo.Transformer> transformers) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Only discovers plugins if no plugin was explicitly registered. This is the default configuration.
      */
     EMPTY(true) {
+
         @Override
         protected boolean isDiscover(List<ByteBuddyMojo.Transformer> transformers) {
-            return transformers.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Does never discover plugins.
      */
     NONE(true) {
+
         @Override
         protected boolean isDiscover(List<ByteBuddyMojo.Transformer> transformers) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     /**
      * {@code true} if explicit configurations should be recorded.
@@ -76,13 +81,8 @@ public enum Discovery {
         this.recordConfiguration = recordConfiguration;
     }
 
-    /**
-     * Returns {@code true} if explicit configurations should be recorded.
-     *
-     * @return {@code true} if explicit configurations should be recorded.
-     */
     protected boolean isRecordConfiguration() {
-        return recordConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

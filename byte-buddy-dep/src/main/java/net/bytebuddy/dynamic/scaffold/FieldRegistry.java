@@ -23,7 +23,6 @@ import net.bytebuddy.implementation.attribute.FieldAttributeAppender;
 import net.bytebuddy.matcher.ElementMatcher;
 import net.bytebuddy.matcher.LatentMatcher;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -51,10 +50,7 @@ public interface FieldRegistry {
      * @param transformer                   The field transformer to apply to any matched field.
      * @return An adapted version of this method registry.
      */
-    FieldRegistry prepend(LatentMatcher<? super FieldDescription> matcher,
-                          FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                          @MaybeNull Object defaultValue,
-                          Transformer<FieldDescription> transformer);
+    FieldRegistry prepend(LatentMatcher<? super FieldDescription> matcher, FieldAttributeAppender.Factory fieldAttributeAppenderFactory, @MaybeNull Object defaultValue, Transformer<FieldDescription> transformer);
 
     /**
      * Prepares the field registry for a given instrumented type.
@@ -79,11 +75,8 @@ public interface FieldRegistry {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(FieldDescription fieldDescription) {
-                return new Record.ForImplicitField(fieldDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -115,34 +108,12 @@ public interface FieldRegistry {
             this.entries = entries;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public FieldRegistry prepend(LatentMatcher<? super FieldDescription> matcher,
-                                     FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                                     @MaybeNull Object defaultValue,
-                                     Transformer<FieldDescription> transformer) {
-            List<Entry> entries = new ArrayList<Entry>(this.entries.size() + 1);
-            entries.add(new Entry(matcher, fieldAttributeAppenderFactory, defaultValue, transformer));
-            entries.addAll(this.entries);
-            return new Default(entries);
+        public FieldRegistry prepend(LatentMatcher<? super FieldDescription> matcher, FieldAttributeAppender.Factory fieldAttributeAppenderFactory, @MaybeNull Object defaultValue, Transformer<FieldDescription> transformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public FieldRegistry.Compiled compile(TypeDescription instrumentedType) {
-            List<Compiled.Entry> entries = new ArrayList<Compiled.Entry>(this.entries.size());
-            Map<FieldAttributeAppender.Factory, FieldAttributeAppender> fieldAttributeAppenders = new HashMap<FieldAttributeAppender.Factory, FieldAttributeAppender>();
-            for (Entry entry : this.entries) {
-                FieldAttributeAppender fieldAttributeAppender = fieldAttributeAppenders.get(entry.getFieldAttributeAppenderFactory());
-                if (fieldAttributeAppender == null) {
-                    fieldAttributeAppender = entry.getFieldAttributeAppenderFactory().make(instrumentedType);
-                    fieldAttributeAppenders.put(entry.getFieldAttributeAppenderFactory(), fieldAttributeAppender);
-                }
-                entries.add(new Compiled.Entry(entry.resolve(instrumentedType), fieldAttributeAppender, entry.getDefaultValue(), entry.getTransformer()));
-            }
-            return new Compiled(instrumentedType, entries);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,49 +152,28 @@ public interface FieldRegistry {
              * @param defaultValue                  The default value to write to the field or {@code null} if no default value is to be set for the field.
              * @param transformer                   The field transformer to apply to any matched field.
              */
-            protected Entry(LatentMatcher<? super FieldDescription> matcher,
-                            FieldAttributeAppender.Factory fieldAttributeAppenderFactory,
-                            @MaybeNull Object defaultValue,
-                            Transformer<FieldDescription> transformer) {
+            protected Entry(LatentMatcher<? super FieldDescription> matcher, FieldAttributeAppender.Factory fieldAttributeAppenderFactory, @MaybeNull Object defaultValue, Transformer<FieldDescription> transformer) {
                 this.matcher = matcher;
                 this.fieldAttributeAppenderFactory = fieldAttributeAppenderFactory;
                 this.defaultValue = defaultValue;
                 this.transformer = transformer;
             }
 
-            /**
-             * Returns the field attribute appender factory to apply on any matched field.
-             *
-             * @return The field attribute appender factory to apply on any matched field.
-             */
             protected FieldAttributeAppender.Factory getFieldAttributeAppenderFactory() {
-                return fieldAttributeAppenderFactory;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the default value to write to the field or {@code null} if no default value is to be set for the field.
-             *
-             * @return The default value to write to the field or {@code null} if no default value is to be set for the field.
-             */
             @MaybeNull
             protected Object getDefaultValue() {
-                return defaultValue;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Returns the field transformer to apply to any matched field.
-             *
-             * @return The field transformer to apply to any matched field.
-             */
             protected Transformer<FieldDescription> getTransformer() {
-                return transformer;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ElementMatcher<? super FieldDescription> resolve(TypeDescription typeDescription) {
-                return matcher.resolve(typeDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -254,16 +204,8 @@ public interface FieldRegistry {
                 this.entries = entries;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Record target(FieldDescription fieldDescription) {
-                for (Entry entry : entries) {
-                    if (entry.matches(fieldDescription)) {
-                        return entry.bind(instrumentedType, fieldDescription);
-                    }
-                }
-                return new Record.ForImplicitField(fieldDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -302,32 +244,19 @@ public interface FieldRegistry {
                  * @param defaultValue           The default value to write to the field or {@code null} if no default value is to be set for the field.
                  * @param transformer            The field transformer to apply to any matched field.
                  */
-                protected Entry(ElementMatcher<? super FieldDescription> matcher,
-                                FieldAttributeAppender fieldAttributeAppender,
-                                @MaybeNull Object defaultValue,
-                                Transformer<FieldDescription> transformer) {
+                protected Entry(ElementMatcher<? super FieldDescription> matcher, FieldAttributeAppender fieldAttributeAppender, @MaybeNull Object defaultValue, Transformer<FieldDescription> transformer) {
                     this.matcher = matcher;
                     this.fieldAttributeAppender = fieldAttributeAppender;
                     this.defaultValue = defaultValue;
                     this.transformer = transformer;
                 }
 
-                /**
-                 * Binds this entry to the provided field description.
-                 *
-                 * @param instrumentedType The instrumented type for which this entry applies.
-                 * @param fieldDescription The field description to be bound to this entry.
-                 * @return A record representing the binding of this entry to the provided field.
-                 */
                 protected Record bind(TypeDescription instrumentedType, FieldDescription fieldDescription) {
-                    return new Record.ForExplicitField(fieldAttributeAppender, defaultValue, transformer.transform(instrumentedType, fieldDescription));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean matches(@MaybeNull FieldDescription target) {
-                    return matcher.matches(target);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }

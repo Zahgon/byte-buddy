@@ -45,7 +45,6 @@ import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.io.Serializable;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
@@ -53,7 +52,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Collections;
-
 import static net.bytebuddy.matcher.ElementMatchers.definedMethod;
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
@@ -132,97 +130,20 @@ public @interface FieldProxy {
             SERIALIZABLE_PROXY = methodList.filter(named("serializableProxy")).getOnly();
         }
 
-        /**
-         * Creates a binder by installing a single proxy type where annotating a parameter with {@link FieldProxy} allows
-         * getting and setting values for a given field.
-         *
-         * @param type A type which declares exactly one abstract getter and an abstract setter for the {@link Object}
-         *             type. The type is allowed to be generic.
-         * @return A binder for the {@link FieldProxy} annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<FieldProxy> install(Class<?> type) {
-            return install(TypeDescription.ForLoadedType.of(type));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a binder by installing a single proxy type where annotating a parameter with {@link FieldProxy} allows
-         * getting and setting values for a given field.
-         *
-         * @param typeDescription A type which declares exactly one abstract getter and an abstract setter for the {@link Object}
-         *                        type. The type is allowed to be generic.
-         * @return A binder for the {@link FieldProxy} annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<FieldProxy> install(TypeDescription typeDescription) {
-            if (!typeDescription.isInterface()) {
-                throw new IllegalArgumentException(typeDescription + " is not an interface");
-            } else if (!typeDescription.getInterfaces().isEmpty()) {
-                throw new IllegalArgumentException(typeDescription + " must not extend other interfaces");
-            } else if (!typeDescription.isPublic()) {
-                throw new IllegalArgumentException(typeDescription + " is not public");
-            }
-            MethodList<MethodDescription.InDefinedShape> methodCandidates = typeDescription.getDeclaredMethods().filter(isAbstract());
-            if (methodCandidates.size() != 2) {
-                throw new IllegalArgumentException(typeDescription + " does not declare exactly two non-abstract methods");
-            }
-            MethodList<MethodDescription.InDefinedShape> getterCandidates = methodCandidates.filter(isGetter(Object.class));
-            if (getterCandidates.size() != 1) {
-                throw new IllegalArgumentException(typeDescription + " does not declare a getter with an Object type");
-            }
-            MethodList<MethodDescription.InDefinedShape> setterCandidates = methodCandidates.filter(isSetter(Object.class));
-            if (setterCandidates.size() != 1) {
-                throw new IllegalArgumentException(typeDescription + " does not declare a setter with an Object type");
-            }
-            return new Binder(typeDescription, getterCandidates.getOnly(), setterCandidates.getOnly());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a binder by installing two proxy types which are implemented by this binder if a field getter
-         * or a field setter is requested by using the
-         * {@link FieldProxy} annotation.
-         *
-         * @param getterType The type which should be used for getter proxies. The type must
-         *                   represent an interface which defines a single method which returns an
-         *                   {@link java.lang.Object} return type and does not take any arguments. The use of generics
-         *                   is permitted.
-         * @param setterType The type which should be uses for setter proxies. The type must
-         *                   represent an interface which defines a single method which returns {@code void}
-         *                   and takes a single {@link java.lang.Object}-typed argument. The use of generics
-         *                   is permitted.
-         * @return A binder for the {@link FieldProxy} annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<FieldProxy> install(Class<?> getterType, Class<?> setterType) {
-            return install(TypeDescription.ForLoadedType.of(getterType), TypeDescription.ForLoadedType.of(setterType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a binder by installing two proxy types which are implemented by this binder if a field getter
-         * or a field setter is requested by using the
-         * {@link FieldProxy} annotation.
-         *
-         * @param getterType The type which should be used for getter proxies. The type must
-         *                   represent an interface which defines a single method which returns an
-         *                   {@link java.lang.Object} return type and does not take any arguments. The use of generics
-         *                   is permitted.
-         * @param setterType The type which should be uses for setter proxies. The type must
-         *                   represent an interface which defines a single method which returns {@code void}
-         *                   and takes a single {@link java.lang.Object}-typed argument. The use of generics
-         *                   is permitted.
-         * @return A binder for the {@link FieldProxy} annotation.
-         */
         public static TargetMethodAnnotationDrivenBinder.ParameterBinder<FieldProxy> install(TypeDescription getterType, TypeDescription setterType) {
-            MethodDescription.InDefinedShape getterMethod = onlyMethod(getterType);
-            if (!getterMethod.getReturnType().asErasure().represents(Object.class)) {
-                throw new IllegalArgumentException(getterMethod + " must take a single Object-typed parameter");
-            } else if (getterMethod.getParameters().size() != 0) {
-                throw new IllegalArgumentException(getterMethod + " must not declare parameters");
-            }
-            MethodDescription.InDefinedShape setterMethod = onlyMethod(setterType);
-            if (!setterMethod.getReturnType().asErasure().represents(void.class)) {
-                throw new IllegalArgumentException(setterMethod + " must return void");
-            } else if (setterMethod.getParameters().size() != 1 || !setterMethod.getParameters().get(0).getType().asErasure().represents(Object.class)) {
-                throw new IllegalArgumentException(setterMethod + " must declare a single Object-typed parameters");
-            }
-            return new Binder(getterMethod, setterMethod);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -282,40 +203,23 @@ public @interface FieldProxy {
             this.fieldResolverFactory = fieldResolverFactory;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<FieldProxy> getHandledType() {
-            return FieldProxy.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String fieldName(AnnotationDescription.Loadable<FieldProxy> annotation) {
-            return annotation.getValue(FIELD_NAME).resolve(String.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected TypeDescription declaringType(AnnotationDescription.Loadable<FieldProxy> annotation) {
-            return annotation.getValue(DECLARING_TYPE).resolve(TypeDescription.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription,
-                                                                  AnnotationDescription.Loadable<FieldProxy> annotation,
-                                                                  MethodDescription source,
-                                                                  ParameterDescription target,
-                                                                  Implementation.Target implementationTarget,
-                                                                  Assigner assigner) {
-            FieldResolver fieldResolver = fieldResolverFactory.resolve(target.getType().asErasure(), fieldDescription);
-            if (fieldResolver.isResolved()) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(new AccessorProxy(fieldDescription,
-                        implementationTarget.getInstrumentedType(),
-                        fieldResolver,
-                        assigner,
-                        annotation.getValue(SERIALIZABLE_PROXY).resolve(Boolean.class)));
-            } else {
-                return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            }
+        protected MethodDelegationBinder.ParameterBinding<?> bind(FieldDescription fieldDescription, AnnotationDescription.Loadable<FieldProxy> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -346,10 +250,7 @@ public @interface FieldProxy {
              * @param methodAccessorFactory The method accessor factory to use.
              * @return The builder for creating the field accessor proxy type.
              */
-            DynamicType.Builder<?> apply(DynamicType.Builder<?> builder,
-                                         FieldDescription fieldDescription,
-                                         Assigner assigner,
-                                         MethodAccessorFactory methodAccessorFactory);
+            DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory);
 
             /**
              * A factory for creating a field resolver.
@@ -393,23 +294,14 @@ public @interface FieldProxy {
                      * @param getterMethod The getter method.
                      * @param setterMethod The setter method.
                      */
-                    protected Duplex(TypeDescription proxyType,
-                                     MethodDescription.InDefinedShape getterMethod,
-                                     MethodDescription.InDefinedShape setterMethod) {
+                    protected Duplex(TypeDescription proxyType, MethodDescription.InDefinedShape getterMethod, MethodDescription.InDefinedShape setterMethod) {
                         this.proxyType = proxyType;
                         this.getterMethod = getterMethod;
                         this.setterMethod = setterMethod;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldResolver resolve(TypeDescription parameterType, FieldDescription fieldDescription) {
-                        if (parameterType.equals(proxyType)) {
-                            return new ForGetterSetterPair(proxyType, getterMethod, setterMethod);
-                        } else {
-                            throw new IllegalStateException("Cannot use @FieldProxy on a non-installed type");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
 
@@ -440,19 +332,8 @@ public @interface FieldProxy {
                         this.setterMethod = setterMethod;
                     }
 
-                    /**
-                     * {@inheritDoc}
-                     */
                     public FieldResolver resolve(TypeDescription parameterType, FieldDescription fieldDescription) {
-                        if (parameterType.equals(getterMethod.getDeclaringType())) {
-                            return new ForGetter(getterMethod);
-                        } else if (parameterType.equals(setterMethod.getDeclaringType())) {
-                            return fieldDescription.isFinal()
-                                    ? Unresolved.INSTANCE
-                                    : new ForSetter(setterMethod);
-                        } else {
-                            throw new IllegalStateException("Cannot use @FieldProxy on a non-installed type");
-                        }
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 }
             }
@@ -467,28 +348,16 @@ public @interface FieldProxy {
                  */
                 INSTANCE;
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isResolved() {
-                    return false;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getProxyType() {
-                    throw new IllegalStateException("Cannot read type for unresolved field resolver");
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder,
-                                                    FieldDescription fieldDescription,
-                                                    Assigner assigner,
-                                                    MethodAccessorFactory methodAccessorFactory) {
-                    throw new IllegalStateException("Cannot apply unresolved field resolver");
+                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -512,28 +381,16 @@ public @interface FieldProxy {
                     this.getterMethod = getterMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isResolved() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getProxyType() {
-                    return getterMethod.getDeclaringType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder,
-                                                    FieldDescription fieldDescription,
-                                                    Assigner assigner,
-                                                    MethodAccessorFactory methodAccessorFactory) {
-                    return builder.method(definedMethod(is(getterMethod))).intercept(new FieldGetter(fieldDescription, assigner, methodAccessorFactory));
+                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -557,28 +414,16 @@ public @interface FieldProxy {
                     this.setterMethod = setterMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isResolved() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getProxyType() {
-                    return setterMethod.getDeclaringType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder,
-                                                    FieldDescription fieldDescription,
-                                                    Assigner assigner,
-                                                    MethodAccessorFactory methodAccessorFactory) {
-                    return builder.method(is(setterMethod)).intercept(new FieldSetter(fieldDescription, assigner, methodAccessorFactory));
+                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
 
@@ -610,40 +455,22 @@ public @interface FieldProxy {
                  * @param getterMethod The getter method.
                  * @param setterMethod The setter method.
                  */
-                protected ForGetterSetterPair(TypeDescription proxyType,
-                                              MethodDescription.InDefinedShape getterMethod,
-                                              MethodDescription.InDefinedShape setterMethod) {
+                protected ForGetterSetterPair(TypeDescription proxyType, MethodDescription.InDefinedShape getterMethod, MethodDescription.InDefinedShape setterMethod) {
                     this.proxyType = proxyType;
                     this.getterMethod = getterMethod;
                     this.setterMethod = setterMethod;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public boolean isResolved() {
-                    return true;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription getProxyType() {
-                    return proxyType;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder,
-                                                    FieldDescription fieldDescription,
-                                                    Assigner assigner,
-                                                    MethodAccessorFactory methodAccessorFactory) {
-                    return builder
-                            .method(is(getterMethod)).intercept(new FieldGetter(fieldDescription, assigner, methodAccessorFactory))
-                            .method(is(setterMethod)).intercept(fieldDescription.isFinal()
-                                    ? ExceptionMethod.throwing(UnsupportedOperationException.class, "Cannot set final field " + fieldDescription)
-                                    : new FieldSetter(fieldDescription, assigner, methodAccessorFactory));
+                public DynamicType.Builder<?> apply(DynamicType.Builder<?> builder, FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -670,18 +497,12 @@ public @interface FieldProxy {
                 objectTypeDefaultConstructor = TypeDescription.ForLoadedType.of(Object.class).getDeclaredMethods().filter(isConstructor()).getOnly();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                return new ByteCodeAppender.Simple(MethodVariableAccess.loadThis(), MethodInvocation.invoke(objectTypeDefaultConstructor), MethodReturn.VOID);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -706,20 +527,12 @@ public @interface FieldProxy {
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType.withField(new FieldDescription.Token(AccessorProxy.FIELD_NAME,
-                        Opcodes.ACC_FINAL | Opcodes.ACC_PRIVATE,
-                        this.instrumentedType.asGenericType()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                return new Appender(implementationTarget);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -740,26 +553,11 @@ public @interface FieldProxy {
                  * @param implementationTarget The implementation target of the current implementation.
                  */
                 protected Appender(Target implementationTarget) {
-                    fieldDescription = implementationTarget.getInstrumentedType()
-                            .getDeclaredFields()
-                            .filter((named(AccessorProxy.FIELD_NAME)))
-                            .getOnly();
+                    fieldDescription = implementationTarget.getInstrumentedType().getDeclaredFields().filter((named(AccessorProxy.FIELD_NAME))).getOnly();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Size apply(MethodVisitor methodVisitor,
-                                  Context implementationContext,
-                                  MethodDescription instrumentedMethod) {
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            MethodVariableAccess.loadThis(),
-                            MethodInvocation.invoke(StaticFieldConstructor.INSTANCE.objectTypeDefaultConstructor),
-                            MethodVariableAccess.allArgumentsOf(instrumentedMethod.asDefined()).prependThisReference(),
-                            FieldAccess.forField(fieldDescription).write(),
-                            MethodReturn.VOID
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -792,26 +590,18 @@ public @interface FieldProxy {
              * @param assigner              The assigner to use.
              * @param methodAccessorFactory The accessed type's method accessor factory.
              */
-            protected FieldGetter(FieldDescription fieldDescription,
-                                  Assigner assigner,
-                                  MethodAccessorFactory methodAccessorFactory) {
+            protected FieldGetter(FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
                 this.fieldDescription = fieldDescription;
                 this.assigner = assigner;
                 this.methodAccessorFactory = methodAccessorFactory;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                return new Appender(implementationTarget);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -834,24 +624,8 @@ public @interface FieldProxy {
                     typeDescription = implementationTarget.getInstrumentedType();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Size apply(MethodVisitor methodVisitor,
-                                  Context implementationContext,
-                                  MethodDescription instrumentedMethod) {
-                    MethodDescription getterMethod = methodAccessorFactory.registerGetterFor(fieldDescription, MethodAccessorFactory.AccessType.DEFAULT);
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            fieldDescription.isStatic()
-                                    ? StackManipulation.Trivial.INSTANCE
-                                    : new StackManipulation.Compound(
-                                    MethodVariableAccess.loadThis(),
-                                    FieldAccess.forField(typeDescription.getDeclaredFields().filter((named(AccessorProxy.FIELD_NAME))).getOnly()).read()),
-                            MethodInvocation.invoke(getterMethod),
-                            assigner.assign(getterMethod.getReturnType(), instrumentedMethod.getReturnType(), Assigner.Typing.DYNAMIC),
-                            MethodReturn.of(instrumentedMethod.getReturnType().asErasure())
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -884,26 +658,18 @@ public @interface FieldProxy {
              * @param assigner              The assigner to use.
              * @param methodAccessorFactory The accessed type's method accessor factory.
              */
-            protected FieldSetter(FieldDescription fieldDescription,
-                                  Assigner assigner,
-                                  MethodAccessorFactory methodAccessorFactory) {
+            protected FieldSetter(FieldDescription fieldDescription, Assigner assigner, MethodAccessorFactory methodAccessorFactory) {
                 this.fieldDescription = fieldDescription;
                 this.assigner = assigner;
                 this.methodAccessorFactory = methodAccessorFactory;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public InstrumentedType prepare(InstrumentedType instrumentedType) {
-                return instrumentedType;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public ByteCodeAppender appender(Target implementationTarget) {
-                return new Appender(implementationTarget);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -926,27 +692,8 @@ public @interface FieldProxy {
                     typeDescription = implementationTarget.getInstrumentedType();
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
-                public Size apply(MethodVisitor methodVisitor,
-                                  Context implementationContext,
-                                  MethodDescription instrumentedMethod) {
-                    TypeDescription.Generic parameterType = instrumentedMethod.getParameters().get(0).getType();
-                    MethodDescription setterMethod = methodAccessorFactory.registerSetterFor(fieldDescription, MethodAccessorFactory.AccessType.DEFAULT);
-                    StackManipulation.Size stackSize = new StackManipulation.Compound(
-                            fieldDescription.isStatic()
-                                    ? StackManipulation.Trivial.INSTANCE
-                                    : new StackManipulation.Compound(
-                                    MethodVariableAccess.loadThis(),
-                                    FieldAccess.forField(typeDescription.getDeclaredFields()
-                                            .filter((named(AccessorProxy.FIELD_NAME))).getOnly()).read()),
-                            MethodVariableAccess.of(parameterType).loadFrom(1),
-                            assigner.assign(parameterType, setterMethod.getParameters().get(0).getType(), Assigner.Typing.DYNAMIC),
-                            MethodInvocation.invoke(setterMethod),
-                            MethodReturn.VOID
-                    ).apply(methodVisitor, implementationContext);
-                    return new Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+                public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -994,11 +741,7 @@ public @interface FieldProxy {
              * @param assigner          The assigner to use.
              * @param serializableProxy {@code true} if the generated proxy should be serializable.
              */
-            protected AccessorProxy(FieldDescription fieldDescription,
-                                    TypeDescription instrumentedType,
-                                    FieldResolver fieldResolver,
-                                    Assigner assigner,
-                                    boolean serializableProxy) {
+            protected AccessorProxy(FieldDescription fieldDescription, TypeDescription instrumentedType, FieldResolver fieldResolver, Assigner assigner, boolean serializableProxy) {
                 this.fieldDescription = fieldDescription;
                 this.instrumentedType = instrumentedType;
                 this.fieldResolver = fieldResolver;
@@ -1006,46 +749,16 @@ public @interface FieldProxy {
                 this.serializableProxy = serializableProxy;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public String getSuffix() {
-                return RandomString.hashOf(fieldDescription.hashCode()) + (serializableProxy ? "S" : "0");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
-            public DynamicType make(String auxiliaryTypeName,
-                                    ClassFileVersion classFileVersion,
-                                    MethodAccessorFactory methodAccessorFactory) {
-                return fieldResolver.apply(new ByteBuddy(classFileVersion)
-                        .with(TypeValidation.DISABLED)
-                        .subclass(fieldResolver.getProxyType(), ConstructorStrategy.Default.NO_CONSTRUCTORS)
-                        .name(auxiliaryTypeName)
-                        .modifiers(DEFAULT_TYPE_MODIFIER)
-                        .implement(serializableProxy ? new Class<?>[]{Serializable.class} : new Class<?>[0])
-                        .defineConstructor().withParameters(fieldDescription.isStatic()
-                                ? Collections.<TypeDescription>emptyList()
-                                : Collections.singletonList(instrumentedType))
-                        .intercept(fieldDescription.isStatic()
-                                ? StaticFieldConstructor.INSTANCE
-                                : new InstanceFieldConstructor(instrumentedType)), fieldDescription, assigner, methodAccessorFactory).make();
+            public DynamicType make(String auxiliaryTypeName, ClassFileVersion classFileVersion, MethodAccessorFactory methodAccessorFactory) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-                TypeDescription auxiliaryType = implementationContext.register(this);
-                return new Compound(
-                        TypeCreation.of(auxiliaryType),
-                        Duplication.SINGLE,
-                        fieldDescription.isStatic()
-                                ? Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        MethodInvocation.invoke(auxiliaryType.getDeclaredMethods().filter(isConstructor()).getOnly())
-                ).apply(methodVisitor, implementationContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

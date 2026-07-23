@@ -31,7 +31,6 @@ import net.bytebuddy.implementation.bytecode.constant.TextConstant;
 import net.bytebuddy.implementation.bytecode.member.MethodInvocation;
 import net.bytebuddy.utility.JavaConstant;
 import net.bytebuddy.utility.JavaType;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -39,7 +38,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -144,58 +142,16 @@ public @interface Origin {
          * @return An appropriate stack manipulation.
          */
         private static StackManipulation methodConstant(AnnotationDescription.Loadable<Origin> annotation, MethodDescription.InDefinedShape methodDescription) {
-            MethodConstant.CanCache methodConstant = annotation.getValue(PRIVILEGED).resolve(Boolean.class)
-                    ? MethodConstant.ofPrivileged(methodDescription)
-                    : MethodConstant.of(methodDescription);
-            return annotation.getValue(CACHE).resolve(Boolean.class)
-                    ? methodConstant.cached()
-                    : methodConstant;
+            MethodConstant.CanCache methodConstant = annotation.getValue(PRIVILEGED).resolve(Boolean.class) ? MethodConstant.ofPrivileged(methodDescription) : MethodConstant.of(methodDescription);
+            return annotation.getValue(CACHE).resolve(Boolean.class) ? methodConstant.cached() : methodConstant;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<Origin> getHandledType() {
-            return Origin.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Origin> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription parameterType = target.getType().asErasure();
-            if (parameterType.represents(Class.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(ClassConstant.of(implementationTarget.getOriginType().asErasure()));
-            } else if (parameterType.represents(Method.class)) {
-                return source.isMethod()
-                        ? new MethodDelegationBinder.ParameterBinding.Anonymous(methodConstant(annotation, source.asDefined()))
-                        : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            } else if (parameterType.represents(Constructor.class)) {
-                return source.isConstructor()
-                        ? new MethodDelegationBinder.ParameterBinding.Anonymous(methodConstant(annotation, source.asDefined()))
-                        : MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-            } else if (JavaType.EXECUTABLE.getTypeStub().equals(parameterType)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(methodConstant(annotation, source.asDefined()));
-            } else if (parameterType.represents(String.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(new TextConstant(source.toString()));
-            } else if (parameterType.represents(int.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(IntegerConstant.forValue(source.getModifiers()));
-            } else if (parameterType.equals(JavaType.METHOD_HANDLE.getTypeStub())) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(JavaConstant.MethodHandle.of(source.asDefined()).toStackManipulation());
-            } else if (parameterType.equals(JavaType.METHOD_TYPE.getTypeStub())) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(JavaConstant.MethodType.of(source.asDefined()).toStackManipulation());
-            } else if (parameterType.equals(JavaType.METHOD_HANDLES_LOOKUP.getTypeStub())) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(MethodInvocation.lookup());
-            } else {
-                throw new IllegalStateException("The " + target + " method's " + target.getIndex() +
-                        " parameter is annotated with a Origin annotation with an argument not representing a Class," +
-                        " Method, Constructor, String, int, MethodType or MethodHandle type");
-            }
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<Origin> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

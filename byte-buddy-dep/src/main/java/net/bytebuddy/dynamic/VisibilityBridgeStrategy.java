@@ -41,36 +41,31 @@ public interface VisibilityBridgeStrategy {
          * Always generates a visibility bridge.
          */
         ALWAYS {
-            /**
-             * {@inheritDoc}
-             */
-            public boolean generateVisibilityBridge(MethodDescription methodDescription) {
-                return true;
-            }
-        },
 
+            public boolean generateVisibilityBridge(MethodDescription methodDescription) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * Only generates visibility bridges for non-generified methods what was the behavior of <i>javac</i> until Java 11.
          */
         ON_NON_GENERIC_METHOD {
-            /**
-             * {@inheritDoc}
-             */
-            public boolean generateVisibilityBridge(MethodDescription methodDescription) {
-                return !methodDescription.isGenerified();
-            }
-        },
 
+            public boolean generateVisibilityBridge(MethodDescription methodDescription) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ,
         /**
          * Never generates a visibility bridge.
          */
         NEVER {
-            /**
-             * {@inheritDoc}
-             */
+
             public boolean generateVisibilityBridge(MethodDescription methodDescription) {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
+
     }
 }

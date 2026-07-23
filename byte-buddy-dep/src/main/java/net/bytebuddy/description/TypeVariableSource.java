@@ -20,7 +20,6 @@ import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.description.type.TypeList;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -128,18 +127,12 @@ public interface TypeVariableSource extends ModifierReviewable.OfAbstraction {
              */
             INSTANCE;
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource onType(TypeDescription typeDescription) {
-                return typeDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeVariableSource onMethod(MethodDescription.InDefinedShape methodDescription) {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -149,31 +142,13 @@ public interface TypeVariableSource extends ModifierReviewable.OfAbstraction {
      */
     abstract class AbstractBase extends ModifierReviewable.AbstractBase implements TypeVariableSource {
 
-        /**
-         * {@inheritDoc}
-         */
         @MaybeNull
         public TypeDescription.Generic findVariable(String symbol) {
-            TypeList.Generic typeVariables = getTypeVariables().filter(named(symbol));
-            if (typeVariables.isEmpty()) {
-                TypeVariableSource enclosingSource = getEnclosingSource();
-                return enclosingSource == null
-                        ? TypeDescription.Generic.UNDEFINED
-                        : enclosingSource.findVariable(symbol);
-            } else {
-                return typeVariables.getOnly();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public TypeDescription.Generic findExpectedVariable(String symbol) {
-            TypeDescription.Generic variable = findVariable(symbol);
-            if (variable == null) {
-                throw new IllegalArgumentException("Cannot resolve " + symbol + " from " + toSafeString());
-            }
-            return variable;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

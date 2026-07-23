@@ -45,38 +45,8 @@ public class Initialization extends CoordinateConfiguration {
         validated = true;
     }
 
-    /**
-     * Resolves the described entry point.
-     *
-     * @param classLoaderResolver The class loader resolved to use.
-     * @param groupId             This project's group id.
-     * @param artifactId          This project's artifact id.
-     * @param version             This project's version id.
-     * @param packaging           This project's packaging
-     * @return The resolved entry point.
-     * @throws MojoExecutionException If the entry point cannot be created.
-     */
     @SuppressFBWarnings(value = "REC_CATCH_EXCEPTION", justification = "Exception should always be wrapped for clarity.")
     public EntryPoint getEntryPoint(ClassLoaderResolver classLoaderResolver, String groupId, String artifactId, String version, String packaging) throws MojoExecutionException {
-        if (entryPoint == null || entryPoint.length() == 0) {
-            throw new MojoExecutionException("Entry point name is not defined");
-        }
-        for (EntryPoint.Default entryPoint : EntryPoint.Default.values()) {
-            if (this.entryPoint.equals(entryPoint.name())) {
-                return validated
-                        ? entryPoint
-                        : new EntryPoint.Unvalidated(entryPoint);
-            }
-        }
-        try {
-            EntryPoint entryPoint = (EntryPoint) Class.forName(this.entryPoint, false, classLoaderResolver.resolve(asCoordinate(groupId, artifactId, version, packaging)))
-                    .getDeclaredConstructor()
-                    .newInstance();
-            return validated
-                    ? entryPoint
-                    : new EntryPoint.Unvalidated(entryPoint);
-        } catch (Exception exception) {
-            throw new MojoExecutionException("Cannot create entry point: " + entryPoint, exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

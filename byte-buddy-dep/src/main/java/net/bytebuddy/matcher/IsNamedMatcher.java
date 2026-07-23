@@ -26,15 +26,12 @@ import net.bytebuddy.description.NamedElement;
 @HashCodeAndEqualsPlugin.Enhance
 public class IsNamedMatcher<T extends NamedElement.WithOptionalName> extends ElementMatcher.Junction.ForNonNullValues<T> {
 
-    /**
-     * {@inheritDoc}
-     */
     protected boolean doMatch(T target) {
-        return target.isNamed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "isNamed()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

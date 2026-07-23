@@ -29,17 +29,16 @@ public enum Removal implements StackManipulation {
      * A removal of no value. This corresponds a no-op instruction.
      */
     ZERO(StackSize.ZERO, Opcodes.NOP) {
-        /** {@inheritDoc} */
-        public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-            return Size.ZERO;
-        }
-    },
 
+        public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ,
     /**
      * A removal of a single-sized value.
      */
     SINGLE(StackSize.SINGLE, Opcodes.POP),
-
     /**
      * A removal of a double-sized value.
      */
@@ -66,38 +65,15 @@ public enum Removal implements StackManipulation {
         this.opcode = opcode;
     }
 
-    /**
-     * Removes a value from the operand stack dependant of its size.
-     *
-     * @param typeDefinition The type to remove from the stack.
-     * @return A stack manipulation that represents the removal.
-     */
     public static StackManipulation of(TypeDefinition typeDefinition) {
-        switch (typeDefinition.getStackSize()) {
-            case SINGLE:
-                return SINGLE;
-            case DOUBLE:
-                return DOUBLE;
-            case ZERO:
-                return ZERO;
-            default:
-                throw new AssertionError();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isValid() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public Size apply(MethodVisitor methodVisitor, Implementation.Context implementationContext) {
-        methodVisitor.visitInsn(opcode);
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

@@ -18,7 +18,6 @@ package net.bytebuddy.dynamic.loading;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import net.bytebuddy.description.type.TypeDescription;
 import net.bytebuddy.utility.nullability.MaybeNull;
-
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashMap;
@@ -73,48 +72,20 @@ public abstract class InjectionClassLoader extends ClassLoader {
         this.sealed = new AtomicBoolean(sealed);
     }
 
-    /**
-     * Returns {@code true} if this class loader is sealed.
-     *
-     * @return {@code true} if this class loader is sealed.
-     */
     public boolean isSealed() {
-        return sealed.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Seals the class loader and returns {@code true} if the class loader was not sealed previously.
-     *
-     * @return {@code true} if the class loader was not sealed previously.
-     */
     public boolean seal() {
-        return !sealed.getAndSet(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a new type to be loaded by this class loader.
-     *
-     * @param name                 The name of the type.
-     * @param binaryRepresentation The type's binary representation.
-     * @return The defined class or a previously defined class.
-     * @throws ClassNotFoundException If the class could not be loaded.
-     */
     public Class<?> defineClass(String name, byte[] binaryRepresentation) throws ClassNotFoundException {
-        return defineClasses(Collections.singletonMap(name, binaryRepresentation)).get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines a group of types to be loaded by this class loader. If this class loader is sealed, an {@link IllegalStateException} is thrown.
-     *
-     * @param typeDefinitions The types binary representations.
-     * @return The mapping of defined classes or previously defined classes by their name.
-     * @throws ClassNotFoundException If the class could not be loaded.
-     */
     public Map<String, Class<?>> defineClasses(Map<String, byte[]> typeDefinitions) throws ClassNotFoundException {
-        if (sealed.get()) {
-            throw new IllegalStateException("Cannot inject classes into a sealed class loader");
-        }
-        return doDefineClasses(typeDefinitions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,28 +107,8 @@ public abstract class InjectionClassLoader extends ClassLoader {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<TypeDescription, Class<?>> load(@MaybeNull InjectionClassLoader classLoader, Map<TypeDescription, byte[]> types) {
-            if (classLoader == null) {
-                throw new IllegalArgumentException("Cannot add types to bootstrap class loader: " + types);
-            }
-            Map<String, byte[]> typeDefinitions = new LinkedHashMap<String, byte[]>();
-            Map<String, TypeDescription> typeDescriptions = new HashMap<String, TypeDescription>();
-            for (Map.Entry<TypeDescription, byte[]> entry : types.entrySet()) {
-                typeDefinitions.put(entry.getKey().getName(), entry.getValue());
-                typeDescriptions.put(entry.getKey().getName(), entry.getKey());
-            }
-            Map<TypeDescription, Class<?>> loadedTypes = new HashMap<TypeDescription, Class<?>>();
-            try {
-                for (Map.Entry<String, Class<?>> entry : classLoader.defineClasses(typeDefinitions).entrySet()) {
-                    loadedTypes.put(typeDescriptions.get(entry.getKey()), entry.getValue());
-                }
-            } catch (ClassNotFoundException exception) {
-                throw new IllegalStateException("Cannot load classes: " + types, exception);
-            }
-            return loadedTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -31,7 +31,6 @@ import net.bytebuddy.implementation.auxiliary.TrivialType;
 import net.bytebuddy.utility.CompoundList;
 import net.bytebuddy.utility.nullability.AlwaysNull;
 import org.objectweb.asm.Opcodes;
-
 import javax.annotation.Nonnull;
 import java.util.Collections;
 import java.util.HashMap;
@@ -81,27 +80,17 @@ public interface MethodRebaseResolver {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution resolve(MethodDescription.InDefinedShape methodDescription) {
-            return new Resolution.Preserved(methodDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<DynamicType> getAuxiliaryTypes() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<MethodDescription.SignatureToken, Resolution> asTokenMap() {
-            return Collections.emptyMap();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -151,25 +140,16 @@ public interface MethodRebaseResolver {
                 this.methodDescription = methodDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRebased() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getResolvedMethod() {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getAppendedParameters() {
-                throw new IllegalStateException("Cannot process additional parameters for non-rebased method: " + methodDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -193,39 +173,20 @@ public interface MethodRebaseResolver {
                 this.methodDescription = methodDescription;
             }
 
-            /**
-             * Resolves a rebasement for the provided method.
-             *
-             * @param instrumentedType      The instrumented type.
-             * @param methodDescription     The method to be rebased.
-             * @param methodNameTransformer The transformer to use for renaming the method.
-             * @return A resolution for rebasing the provided method.
-             */
-            public static Resolution of(TypeDescription instrumentedType,
-                                        MethodDescription.InDefinedShape methodDescription,
-                                        MethodNameTransformer methodNameTransformer) {
-                return new ForRebasedMethod(new RebasedMethod(instrumentedType, methodDescription, methodNameTransformer));
+            public static Resolution of(TypeDescription instrumentedType, MethodDescription.InDefinedShape methodDescription, MethodNameTransformer methodNameTransformer) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRebased() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getResolvedMethod() {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getAppendedParameters() {
-                return new TypeList.Empty();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -261,72 +222,42 @@ public interface MethodRebaseResolver {
                     this.methodNameTransformer = methodNameTransformer;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReturnType() {
-                    return methodDescription.getReturnType().asRawType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new ParameterList.Explicit.ForTypes(this, methodDescription.getParameters().asTypeList().asRawTypes());
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return methodDescription.getExceptionTypes().asRawTypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @AlwaysNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return AnnotationValue.UNDEFINED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return methodDescription.getDeclaringType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return Opcodes.ACC_SYNTHETIC
-                            | (methodDescription.isStatic() ? Opcodes.ACC_STATIC : EMPTY_MASK)
-                            | (methodDescription.isNative() ? Opcodes.ACC_NATIVE | Opcodes.ACC_FINAL : EMPTY_MASK)
-                            | (instrumentedType.isInterface() && !methodDescription.isNative() ? Opcodes.ACC_PUBLIC : Opcodes.ACC_PRIVATE);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return methodNameTransformer.transform(methodDescription);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -358,36 +289,20 @@ public interface MethodRebaseResolver {
                 this.placeholderType = placeholderType;
             }
 
-            /**
-             * Resolves a constructor rebasement.
-             *
-             * @param methodDescription The constructor to rebase.
-             * @param placeholderType   The placeholder type to use to distinguish the constructor's signature.
-             * @return A resolution of the provided constructor.
-             */
             public static Resolution of(MethodDescription.InDefinedShape methodDescription, TypeDescription placeholderType) {
-                return new ForRebasedConstructor(new RebasedConstructor(methodDescription, placeholderType), placeholderType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean isRebased() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public MethodDescription.InDefinedShape getResolvedMethod() {
-                return methodDescription;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public TypeList getAppendedParameters() {
-                return new TypeList.Explicit(placeholderType);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -416,69 +331,42 @@ public interface MethodRebaseResolver {
                     this.placeholderType = placeholderType;
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeDescription.Generic getReturnType() {
-                    return TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(void.class);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public ParameterList<ParameterDescription.InDefinedShape> getParameters() {
-                    return new ParameterList.Explicit.ForTypes(this, CompoundList.of(methodDescription.getParameters().asTypeList().asErasures(), placeholderType));
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getExceptionTypes() {
-                    return methodDescription.getExceptionTypes().asRawTypes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @AlwaysNull
                 public AnnotationValue<?, ?> getDefaultValue() {
-                    return AnnotationValue.UNDEFINED;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public TypeList.Generic getTypeVariables() {
-                    return new TypeList.Generic.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public AnnotationList getDeclaredAnnotations() {
-                    return new AnnotationList.Empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 @Nonnull
                 public TypeDescription getDeclaringType() {
-                    return methodDescription.getDeclaringType();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public int getModifiers() {
-                    return Opcodes.ACC_SYNTHETIC | Opcodes.ACC_PRIVATE;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
-                /**
-                 * {@inheritDoc}
-                 */
                 public String getInternalName() {
-                    return MethodDescription.CONSTRUCTOR_INTERNAL_NAME;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             }
         }
@@ -511,70 +399,20 @@ public interface MethodRebaseResolver {
             this.dynamicTypes = dynamicTypes;
         }
 
-        /**
-         * Creates a new method rebase resolver.
-         *
-         * @param instrumentedType            The instrumented type.
-         * @param rebaseables                 Tokens describing all methods that can possibly be rebased.
-         * @param classFileVersion            The class file version for the instrumentation.
-         * @param auxiliaryTypeNamingStrategy The naming strategy for naming a potential auxiliary type.
-         * @param methodNameTransformer       A transformer for method names.
-         * @return A method rebase resolver that is capable of rebasing any of the provided methods.
-         */
-        public static MethodRebaseResolver make(TypeDescription instrumentedType,
-                                                Set<? extends MethodDescription.SignatureToken> rebaseables,
-                                                ClassFileVersion classFileVersion,
-                                                AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy,
-                                                MethodNameTransformer methodNameTransformer) {
-            DynamicType placeholderType = null;
-            Map<MethodDescription.InDefinedShape, Resolution> resolutions = new HashMap<MethodDescription.InDefinedShape, Resolution>();
-            for (MethodDescription.InDefinedShape instrumentedMethod : instrumentedType.getDeclaredMethods()) {
-                if (rebaseables.contains(instrumentedMethod.asSignatureToken())) {
-                    Resolution resolution;
-                    if (instrumentedMethod.isConstructor()) {
-                        if (placeholderType == null) {
-                            placeholderType = TrivialType.SIGNATURE_RELEVANT.make(auxiliaryTypeNamingStrategy.name(instrumentedType, TrivialType.SIGNATURE_RELEVANT),
-                                    classFileVersion,
-                                    MethodAccessorFactory.Illegal.INSTANCE);
-                        }
-                        resolution = Resolution.ForRebasedConstructor.of(instrumentedMethod, placeholderType.getTypeDescription());
-                    } else {
-                        resolution = Resolution.ForRebasedMethod.of(instrumentedType, instrumentedMethod, methodNameTransformer);
-                    }
-                    resolutions.put(instrumentedMethod, resolution);
-                }
-            }
-            return placeholderType == null
-                    ? new Default(resolutions, Collections.<DynamicType>emptyList())
-                    : new Default(resolutions, Collections.singletonList(placeholderType));
+        public static MethodRebaseResolver make(TypeDescription instrumentedType, Set<? extends MethodDescription.SignatureToken> rebaseables, ClassFileVersion classFileVersion, AuxiliaryType.NamingStrategy auxiliaryTypeNamingStrategy, MethodNameTransformer methodNameTransformer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Resolution resolve(MethodDescription.InDefinedShape methodDescription) {
-            Resolution resolution = resolutions.get(methodDescription);
-            return resolution == null
-                    ? new Resolution.Preserved(methodDescription)
-                    : resolution;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public List<DynamicType> getAuxiliaryTypes() {
-            return dynamicTypes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Map<MethodDescription.SignatureToken, Resolution> asTokenMap() {
-            Map<MethodDescription.SignatureToken, Resolution> tokenMap = new HashMap<MethodDescription.SignatureToken, Resolution>();
-            for (Map.Entry<MethodDescription.InDefinedShape, Resolution> entry : resolutions.entrySet()) {
-                tokenMap.put(entry.getKey().asSignatureToken(), entry.getValue());
-            }
-            return tokenMap;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

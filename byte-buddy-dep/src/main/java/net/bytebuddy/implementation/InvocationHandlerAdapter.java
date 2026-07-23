@@ -36,11 +36,9 @@ import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.utility.RandomString;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
-
 import java.lang.reflect.InvocationHandler;
 import java.util.ArrayList;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.fieldType;
 import static net.bytebuddy.matcher.ElementMatchers.genericFieldType;
 import static net.bytebuddy.matcher.ElementMatchers.isAbstract;
@@ -133,54 +131,20 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
         this.assigner = assigner;
     }
 
-    /**
-     * Creates an implementation for any instance of an {@link java.lang.reflect.InvocationHandler} that delegates
-     * all method interceptions to the given instance which will be stored in a {@code static} field.
-     *
-     * @param invocationHandler The invocation handler to which all method calls are delegated.
-     * @return An implementation that delegates all method interceptions to the given invocation handler.
-     */
     public static InvocationHandlerAdapter of(InvocationHandler invocationHandler) {
-        return of(invocationHandler, ForInstance.PREFIX + "$" + RandomString.hashOf(invocationHandler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation for any instance of an {@link java.lang.reflect.InvocationHandler} that delegates
-     * all method interceptions to the given instance which will be stored in a {@code static} field.
-     *
-     * @param invocationHandler The invocation handler to which all method calls are delegated.
-     * @param fieldName         The name of the field.
-     * @return An implementation that delegates all method interceptions to the given invocation handler.
-     */
     public static InvocationHandlerAdapter of(InvocationHandler invocationHandler, String fieldName) {
-        return new ForInstance(fieldName, CACHED, UNPRIVILEGED, RETURNING, Assigner.DEFAULT, invocationHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation for any {@link java.lang.reflect.InvocationHandler} that delegates
-     * all method interceptions to a field with the given name. This field has to be of a subtype of invocation
-     * handler and needs to be set before any invocations are intercepted. Otherwise, a {@link java.lang.NullPointerException}
-     * will be thrown.
-     *
-     * @param name The name of the field.
-     * @return An implementation that delegates all method interceptions to an instance field of the given name.
-     */
     public static InvocationHandlerAdapter toField(String name) {
-        return toField(name, FieldLocator.ForClassHierarchy.Factory.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an implementation for any {@link java.lang.reflect.InvocationHandler} that delegates
-     * all method interceptions to a field with the given name. This field has to be of a subtype of invocation
-     * handler and needs to be set before any invocations are intercepted. Otherwise, a {@link java.lang.NullPointerException}
-     * will be thrown.
-     *
-     * @param name                The name of the field.
-     * @param fieldLocatorFactory The field locator factory
-     * @return An implementation that delegates all method interceptions to an instance field of the given name.
-     */
     public static InvocationHandlerAdapter toField(String name, FieldLocator.Factory fieldLocatorFactory) {
-        return new ForField(name, CACHED, UNPRIVILEGED, RETURNING, Assigner.DEFAULT, fieldLocatorFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,9 +158,7 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
         List<StackManipulation> instruction = new ArrayList<StackManipulation>(parameterTypes.size());
         int currentIndex = 1;
         for (TypeDescription.Generic parameterType : parameterTypes) {
-            instruction.add(new StackManipulation.Compound(
-                    MethodVariableAccess.of(parameterType).loadFrom(currentIndex),
-                    assigner.assign(parameterType, TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), Assigner.Typing.STATIC)));
+            instruction.add(new StackManipulation.Compound(MethodVariableAccess.of(parameterType).loadFrom(currentIndex), assigner.assign(parameterType, TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class), Assigner.Typing.STATIC)));
             currentIndex += parameterType.getStackSize().getSize();
         }
         return instruction;
@@ -226,41 +188,8 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
      */
     public abstract AssignerConfigurable withPrivilegedLookup();
 
-    /**
-     * Applies an implementation that delegates to a invocation handler.
-     *
-     * @param methodVisitor         The method visitor for writing the byte code to.
-     * @param implementationContext The implementation context for the current implementation.
-     * @param instrumentedMethod    The method that is instrumented.
-     * @param preparingManipulation A stack manipulation that applies any preparation to the operand stack.
-     * @param fieldDescription      The field that contains the value for the invocation handler.
-     * @return The size of the applied assignment.
-     */
-    protected ByteCodeAppender.Size apply(MethodVisitor methodVisitor,
-                                          Context implementationContext,
-                                          MethodDescription instrumentedMethod,
-                                          StackManipulation preparingManipulation,
-                                          FieldDescription fieldDescription) {
-        if (instrumentedMethod.isStatic() || instrumentedMethod.isConstructor()) {
-            throw new IllegalStateException("It is not possible to apply an invocation handler onto the static method or constructor " + instrumentedMethod);
-        }
-        MethodConstant.CanCache methodConstant = privileged
-                ? MethodConstant.ofPrivileged(instrumentedMethod.asDefined())
-                : MethodConstant.of(instrumentedMethod.asDefined());
-        StackManipulation.Size stackSize = new StackManipulation.Compound(
-                preparingManipulation,
-                FieldAccess.forField(fieldDescription).read(),
-                MethodVariableAccess.loadThis(),
-                cached ? methodConstant.cached() : methodConstant,
-                instrumentedMethod.getParameters().isEmpty()
-                        ? NullConstant.INSTANCE
-                        : ArrayFactory.forType(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class)).withValues(argumentValuesOf(instrumentedMethod)),
-                MethodInvocation.invoke(INVOCATION_HANDLER_TYPE.getDeclaredMethods().filter(isAbstract()).getOnly()),
-                returning ? new StackManipulation.Compound(assigner.assign(TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class),
-                        instrumentedMethod.getReturnType(),
-                        Assigner.Typing.DYNAMIC), MethodReturn.of(instrumentedMethod.getReturnType())) : Removal.SINGLE
-        ).apply(methodVisitor, implementationContext);
-        return new ByteCodeAppender.Size(stackSize.getMaximalSize(), instrumentedMethod.getStackSize());
+    protected ByteCodeAppender.Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod, StackManipulation preparingManipulation, FieldDescription fieldDescription) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,54 +259,33 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
 
         @Override
         public WithoutPrivilegeConfiguration withoutMethodCache() {
-            return new ForInstance(fieldName, UNCACHED, privileged, returning, assigner, invocationHandler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Implementation.Composable withAssigner(Assigner assigner) {
-            return new ForInstance(fieldName, cached, privileged, returning, assigner, invocationHandler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AssignerConfigurable withPrivilegedLookup() {
-            return new ForInstance(fieldName, cached, PRIVILEGED, returning, assigner, invocationHandler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation andThen(Implementation implementation) {
-            return new Compound(new ForInstance(fieldName, cached, privileged, DROPPING, assigner, invocationHandler), implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable andThen(Composable implementation) {
-            return new Compound.Composable(new ForInstance(fieldName, cached, privileged, DROPPING, assigner, invocationHandler), implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            if (!instrumentedType.getDeclaredFields().filter(named(fieldName).and(fieldType(INVOCATION_HANDLER_TYPE.asErasure()))).isEmpty()) {
-                throw new IllegalStateException("Field with name " + fieldName
-                        + " and type " + INVOCATION_HANDLER_TYPE.asErasure()
-                        + " already declared by " + instrumentedType);
-            }
-            return instrumentedType
-                    .withField(new FieldDescription.Token(fieldName,
-                            Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_VOLATILE | Opcodes.ACC_SYNTHETIC,
-                            INVOCATION_HANDLER_TYPE))
-                    .withInitializer(new LoadedTypeInitializer.ForStaticField(fieldName, invocationHandler));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            return new Appender(implementationTarget.getInstrumentedType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -400,15 +308,8 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
                 this.instrumentedType = instrumentedType;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                return ForInstance.this.apply(methodVisitor,
-                        implementationContext,
-                        instrumentedMethod,
-                        StackManipulation.Trivial.INSTANCE,
-                        instrumentedType.getDeclaredFields().filter(named(fieldName).and(genericFieldType(INVOCATION_HANDLER_TYPE))).getOnly());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -444,51 +345,33 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
 
         @Override
         public WithoutPrivilegeConfiguration withoutMethodCache() {
-            return new ForField(fieldName, UNCACHED, privileged, returning, assigner, fieldLocatorFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Implementation.Composable withAssigner(Assigner assigner) {
-            return new ForField(fieldName, cached, privileged, returning, assigner, fieldLocatorFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public AssignerConfigurable withPrivilegedLookup() {
-            return new ForField(fieldName, cached, PRIVILEGED, returning, assigner, fieldLocatorFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Implementation andThen(Implementation implementation) {
-            return new Compound(new ForField(fieldName, cached, privileged, DROPPING, assigner, fieldLocatorFactory), implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Composable andThen(Composable implementation) {
-            return new Compound.Composable(new ForField(fieldName, cached, privileged, DROPPING, assigner, fieldLocatorFactory), implementation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public InstrumentedType prepare(InstrumentedType instrumentedType) {
-            return instrumentedType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public ByteCodeAppender appender(Target implementationTarget) {
-            FieldLocator.Resolution resolution = fieldLocatorFactory.make(implementationTarget.getInstrumentedType()).locate(fieldName);
-            if (!resolution.isResolved()) {
-                throw new IllegalStateException("Could not find a field named '" + fieldName + "' for " + implementationTarget.getInstrumentedType());
-            } else if (!resolution.getField().getType().asErasure().isAssignableTo(InvocationHandler.class)) {
-                throw new IllegalStateException("Field " + resolution.getField() + " does not declare a type that is assignable to invocation handler");
-            }
-            return new Appender(resolution.getField());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -511,17 +394,8 @@ public abstract class InvocationHandlerAdapter implements Implementation.Composa
                 this.fieldDescription = fieldDescription;
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Size apply(MethodVisitor methodVisitor, Context implementationContext, MethodDescription instrumentedMethod) {
-                return ForField.this.apply(methodVisitor,
-                        implementationContext,
-                        instrumentedMethod,
-                        fieldDescription.isStatic()
-                                ? StackManipulation.Trivial.INSTANCE
-                                : MethodVariableAccess.loadThis(),
-                        fieldDescription);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }

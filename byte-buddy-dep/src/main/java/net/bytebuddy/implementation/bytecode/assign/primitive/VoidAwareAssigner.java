@@ -51,20 +51,7 @@ public class VoidAwareAssigner implements Assigner {
         this.chained = chained;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public StackManipulation assign(TypeDescription.Generic source, TypeDescription.Generic target, Typing typing) {
-        if (source.represents(void.class) && target.represents(void.class)) {
-            return StackManipulation.Trivial.INSTANCE;
-        } else if (source.represents(void.class) /* && target != void.class */) {
-            return typing.isDynamic()
-                    ? DefaultValue.of(target)
-                    : StackManipulation.Illegal.INSTANCE;
-        } else if (/* source != void.class && */ target.represents(void.class)) {
-            return Removal.of(source);
-        } else /* source != void.class && target != void.class */ {
-            return chained.assign(source, target, typing);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

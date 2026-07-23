@@ -28,7 +28,6 @@ import net.bytebuddy.implementation.bytecode.collection.ArrayFactory;
 import net.bytebuddy.implementation.bytecode.constant.NullConstant;
 import net.bytebuddy.implementation.bytecode.member.MethodVariableAccess;
 import net.bytebuddy.utility.CompoundList;
-
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -36,7 +35,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.List;
-
 import static net.bytebuddy.matcher.ElementMatchers.named;
 
 /**
@@ -103,7 +101,6 @@ public @interface AllArguments {
          * non-bindable.
          */
         STRICT(true),
-
         /**
          * Other than a {@link net.bytebuddy.implementation.bind.annotation.AllArguments.Assignment#STRICT}
          * assignment, a slack assignment simply ignores non-bindable parameters and does not include them in the target
@@ -126,13 +123,8 @@ public @interface AllArguments {
             this.strict = strict;
         }
 
-        /**
-         * Returns {@code true} if this assignment is strict.
-         *
-         * @return {@code true} if this assignment is strict.
-         */
         protected boolean isStrict() {
-            return strict;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -175,51 +167,12 @@ public @interface AllArguments {
             NULL_IF_EMPTY = methods.filter(named("nullIfEmpty")).getOnly();
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Class<AllArguments> getHandledType() {
-            return AllArguments.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<AllArguments> annotation,
-                                                               MethodDescription source,
-                                                               ParameterDescription target,
-                                                               Implementation.Target implementationTarget,
-                                                               Assigner assigner,
-                                                               Assigner.Typing typing) {
-            TypeDescription.Generic componentType;
-            if (target.getType().represents(Object.class)) {
-                componentType = TypeDescription.Generic.OfNonGenericType.ForLoadedType.of(Object.class);
-            } else if (target.getType().isArray()) {
-                componentType = target.getType().getComponentType();
-            } else {
-                throw new IllegalStateException("Expected an array type for all argument annotation on " + source);
-            }
-            boolean includeThis = !source.isStatic() && annotation.getValue(INCLUDE_SELF).resolve(Boolean.class);
-            if (!includeThis && source.getParameters().isEmpty() && annotation.getValue(NULL_IF_EMPTY).resolve(Boolean.class)) {
-                return new MethodDelegationBinder.ParameterBinding.Anonymous(NullConstant.INSTANCE);
-            }
-            List<StackManipulation> stackManipulations = new ArrayList<StackManipulation>(source.getParameters().size() + (includeThis ? 1 : 0));
-            int offset = source.isStatic() || includeThis ? 0 : 1;
-            for (TypeDescription.Generic sourceParameter : includeThis
-                    ? CompoundList.of(implementationTarget.getInstrumentedType().asGenericType(), source.getParameters().asTypeList())
-                    : source.getParameters().asTypeList()) {
-                StackManipulation stackManipulation = new StackManipulation.Compound(
-                        MethodVariableAccess.of(sourceParameter).loadFrom(offset),
-                        assigner.assign(sourceParameter, componentType, typing)
-                );
-                if (stackManipulation.isValid()) {
-                    stackManipulations.add(stackManipulation);
-                } else if (annotation.getValue(VALUE).load(AllArguments.class.getClassLoader()).resolve(Assignment.class).isStrict()) {
-                    return MethodDelegationBinder.ParameterBinding.Illegal.INSTANCE;
-                }
-                offset += sourceParameter.getStackSize().getSize();
-            }
-            return new MethodDelegationBinder.ParameterBinding.Anonymous(ArrayFactory.forType(componentType).withValues(stackManipulations));
+        public MethodDelegationBinder.ParameterBinding<?> bind(AnnotationDescription.Loadable<AllArguments> annotation, MethodDescription source, ParameterDescription target, Implementation.Target implementationTarget, Assigner assigner, Assigner.Typing typing) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

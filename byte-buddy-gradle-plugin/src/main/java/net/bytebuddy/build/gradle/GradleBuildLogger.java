@@ -37,88 +37,51 @@ public class GradleBuildLogger implements BuildLogger {
         this.logger = logger;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isDebugEnabled() {
-        return logger.isDebugEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void debug(String message) {
-        logger.debug(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void debug(String message, Throwable throwable) {
-        logger.debug(message, throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isInfoEnabled() {
-        return logger.isInfoEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void info(String message) {
-        logger.info(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void info(String message, Throwable throwable) {
-        logger.info(message, throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isWarnEnabled() {
-        return logger.isWarnEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void warn(String message) {
-        logger.warn(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void warn(String message, Throwable throwable) {
-        logger.warn(message, throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isErrorEnabled() {
-        return logger.isErrorEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void error(String message) {
-        logger.error(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public void error(String message, Throwable throwable) {
-        logger.error(message, throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

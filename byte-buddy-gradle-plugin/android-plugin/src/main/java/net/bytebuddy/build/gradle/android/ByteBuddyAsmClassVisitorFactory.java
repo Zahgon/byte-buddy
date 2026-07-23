@@ -25,24 +25,11 @@ import org.objectweb.asm.ClassVisitor;
  */
 public abstract class ByteBuddyAsmClassVisitorFactory implements AsmClassVisitorFactory<ByteBuddyInstrumentationParameters> {
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean isInstrumentable(ClassData classData) {
-        ByteBuddyInstrumentationParameters parameters = getParameters().get();
-        ByteBuddyAndroidService service = parameters.getByteBuddyService().get();
-        service.initialize(parameters);
-        return service.matches(classData.getClassName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public ClassVisitor createClassVisitor(ClassContext classContext, ClassVisitor classVisitor) {
-        return getParameters()
-                .get()
-                .getByteBuddyService()
-                .get()
-                .apply(classContext.getCurrentClassData().getClassName(), classVisitor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

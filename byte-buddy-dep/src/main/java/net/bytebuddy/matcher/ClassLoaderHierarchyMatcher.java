@@ -41,22 +41,12 @@ public class ClassLoaderHierarchyMatcher<T extends ClassLoader> extends ElementM
         this.matcher = matcher;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public boolean matches(@MaybeNull T target) {
-        ClassLoader current = target;
-        while (current != null) {
-            if (matcher.matches(current)) {
-                return true;
-            }
-            current = current.getParent();
-        }
-        return matcher.matches(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "hasChild(" + matcher + ')';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

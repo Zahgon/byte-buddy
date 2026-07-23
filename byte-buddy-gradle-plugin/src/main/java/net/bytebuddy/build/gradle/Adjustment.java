@@ -20,7 +20,6 @@ import org.gradle.api.Action;
 import org.gradle.api.Project;
 import org.gradle.api.Task;
 import org.gradle.api.execution.TaskExecutionGraph;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -39,51 +38,57 @@ public enum Adjustment {
      * Resolves all tasks recursively with basis on the root project.
      */
     FULL {
+
         @Override
         protected Iterable<Task> resolve(Project project, TaskExecutionGraph graph) {
-            return new CompoundIterable(project.getRootProject().getAllTasks(true).values());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Resolves all tasks recursively with basis on the compile task's project, including its subprojects.
      */
     SUB {
+
         @Override
         protected Iterable<Task> resolve(Project project, TaskExecutionGraph graph) {
-            return new CompoundIterable(project.getAllTasks(true).values());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Resolves only tasks declared by the compile task's project, excluding its subprojects.
      */
     SELF {
+
         @Override
         protected Iterable<Task> resolve(Project project, TaskExecutionGraph graph) {
-            return new CompoundIterable(project.getAllTasks(false).values());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Resolves only active tasks of the current execution as determined by the {@link TaskExecutionGraph}.
      */
     ACTIVE {
+
         @Override
         protected Iterable<Task> resolve(Project project, TaskExecutionGraph graph) {
-            return graph.getAllTasks();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Does not resolve any tasks.
      */
     NONE {
+
         @Override
         protected Iterable<Task> resolve(Project project, TaskExecutionGraph graph) {
-            return Collections.<Task>emptySet();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     /**
      * Resolves the task dependencies per project.
@@ -103,36 +108,35 @@ public enum Adjustment {
          * An error handler that fails the build with the original exception upon an adjustment error.
          */
         FAIL {
+
             @Override
             protected void apply(Project project, String name, Task task, RuntimeException exception) {
-                throw exception;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * An error handler that logs a warning upon an adjustment error.
          */
         WARN {
+
             @Override
             protected void apply(Project project, String name, Task task, RuntimeException exception) {
-                project.getLogger().warn("Failed to resolve potential dependency for task '{}' of project '{}' on '{}' of project '{}' - dependency must be declared manually if appropriate",
-                        task.getName(),
-                        task.getProject().getName(),
-                        name,
-                        project.getName(),
-                        exception);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
+        }
+        ,
         /**
          * An error handler that ignores any adjustment errors.
          */
         IGNORE {
+
             @Override
             protected void apply(Project project, String name, Task task, RuntimeException exception) {
-                /* do nothing */
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         /**
          * Applies this handler upon an exception caused by an adjustment.
@@ -164,11 +168,8 @@ public enum Adjustment {
             this.iterables = iterables;
         }
 
-        /**
-         * {@inheritDoc}
-         */
         public Iterator<Task> iterator() {
-            return new CompoundIterator(new ArrayList<Iterable<? extends Task>>(iterables));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,26 +198,12 @@ public enum Adjustment {
                 forward();
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public boolean hasNext() {
-                return current != null && current.hasNext();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public Task next() {
-                try {
-                    if (current != null) {
-                        return current.next();
-                    } else {
-                        throw new NoSuchElementException();
-                    }
-                } finally {
-                    forward();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -228,11 +215,8 @@ public enum Adjustment {
                 }
             }
 
-            /**
-             * {@inheritDoc}
-             */
             public void remove() {
-                throw new UnsupportedOperationException("remove");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
@@ -247,11 +231,8 @@ public enum Adjustment {
          */
         INSTANCE;
 
-        /**
-         * {@inheritDoc}
-         */
         public void execute(Task task) {
-            /* do nothing */
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
